@@ -19,8 +19,8 @@ interface PaginationBaseProps {
 	navLabel?: string;
 	/**
 	 * 현재 쪽 칸을 입력칸으로 바꿔, 번호를 적고 Enter 로 바로 가게 한다 (기본값: false). 쪽이 수백·수천 개라
-	 * 이전·다음과 `…` 로는 원하는 쪽에 닿기 어려운 목록에서 켠다. 범위 밖 값은 1 ~ 마지막 쪽으로 맞추고,
-	 * 숫자가 아니면 이동하지 않고 오류로 표시한다. Esc 나 포커스를 잃으면 현재 쪽 번호로 돌아간다
+	 * 이전·다음과 `…` 로는 원하는 쪽에 닿기 어려운 목록에서 켠다. 범위 밖 값이나
+	 * 숫자가 아닌 값은 이동하지 않고 오류로 표시하며 칸 아래에 안내 문구를 띄운다. Esc 나 포커스를 잃으면 현재 쪽 번호로 돌아간다
 	 */
 	showPageJump?: boolean;
 	/** 현재 쪽 입력칸의 `aria-label` (기본값: "현재 {page}쪽 - 이동할 쪽 번호 (1–{totalPages})") */
@@ -175,7 +175,7 @@ export const Pagination = ({
 								{/* 왜 안 갔는지 눈으로도 보이게 - 칸 아래에 띄워(absolute) 줄 높이를 바꾸지 않는다.
 								    늘 렌더해 두어야 문구가 들어갈 때 라이브 리전이 읽는다 */}
 								<span id={jumpHintId} className="pagination_page_hint" role="status">
-									{jumpInvalid ? t("pagination.jumpInvalid", { total: totalPages }) : ""}
+									{jumpInvalid ? t("pagination.jumpInvalid", { total: Math.max(1, totalPages) }) : ""}
 								</span>
 							</li>
 						);

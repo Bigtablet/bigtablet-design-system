@@ -191,7 +191,7 @@ export function Pagination(element, options = {}) {
 		const hint = container.querySelector(".bt-pagination__page-hint");
 		if (hint)
 			hint.textContent = invalid
-				? t("pagination.jumpInvalid").replace("{total}", String(config.totalPages))
+				? t("pagination.jumpInvalid", { total: Math.max(1, config.totalPages) })
 				: "";
 		if (invalid) {
 			input.setAttribute("aria-invalid", "true");
