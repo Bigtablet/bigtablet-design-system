@@ -112,8 +112,10 @@
 
   // ── Variant: outline (투명 bg + 테두리만) ──────────────────────────
 
+  // 그림자 대신 테두리 - 배경은 기본 카드와 같은 면을 깐다. 투명이면 흰 화면이 아닌 곳(점무늬 · 회색 영역)에서
+  // 뒤가 비쳐 카드가 깨진 것처럼 보였다
   &_variant_outline {
-    background: transparent;
+    background: token.$color_bg_solid;
     border: token.$border_width_standard solid token.$color_border_default;
     box-shadow: none;
   }

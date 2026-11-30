@@ -1092,7 +1092,7 @@
 			"type": "\"accent\" | \"default\" | \"glass\" | \"outline\"",
 			"required": false,
 			"default": "\"default\"",
-			"doc": "카드 variant\n\n\"accent\": inverted bg + white text (강조 카드)\n\n\"glass\": 반투명 + backdrop blur (컬러/이미지 배경 위에 권장)\n\n\"outline\": 투명 bg + 테두리만 (shadow 무시)"
+			"doc": "카드 variant\n\n\"accent\": inverted bg + white text (강조 카드)\n\n\"glass\": 반투명 + backdrop blur (컬러/이미지 배경 위에 권장)\n\n\"outline\": 기본 면 + 테두리 (shadow 무시)"
 		},
 		{
 			"name": "interactive",

@@ -3011,7 +3011,7 @@ import { Card, Button } from '@bigtablet/design-system';
   내용
 </Card>
 
-// variant - glass 는 컬러/이미지 배경 위에서 빛난다, outline 은 투명 + 테두리
+// variant - glass 는 컬러/이미지 배경 위에서 빛난다, outline 은 그림자 대신 테두리
 <Card variant="glass" heading="Glass">내용</Card>
 <Card variant="outline" heading="Outline">내용</Card>
 
