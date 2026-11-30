@@ -397,3 +397,32 @@ describe("FileInput #986", () => {
 		expect(input).toHaveFocus();
 	});
 });
+
+describe("FileInput preview - non-image picks", () => {
+	const originalCreate = URL.createObjectURL;
+	const originalRevoke = URL.revokeObjectURL;
+	beforeEach(() => {
+		URL.createObjectURL = vi.fn(() => "blob:mock-photo");
+		URL.revokeObjectURL = vi.fn();
+	});
+	afterEach(() => {
+		URL.createObjectURL = originalCreate;
+		URL.revokeObjectURL = originalRevoke;
+	});
+
+	it("keeps the current preview and skips onFiles when a non-image file is picked", () => {
+		const onFiles = vi.fn();
+		render(<FileInput variant="preview" label="프로필 사진" onFiles={onFiles} />);
+		const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+		const photo = new File(["x"], "me.png", { type: "image/png" });
+		fireEvent.change(input, { target: { files: [photo] } });
+		expect(document.querySelector("img")).toHaveAttribute("src", "blob:mock-photo");
+		expect(onFiles).toHaveBeenCalledTimes(1);
+
+		const memo = new File(["hello"], "memo.txt", { type: "text/plain" });
+		fireEvent.change(input, { target: { files: [memo] } });
+		// 기존 사진이 그대로 남고, 소비자에게 이미지가 아닌 파일이 가지 않는다
+		expect(document.querySelector("img")).toHaveAttribute("src", "blob:mock-photo");
+		expect(onFiles).toHaveBeenCalledTimes(1);
+	});
+});

@@ -90,6 +90,11 @@
   &_variant_preview {
     display: inline-block; // root flex column 오버라이드. label 이 주된 박스.
     position: relative;
+    // grid · flex 세로 배치 안에서는 inline-block 이어도 칸 폭으로 늘어난다 - 그러면 우상단 X 가 미리보기에서
+    // 멀리 떨어진 칸 끝에 붙었다. 내용 폭으로 묶고 시작 쪽에 둔다
+    width: fit-content;
+    justify-self: start;
+    align-self: flex-start;
 
     .file_input_label {
       // 단순 block - 안의 empty span / img 가 각자 100% 채움

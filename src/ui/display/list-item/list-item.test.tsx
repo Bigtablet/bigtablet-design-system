@@ -231,3 +231,16 @@ describe("ListItem", () => {
 		expect(onRow).toHaveBeenCalledTimes(1);
 	});
 });
+
+describe("ListItem affordance", () => {
+	it("shows a chevron on a clickable row without its own trailing element", () => {
+		const { container, rerender } = render(<ListItem label="비밀번호 변경" onClick={() => {}} />);
+		expect(container.querySelector(".list_item_chevron")).toBeInTheDocument();
+		// 끝에 다른 요소가 있으면 그것이 이긴다
+		rerender(<ListItem label="알림" onClick={() => {}} trailingElement={<span>켬</span>} />);
+		expect(container.querySelector(".list_item_chevron")).not.toBeInTheDocument();
+		// 누를 수 없는 줄에는 붙이지 않는다
+		rerender(<ListItem label="버전" />);
+		expect(container.querySelector(".list_item_chevron")).not.toBeInTheDocument();
+	});
+});

@@ -224,6 +224,17 @@ describe("ImageCropper keyboard", () => {
 		return notCancelled;
 	};
 
+	it("zooms 0.25 per −/+ button press, counting fast repeated presses", () => {
+		setup();
+		const zoomIn = screen.getByLabelText("확대");
+		// 0.1 이면 눌러도 티가 나지 않았다. 연달아 눌러도 한 번씩 다 센다
+		fireEvent.click(zoomIn);
+		fireEvent.click(zoomIn);
+		expect(zoom()).toBe(1.5);
+		fireEvent.click(screen.getByLabelText("축소"));
+		expect(zoom()).toBe(1.25);
+	});
+
 	it("moves 8px per arrow key on the axis that has room", () => {
 		const viewport = setup();
 		press(viewport, "ArrowRight");
