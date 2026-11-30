@@ -253,7 +253,7 @@ export const DataView = <T extends object>({
 			{query.error ? (
 				// 툴바는 남긴다 - 조건(검색 · 필터)이 원인일 때 그걸 고칠 수 있어야 한다 (#983)
 				<ErrorState
-					variant="widget"
+					size="sm"
 					title={errorTitle}
 					action={
 						query.refetch ? (

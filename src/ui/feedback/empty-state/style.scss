@@ -12,7 +12,7 @@
     justify-content: center;
   }
 
-  &_illustration {
+  &_icon {
     color: token.$color_text_caption;
     @include state_badge(token.$color_bg_additive);
   }
@@ -20,17 +20,17 @@
   // ── Size ─────────────────────────────────────────────────────────────
 
   &_size_sm {
-    @include state_spacing(sm, empty_state, illustration);
-    @include state_badge_size(empty_state, illustration, sm);
+    @include state_spacing(sm, empty_state, icon);
+    @include state_badge_size(empty_state, icon, sm);
   }
 
   &_size_md {
-    @include state_spacing(md, empty_state, illustration);
-    @include state_badge_size(empty_state, illustration, md);
+    @include state_spacing(md, empty_state, icon);
+    @include state_badge_size(empty_state, icon, md);
   }
 
   &_size_lg {
-    @include state_spacing(lg, empty_state, illustration);
-    @include state_badge_size(empty_state, illustration, lg);
+    @include state_spacing(lg, empty_state, icon);
+    @include state_badge_size(empty_state, icon, lg);
   }
 }

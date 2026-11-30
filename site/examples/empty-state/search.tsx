@@ -6,7 +6,7 @@ export default function Example() {
 	return (
 		<EmptyState
 			size="sm"
-			illustration={<SearchX />}
+			icon={<SearchX />}
 			title="'블루투스 키보드' 검색 결과가 없습니다"
 			description="철자를 확인하거나 더 짧은 검색어로 찾아 보세요"
 			action={
