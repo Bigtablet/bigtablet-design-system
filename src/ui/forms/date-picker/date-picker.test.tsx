@@ -241,6 +241,33 @@ describe("DatePicker", () => {
 		expect(onValueChange).toHaveBeenCalledWith("2024-02-29");
 	});
 
+	it("drops the picked year and month when the surrounding form resets", async () => {
+		render(
+			<form data-testid="form">
+				<DatePicker min="2020-01-01" max="2025-12-31" onValueChange={vi.fn()} />
+			</form>,
+		);
+		fireEvent.click(screen.getAllByRole("combobox")[0]!);
+		fireEvent.click(screen.getByText("2024"));
+		expect(screen.getAllByRole("combobox")[0]).toHaveTextContent("2024");
+		fireEvent.reset(screen.getByTestId("form"));
+		// reset 핸들러는 다음 틱에 돈다 (네이티브 값을 되돌린 뒤)
+		await act(() => new Promise((r) => setTimeout(r, 0)));
+		expect(screen.getAllByRole("combobox")[0]).not.toHaveTextContent("2024");
+	});
+
+	it("does not emit an empty value again when clearing a half-picked date", () => {
+		const onValueChange = vi.fn();
+		render(
+			<DatePicker min="2020-01-01" max="2025-12-31" onValueChange={onValueChange} clearable />,
+		);
+		fireEvent.click(screen.getAllByRole("combobox")[0]!);
+		fireEvent.click(screen.getByText("2024"));
+		fireEvent.click(screen.getByRole("button", { name: "날짜 지우기" }));
+		expect(onValueChange).not.toHaveBeenCalled();
+		expect(screen.getAllByRole("combobox")[0]).not.toHaveTextContent("2024");
+	});
+
 	it("keeps focus on the year field after clearing", () => {
 		render(<DatePicker value="2024-02-29" onValueChange={() => {}} clearable />);
 		fireEvent.click(screen.getByRole("button", { name: "날짜 지우기" }));

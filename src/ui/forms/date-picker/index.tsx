@@ -3,7 +3,7 @@
 import { Calendar, X } from "lucide-react";
 import * as React from "react";
 import { iconSize } from "../../../styles/icon";
-import { cn } from "../../../utils";
+import { cn, useFormReset } from "../../../utils";
 import { IconButton } from "../../general/icon-button";
 import { Popover } from "../../overlay/popover";
 import { useLocaleName, useLocaleText } from "../../system/locale-provider";
@@ -163,12 +163,17 @@ export const DateFields = ({
 	const resetDraft = React.useCallback(() => setDraft({ year: 0, month: 0 }), []);
 	// 값이 바깥에서 채워지면 고르던 것은 버린다 - 나중에 값을 비웠을 때 지난 연 · 월이 되살아나지 않게
 	if (value && (draft.year || draft.month)) setDraft({ year: 0, month: 0 });
+	// 감싼 <form> 이 reset 되어도 버린다 - 값은 이미 "" 라 바뀐 게 없어 위 조건으로는 알 수 없고, 칸에만 연 · 월이 남아
+	// 폼 값과 어긋났다. 소비자 상태로 리셋하는 경우는 알 수 없다 - 그때는 `key` 를 바꿔 다시 마운트한다 (COMPONENTS 문서)
+	const rootRef = React.useRef<HTMLDivElement>(null);
+	useFormReset(rootRef, resetDraft);
 	// 값이 있거나 고르는 중일 때만 - 비활성 칸은 지울 수 없다
 	const onClear =
 		clearable && (value || draft.year) && !disabled
 			? () => {
 					resetDraft();
-					onValueChange("");
+					// 고르는 중이면 값은 이미 비어 있다 - 같은 "" 를 또 내보내면 소비자 쪽 dirty · 요청이 한 번 더 돈다
+					if (value) onValueChange("");
 				}
 			: undefined;
 	const groupId = React.useId();
@@ -457,7 +462,7 @@ export const DateFields = ({
 	}
 
 	return (
-		<div className={rootClassName}>
+		<div ref={rootRef} className={rootClassName}>
 			{label && (
 				<span className="date_picker_label" id={groupId}>
 					{label}

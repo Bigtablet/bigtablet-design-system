@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import * as React from "react";
 import { iconSize } from "../../../styles/icon";
-import { cn } from "../../../utils";
+import { cn, useFormReset } from "../../../utils";
 import { IconButton } from "../../general/icon-button";
 import { useLocaleText } from "../../system/locale-provider";
 import { Dropdown, type DropdownOption } from "../dropdown";
@@ -115,6 +115,9 @@ export const TimePicker = ({
 	// 분까지 고를 때까지 들고 있는다 (DatePicker 와 같음)
 	const [draftHour, setDraftHour] = React.useState<number | null>(null);
 	if (parsed !== null && draftHour !== null) setDraftHour(null);
+	// 감싼 <form> 이 reset 되면 고르던 시도 버린다 (DatePicker 와 같은 이유)
+	const rootRef = React.useRef<HTMLDivElement>(null);
+	useFormReset(rootRef, () => setDraftHour(null));
 	const hour = parsed === null ? draftHour : Math.floor(parsed / 60);
 	const minute = parsed === null ? null : parsed % 60;
 
@@ -174,6 +177,7 @@ export const TimePicker = ({
 
 	return (
 		<div
+			ref={rootRef}
 			className={cn("time_picker", {
 				time_picker_full_width: fullWidth,
 				time_picker_disabled: disabled,
@@ -239,7 +243,8 @@ export const TimePicker = ({
 								.closest(".time_picker_fields")
 								?.querySelector<HTMLButtonElement>('[role="combobox"]');
 							setDraftHour(null);
-							onValueChange("");
+							// 고르는 중이면 값은 이미 비어 있다 - 같은 "" 를 또 내보내지 않는다
+							if (parsed !== null) onValueChange("");
 							first?.focus();
 						}}
 					/>
