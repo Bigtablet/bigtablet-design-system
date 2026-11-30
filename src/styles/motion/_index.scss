@@ -15,8 +15,10 @@
     transition: opacity $duration_presence $easing_presence;
   }
 
+  // 퇴출 중에는 안 보이는 요소가 클릭을 먹지 않게 한다 - 닫자마자 다시 여는 클릭이 딤에 막혔다
   &[data-state="closed"] {
     opacity: 0;
+    pointer-events: none;
     @if $from { transform: $from; }
   }
 
