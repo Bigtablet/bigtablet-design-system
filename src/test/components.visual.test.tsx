@@ -218,9 +218,9 @@ describe.each(THEMES)("visual %s", (theme) => {
 					<Radio name="r" value="b" label="미선택" />
 				</div>
 				<div style={row}>
-					<Switch ariaLabel="켜짐" defaultChecked />
-					<Switch ariaLabel="꺼짐" />
-					<Switch ariaLabel="비활성" disabled />
+					<Switch aria-label="켜짐" defaultChecked />
+					<Switch aria-label="꺼짐" />
+					<Switch aria-label="비활성" disabled />
 				</div>
 			</div>,
 		);
@@ -245,7 +245,7 @@ describe.each(THEMES)("visual %s", (theme) => {
 			<div style={col}>
 				{(["line"] as const).map((variant) => (
 					<Tabs key={variant} variant={variant} defaultValue="a">
-						<TabList ariaLabel={variant}>
+						<TabList aria-label={variant}>
 							<Tab value="a">첫째</Tab>
 							<Tab value="b">둘째</Tab>
 							<Tab value="c">셋째</Tab>

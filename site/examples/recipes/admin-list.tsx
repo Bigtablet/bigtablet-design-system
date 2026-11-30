@@ -75,7 +75,7 @@ export default function Example() {
 				actions={<Button>주문 추가</Button>}
 			/>
 			<DataView
-				ariaLabel="주문 목록"
+				aria-label="주문 목록"
 				query={{ data: rows.slice((page - 1) * pageSize, page * pageSize) }}
 				columns={columns}
 				rowKey={(o) => o.id}

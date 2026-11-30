@@ -36,6 +36,21 @@ const dayKey = (d) => `${d.year}-${pad(d.month)}-${pad(d.day)}`;
 const format = (d, time) =>
 	time ? `${dayKey(d)}T${pad(Math.floor(d.minutes / 60))}:${pad(d.minutes % 60)}` : dayKey(d);
 const compareDay = (a, b) => a.year - b.year || a.month - b.month || a.day - b.day;
+
+/** 고른 값 표기 - 포매터는 한 번만 만든다. Intl 은 한국어 요일을 괄호 없이 붙이므로 요일만 따로 감싼다 */
+function valueFormat(locale) {
+	if (locale !== "ko-KR") {
+		return new Intl.DateTimeFormat(locale, {
+			year: "numeric",
+			month: "short",
+			day: "numeric",
+			weekday: "short",
+		});
+	}
+	const day = new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric" });
+	const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+	return { format: (d) => `${day.format(d)} (${weekday.format(d)})` };
+}
 const sameDay = (a, b) => !!a && !!b && compareDay(a, b) === 0;
 const toDate = (d) => new Date(d.year, d.month - 1, d.day);
 const fromDate = (date) => ({
@@ -276,13 +291,9 @@ export function DatePicker(element, options = {}) {
 		year: new Intl.DateTimeFormat(locale, { year: "numeric" }),
 		month: new Intl.DateTimeFormat(locale, { month: "short" }),
 		full: new Intl.DateTimeFormat(locale, { dateStyle: "full" }),
-		// React CalendarField 와 같은 표기 - ko "2026. 10. 16. (금)", en "Fri, Oct 16, 2026"
-		value: new Intl.DateTimeFormat(
-			locale,
-			locale === "ko-KR"
-				? { year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" }
-				: { year: "numeric", month: "short", day: "numeric", weekday: "short" },
-		),
+		// React CalendarField 와 같은 표기 - ko "2026년 10월 16일 (금)", en "Fri, Oct 16, 2026".
+		// Intl 은 한국어 요일을 괄호 없이 붙이므로 요일만 따로 감싼다
+		value: valueFormat(locale),
 	};
 	const headRow = panel.querySelector("thead tr");
 	for (let i = 0; i < 7; i++) {

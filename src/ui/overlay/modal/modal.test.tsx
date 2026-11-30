@@ -363,7 +363,7 @@ describe("Modal", () => {
 	// ── 접근성 이름 ──────────────────────────────────────────────────────────
 	// 폴백("Dialog")을 없앴다 - 이름을 빼먹으면 조용히 영어로 채워지는 대신
 	// 이름 없는 대화상자가 되어 axe `aria-dialog-name` 이 잡는다.
-	it("leaves the dialog unnamed when neither title nor ariaLabel is given", () => {
+	it("leaves the dialog unnamed when neither title nor aria-label is given", () => {
 		render(
 			<Modal open onClose={() => {}}>
 				Content
@@ -374,9 +374,9 @@ describe("Modal", () => {
 		expect(overlay).not.toHaveAttribute("aria-labelledby");
 	});
 
-	it("names the dialog from ariaLabel when there is no title", () => {
+	it("names the dialog from aria-label when there is no title", () => {
 		render(
-			<Modal open onClose={() => {}} ariaLabel="설정">
+			<Modal open onClose={() => {}} aria-label="설정">
 				Content
 			</Modal>,
 		);
@@ -811,9 +811,9 @@ describe("Modal", () => {
 		expect(onKeyDown).not.toHaveBeenCalled();
 	});
 
-	it("names the dialog from ariaLabel even when a title exists", () => {
+	it("names the dialog from aria-label even when a title exists", () => {
 		render(
-			<Modal open onClose={() => {}} title="제목" ariaLabel="설정">
+			<Modal open onClose={() => {}} title="제목" aria-label="설정">
 				Content
 			</Modal>,
 		);
@@ -822,7 +822,7 @@ describe("Modal", () => {
 		expect(dialog).not.toHaveAttribute("aria-labelledby");
 	});
 
-	it("names the dialog from its title when there is no ariaLabel", () => {
+	it("names the dialog from its title when there is no aria-label", () => {
 		render(
 			<Modal open onClose={() => {}} title="제목">
 				Content
@@ -978,8 +978,8 @@ describe("Modal closing", () => {
 	it("makes itself and a nested modal inert while it plays its exit", () => {
 		stubPendingAnimation();
 		const nested = (open: boolean) => (
-			<Modal open={open} onClose={() => {}} ariaLabel="바깥">
-				<Modal open onClose={() => {}} ariaLabel="안쪽">
+			<Modal open={open} onClose={() => {}} aria-label="바깥">
+				<Modal open onClose={() => {}} aria-label="안쪽">
 					<button type="button">다시 실행</button>
 				</Modal>
 			</Modal>
@@ -1001,9 +1001,9 @@ describe("Modal closing", () => {
 			<Modal
 				open={open}
 				onClose={() => {}}
-				ariaLabel="바깥"
+				aria-label="바깥"
 				footer={
-					<Modal open onClose={() => {}} ariaLabel="footer 안쪽">
+					<Modal open onClose={() => {}} aria-label="footer 안쪽">
 						확인
 					</Modal>
 				}
@@ -1025,9 +1025,9 @@ describe("Modal closing", () => {
 		const below = vi.fn();
 		const nested = (open: boolean) => (
 			<>
-				<Modal open onClose={below} ariaLabel="아래" />
-				<Modal open={open} onClose={outerClose} ariaLabel="바깥">
-					<Modal open onClose={innerClose} ariaLabel="안쪽">
+				<Modal open onClose={below} aria-label="아래" />
+				<Modal open={open} onClose={outerClose} aria-label="바깥">
+					<Modal open onClose={innerClose} aria-label="안쪽">
 						안쪽
 					</Modal>
 				</Modal>

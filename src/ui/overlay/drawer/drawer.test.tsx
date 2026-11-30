@@ -300,7 +300,7 @@ describe("Drawer", () => {
 
 	// 폴백("Dialog")을 없앴다 - 이름을 빼먹으면 조용히 영어로 채워지는 대신 이름 없는
 	// 대화상자가 되어 axe `aria-dialog-name` 이 잡는다 (Modal 과 동일 계약).
-	it("leaves the dialog unnamed when neither title nor ariaLabel is given", () => {
+	it("leaves the dialog unnamed when neither title nor aria-label is given", () => {
 		render(
 			<Drawer open onClose={() => {}}>
 				Content
@@ -342,9 +342,9 @@ describe("Drawer", () => {
 		expect(body.tabIndex).toBe(0);
 	});
 
-	it("uses ariaLabel for the dialog when provided without a title", () => {
+	it("uses aria-label for the dialog when provided without a title", () => {
 		render(
-			<Drawer open onClose={() => {}} ariaLabel="필터 패널">
+			<Drawer open onClose={() => {}} aria-label="필터 패널">
 				Content
 			</Drawer>,
 		);
@@ -879,14 +879,14 @@ describe("Drawer closing", () => {
 			<Drawer
 				open={open}
 				onClose={() => {}}
-				ariaLabel="바깥"
+				aria-label="바깥"
 				footer={
-					<Drawer open onClose={() => {}} ariaLabel="footer 안쪽">
+					<Drawer open onClose={() => {}} aria-label="footer 안쪽">
 						확인
 					</Drawer>
 				}
 			>
-				<Drawer open onClose={() => {}} ariaLabel="본문 안쪽">
+				<Drawer open onClose={() => {}} aria-label="본문 안쪽">
 					안쪽
 				</Drawer>
 			</Drawer>
@@ -908,9 +908,9 @@ describe("Drawer closing", () => {
 		const below = vi.fn();
 		const nested = (open: boolean) => (
 			<>
-				<Drawer open onClose={below} ariaLabel="아래" />
-				<Drawer open={open} onClose={() => {}} ariaLabel="바깥">
-					<Drawer open onClose={innerClose} ariaLabel="안쪽">
+				<Drawer open onClose={below} aria-label="아래" />
+				<Drawer open={open} onClose={() => {}} aria-label="바깥">
+					<Drawer open onClose={innerClose} aria-label="안쪽">
 						안쪽
 					</Drawer>
 				</Drawer>

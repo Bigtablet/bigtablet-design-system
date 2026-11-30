@@ -108,7 +108,7 @@ describe("Table", () => {
 
 	it("applies aria-label on table", () => {
 		render(
-			<Table columns={columns} data={rows} keyExtractor={(r) => r.id} ariaLabel="결과 목록" />,
+			<Table columns={columns} data={rows} keyExtractor={(r) => r.id} aria-label="결과 목록" />,
 		);
 		expect(screen.getByRole("table")).toHaveAttribute("aria-label", "결과 목록");
 	});
@@ -548,7 +548,7 @@ describe("Table isLoading guards", () => {
 		try {
 			const { container } = render(
 				<Table<Row>
-					ariaLabel="넓은 표"
+					aria-label="넓은 표"
 					columns={columns}
 					data={rows}
 					keyExtractor={(r: Row) => r.id}
@@ -562,7 +562,7 @@ describe("Table isLoading guards", () => {
 
 		const { container } = render(
 			<Table<Row>
-				ariaLabel="좁은 표"
+				aria-label="좁은 표"
 				columns={columns}
 				data={rows}
 				keyExtractor={(r: Row) => r.id}
@@ -575,7 +575,7 @@ describe("Table isLoading guards", () => {
 		// 스크린리더 사용자는 쪽이 넘어갔는지도, 어느 행인지도 이름만으로 구분할 수 없다.
 		render(
 			<Table<Row>
-				ariaLabel="목록"
+				aria-label="목록"
 				columns={columns}
 				data={rows}
 				keyExtractor={(r: Row) => r.id}
@@ -724,19 +724,19 @@ describe("Table 키보드 행 이동", () => {
 	it("표가 여럿이면 문서 순서상 첫 clickable 표만 받는다", () => {
 		render(
 			<>
-				<Table columns={columns} data={rows} keyExtractor={(r) => r.id} ariaLabel="정적" />
+				<Table columns={columns} data={rows} keyExtractor={(r) => r.id} aria-label="정적" />
 				<Table
 					columns={columns}
 					data={rows}
 					keyExtractor={(r) => r.id}
-					ariaLabel="첫째"
+					aria-label="첫째"
 					onRowClick={() => {}}
 				/>
 				<Table
 					columns={columns}
 					data={rows}
 					keyExtractor={(r) => r.id}
-					ariaLabel="둘째"
+					aria-label="둘째"
 					onRowClick={() => {}}
 				/>
 			</>,
@@ -809,14 +809,14 @@ describe("Table 키보드 행 이동", () => {
 					columns={columns}
 					data={rows}
 					keyExtractor={(r) => r.id}
-					ariaLabel="숨김"
+					aria-label="숨김"
 					onRowClick={() => {}}
 				/>
 				<Table
 					columns={columns}
 					data={rows}
 					keyExtractor={(r) => r.id}
-					ariaLabel="보임"
+					aria-label="보임"
 					onRowClick={() => {}}
 				/>
 			</>,

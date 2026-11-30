@@ -17,7 +17,7 @@ export default function Example() {
 	return (
 		<div style={{ maxWidth: 320 }}>
 			<Combobox
-				ariaLabel="담당자"
+				aria-label="담당자"
 				placeholder="이름으로 찾기"
 				value={value}
 				onValueChange={setValue}

@@ -25,7 +25,7 @@ describe("Tabs in forced-colors mode (Chromium)", () => {
 		try {
 			render(
 				<Tabs defaultValue="a" variant={variant}>
-					<TabList ariaLabel="탭">
+					<TabList aria-label="탭">
 						<Tab value="a">A</Tab>
 						<Tab value="b">B</Tab>
 					</TabList>

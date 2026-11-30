@@ -28,7 +28,7 @@ describe("TopLoading", () => {
 	});
 
 	it("uses custom aria-label", () => {
-		render(<TopLoading ariaLabel="Loading content" />);
+		render(<TopLoading aria-label="Loading content" />);
 		expect(screen.getByRole("progressbar")).toHaveAttribute("aria-label", "Loading content");
 	});
 

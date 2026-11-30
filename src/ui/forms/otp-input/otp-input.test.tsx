@@ -11,19 +11,19 @@ function ControlledOtp(props: Partial<React.ComponentProps<typeof OtpInput>>) {
 
 describe("OtpInput", () => {
 	it("renders correct number of inputs for length=6", () => {
-		render(<OtpInput length={6} ariaLabel="OTP" />);
+		render(<OtpInput length={6} aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox");
 		expect(inputs.length).toBe(6);
 	});
 
 	it("renders correct number of inputs for length=4", () => {
-		render(<OtpInput length={4} ariaLabel="OTP" />);
+		render(<OtpInput length={4} aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox");
 		expect(inputs.length).toBe(4);
 	});
 
 	it("displays value across inputs", () => {
-		render(<OtpInput length={6} value="123456" ariaLabel="OTP" />);
+		render(<OtpInput length={6} value="123456" aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 		expect(inputs[0]!.value).toBe("1");
 		expect(inputs[5]!.value).toBe("6");
@@ -31,7 +31,7 @@ describe("OtpInput", () => {
 
 	it("calls onChange when digit is entered", () => {
 		const onChange = vi.fn();
-		render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+		render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox");
 		fireEvent.change(inputs[0]!, { target: { value: "5" } });
 		expect(onChange).toHaveBeenCalledWith("5");
@@ -39,7 +39,7 @@ describe("OtpInput", () => {
 
 	it("rejects non-numeric input", () => {
 		const onChange = vi.fn();
-		render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+		render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox");
 		fireEvent.change(inputs[0]!, { target: { value: "a" } });
 		expect(onChange).not.toHaveBeenCalled();
@@ -47,7 +47,7 @@ describe("OtpInput", () => {
 
 	it("handles paste", () => {
 		const onChange = vi.fn();
-		render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+		render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox");
 		fireEvent.paste(inputs[0]!, {
 			clipboardData: { getData: () => "123456" },
@@ -58,7 +58,7 @@ describe("OtpInput", () => {
 	it("distributes a multi-char value from SMS autofill (onChange with full code)", () => {
 		// autocomplete="one-time-code" 자동입력은 첫 박스 onChange 로 전체 코드가 한 번에 들어옴
 		const onChange = vi.fn();
-		render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+		render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox");
 		fireEvent.change(inputs[0]!, { target: { value: "123456" } });
 		expect(onChange).toHaveBeenCalledWith("123456");
@@ -66,7 +66,7 @@ describe("OtpInput", () => {
 
 	it("handles paste with non-numeric characters", () => {
 		const onChange = vi.fn();
-		render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+		render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox");
 		fireEvent.paste(inputs[0]!, {
 			clipboardData: { getData: () => "12-34-56" },
@@ -76,7 +76,7 @@ describe("OtpInput", () => {
 
 	it("handles paste on non-first input", () => {
 		const onChange = vi.fn();
-		render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+		render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox");
 		fireEvent.paste(inputs[3]!, {
 			clipboardData: { getData: () => "123456" },
@@ -85,7 +85,7 @@ describe("OtpInput", () => {
 	});
 
 	it("redirects focus to first empty box on focus", () => {
-		render(<ControlledOtp length={6} value="12" ariaLabel="OTP" />);
+		render(<ControlledOtp length={6} value="12" aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 		fireEvent.focus(inputs[5]!);
 		expect(document.activeElement).toBe(inputs[2]);
@@ -97,7 +97,7 @@ describe("OtpInput", () => {
 		["12", 2],
 		["123456", 5],
 	])("keeps only one box in the tab order (value=%j → box %i)", (value, stop) => {
-		render(<ControlledOtp length={6} value={value} ariaLabel="OTP" />);
+		render(<ControlledOtp length={6} value={value} aria-label="OTP" />);
 		const tabIndexes = (screen.getAllByRole("textbox") as HTMLInputElement[]).map(
 			(el) => el.tabIndex,
 		);
@@ -105,24 +105,24 @@ describe("OtpInput", () => {
 	});
 
 	it("renders supporting text", () => {
-		render(<OtpInput length={6} supportingText="인증 코드를 입력하세요" ariaLabel="OTP" />);
+		render(<OtpInput length={6} supportingText="인증 코드를 입력하세요" aria-label="OTP" />);
 		expect(screen.getByText("인증 코드를 입력하세요")).toBeDefined();
 	});
 
 	it("applies error class when error is true", () => {
-		render(<OtpInput length={6} invalid ariaLabel="OTP" />);
+		render(<OtpInput length={6} invalid aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox");
 		expect(inputs[0]!.className).toContain("otp_input_box_error");
 	});
 
 	it("applies disabled attribute when disabled", () => {
-		render(<OtpInput length={6} disabled ariaLabel="OTP" />);
+		render(<OtpInput length={6} disabled aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 		expect(inputs[0]!.disabled).toBe(true);
 	});
 
 	it("has correct aria-label on group", () => {
-		render(<OtpInput length={6} ariaLabel="인증 코드" />);
+		render(<OtpInput length={6} aria-label="인증 코드" />);
 		expect(screen.getByRole("group")).toBeDefined();
 		expect(screen.getByRole("group").getAttribute("aria-label")).toBe("인증 코드");
 	});
@@ -137,7 +137,7 @@ describe("OtpInput", () => {
 		});
 
 		it("moves focus to next box after typing a digit", () => {
-			render(<ControlledOtp length={6} ariaLabel="OTP" />);
+			render(<ControlledOtp length={6} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[0]!.focus();
 			fireEvent.change(inputs[0]!, { target: { value: "1" } });
@@ -145,7 +145,7 @@ describe("OtpInput", () => {
 		});
 
 		it("does not move focus past the last box", () => {
-			render(<ControlledOtp length={4} value="123" ariaLabel="OTP" />);
+			render(<ControlledOtp length={4} value="123" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[3]!.focus();
 			fireEvent.change(inputs[3]!, { target: { value: "4" } });
@@ -154,7 +154,7 @@ describe("OtpInput", () => {
 		});
 
 		it("releases isTypingRef after timeout so focus redirect works again", () => {
-			render(<ControlledOtp length={6} ariaLabel="OTP" />);
+			render(<ControlledOtp length={6} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[0]!.focus();
 			fireEvent.change(inputs[0]!, { target: { value: "1" } });
@@ -177,7 +177,7 @@ describe("OtpInput", () => {
 	describe("Backspace handling", () => {
 		it("clears current digit when current box has a value", () => {
 			const onChange = vi.fn();
-			render(<OtpInput length={6} value="123" onValueChange={onChange} ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="123" onValueChange={onChange} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			fireEvent.keyDown(inputs[2]!, { key: "Backspace" });
 			expect(onChange).toHaveBeenCalledWith("12");
@@ -186,7 +186,7 @@ describe("OtpInput", () => {
 		it("moves to previous box and clears it when current is empty", () => {
 			// ControlledOtp 는 onChange 를 자기 setState 로 덮어 spy 가 불리지 않는다 - 직접 렌더한다
 			const onChange = vi.fn();
-			render(<OtpInput length={6} value="12" ariaLabel="OTP" onValueChange={onChange} />);
+			render(<OtpInput length={6} value="12" aria-label="OTP" onValueChange={onChange} />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[2]!.focus();
 			fireEvent.keyDown(inputs[2]!, { key: "Backspace" });
@@ -196,7 +196,7 @@ describe("OtpInput", () => {
 
 		it("does nothing meaningful at index 0 with empty value", () => {
 			const onChange = vi.fn();
-			render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			fireEvent.keyDown(inputs[0]!, { key: "Backspace" });
 			expect(onChange).not.toHaveBeenCalled();
@@ -206,7 +206,7 @@ describe("OtpInput", () => {
 	describe("Arrow key navigation", () => {
 		// 빈 값이면 onFocus 가 첫 빈 칸으로 되돌리므로, 이동을 보려면 칸을 채워 둔다
 		it("moves focus to previous box on ArrowLeft", () => {
-			render(<OtpInput length={6} value="123456" ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="123456" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[3]!.focus();
 			fireEvent.keyDown(inputs[3]!, { key: "ArrowLeft" });
@@ -214,7 +214,7 @@ describe("OtpInput", () => {
 		});
 
 		it("does not move focus past index 0 on ArrowLeft", () => {
-			render(<OtpInput length={6} value="" ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[0]!.focus();
 			fireEvent.keyDown(inputs[0]!, { key: "ArrowLeft" });
@@ -222,7 +222,7 @@ describe("OtpInput", () => {
 		});
 
 		it("moves focus to next box on ArrowRight", () => {
-			render(<OtpInput length={6} value="123456" ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="123456" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[2]!.focus();
 			fireEvent.keyDown(inputs[2]!, { key: "ArrowRight" });
@@ -230,7 +230,7 @@ describe("OtpInput", () => {
 		});
 
 		it("does not move focus past the last box on ArrowRight", () => {
-			render(<OtpInput length={6} value="123456" ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="123456" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[5]!.focus();
 			fireEvent.keyDown(inputs[5]!, { key: "ArrowRight" });
@@ -239,7 +239,7 @@ describe("OtpInput", () => {
 
 		it("ignores unrelated keys", () => {
 			const onChange = vi.fn();
-			render(<OtpInput length={6} value="123456" onValueChange={onChange} ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="123456" onValueChange={onChange} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[2]!.focus();
 			fireEvent.keyDown(inputs[2]!, { key: "Tab" });
@@ -251,7 +251,7 @@ describe("OtpInput", () => {
 	describe("Paste behavior", () => {
 		it("ignores paste with no digits", () => {
 			const onChange = vi.fn();
-			render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox");
 			fireEvent.paste(inputs[0]!, {
 				clipboardData: { getData: () => "abc-xyz" },
@@ -261,7 +261,7 @@ describe("OtpInput", () => {
 
 		it("truncates paste data to length", () => {
 			const onChange = vi.fn();
-			render(<OtpInput length={4} value="" onValueChange={onChange} ariaLabel="OTP" />);
+			render(<OtpInput length={4} value="" onValueChange={onChange} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox");
 			fireEvent.paste(inputs[0]!, {
 				clipboardData: { getData: () => "12345678" },
@@ -272,7 +272,7 @@ describe("OtpInput", () => {
 		// 부분 붙여넣기 뒤 포커스는 아래 "focuses after the pasted digits" 가 본다.
 		// ControlledOtp 는 focus 시점에 아직 빈 값이라 onFocus 가 첫 칸으로 되돌린다 - 칸을 채워 둔다.
 		it("focuses last box after pasting exactly length digits", () => {
-			render(<OtpInput length={6} value="999999" ariaLabel="OTP" onValueChange={vi.fn()} />);
+			render(<OtpInput length={6} value="999999" aria-label="OTP" onValueChange={vi.fn()} />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			fireEvent.paste(inputs[0]!, {
 				clipboardData: { getData: () => "123456" },
@@ -283,14 +283,14 @@ describe("OtpInput", () => {
 
 	describe("Focus redirect to first empty box", () => {
 		it("redirects to first empty box when user clicks a later box", () => {
-			render(<ControlledOtp length={6} value="12" ariaLabel="OTP" />);
+			render(<ControlledOtp length={6} value="12" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			fireEvent.focus(inputs[4]!);
 			expect(document.activeElement).toBe(inputs[2]);
 		});
 
 		it("does not redirect when focusing the first empty box itself", () => {
-			render(<ControlledOtp length={6} value="12" ariaLabel="OTP" />);
+			render(<ControlledOtp length={6} value="12" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[2]!.focus();
 			fireEvent.focus(inputs[2]!);
@@ -298,7 +298,7 @@ describe("OtpInput", () => {
 		});
 
 		it("does not redirect when all boxes are filled", () => {
-			render(<ControlledOtp length={6} value="123456" ariaLabel="OTP" />);
+			render(<ControlledOtp length={6} value="123456" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[3]!.focus();
 			fireEvent.focus(inputs[3]!);
@@ -306,7 +306,7 @@ describe("OtpInput", () => {
 		});
 
 		it("does not redirect when focusing a box before the first empty one", () => {
-			render(<ControlledOtp length={6} value="12" ariaLabel="OTP" />);
+			render(<ControlledOtp length={6} value="12" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			inputs[0]!.focus();
 			fireEvent.focus(inputs[0]!);
@@ -316,13 +316,13 @@ describe("OtpInput", () => {
 
 	describe("autoFocus", () => {
 		it("focuses the first box on mount when autoFocus is true", () => {
-			render(<OtpInput length={6} autoFocus ariaLabel="OTP" />);
+			render(<OtpInput length={6} autoFocus aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			expect(document.activeElement).toBe(inputs[0]);
 		});
 
 		it("does not auto-focus when autoFocus is false", () => {
-			render(<OtpInput length={6} ariaLabel="OTP" />);
+			render(<OtpInput length={6} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			expect(document.activeElement).not.toBe(inputs[0]);
 		});
@@ -330,7 +330,7 @@ describe("OtpInput", () => {
 
 	describe("Disabled state", () => {
 		it("disables every box when disabled is true", () => {
-			render(<OtpInput length={6} disabled ariaLabel="OTP" />);
+			render(<OtpInput length={6} disabled aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			for (const input of inputs) {
 				expect(input.disabled).toBe(true);
@@ -338,7 +338,7 @@ describe("OtpInput", () => {
 		});
 
 		it("applies disabled class to every box", () => {
-			render(<OtpInput length={6} disabled ariaLabel="OTP" />);
+			render(<OtpInput length={6} disabled aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			for (const input of inputs) {
 				expect(input.className).toContain("otp_input_box_disabled");
@@ -348,12 +348,12 @@ describe("OtpInput", () => {
 
 	describe("Controlled value updates", () => {
 		it("re-renders boxes when value changes", () => {
-			const { rerender } = render(<OtpInput length={6} value="123" ariaLabel="OTP" />);
+			const { rerender } = render(<OtpInput length={6} value="123" aria-label="OTP" />);
 			let inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			expect(inputs[0]!.value).toBe("1");
 			expect(inputs[3]!.value).toBe("");
 
-			rerender(<OtpInput length={6} value="9876" ariaLabel="OTP" />);
+			rerender(<OtpInput length={6} value="9876" aria-label="OTP" />);
 			inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			expect(inputs[0]!.value).toBe("9");
 			expect(inputs[3]!.value).toBe("6");
@@ -361,7 +361,7 @@ describe("OtpInput", () => {
 		});
 
 		it("truncates value longer than length", () => {
-			render(<OtpInput length={4} value="123456789" ariaLabel="OTP" />);
+			render(<OtpInput length={4} value="123456789" aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 			expect(inputs.length).toBe(4);
 			expect(inputs[0]!.value).toBe("1");
@@ -371,25 +371,25 @@ describe("OtpInput", () => {
 
 	describe("Supporting text", () => {
 		it("applies error class to supporting text when error is true", () => {
-			render(<OtpInput length={6} invalid supportingText="잘못된 코드입니다" ariaLabel="OTP" />);
+			render(<OtpInput length={6} invalid supportingText="잘못된 코드입니다" aria-label="OTP" />);
 			const helper = screen.getByText("잘못된 코드입니다");
 			expect(helper.className).toContain("otp_input_supporting_error");
 		});
 
 		it("does not render supporting text when not provided", () => {
-			const { container } = render(<OtpInput length={6} ariaLabel="OTP" />);
+			const { container } = render(<OtpInput length={6} aria-label="OTP" />);
 			expect(container.querySelector(".otp_input_supporting")).toBeNull();
 		});
 	});
 
 	describe("Class names", () => {
 		it("applies custom className to root", () => {
-			const { container } = render(<OtpInput length={6} className="custom-otp" ariaLabel="OTP" />);
+			const { container } = render(<OtpInput length={6} className="custom-otp" aria-label="OTP" />);
 			expect((container.firstChild as HTMLElement).className).toContain("custom-otp");
 		});
 
 		it("applies base otp_input class to root", () => {
-			const { container } = render(<OtpInput length={6} ariaLabel="OTP" />);
+			const { container } = render(<OtpInput length={6} aria-label="OTP" />);
 			expect((container.firstChild as HTMLElement).className).toContain("otp_input");
 		});
 	});
@@ -399,7 +399,7 @@ describe("OtpInput", () => {
 			// 이전엔 멀티문자를 거부했으나, SMS 자동입력이 첫 박스에 전체 코드를 넣으므로
 			// handlePaste 처럼 각 자리에 분배하도록 변경됨.
 			const onChange = vi.fn();
-			render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox");
 			fireEvent.change(inputs[0]!, { target: { value: "12" } });
 			expect(onChange).toHaveBeenCalledWith("12");
@@ -407,7 +407,7 @@ describe("OtpInput", () => {
 
 		it("allows clearing a digit (empty string)", () => {
 			const onChange = vi.fn();
-			render(<OtpInput length={6} value="1" onValueChange={onChange} ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="1" onValueChange={onChange} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox");
 			fireEvent.change(inputs[0]!, { target: { value: "" } });
 			expect(onChange).toHaveBeenCalledWith("");
@@ -415,7 +415,7 @@ describe("OtpInput", () => {
 
 		it("rejects special characters", () => {
 			const onChange = vi.fn();
-			render(<OtpInput length={6} value="" onValueChange={onChange} ariaLabel="OTP" />);
+			render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
 			const inputs = screen.getAllByRole("textbox");
 			fireEvent.change(inputs[0]!, { target: { value: "@" } });
 			expect(onChange).not.toHaveBeenCalled();
@@ -424,7 +424,7 @@ describe("OtpInput", () => {
 
 	it("calls onValueChange (canonical) when digit entered", () => {
 		const onValueChange = vi.fn();
-		render(<OtpInput length={6} value="" onValueChange={onValueChange} ariaLabel="OTP" />);
+		render(<OtpInput length={6} value="" onValueChange={onValueChange} aria-label="OTP" />);
 		fireEvent.change(screen.getAllByRole("textbox")[0]!, { target: { value: "5" } });
 		expect(onValueChange).toHaveBeenCalledWith("5");
 	});
@@ -451,7 +451,7 @@ describe("OtpInput", () => {
 	const boxes = () => screen.getAllByRole("textbox") as HTMLInputElement[];
 
 	it("prevents the default action of Backspace and the arrows, but not of other keys", () => {
-		render(<OtpInput length={6} value="123456" ariaLabel="OTP" onValueChange={vi.fn()} />);
+		render(<OtpInput length={6} value="123456" aria-label="OTP" onValueChange={vi.fn()} />);
 		boxes()[2]!.focus();
 		expect(fireEvent.keyDown(boxes()[2]!, { key: "ArrowLeft" })).toBe(false);
 		expect(fireEvent.keyDown(boxes()[1]!, { key: "ArrowRight" })).toBe(false);
@@ -463,7 +463,7 @@ describe("OtpInput", () => {
 
 	it("ignores multi-character input outside the first box and malformed single values", () => {
 		const onValueChange = vi.fn();
-		render(<OtpInput length={6} value="" ariaLabel="OTP" onValueChange={onValueChange} />);
+		render(<OtpInput length={6} value="" aria-label="OTP" onValueChange={onValueChange} />);
 		fireEvent.change(boxes()[2]!, { target: { value: "123" } });
 		fireEvent.change(boxes()[1]!, { target: { value: "a1" } });
 		fireEvent.change(boxes()[1]!, { target: { value: "1a" } });
@@ -473,7 +473,7 @@ describe("OtpInput", () => {
 	it("ignores autofill without digits, truncates long autofill and focuses after the filled part", () => {
 		const onValueChange = vi.fn();
 		const { rerender } = render(
-			<OtpInput length={6} value="" ariaLabel="OTP" onValueChange={onValueChange} />,
+			<OtpInput length={6} value="" aria-label="OTP" onValueChange={onValueChange} />,
 		);
 		fireEvent.change(boxes()[0]!, { target: { value: "ab" } });
 		expect(onValueChange).not.toHaveBeenCalled();
@@ -482,13 +482,13 @@ describe("OtpInput", () => {
 		expect(onValueChange).toHaveBeenLastCalledWith("123456");
 
 		// 칸이 차 있어야 onFocus 가 첫 빈 칸으로 되돌리지 않는다
-		rerender(<OtpInput length={6} value="999999" ariaLabel="OTP" onValueChange={onValueChange} />);
+		rerender(<OtpInput length={6} value="999999" aria-label="OTP" onValueChange={onValueChange} />);
 		fireEvent.change(boxes()[0]!, { target: { value: "123" } });
 		expect(document.activeElement).toBe(boxes()[3]);
 	});
 
 	it("focuses after the pasted digits and blocks the native paste", () => {
-		render(<OtpInput length={6} value="999999" ariaLabel="OTP" onValueChange={vi.fn()} />);
+		render(<OtpInput length={6} value="999999" aria-label="OTP" onValueChange={vi.fn()} />);
 		const notPrevented = fireEvent.paste(boxes()[0]!, {
 			clipboardData: { getData: () => "123" },
 		});
@@ -497,14 +497,14 @@ describe("OtpInput", () => {
 	});
 
 	it("keeps focus when a digit is cleared", () => {
-		render(<OtpInput length={6} value="123456" ariaLabel="OTP" onValueChange={vi.fn()} />);
+		render(<OtpInput length={6} value="123456" aria-label="OTP" onValueChange={vi.fn()} />);
 		boxes()[2]!.focus();
 		fireEvent.change(boxes()[2]!, { target: { value: "" } });
 		expect(document.activeElement).toBe(boxes()[2]);
 	});
 
 	it("works without any change handler", () => {
-		render(<OtpInput length={6} value="" ariaLabel="OTP" />);
+		render(<OtpInput length={6} value="" aria-label="OTP" />);
 		expect(() => {
 			fireEvent.change(boxes()[0]!, { target: { value: "1" } });
 			fireEvent.paste(boxes()[0]!, { clipboardData: { getData: () => "123" } });
@@ -549,7 +549,7 @@ describe("OtpInput", () => {
 
 	// 가운데 칸을 지워도 뒤 숫자가 당겨지지 않고, 찬 칸은 덮어쓴다 (#985)
 	it("keeps later digits in place when a middle cell is cleared, and overwrites a filled cell", () => {
-		render(<ControlledOtp value="123456" ariaLabel="OTP" />);
+		render(<ControlledOtp value="123456" aria-label="OTP" />);
 		const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
 		fireEvent.keyDown(inputs[2]!, { key: "Backspace" });
 		expect(inputs.map((i) => i.value)).toEqual(["1", "2", "", "4", "5", "6"]);
@@ -561,14 +561,14 @@ describe("OtpInput", () => {
 
 	it("rebuilds cells from an external value even if it matches the last emitted string", () => {
 		const { rerender } = render(
-			<OtpInput length={6} value="123456" onValueChange={() => {}} ariaLabel="OTP" />,
+			<OtpInput length={6} value="123456" onValueChange={() => {}} aria-label="OTP" />,
 		);
 		const inputs = () => screen.getAllByRole("textbox") as HTMLInputElement[];
 		fireEvent.keyDown(inputs()[2]!, { key: "Backspace" });
-		rerender(<OtpInput length={6} value="12456" onValueChange={() => {}} ariaLabel="OTP" />);
+		rerender(<OtpInput length={6} value="12456" onValueChange={() => {}} aria-label="OTP" />);
 		expect(inputs()[2]!.value).toBe("");
-		rerender(<OtpInput length={6} value="" onValueChange={() => {}} ariaLabel="OTP" />);
-		rerender(<OtpInput length={6} value="12456" onValueChange={() => {}} ariaLabel="OTP" />);
+		rerender(<OtpInput length={6} value="" onValueChange={() => {}} aria-label="OTP" />);
+		rerender(<OtpInput length={6} value="12456" onValueChange={() => {}} aria-label="OTP" />);
 		expect(inputs().map((i) => i.value)).toEqual(["1", "2", "4", "5", "6", ""]);
 	});
 });

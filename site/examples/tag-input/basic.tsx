@@ -6,7 +6,7 @@ export default function Example() {
 	return (
 		<div style={{ maxWidth: 400 }}>
 			<TagInput
-				ariaLabel="태그"
+				aria-label="태그"
 				placeholder="입력 후 Enter"
 				value={tags}
 				onValueChange={setTags}

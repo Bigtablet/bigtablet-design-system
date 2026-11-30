@@ -34,7 +34,7 @@ export interface NavBarLocaleConfig {
 	 * 보이는 라벨 텍스트를 **포함**하는 문자열이어야 한다. 그렇지 않으면 음성 제어 사용자가
 	 * 보이는 대로 말해도 버튼이 잡히지 않는다 (WCAG 2.1 SC 2.5.3 Label in Name 위반).
 	 */
-	ariaLabel?: string;
+	"aria-label"?: string;
 }
 
 export interface NavBarProps extends SafeHTMLProps<React.HTMLAttributes<HTMLElement>> {
@@ -314,7 +314,7 @@ const LocaleSwitcher = ({ locale }: { locale: NavBarLocaleConfig }) => {
 				aria-controls={menuId}
 				// Globe/Chevron 은 aria-hidden 이라 showLabel 이 false 면 버튼에 접근성 이름이 전혀 없다.
 				// 보이는 라벨과 동일한 문자열을 쓰므로 label-in-name(WCAG 2.5.3)도 유지된다.
-				aria-label={locale.ariaLabel ?? currentLabel}
+				aria-label={locale["aria-label"] ?? currentLabel}
 				onClick={() => setOpen((p) => !p)}
 			>
 				<Globe size={iconSize.sm} aria-hidden="true" />

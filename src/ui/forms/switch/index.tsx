@@ -18,7 +18,7 @@ export interface SwitchProps
 	/** 비활성화 여부 */
 	disabled?: boolean;
 	/** 토글 접근성 레이블(스크린 리더용) */
-	ariaLabel: string;
+	"aria-label": string;
 	/** 버튼 요소 참조 */
 	ref?: React.Ref<HTMLButtonElement>;
 }
@@ -36,7 +36,7 @@ export const Switch = ({
 	size = "sm",
 	disabled,
 	className,
-	ariaLabel,
+	"aria-label": ariaLabel,
 	ref,
 	...props
 }: SwitchProps) => {
@@ -82,7 +82,7 @@ export const Switch = ({
 			aria-invalid={field ? field.invalid || undefined : props["aria-invalid"]}
 			// switch 는 checkbox 의 하위 role 이라 aria-required 를 받는다.
 			aria-required={field ? field.required || undefined : props["aria-required"]}
-			// Field 가 감싸면 그 라벨이 이름이 된다 - ariaLabel 과 겹치면 라벨이 두 번 읽힌다.
+			// Field 가 감싸면 그 라벨이 이름이 된다 - aria-label 과 겹치면 라벨이 두 번 읽힌다.
 			aria-labelledby={field?.labelId}
 			aria-label={field?.labelId ? undefined : ariaLabel}
 			disabled={disabled}

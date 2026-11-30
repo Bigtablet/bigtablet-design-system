@@ -7,7 +7,7 @@ function Wrapper() {
 	const [value, setValue] = React.useState("a");
 	return (
 		<Tabs value={value} onValueChange={setValue}>
-			<TabList ariaLabel="Test tabs">
+			<TabList aria-label="Test tabs">
 				<Tab value="a">A</Tab>
 				<Tab value="b">B</Tab>
 				<Tab value="c">C</Tab>
@@ -83,7 +83,7 @@ describe("Tabs", () => {
 		// 수정 후엔 첫 탭만 tab stop(0), 나머지는 -1 (WAI-ARIA roving tabindex).
 		render(
 			<Tabs>
-				<TabList ariaLabel="t">
+				<TabList aria-label="t">
 					<Tab value="a">A</Tab>
 					<Tab value="b">B</Tab>
 				</TabList>
@@ -97,7 +97,7 @@ describe("Tabs", () => {
 		const onKeyDown = vi.fn();
 		render(
 			<Tabs defaultValue="a">
-				<TabList ariaLabel="t">
+				<TabList aria-label="t">
 					<Tab value="a" onKeyDown={onKeyDown}>
 						A
 					</Tab>
@@ -128,7 +128,7 @@ describe("Tabs", () => {
 		try {
 			const Variable = ({ withDraft }: { withDraft: boolean }) => (
 				<Tabs value="done" onValueChange={() => {}}>
-					<TabList ariaLabel="상태">
+					<TabList aria-label="상태">
 						<Tab value="all">전체</Tab>
 						{withDraft ? <Tab value="draft">임시저장</Tab> : null}
 						<Tab value="done">완료</Tab>

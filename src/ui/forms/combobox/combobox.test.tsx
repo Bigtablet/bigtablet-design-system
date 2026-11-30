@@ -529,7 +529,7 @@ describe("Combobox", () => {
 	// #985 - 디바운스 중 닫기 · 후보 0개 뒤 다시 열기 · 선택 지우기
 	it("stops the spinner when closed during the debounce", async () => {
 		render(
-			<Combobox onSearch={vi.fn().mockResolvedValue([])} debounceMs={200} ariaLabel="담당자" />,
+			<Combobox onSearch={vi.fn().mockResolvedValue([])} debounceMs={200} aria-label="담당자" />,
 		);
 		const input = screen.getByRole("combobox");
 		fireEvent.focus(input);
@@ -540,7 +540,7 @@ describe("Combobox", () => {
 	});
 
 	it("reopens on click and ArrowDown after closing with Escape", () => {
-		render(<Combobox onSearch={vi.fn().mockResolvedValue([])} ariaLabel="담당자" />);
+		render(<Combobox onSearch={vi.fn().mockResolvedValue([])} aria-label="담당자" />);
 		const input = screen.getByRole("combobox");
 		fireEvent.focus(input);
 		fireEvent.keyDown(input, { key: "Escape" });
@@ -559,7 +559,7 @@ describe("Combobox", () => {
 				onSearch={vi.fn().mockResolvedValue([])}
 				value={OPTIONS[0]}
 				onValueChange={onValueChange}
-				ariaLabel="담당자"
+				aria-label="담당자"
 			/>,
 		);
 		const input = screen.getByRole("combobox");

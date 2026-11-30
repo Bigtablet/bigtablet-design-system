@@ -30,7 +30,7 @@ export default function Example() {
 		: DATA;
 	return (
 		<Table
-			ariaLabel="구성원"
+			aria-label="구성원"
 			columns={columns}
 			data={rows}
 			keyExtractor={(m) => m.id}

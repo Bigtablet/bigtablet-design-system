@@ -64,7 +64,7 @@ export interface ModalProps
 	 * 모달 접근성 레이블. `title` 이 없으면 이 값이 유일한 접근성 이름이다 - 폴백이 없으므로
 	 * 둘 다 비우면 이름 없는 대화상자가 되고 axe `aria-dialog-name` 이 잡는다.
 	 */
-	ariaLabel?: string;
+	"aria-label"?: string;
 	/**
 	 * 열릴 때 포커스를 둘 요소. 기본 순서(본문 첫 컨트롤 → 닫기 버튼 → 패널)가 틀린 자리로 가는
 	 * 화면에서 쓴다 - 검색 모달의 검색 입력, 위험 확인 모달의 "취소" 버튼. 패널 안에 붙어
@@ -98,7 +98,7 @@ export const Modal = ({
 	closeLabel: closeLabelProp,
 	children,
 	className,
-	ariaLabel,
+	"aria-label": ariaLabel,
 	initialFocusRef,
 	onExited,
 	...props

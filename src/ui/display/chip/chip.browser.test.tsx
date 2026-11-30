@@ -8,6 +8,7 @@ describe("Chip size (Chromium)", () => {
 	// 높이에 테두리가 들어가야 문서 값(32 · 28 · 24)과 같다 - content-box 면 2px 씩 컸다
 	it.each([
 		[undefined, 32],
+		["lg", 32],
 		["md", 28],
 		["sm", 24],
 	] as const)("size=%s renders %ipx tall including the border", (size, height) => {

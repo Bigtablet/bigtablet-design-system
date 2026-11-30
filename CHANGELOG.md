@@ -5,10 +5,11 @@
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
 ## [5.3.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.3.0) - 2026-11-30
-- `EmptyState` · `ErrorState` 가 같은 자리를 다른 이름으로 부르던 것을 맞췄습니다. 옛 이름은 별칭 없이 지웠습니다 - 고칠 곳과 grep 은 [MIGRATION v5.3.0](https://github.com/Bigtablet/bigtablet-design-system/blob/main/docs/MIGRATION.md#v530-emptystate-illustration--icon--errorstate-variant--size) 에 있습니다. 렌더 결과는 그대로입니다
+- 컴포넌트마다 갈리던 prop 이름을 맞췄습니다. 옛 이름은 별칭 없이 지웠습니다 - 고칠 곳과 grep 은 [MIGRATION v5.3.0](https://github.com/Bigtablet/bigtablet-design-system/blob/main/docs/MIGRATION.md#v530-emptystate-illustration--icon--errorstate-variant--size--arialabel--aria-label) 에 있습니다. JSX 에 쓴 prop 은 타입 체크가 짚고, `vi.mock` stub 은 짚지 못합니다
 - `EmptyState` `illustration` → `icon`, `ErrorState` `variant`("page" · "widget") → `size`("lg" · "sm", 카드 안용 `md` 추가). `ErrorStateVariant` 타입은 지웠고, 클래스 `.empty_state_illustration` · `.error_state_variant_*` 도 `.empty_state_icon` · `.error_state_size_*` 로 바뀌었습니다
+- 접근성 이름 `ariaLabel` → `aria-label` - `Switch` · `Spinner` · `TopLoading` · `OtpInput` · `Combobox` · `TagInput` · `TabList` · `BottomNav` · `Table` · `DataView` · `Modal` · `Drawer`, `SegmentedControl` 항목 · `NavBar` `locale` 의 키도 `"aria-label"`. Vanilla CopyButton 옵션은 그대로입니다
 - `EmptyState` · `ErrorState` 에 `headingAs` 추가 - 제목 요소를 페이지 단계에 맞춥니다 (기본 `h3`)
-- `TimePicker` 에 `clearable` · `clearLabel` 추가, `Spinner` · `TopLoading` 이 `className` · `style` 같은 HTML 속성과 `aria-label` 을 받습니다
+- `TimePicker` 에 `clearable` · `clearLabel` 추가, `Chip` 에 `size="lg"`(32px, 기본값) 추가, `Spinner` · `TopLoading` 이 `className` · `style` 같은 HTML 속성을 받습니다
 - `Dropdown` 트리거에서 글자를 치면 그 글자로 시작하는 항목으로 이동합니다
 - 닫히는 0.3초 동안 투명한 딤이 클릭을 먹던 것을 고쳤습니다 (Modal · Drawer · Alert · Toast · Tooltip · Popover · Dropdown · Combobox · Menu, Vanilla 모달). 바깥 Modal · Drawer 가 닫히는 동안에는 `footer` 안의 모달도 입력을 막고 Escape 로 닫히지 않습니다
 - `Skeleton` `radius` 에 토큰 밖의 값(`"4px"`)을 주면 그대로 적용됩니다 - 예전에는 아무 효과가 없었습니다
@@ -16,6 +17,8 @@
 - (렌더 변경) `Pagination` - 쪽 이동 입력칸이 TextField 와 같은 테두리이고, 범위 밖 숫자는 끝 쪽으로 맞추지 않고 오류와 안내 문구를 보입니다 (React · Vanilla)
 - (렌더 변경) 날짜 · 시간 - `DatePicker` · `MonthPicker` · `DateRangePicker` · `TimePicker` 는 마지막 칸까지 골라야 값을 내보냅니다(연만 고르고 넘어가면 1월 1일로 저장되던 것). 지우기 버튼 자리가 값이 없을 때도 남아 칸 폭이 흔들리지 않고, 달력에서 막은 날은 취소선 · 범위 밖은 흐리게 구분합니다. 기간에서 시작일을 옮겨 종료일이 비면 안내가 나옵니다
 - (렌더 변경) `TagInput` - 이미 있는 태그를 넣으면 그 칩이 한 번 튀어 이유를 보여 줍니다
+- (렌더 변경) 버튼형 `FileInput` 이 고른 파일 이름과 지우기 버튼을 보입니다 - 이름을 직접 그리던 화면은 `showFileName={false}`
+- (렌더 변경) 날짜를 보여 주는 글자를 로케일 형식으로 맞췄습니다 - 달력형 `DatePicker` 칸 "2026년 10월 12일 (월)", 범위 안내 "최소 날짜: 2026년 10월 1일" (예전 "2026. 10. 12. (월)" · "2026-10-01"). 값은 그대로 `YYYY-MM-DD` 입니다 (Vanilla 포함)
 - (렌더 변경) `FileInput` 미리보기가 칸 폭으로 늘어나지 않고, 이미지가 아닌 파일을 고르면 기존 미리보기를 지킵니다. `ImageCropper` −/+ 한 번에 0.25배, 배율 줄은 자르기 영역 폭입니다
 - (렌더 변경) `ListItem` - 누를 수 있는데 끝이 빈 줄에 › 표시, `metadata` 는 한 단계 작고 흐린 글자입니다
 - (렌더 변경) `as="a"` 로 그린 `Button` 높이가 `<button>` 과 같아졌습니다 (lg 가 50px 대신 74px 로 그려지던 것). `Card` `variant="outline"` 이 투명 대신 기본 면을 깝니다
@@ -23,7 +26,7 @@
 - (렌더 변경) `TopLoading` 이 끝나면 끝까지 채운 뒤 흐려지며 사라지고, reduced-motion 에서는 끝을 모르는 진행을 폭 전체로 흐리게 보입니다. `Skeleton` `variant="avatar"` 는 원입니다
 - (렌더 변경) 다크에서 기본 `Card` · `Modal` · `Drawer` 패널에 옅은 테두리가 생깁니다 - 그림자가 검정이라 바탕과 붙어 보였습니다 (Vanilla 카드 포함)
 - (렌더 변경) 내비게이션 - `NavBar` 링크가 넘치면 가려진 쪽 끝이 흐려지고, 접은 `Sidebar` 항목은 마우스를 올리면 이름이 뜨며 접기 버튼 테두리가 진해졌습니다. `BottomNav` 선택 탭 아이콘 뒤에 알약이 깔리고, `LinearProgress` 점은 단계 수만큼 보이며 "4단계 중 2단계" 로 읽힙니다. `Menu` 의 위험 항목이 일반 항목 바로 아래 오면 구분선이 들어갑니다
-- 로케일 문구 4개 추가 - `pagination.jumpInvalid` · `dateRange.endCleared` · `timePicker.clear` · `linearProgress.valueText` (모두 87개). `LocaleProvider` `messages` 로 바꿀 수 있습니다
+- 로케일 문구 5개 추가 - `pagination.jumpInvalid` · `dateRange.endCleared` · `timePicker.clear` · `linearProgress.valueText` · `fileInput.removeFile` (모두 88개). `LocaleProvider` `messages` 로 바꿀 수 있습니다
 - 문서 사이트 예제를 사용자 흐름대로 다시 썼습니다 - 폼 모달 Enter 제출과 빈 값 안내, Drawer 필터 적용 값 유지, 칩 · 알림 · 태그를 지운 뒤 포커스 이동 등
 
 ## [5.2.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.2.0) - 2026-11-27

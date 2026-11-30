@@ -59,6 +59,7 @@ export interface LocaleMessages {
 	"dropdown.searchPlaceholder": string;
 	"dropdown.selectedSummary": string; // {count}
 	"fileInput.label": string;
+	"fileInput.removeFile": string;
 	"fileInput.removeImage": string;
 	"filterBar.reset": string;
 	"filterBar.submit": string;
@@ -158,6 +159,7 @@ export const ko: LocaleMessages = {
 	"dropdown.searchPlaceholder": "검색…",
 	"dropdown.selectedSummary": "{count}개 선택",
 	"fileInput.label": "파일 선택",
+	"fileInput.removeFile": "고른 파일 지우기",
 	"fileInput.removeImage": "이미지 제거",
 	"filterBar.reset": "초기화",
 	"filterBar.submit": "검색",
@@ -255,6 +257,7 @@ export const en: LocaleMessages = {
 	"dropdown.searchPlaceholder": "Search…",
 	"dropdown.selectedSummary": "{count} selected",
 	"fileInput.label": "Choose file",
+	"fileInput.removeFile": "Remove selected file",
 	"fileInput.removeImage": "Remove image",
 	"filterBar.reset": "Reset",
 	"filterBar.submit": "Search",

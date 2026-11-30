@@ -9,8 +9,8 @@ export interface SpinnerProps
 	extends Omit<SafeHTMLProps<React.HTMLAttributes<HTMLSpanElement>>, "children"> {
 	/** 스피너 크기(px) - 옆 아이콘과 맞출 때는 `iconSize` 토큰을 준다. 기본 24 는 Icon 기본(lucide)과 같다 (기본값: 24) */
 	size?: number;
-	/** 무엇을 기다리는지 (기본값: 로케일 `spinner.label`). HTML `aria-label` 로 줘도 된다 */
-	ariaLabel?: string;
+	/** 무엇을 기다리는지 (기본값: 로케일 `spinner.label`) */
+	"aria-label"?: string;
 }
 
 /**
@@ -21,14 +21,13 @@ export interface SpinnerProps
  */
 export const Spinner = ({
 	size = 24,
-	ariaLabel: ariaLabelProp,
-	"aria-label": ariaLabelAttr,
+	"aria-label": ariaLabelProp,
 	className,
 	style,
 	...props
 }: SpinnerProps) => {
 	const t = useLocaleText();
-	const ariaLabel = ariaLabelProp ?? ariaLabelAttr ?? t("spinner.label");
+	const ariaLabel = ariaLabelProp ?? t("spinner.label");
 	return (
 		<span
 			className={cn("spinner", className)}

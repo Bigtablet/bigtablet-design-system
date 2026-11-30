@@ -9,7 +9,7 @@ import type { PolymorphicProps } from "../../../utils/polymorphic";
 export interface BottomNavProps
 	extends Omit<SafeHTMLProps<React.HTMLAttributes<HTMLElement>>, "onChange"> {
 	/** 스크린 리더 레이블 (기본 "주요 메뉴") */
-	ariaLabel?: string;
+	"aria-label"?: string;
 	/** 2–5 개의 `BottomNavItem` */
 	children: React.ReactNode;
 }
@@ -32,7 +32,7 @@ export interface BottomNavProps
  * ```
  */
 export const BottomNav = ({
-	ariaLabel: ariaLabelProp,
+	"aria-label": ariaLabelProp,
 	className,
 	children,
 	...props

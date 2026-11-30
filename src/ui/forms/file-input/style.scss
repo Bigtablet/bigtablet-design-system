@@ -46,6 +46,49 @@
     border-color: token.$color_accent_default;
   }
 
+  // 고른 파일 이름 + 지우기 (variant="button")
+  &_selected {
+    display: inline-flex;
+    align-items: center;
+    gap: token.$spacing_4;
+    max-width: 100%;
+    margin-top: token.$spacing_4;
+    cursor: default;
+  }
+
+  &_file_name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    @include token.body_small;
+    color: token.$color_text_body;
+  }
+
+  &_file_remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: token.$spacing_24;
+    height: token.$spacing_24;
+    padding: 0;
+    border: none;
+    border-radius: token.$radius_full;
+    background: transparent;
+    color: token.$color_text_caption;
+    cursor: pointer;
+    transition: background token.$transition_fast;
+
+    &:hover {
+      background: token.$color_state_hover_on_light;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: token.$focus_ring;
+    }
+  }
+
   &_helper {
     display: block;
     margin-top: token.$spacing_4;
@@ -186,6 +229,7 @@
 
 // ── Reduced motion (WCAG 2.3.3) ──────────────────────────────────────────
 @media (prefers-reduced-motion: reduce) {
-  .file_input_preview_remove { transition: none; }
+  .file_input_preview_remove,
+  .file_input_file_remove { transition: none; }
   .file_input_preview_remove:hover { transform: none; }
 }

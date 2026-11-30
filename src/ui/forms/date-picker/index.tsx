@@ -30,7 +30,16 @@ const fromIso = (iso: string): CalendarDate => {
 const pointOf = ({ year, month, day }: CalendarDate, emptyDay: number) =>
 	year * 10000 + month * 100 + (day || emptyDay);
 /** 범위 안내 문구에 넣을 값 - 일이 없으면(월까지만 준 값) `"YYYY-MM"` */
-const boundLabel = (d: CalendarDate) => (d.day ? toIso(d) : `${d.year}-${pad2(d.month)}`);
+/** 범위 안내에 보일 날짜 - 달력 머리 · 고른 값과 같은 로케일 형식("2026년 11월 30일"). ISO 는 값에만 쓴다 */
+const boundLabel = (d: CalendarDate, intlLocale: string) => {
+	// setFullYear - 숫자 인자 Date 생성자는 0~99 년에 1900 을 더한다 ("0099-01-01" 이 1999년으로 보였다)
+	const date = new Date(2000, 0, 1);
+	date.setFullYear(d.year, d.month - 1, d.day || 1);
+	return new Intl.DateTimeFormat(
+		intlLocale,
+		d.day ? { year: "numeric", month: "long", day: "numeric" } : { year: "numeric", month: "long" },
+	).format(date);
+};
 /** `min` · `max` 값 - `"today"` 또는 `"YYYY-MM(-DD)"`. 읽을 수 없으면 null */
 const parseBound = (raw: string | undefined, today: CalendarDate): CalendarDate | null => {
 	if (!raw) return null;
@@ -206,9 +215,16 @@ export const DateFields = ({
 		return { lo: parseBound(minProp, today), hi: parseBound(maxProp, today) };
 	}, [minProp, maxProp, todayYear, todayMonth, todayDay]);
 	// 스크린리더 안내 - 상한이 오늘이면 "오늘까지", 아니면 날짜를 그대로 읽는다
-	const minLabel = lo ? boundLabel(lo) : undefined;
+	const intlLocale = localeName === "en" ? "en-US" : "ko-KR";
+	// Intl 포매터는 만드는 비용이 커 범위 · 로케일이 바뀔 때만 다시 만든다
+	const { minLabel, maxLabel } = React.useMemo(
+		() => ({
+			minLabel: lo ? boundLabel(lo, intlLocale) : undefined,
+			maxLabel: hi ? boundLabel(hi, intlLocale) : undefined,
+		}),
+		[lo, hi, intlLocale],
+	);
 	const untilToday = maxProp === "today";
-	const maxLabel = hi ? boundLabel(hi) : undefined;
 
 	const { year, month, day } = parsed;
 
@@ -449,7 +465,7 @@ export const DateFields = ({
 							: last;
 					return { year: maxYear, month, day };
 				})()}
-				intlLocale={localeName === "en" ? "en-US" : "ko-KR"}
+				intlLocale={intlLocale}
 				placeholder={placeholderProp ?? t("datePicker.placeholder")}
 				dialogLabel={label ?? t("datePicker.calendar")}
 				prevLabel={t("datePicker.prevMonth")}
@@ -582,7 +598,7 @@ interface CalendarFieldProps {
  * `variant="calendar"` - 날짜 칸 하나 + 월 달력 팝오버. 칸은 Dropdown 트리거와 같은 높이 · 테두리라
  * 옆에 TimePicker · Dropdown 을 나란히 둬도 줄이 맞는다.
  *
- * 칸에는 요일까지 보인다("2026. 10. 12. (월)") - 일정은 "다음 주 화요일" 처럼 요일로 생각하는데,
+ * 칸에는 요일까지 보인다("2026년 10월 12일 (월)") - 일정은 "다음 주 화요일" 처럼 요일로 생각하는데,
  * 드롭다운 3개에서는 요일을 따로 계산해야 했다.
  */
 const CalendarField = ({
@@ -614,12 +630,24 @@ const CalendarField = ({
 	const valueId = React.useId();
 	const valueText = React.useMemo(() => {
 		if (!selected) return null;
-		const options: Intl.DateTimeFormatOptions = intlLocale.startsWith("ko")
-			? { year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" }
-			: { year: "numeric", month: "short", day: "numeric", weekday: "short" };
-		return new Intl.DateTimeFormat(intlLocale, options).format(
-			new Date(selected.year, selected.month - 1, selected.day),
-		);
+		const date = new Date(selected.year, selected.month - 1, selected.day);
+		// 달력 머리("2026년 11월") · 범위 안내와 같은 형식("2026년 11월 30일 (월)") - 예전에는 "2026. 11. 30. (월)" 로
+		// 자리마다 달랐다. Intl 은 한국어 요일을 괄호 없이 붙여("… 30일 월") 요일만 따로 감싼다
+		if (intlLocale.startsWith("ko")) {
+			const day = new Intl.DateTimeFormat(intlLocale, {
+				year: "numeric",
+				month: "long",
+				day: "numeric",
+			}).format(date);
+			const weekday = new Intl.DateTimeFormat(intlLocale, { weekday: "short" }).format(date);
+			return `${day} (${weekday})`;
+		}
+		return new Intl.DateTimeFormat(intlLocale, {
+			year: "numeric",
+			month: "short",
+			day: "numeric",
+			weekday: "short",
+		}).format(date);
 	}, [selected, intlLocale]);
 
 	return (

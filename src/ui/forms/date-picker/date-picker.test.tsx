@@ -168,7 +168,13 @@ describe("DatePicker", () => {
 
 	it("renders sr-only constraint description when min is set", () => {
 		render(<DatePicker min="2020-01-01" onValueChange={() => {}} />);
-		expect(screen.getByText(/최소 날짜: 2020-01-01/)).toBeInTheDocument();
+		expect(screen.getByText(/최소 날짜: 2020년 1월 1일/)).toBeInTheDocument();
+	});
+
+	// 숫자 인자 Date 생성자는 0~99 년에 1900 을 더한다 - 안내가 실제 하한과 달라지면 안 된다
+	it("keeps years below 100 in the constraint description", () => {
+		render(<DatePicker min="0099-01-01" onValueChange={() => {}} />);
+		expect(screen.getByText(/최소 날짜: 99년 1월 1일/)).toBeInTheDocument();
 	});
 
 	it("renders sr-only constraint description when max is today", () => {
@@ -202,7 +208,7 @@ describe("DatePicker", () => {
 				<DatePicker min="2020-01-01" max="today" onValueChange={() => {}} />
 			</LocaleProvider>,
 		);
-		expect(screen.getByText("2020-01-01 부터. 오늘까지만")).toBeInTheDocument();
+		expect(screen.getByText("2020년 1월 1일 부터. 오늘까지만")).toBeInTheDocument();
 	});
 
 	it("calls onValueChange (canonical) when year is selected", () => {
@@ -475,7 +481,7 @@ describe("DatePicker variant=calendar", () => {
 	it("값은 요일과 함께 보인다", () => {
 		render(<DatePicker variant="calendar" value="2026-10-12" onValueChange={vi.fn()} />);
 
-		expect(screen.getByText("2026. 10. 12. (월)")).toBeInTheDocument();
+		expect(screen.getByText("2026년 10월 12일 (월)")).toBeInTheDocument();
 	});
 
 	it("열면 고른 달이 보이고, 날을 누르면 YYYY-MM-DD 로 내보낸 뒤 닫힌다", async () => {
@@ -613,7 +619,7 @@ describe("DatePicker variant=calendar", () => {
 			</Field>,
 		);
 
-		const trigger = screen.getByRole("button", { name: "시작일 2026. 10. 12. (월)" });
+		const trigger = screen.getByRole("button", { name: "시작일 2026년 10월 12일 (월)" });
 		expect(screen.getByText("시작일").closest("label")).toHaveAttribute("for", trigger.id);
 		expect(trigger).toHaveAttribute("aria-invalid", "true");
 	});
@@ -813,7 +819,7 @@ describe("DatePicker variant=calendar 분기", () => {
 		);
 		expect(screen.getByRole("dialog", { name: "시작일" })).toBeInTheDocument();
 		const constraint = document.querySelector(".date_picker_sr_only") as HTMLElement;
-		expect(constraint).toHaveTextContent("최소 날짜: 2026-10-01");
+		expect(constraint).toHaveTextContent("최소 날짜: 2026년 10월 1일");
 		expect(trigger()).toHaveAttribute("aria-describedby", constraint.id);
 		expect(document.querySelector(".date_picker_label")).toHaveTextContent("시작일");
 	});
@@ -1011,7 +1017,7 @@ describe("DatePicker min · max · isDateDisabled (#1167)", () => {
 
 	it("max 를 스크린리더에 알린다", () => {
 		render(<DatePicker max="2030-12-31" onValueChange={vi.fn()} />);
-		expect(screen.getByText("최대 날짜: 2030-12-31")).toBeInTheDocument();
+		expect(screen.getByText("최대 날짜: 2030년 12월 31일")).toBeInTheDocument();
 	});
 
 	it("isDateDisabled 가 막은 날은 일 목록에서 빠지고, 다 막힌 달은 월 목록에서 빠진다", () => {

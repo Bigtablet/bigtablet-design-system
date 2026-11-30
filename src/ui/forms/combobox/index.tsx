@@ -53,7 +53,7 @@ export interface ComboboxProps
 	/** 목록 항목 렌더 커스터마이즈. 미지정 시 `label` */
 	renderOption?: (option: ComboboxOption) => React.ReactNode;
 	/** 접근성 이름 - `Field` 로 감싸면 그쪽 라벨이 우선한다 */
-	ariaLabel?: string;
+	"aria-label"?: string;
 	/** 로딩 안내 */
 	loadingLabel?: string;
 }
@@ -92,7 +92,7 @@ export const Combobox = ({
 	disabled = false,
 	fullWidth = false,
 	renderOption,
-	ariaLabel,
+	"aria-label": ariaLabel,
 	loadingLabel: loadingLabelProp,
 	className,
 	...props
@@ -252,7 +252,7 @@ export const Combobox = ({
 							: undefined
 					}
 					aria-labelledby={labelledBy}
-					aria-label={labelledBy ? undefined : (ariaLabel ?? ariaProps["aria-label"])}
+					aria-label={labelledBy ? undefined : ariaLabel}
 					aria-describedby={field?.describedBy ?? ariaProps["aria-describedby"]}
 					aria-invalid={field ? field.invalid || undefined : ariaProps["aria-invalid"]}
 					aria-required={field ? field.required || undefined : ariaProps["aria-required"]}
@@ -286,7 +286,7 @@ export const Combobox = ({
 				/>
 				{isLoading && (
 					<span className="combobox_spinner">
-						<Spinner size={iconSize.sm} ariaLabel={loadingLabel} />
+						<Spinner size={iconSize.sm} aria-label={loadingLabel} />
 					</span>
 				)}
 				<button

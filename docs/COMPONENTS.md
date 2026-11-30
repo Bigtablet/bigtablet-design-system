@@ -256,7 +256,7 @@ import { Chip } from '@bigtablet/design-system';
 
 ### LocaleProvider
 
-DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 87개 있습니다 —
+DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 88개 있습니다 —
 `Modal` 의 닫기 버튼, `Table` 의 빈 목록, `Pagination` 의 이전/다음, `TagInput` 의 라이브 영역
 안내 등. 지금까지는 인스턴스마다 prop 을 넘겨야 했고, `Modal` 을 40번 쓰는 앱이면 `closeLabel`
 을 40번 적어야 했습니다 — 하나 빠지면 그 화면만 한국어로 남습니다.
@@ -768,7 +768,7 @@ const [noAffiliation, setNoAffiliation] = useState(false);
   label="소속"
   required
   labelAction={
-    <Switch ariaLabel="소속 없음" size="sm" checked={noAffiliation} onCheckedChange={setNoAffiliation} />
+    <Switch aria-label="소속 없음" size="sm" checked={noAffiliation} onCheckedChange={setNoAffiliation} />
   }
 >
   <TextField disabled={noAffiliation} />
@@ -1150,7 +1150,7 @@ import { RadioGroup, Radio } from "@bigtablet/design-system";
 - 루트가 `role="radiogroup"`, 각 칸이 `radio`. 이름은 `aria-label` 또는 `Field` 라벨(`aria-labelledby`)
 - 키보드: <kbd>←</kbd>/<kbd>→</kbd>(<kbd>↑</kbd>/<kbd>↓</kbd>) 이동 + 선택(끝에서 wrap, 비활성 칸 건너뜀), <kbd>Home</kbd>/<kbd>End</kbd> 처음/마지막 칸
 - 선택 상태를 색만으로 전달하지 않습니다 - 선택된 칸은 떠오른 표면(그림자)입니다
-- 아이콘만 둔 칸은 `ariaLabel` 로 이름을 줍니다. 아이콘은 `aria-hidden`
+- 아이콘만 둔 칸은 `"aria-label"` 로 이름을 줍니다. 아이콘은 `aria-hidden`
 - 포커스 링은 키보드 포커스에만(`:focus-visible`) 칸에 그려집니다
 
 **Usage**
@@ -1212,16 +1212,16 @@ const [currency, setCurrency] = useState<"USD" | "KRW">("USD");
 ```tsx
 import { Switch } from '@bigtablet/design-system';
 
-// 기본 사용 - ariaLabel 은 필수다 (보이는 라벨이 없는 스위치의 이름)
-<Switch ariaLabel="알림 받기" onCheckedChange={(checked) => console.log(checked)} />
+// 기본 사용 - aria-label 은 필수다 (보이는 라벨이 없는 스위치의 이름)
+<Switch aria-label="알림 받기" onCheckedChange={(checked) => console.log(checked)} />
 
 // Controlled
 const [isOn, setIsOn] = useState(false);
-<Switch ariaLabel="알림 받기" checked={isOn} onCheckedChange={setIsOn} />
+<Switch aria-label="알림 받기" checked={isOn} onCheckedChange={setIsOn} />
 
 // Sizes
-<Switch ariaLabel="알림 받기" size="sm" />
-<Switch ariaLabel="알림 받기" size="md" />
+<Switch aria-label="알림 받기" size="sm" />
+<Switch aria-label="알림 받기" size="md" />
 ```
 
 #### 히트 영역은 트랙보다 넓습니다
@@ -1403,6 +1403,9 @@ import { FileInput } from '@bigtablet/design-system';
   supportingText="PNG, JPG 파일만 업로드 가능합니다"
   onFiles={(files) => console.log(files)}
 />
+
+// 고른 파일 이름 · 지우기는 기본으로 보인다 - 이름을 직접 그리는 화면이면 끈다
+<FileInput label="첨부" showFileName={false} onFiles={setFiles} />
 
 // 썸네일 미리보기 (variant="button" + preview)
 <FileInput label="사진 첨부" accept="image/*" multiple preview />
@@ -1784,11 +1787,11 @@ import { InlineAlert, Button } from "@bigtablet/design-system";
 import { Spinner, iconSize } from '@bigtablet/design-system';
 
 <Spinner />           // 기본 (24px - Icon 기본과 같음)
-<Spinner size={iconSize.sm} ariaLabel="저장하는 중" /> // 옆 아이콘과 맞출 때는 iconSize 토큰
+<Spinner size={iconSize.sm} aria-label="저장하는 중" /> // 옆 아이콘과 맞출 때는 iconSize 토큰
 <Spinner size={48} className="page_spinner" />       // className · style 등 span 속성을 받는다
 ```
 
-`role="status"` 라 스피너마다 스크린리더가 읽습니다 - 한 영역에는 하나만 둡니다. 이름은 `ariaLabel` 또는 HTML `aria-label` 둘 다 받습니다.
+`role="status"` 라 스피너마다 스크린리더가 읽습니다 - 한 영역에는 하나만 둡니다. 이름은 `aria-label` 로 줍니다.
 
 > ℹ️ React 는 12개 bar 가 순차 페이드하는 iOS 스타일이고, `prefers-reduced-motion: reduce` 에서는 애니메이션을 완전히 정지시키고 12개 bar 를 모두 50% 불투명도로 둡니다(멈춰 있어도 12개 spoke 형태가 로딩 위젯으로 읽히기 때문). Vanilla `.bt-spinner` 는 서버 템플릿의 마크업 단순성(빈 요소 하나)을 위해 단일 border ring 이고, 정지 대신 회전을 늦춥니다(0.8s → 2.4s). **의도된 차이이며 통일 계획은 없습니다** - 자세한 근거는 [VANILLA.md#spinner](./VANILLA.md#spinner).
 
@@ -1963,7 +1966,7 @@ import { Tabs, TabList, Tab, TabPanel } from "@bigtablet/design-system";
 
 // line variant - 제품 상세 페이지의 섹션 전환 (가장 흔한 케이스)
 <Tabs defaultValue="overview" variant="line">
-  <TabList ariaLabel="제품 정보">
+  <TabList aria-label="제품 정보">
     <Tab value="overview">개요</Tab>
     <Tab value="specs">스펙</Tab>
     <Tab value="reviews">리뷰</Tab>
@@ -1976,7 +1979,7 @@ import { Tabs, TabList, Tab, TabPanel } from "@bigtablet/design-system";
 // 같은 데이터의 보기 전환 (패널마다 다른 화면) - 패널을 바꾸니 Tabs, 모양은 밑줄
 const [view, setView] = useState("list");
 <Tabs value={view} onValueChange={setView} size="sm">
-  <TabList ariaLabel="보기 방식">
+  <TabList aria-label="보기 방식">
     <Tab value="list">목록</Tab>
     <Tab value="board">보드</Tab>
   </TabList>
@@ -2465,7 +2468,7 @@ const [isOpen, setIsOpen] = useState(false);
 
 #### 접근성 이름은 필수입니다
 
-`title` 이나 `ariaLabel` 중 **하나는 반드시** 줘야 합니다. 폴백이 없으므로 둘 다 비우면 이름 없는 대화상자가 되고, axe 의 `aria-dialog-name`(serious)이 잡습니다.
+`title` 이나 `aria-label` 중 **하나는 반드시** 줘야 합니다. 폴백이 없으므로 둘 다 비우면 이름 없는 대화상자가 되고, axe 의 `aria-dialog-name`(serious)이 잡습니다.
 
 > 이전에는 이름이 없으면 영어 `"Dialog"` 로 조용히 채워졌습니다. 한국어 제품의 유일한 영어 문자열이었고, 이름을 빼먹은 사실을 감추기만 했습니다.
 
@@ -2599,7 +2602,7 @@ const [isOpen, setIsOpen] = useState(false);
 
 #### 접근성 이름은 필수입니다
 
-`title` 이나 `ariaLabel` 중 **하나는 반드시** 줘야 합니다. 폴백이 없으므로 둘 다 비우면 이름 없는 대화상자가 되고, axe 의 `aria-dialog-name`(serious)이 잡습니다.
+`title` 이나 `aria-label` 중 **하나는 반드시** 줘야 합니다. 폴백이 없으므로 둘 다 비우면 이름 없는 대화상자가 되고, axe 의 `aria-dialog-name`(serious)이 잡습니다.
 
 > 이전에는 이름이 없으면 영어 `"Dialog"` 로 조용히 채워졌습니다. Modal 과 같은 이유로 제거했습니다.
 
@@ -4125,7 +4128,7 @@ function UserTable({ users, isLoading }: { users: User[]; isLoading: boolean }) 
     // stickyHeader 는 감싼 요소의 확정된 높이를 표 래퍼가 물려받아 동작한다
     <div style={{ height: 240 }}>
       <Table
-        ariaLabel="사용자 목록"
+        aria-label="사용자 목록"
         columns={columns}
         data={rows}
         keyExtractor={(u) => u.id}

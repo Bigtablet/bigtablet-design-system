@@ -22,7 +22,7 @@ function Sample({ labels }: { labels: { country: string; date: string; list: str
 			<Dropdown label={labels.country} options={[{ value: "kr", label: "Korea" }]} />
 			<DatePicker label={labels.date} variant="calendar" value={date} onValueChange={setDate} />
 			<CopyButton text="https://bigtablet.com" style={{ justifySelf: "start" }} />
-			<Table ariaLabel={labels.list} columns={columns} data={[]} keyExtractor={(r) => r.id} />
+			<Table aria-label={labels.list} columns={columns} data={[]} keyExtractor={(r) => r.id} />
 		</div>
 	);
 }

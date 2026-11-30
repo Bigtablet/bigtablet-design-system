@@ -15,7 +15,7 @@ export default function Example() {
 		<>
 			<p style={{ padding: 16 }}>본문</p>
 			<BottomNavSpacer />
-			<BottomNav ariaLabel="주요 메뉴">
+			<BottomNav aria-label="주요 메뉴">
 				{items.map((i) => (
 					<BottomNavItem
 						key={i.id}
