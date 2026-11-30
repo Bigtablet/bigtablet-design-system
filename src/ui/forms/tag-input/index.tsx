@@ -89,6 +89,9 @@ export const TagInput = ({
 	const [draft, setDraft] = useState("");
 	// 추가·제거는 화면 밖 변화라 눈으로 확인할 수 없는 경로가 있다(빈 입력에서 Backspace).
 	const [announcement, setAnnouncement] = useState("");
+	// 중복으로 막힌 태그를 칩 쪽에서 한 번 튕겨 보여 준다 - 안내가 스크린리더에만 가면 눈으로는 Enter 가 안 먹은 것처럼 보인다.
+	// n 은 같은 태그를 연달아 막을 때도 애니메이션이 다시 돌게 key 를 바꾸는 용도다.
+	const [flash, setFlash] = useState<{ tag: string; n: number } | null>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	const isFull = maxTags !== undefined && tags.length >= maxTags;
@@ -125,6 +128,8 @@ export const TagInput = ({
 				setAnnouncement(t("tagInput.atCap", { max: maxTags }));
 			} else if (duplicates.length > 0) {
 				setAnnouncement(t("tagInput.duplicate", { names: duplicates.join(", ") }));
+				const [tag] = duplicates;
+				if (tag !== undefined) setFlash((prev) => ({ tag, n: (prev?.n ?? 0) + 1 }));
 			}
 			return 0;
 		}
@@ -200,20 +205,27 @@ export const TagInput = ({
 			<div className="tag_input_control" onClick={() => inputRef.current?.focus()}>
 				{tags.length > 0 && (
 					<ul className="tag_input_tags">
-						{tags.map((tag, index) => (
-							/* biome-ignore lint/suspicious/noArrayIndexKey: allowDuplicates 면 같은 라벨이 여러 개라 값만으로는 구분되지 않는다 */
-							<li key={`${tag}-${index}`} className="tag_input_tag">
-								{/* disabled 를 Chip 에 넘기지 않는다 - Chip 의 disabled 라벨색은 대비가
+						{tags.map((tag, index) => {
+							const flashing = flash !== null && index === tags.indexOf(flash.tag);
+							return (
+								<li
+									// biome-ignore lint/suspicious/noArrayIndexKey: allowDuplicates 면 같은 라벨이 여러 개라 값만으로는 구분되지 않는다
+									key={`${tag}-${index}${flashing ? `-${flash.n}` : ""}`}
+									className={cn("tag_input_tag", { tag_input_tag_flash: flashing })}
+									onAnimationEnd={() => setFlash(null)}
+								>
+									{/* disabled 를 Chip 에 넘기지 않는다 - Chip 의 disabled 라벨색은 대비가
 								    1.68 로 읽히지 않는다. 편집만 막고 값은 그대로 읽히게 둔다. */}
-								<Chip
-									type="static"
-									size="sm"
-									label={tag}
-									removable={!disabled}
-									onRemove={() => removeAt(index)}
-								/>
-							</li>
-						))}
+									<Chip
+										type="static"
+										size="sm"
+										label={tag}
+										removable={!disabled}
+										onRemove={() => removeAt(index)}
+									/>
+								</li>
+							);
+						})}
 					</ul>
 				)}
 				<input
@@ -225,7 +237,7 @@ export const TagInput = ({
 					value={draft}
 					disabled={disabled}
 					readOnly={isFull}
-					placeholder={isFull ? "" : placeholder}
+					placeholder={isFull || disabled ? "" : placeholder}
 					{...ariaProps}
 					aria-labelledby={labelledBy}
 					aria-label={labelledBy ? undefined : (ariaLabel ?? ariaProps["aria-label"])}

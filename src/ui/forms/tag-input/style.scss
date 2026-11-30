@@ -53,6 +53,11 @@
 
   &_tag {
     display: inline-flex;
+
+    // 이미 있는 태그를 다시 넣으면 그 칩이 한 번 튄다 - "왜 안 들어갔는지" 를 눈으로 보여 준다
+    &_flash {
+      animation: tag_input_tag_flash token.$duration_slow token.$easing_enter;
+    }
   }
 
   &_field {
@@ -98,8 +103,16 @@
   }
 }
 
+@keyframes tag_input_tag_flash {
+  40% { transform: scale(1.12); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tag_input_control {
     transition: none;
+  }
+
+  .tag_input_tag_flash {
+    animation: none;
   }
 }

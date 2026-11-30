@@ -290,6 +290,20 @@ describe("TagInput", () => {
 		expect(onValueChange).not.toHaveBeenCalled();
 	});
 
+	it("flashes the existing chip when a duplicate is refused", () => {
+		render(<TagInput defaultValue={["a", "b"]} />);
+		type("b");
+		enter();
+		const [first, second] = screen.getAllByRole("listitem");
+		expect(second).toHaveClass("tag_input_tag_flash");
+		expect(first).not.toHaveClass("tag_input_tag_flash");
+	});
+
+	it("hides the placeholder while disabled", () => {
+		render(<TagInput disabled />);
+		expect(field()).toHaveAttribute("placeholder", "");
+	});
+
 	it("notes the dropped duplicates next to what was added", () => {
 		render(<TagInput defaultValue={["a"]} />);
 		fireEvent.paste(field(), { clipboardData: { getData: () => "a,b" } });
