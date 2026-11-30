@@ -295,8 +295,29 @@ describe("TagInput", () => {
 		type("b");
 		enter();
 		const [first, second] = screen.getAllByRole("listitem");
-		expect(second).toHaveClass("tag_input_tag_flash");
-		expect(first).not.toHaveClass("tag_input_tag_flash");
+		expect(second).toHaveClass("tag_input_tag_flash_1");
+		expect(first?.className).not.toMatch(/flash/);
+		// 다시 막히면 같은 칩(DOM 그대로)에서 클래스만 바뀌어 애니메이션이 처음부터 돈다 - 칩 안 포커스가 유지된다
+		type("b");
+		enter();
+		expect(screen.getAllByRole("listitem")[1]).toBe(second);
+		expect(second).toHaveClass("tag_input_tag_flash_0");
+	});
+
+	it("flashes a refused duplicate even when other tags were added in the same paste", () => {
+		render(<TagInput defaultValue={["a"]} />);
+		fireEvent.paste(field(), { clipboardData: { getData: () => "a,b" } });
+		expect(screen.getAllByRole("listitem")[0]?.className).toMatch(/tag_input_tag_flash_/);
+	});
+
+	it("drops the flash when the flashed tag leaves a controlled value", () => {
+		const { rerender } = render(<TagInput value={["a"]} />);
+		type("a");
+		enter();
+		expect(screen.getByRole("listitem").className).toMatch(/flash/);
+		rerender(<TagInput value={[]} />);
+		rerender(<TagInput value={["a"]} />);
+		expect(screen.getByRole("listitem").className).not.toMatch(/flash/);
 	});
 
 	it("hides the placeholder while disabled", () => {
