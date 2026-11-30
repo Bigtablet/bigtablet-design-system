@@ -256,7 +256,7 @@ import { Chip } from '@bigtablet/design-system';
 
 ### LocaleProvider
 
-DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 85개 있습니다 —
+DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 86개 있습니다 —
 `Modal` 의 닫기 버튼, `Table` 의 빈 목록, `Pagination` 의 이전/다음, `TagInput` 의 라이브 영역
 안내 등. 지금까지는 인스턴스마다 prop 을 넘겨야 했고, `Modal` 을 40번 쓰는 앱이면 `closeLabel`
 을 40번 적어야 했습니다 — 하나 빠지면 그 화면만 한국어로 남습니다.
@@ -1828,6 +1828,8 @@ import { LinearProgress } from '@bigtablet/design-system';
 <LinearProgress totalSteps={10} currentStep={10} aria-label="업로드 진행률" />
 ```
 
+점은 단계 수만큼(`totalSteps` 개) 보이고, 출발점 자리는 비워 둡니다. 스크린리더에는 `aria-valuetext` 로 "5단계 중 3단계" 처럼 읽힙니다 (`LocaleProvider` 의 `linearProgress.valueText`).
+
 ---
 
 ### Skeleton
@@ -2046,6 +2048,7 @@ Admin/dashboard 좌측 메인 네비게이션. **표면 배경(`$color_bg_solid`
 - icon은 `aria-hidden="true"` (label이 정보 전달자)
 - focus ring: `token.$focus_ring` (아이템 · 접기 버튼 공통)
 - collapsed 모드에서도 label은 `visually_hidden` 으로 DOM 유지 (스크린리더 접근 가능, 시각만 숨김)
+- collapsed 모드에서는 문자열 라벨이 `title` 로도 붙어, 아이콘에 마우스를 올리면 이름이 뜹니다 (직접 준 `title` 이 이깁니다)
 
 #### 애니메이션
 
@@ -2132,7 +2135,7 @@ import Link from "next/link";
 #### 구성
 
 - `<BottomNav>` - `<nav>` 컨테이너 (암묵적 navigation 랜드마크) + `aria-label`. 2-5 `BottomNavItem` 자식.
-- `<BottomNavItem>` - icon + label 수직 스택. `active` 시 `aria-current="page"` 자동.
+- `<BottomNavItem>` - icon + label 수직 스택. `active` 시 `aria-current="page"` 자동, 아이콘 뒤에 알약(`accent_subtle`)이 깔립니다.
 - `<BottomNavSpacer>` - 본문 끝에 두면 fixed bar 가 콘텐츠를 가리지 않게 공간 확보.
 
 #### CSS 변수 (layout 계산용)
@@ -2224,6 +2227,8 @@ function App() {
 - NavLink `active={true}` → `aria-current="page"` 자동
 - 모든 link/button에 `:focus-visible` 시 `focus_ring` 표시
 - 좁은 화면(compact, 600px 미만)에서 padding과 gap 자동 축소
+- 링크가 칸에 다 안 들어가면 링크 줄만 가로로 스크롤되고, 가려진 쪽 끝이 흐려져 링크가 더 있음을 알립니다
+- 로그인 버튼 · 아바타는 맨 끝 `profile` 자리에 둡니다 - `actions` 는 언어 선택 앞에 놓이는 아이콘 버튼 자리입니다
 
 #### 애니메이션
 
@@ -2759,7 +2764,7 @@ trigger 클릭으로 펼쳐지는 **액션 메뉴**. **컨텍스트 메뉴, 케�
 | 폼에서 단일 값 선택 (Country, Status) | ❌ Dropdown 권장 |
 | 다중 선택 / 검색 가능한 옵션 | ❌ Dropdown(multi) 또는 Combobox |
 | 사이트 전역 내비게이션 (Nav 하위) | ❌ NavBar의 dropdown 패턴 사용 |
-| destructive 액션 (삭제 등) 포함 | ✅ Menu - `destructive: true`로 시각 구분 |
+| destructive 액션 (삭제 등) 포함 | ✅ Menu - `destructive: true`로 시각 구분. 일반 항목 바로 아래 오면 구분선이 자동으로 들어갑니다 - 위험 항목은 맨 아래에 둡니다 |
 
 **Menu vs Dropdown**
 - **Menu**: 액션을 실행 (`onSelect` → 사이드 이펙트). `<button role="menuitem">`. 값을 들고 있지 않음.

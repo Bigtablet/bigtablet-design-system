@@ -8,7 +8,7 @@ export default function Example() {
 	const [range, setRange] = useState<Range>("week");
 	return (
 		<Tabs defaultValue="orders">
-			<TabList ariaLabel="매장">
+			<TabList aria-label="매장">
 				<Tab value="overview">개요</Tab>
 				<Tab value="orders">주문</Tab>
 				<Tab value="settle">정산</Tab>

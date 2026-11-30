@@ -5,7 +5,7 @@ const steps = [
 	{ id: "account", label: "계정" },
 	{ id: "profile", label: "프로필" },
 	{ id: "team", label: "팀 초대" },
-	{ id: "done", label: "완료" },
+	{ id: "confirm", label: "확인" },
 ];
 
 export default function Example() {

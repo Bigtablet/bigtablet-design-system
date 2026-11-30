@@ -3,7 +3,7 @@ import { Tab, TabList, TabPanel, Tabs } from "@bigtablet/design-system";
 export default function Example() {
 	return (
 		<Tabs defaultValue="info">
-			<TabList ariaLabel="상품">
+			<TabList aria-label="상품">
 				<Tab value="info">정보</Tab>
 				<Tab value="reviews">후기</Tab>
 				<Tab value="qna">문의</Tab>
