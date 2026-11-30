@@ -1,4 +1,5 @@
 @use "src/styles/token" as token;
+@use "src/ui/dark-edge" as *;
 
 // ── Close 버튼 기하 ─────────────────────────────────────────────────────────
 // close inset 은 패널 패딩에서 파생된다. 손으로 고정하면 패딩만 반응형으로 커졌을 때(24 -> 32)
@@ -55,6 +56,7 @@ $panel_top_dvh: clamp(#{token.$spacing_32}, 15dvh, #{token.$spacing_128});
     background: token.$color_bg_solid;
     border-radius: token.$radius_lg;
     box-shadow: token.$elevation_level3;
+
     max-width: calc(100% - 2 * #{token.$spacing_32});
     // 뷰포트보다 긴 내용이 위아래로 잘려 접근 불가가 되던 것을 막는다. body 스크롤이 잠긴 상태라
     // 페이지 스크롤로도 닿을 수 없었다. 제목·푸터는 고정되고 본문만 스크롤된다(&_body).
@@ -70,6 +72,8 @@ $panel_top_dvh: clamp(#{token.$spacing_32}, 15dvh, #{token.$spacing_128});
     overflow: visible;
     will-change: transform, opacity;
     @include token.presence(scale(0.96) translateY(-4px));
+    // 다크에서 경계가 사라지지 않게 - Card · Drawer 와 같은 옅은 outline
+    @include dark_edge;
 
     @include token.from_medium {
       padding: token.$spacing_32;
