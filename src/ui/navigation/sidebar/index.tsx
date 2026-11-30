@@ -113,7 +113,11 @@ export const Sidebar = ({
 					</div>
 				</div>
 			)}
-			<nav className="sidebar_nav">{children}</nav>
+			<nav className="sidebar_nav">
+				<SidebarCollapsedContext.Provider value={collapsed}>
+					{children}
+				</SidebarCollapsedContext.Provider>
+			</nav>
 			{footer && <div className="sidebar_footer">{footer}</div>}
 			{collapsible && (
 				<button
@@ -129,6 +133,9 @@ export const Sidebar = ({
 		</aside>
 	);
 };
+
+// 접힌 사이드바는 아이콘만 남아 마우스로는 항목 이름을 알 수 없었다 - 항목이 접힘 여부를 알고 이름을 title 로 띄운다
+const SidebarCollapsedContext = React.createContext(false);
 
 interface SidebarItemCommon {
 	/**
@@ -170,6 +177,10 @@ export const SidebarItem = <T extends React.ElementType = "button">(props: Sideb
 		className,
 	);
 	const ariaCurrent = active ? "page" : undefined;
+	const collapsed = React.useContext(SidebarCollapsedContext);
+	const label = typeof children === "string" ? children : undefined;
+	// 직접 준 title 이 이긴다 - 아래 {...rest} 가 덮어쓴다
+	const title = collapsed ? label : undefined;
 
 	// `as` 가 없고 `href` 만 있으면 anchor - 예전 판별 유니온과 같은 추론이다.
 	const anchorRest = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>;
@@ -208,6 +219,7 @@ export const SidebarItem = <T extends React.ElementType = "button">(props: Sideb
 				className={classes}
 				disabled={disabled}
 				aria-current={ariaCurrent}
+				title={title}
 				{...buttonRest}
 			>
 				{inner}
@@ -219,6 +231,7 @@ export const SidebarItem = <T extends React.ElementType = "button">(props: Sideb
 	const { onClick, tabIndex, ...tagProps } = anchorRest;
 	return (
 		<Tag
+			title={title}
 			{...tagProps}
 			ref={ref}
 			className={classes}

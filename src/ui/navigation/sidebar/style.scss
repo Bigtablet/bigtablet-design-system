@@ -198,7 +198,8 @@ $_toggle_size: 24px;
     width: $_toggle_size;
     height: $_toggle_size;
     padding: 0;
-    border: token.$border_width_standard solid token.$color_border_default;
+    // border_hover - border_default(다크 #333)는 같은 색 면(#0A0A0A) 위에서 1.6:1 이라 버튼 모양이 안 보였다 (UI 3:1)
+    border: token.$border_width_standard solid token.$color_border_hover;
     border-radius: 50%;
     background: token.$color_bg_solid;
     color: token.$color_text_caption;
