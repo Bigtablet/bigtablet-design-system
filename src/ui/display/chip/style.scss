@@ -230,7 +230,7 @@
         .chip_content { color: token.$color_status_error_on_container; }
     }
 
-    // ── Size variants (default = 32px) ────────────────────────────────────
+    // ── Size variants (기본 lg = 32px, .chip 자체 치수) ────────────────────────────────────
 
     &_size_sm {
         height: 24px;

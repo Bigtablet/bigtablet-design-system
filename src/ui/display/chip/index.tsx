@@ -7,14 +7,14 @@ import { useLocaleText } from "../../system/locale-provider";
 import "./style.scss";
 
 export type ChipType = "basic" | "input" | "filter" | "static";
-export type ChipSize = "sm" | "md";
+export type ChipSize = "sm" | "md" | "lg";
 export type ChipTone = "neutral" | "accent" | "info" | "success" | "warning" | "error";
 
 export interface ChipProps
 	extends Omit<SafeHTMLProps<React.HTMLAttributes<HTMLDivElement>>, "onClick"> {
 	/** 칩 유형 (기본값: "basic"). `static`은 비인터랙티브 라벨 (구 Tag 대체) */
 	type?: ChipType;
-	/** 칩 크기 (미지정 시 기본 32px). "sm"=24px, "md"=28px */
+	/** 칩 크기 (기본값: "lg"). sm=24px / md=28px / lg=32px */
 	size?: ChipSize;
 	/** 의미 색 (기본값: "neutral", type=`static`에서만 적용). 카테고리/상태 라벨 색 구분 */
 	tone?: ChipTone;
@@ -86,7 +86,7 @@ const ChevronDownIcon = () => (
 
 export const Chip = ({
 	type = "basic",
-	size,
+	size = "lg",
 	tone = "neutral",
 	label,
 	selected,
@@ -123,7 +123,8 @@ export const Chip = ({
 	const chipClassName = cn(
 		"chip",
 		`chip_type_${type}`,
-		size && `chip_size_${size}`,
+		// lg 는 기본 치수(.chip)라 따로 클래스를 두지 않는다
+		size !== "lg" && `chip_size_${size}`,
 		isStatic && `chip_tone_${tone}`,
 		selected && "chip_selected",
 		(hasLeading || hasStaticLeading) && "chip_has_leading",

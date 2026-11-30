@@ -16,7 +16,7 @@ export const chip: DocPage = {
 	examples: [{ id: "chip/filter", title: "필터 · 입력" }],
 	notes: [
 		"칩을 지우면 그 칩에 있던 포커스가 사라집니다 - `onRemove` 에서 다음 칩이나 입력칸으로 포커스를 옮깁니다",
-		"`size` 를 주지 않으면 32px 입니다 (md 28 · sm 24)",
+		"`size` 기본값은 `lg`(32px) 입니다 - md 28 · sm 24",
 	],
 	props: "ChipProps",
 	playground: { base: { label: "디자인" }, omit: ["open", "removable"] },
