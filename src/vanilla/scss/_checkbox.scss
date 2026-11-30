@@ -20,7 +20,8 @@
     width: 1.125rem;
     height: 1.125rem;
     box-sizing: border-box;
-    border: 1px solid var(--bt-color-border);
+    /* React Checkbox 와 같은 테두리 - --bt-color-border(1px)는 배경 대비 1.26:1 이었다 (WCAG 1.4.11, #1216) */
+    border: token.$border_width_thick solid var(--bt-color-text-heading);
     border-radius: var(--bt-radius-sm);
     background: var(--bt-color-background);
     transition: background var(--bt-transition-base),
