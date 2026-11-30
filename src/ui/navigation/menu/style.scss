@@ -83,6 +83,21 @@
       }
     }
 
+    // 위험 항목(삭제 등)이 일반 항목 바로 아래 붙으면 구분선으로 떼어 놓는다 - 실수로 누르기 쉬웠다
+    &:not(.menu_item_destructive) + .menu_item_destructive {
+      margin-top: token.$spacing_8;
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: calc(-1 * #{token.$spacing_4});
+        left: 0;
+        right: 0;
+        border-top: token.$border_width_standard solid token.$color_border_default;
+      }
+    }
+
     &_disabled {
       cursor: not-allowed;
       opacity: token.$opacity_38;
