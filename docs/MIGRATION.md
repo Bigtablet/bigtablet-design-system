@@ -101,7 +101,7 @@
 
 Vanilla CopyButton 옵션 `ariaLabel`(`data-aria-label`)은 **그대로**입니다 - Vanilla 이름은 이번에 바꾸지 않았습니다.
 
-**앱 쪽에서 할 일:** `tsc --noEmit` 이 JSX 의 `ariaLabel` 을 모두 짚습니다(`'ariaLabel' does not exist ... Did you mean '"aria-label"'?`). **`vi.mock` 으로 DS 를 가린 테스트는 짚지 못합니다** - stub 이 `({ ariaLabel }) => …` 로 받고 있으면 이름이 비어 테스트가 깨지거나 엉뚱하게 통과합니다. `grep -rnE "ariaLabel[=:]" --include=*.ts --include=*.tsx` 로 찾습니다.
+**앱 쪽에서 할 일:** `tsc --noEmit` 이 JSX 의 `ariaLabel` 을 모두 짚습니다(`'ariaLabel' does not exist ... Did you mean '"aria-label"'?`). **`vi.mock` 으로 DS 를 가린 테스트는 짚지 못합니다** - stub 이 `({ ariaLabel }) => …` 로 받고 있으면 이름이 비어 테스트가 깨지거나 엉뚱하게 통과합니다. 식별자 전체로 찾습니다 - `grep -rnw ariaLabel --include=*.ts --include=*.tsx .` (JSX 속성 · 객체 키 · 구조 분해 매개변수를 모두 잡습니다). 결과 중 Vanilla CopyButton 옵션은 그대로 둡니다.
 
 ### 함께 바뀐 것
 

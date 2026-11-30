@@ -130,6 +130,8 @@ export const FileInput = ({
 		applyFiles(input.files);
 		// 사용자가 onChange 도 넘긴 경우 함께 호출 (back-compat)
 		onChange?.(e);
+		// 콜백이 검증에 실패해 input 을 비웠으면(value = "") 보이는 파일 이름도 따라 비운다
+		if (!input.files?.length) setFileNames([]);
 	};
 
 	// 미리보기 박스에 파일을 끌어다 놓으면 받는다. 처리하는 곳이 없어 브라우저가 파일을 열며 폼이 날아갔다

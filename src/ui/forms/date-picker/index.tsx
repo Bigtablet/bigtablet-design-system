@@ -31,11 +31,15 @@ const pointOf = ({ year, month, day }: CalendarDate, emptyDay: number) =>
 	year * 10000 + month * 100 + (day || emptyDay);
 /** 범위 안내 문구에 넣을 값 - 일이 없으면(월까지만 준 값) `"YYYY-MM"` */
 /** 범위 안내에 보일 날짜 - 달력 머리 · 고른 값과 같은 로케일 형식("2026년 11월 30일"). ISO 는 값에만 쓴다 */
-const boundLabel = (d: CalendarDate, intlLocale: string) =>
-	new Intl.DateTimeFormat(
+const boundLabel = (d: CalendarDate, intlLocale: string) => {
+	// setFullYear - 숫자 인자 Date 생성자는 0~99 년에 1900 을 더한다 ("0099-01-01" 이 1999년으로 보였다)
+	const date = new Date(2000, 0, 1);
+	date.setFullYear(d.year, d.month - 1, d.day || 1);
+	return new Intl.DateTimeFormat(
 		intlLocale,
 		d.day ? { year: "numeric", month: "long", day: "numeric" } : { year: "numeric", month: "long" },
-	).format(new Date(d.year, d.month - 1, d.day || 1));
+	).format(date);
+};
 /** `min` · `max` 값 - `"today"` 또는 `"YYYY-MM(-DD)"`. 읽을 수 없으면 null */
 const parseBound = (raw: string | undefined, today: CalendarDate): CalendarDate | null => {
 	if (!raw) return null;

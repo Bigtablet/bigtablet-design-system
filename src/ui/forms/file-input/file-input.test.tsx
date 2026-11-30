@@ -465,6 +465,20 @@ describe("FileInput file name (variant=button)", () => {
 		expect(input).toHaveFocus();
 	});
 
+	it("drops the file name when onChange rejects the file by clearing the input", () => {
+		const { container } = render(
+			<FileInput
+				onChange={(e) => {
+					// 브라우저에서는 value = "" 가 files 를 비운다 - jsdom 은 흉내 낸 files 를 그대로 두어 직접 비운다
+					e.currentTarget.value = "";
+					Object.defineProperty(e.currentTarget, "files", { value: [], configurable: true });
+				}}
+			/>,
+		);
+		pick(container.querySelector("input[type=file]") as HTMLInputElement, "악성.exe");
+		expect(screen.queryByText("악성.exe")).not.toBeInTheDocument();
+	});
+
 	it("hides the file name when showFileName is false", () => {
 		const { container } = render(<FileInput showFileName={false} />);
 		pick(container.querySelector("input[type=file]") as HTMLInputElement, "견적서.pdf");

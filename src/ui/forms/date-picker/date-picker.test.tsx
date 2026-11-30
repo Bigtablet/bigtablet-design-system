@@ -171,6 +171,12 @@ describe("DatePicker", () => {
 		expect(screen.getByText(/최소 날짜: 2020년 1월 1일/)).toBeInTheDocument();
 	});
 
+	// 숫자 인자 Date 생성자는 0~99 년에 1900 을 더한다 - 안내가 실제 하한과 달라지면 안 된다
+	it("keeps years below 100 in the constraint description", () => {
+		render(<DatePicker min="0099-01-01" onValueChange={() => {}} />);
+		expect(screen.getByText(/최소 날짜: 99년 1월 1일/)).toBeInTheDocument();
+	});
+
 	it("renders sr-only constraint description when max is today", () => {
 		render(<DatePicker max="today" onValueChange={() => {}} />);
 		expect(screen.getByText(/오늘까지 선택 가능/)).toBeInTheDocument();
