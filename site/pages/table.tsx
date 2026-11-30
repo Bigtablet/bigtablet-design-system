@@ -16,6 +16,7 @@ export const table: DocPage = {
 	examples: [
 		{ id: "table/basic", title: "정렬" },
 		{ id: "table/loading", title: "불러오는 중" },
+		{ id: "table/empty", title: "빈 상태" },
 	],
 	props: ["TableProps", "TableColumn", "TableSort"],
 	notes: [

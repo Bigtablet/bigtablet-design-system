@@ -1,6 +1,8 @@
 "use client";
 
+import { ChevronRight } from "lucide-react";
 import type * as React from "react";
+import { iconSize } from "../../../styles/icon";
 import { cn, keyActivationProps, type SafeHTMLProps } from "../../../utils";
 import "./style.scss";
 
@@ -95,7 +97,18 @@ export const ListItem = ({
 					{supportingText && <div className="list_item_supporting">{supportingText}</div>}
 					{metadata && <div className="list_item_metadata">{metadata}</div>}
 				</div>
-				{trailingElement && <div className="list_item_trailing">{trailingElement}</div>}
+				{trailingElement ? (
+					<div className="list_item_trailing">{trailingElement}</div>
+				) : (
+					// 누를 수 있는 줄인데 끝이 비어 있으면 누르는 건지 알 수 없었다 - 이동 표시를 둔다
+					// 비활성 줄은 눌리지 않는다 - 표시도 붙이지 않는다
+					onClick &&
+					!disabled && (
+						<div className="list_item_trailing list_item_chevron" aria-hidden="true">
+							<ChevronRight size={iconSize.md} />
+						</div>
+					)
+				)}
 			</div>
 		</div>
 	);
