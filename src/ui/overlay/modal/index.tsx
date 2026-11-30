@@ -189,6 +189,8 @@ export const Modal = ({
 			ref={overlayRef}
 			className="modal"
 			data-state={state}
+			// 퇴출 중에는 입력을 받지 않는다 - CSS pointer-events 는 소비자가 패널에 준 인라인 style 에 진다
+			inert={!open || undefined}
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby={hasTitle && !ariaLabel ? titleId : undefined}
