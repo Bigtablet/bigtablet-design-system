@@ -56,7 +56,7 @@ export type { TimelineItem, TimelineProps, TimelineStatus } from "./ui/display/t
 export { Timeline } from "./ui/display/timeline";
 export type { EmptyStateProps } from "./ui/feedback/empty-state";
 export { EmptyState } from "./ui/feedback/empty-state";
-export type { ErrorStateProps, ErrorStateVariant } from "./ui/feedback/error-state";
+export type { ErrorStateProps } from "./ui/feedback/error-state";
 export { ErrorState } from "./ui/feedback/error-state";
 export type { InlineAlertProps, InlineAlertTone } from "./ui/feedback/inline-alert";
 export { InlineAlert } from "./ui/feedback/inline-alert";

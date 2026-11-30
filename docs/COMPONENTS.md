@@ -3679,7 +3679,7 @@ import { MediaCard } from "@bigtablet/design-system";
 
 ### EmptyState
 
-데이터가 없는 영역을 채우는 **placeholder 컴포넌트**. illustration + title + description + action 슬롯으로 구성.
+데이터가 없는 영역을 채우는 **placeholder 컴포넌트**. icon + title + description + action 슬롯으로 구성 (`ErrorState` 와 같은 이름).
 
 #### 언제 쓰는가
 
@@ -3687,7 +3687,7 @@ import { MediaCard } from "@bigtablet/design-system";
 |------|------|
 | 데이터/항목이 아직 없음 (받은 메일 0개, 첫 프로젝트) | ✅ EmptyState |
 | 검색 결과 없음 | ✅ EmptyState `size="sm"` |
-| 권한 없어서 못 봄 | ✅ EmptyState (illustration: Lock 아이콘) |
+| 권한 없어서 못 봄 | ✅ EmptyState (`icon`: Lock 아이콘) |
 | 로딩 중 | ❌ [Spinner](#spinner) 또는 Skeleton 권장 |
 | 페이지 없음 (404) | ✅ EmptyState `size="lg"` + `fillHeight`  |
 | 불러오기 실패 · 서버 · 네트워크 오류 (500 등) | ❌ [ErrorState](#errorstate) - 재시도 버튼을 붙일 수 있습니다 |
@@ -3698,7 +3698,7 @@ import { MediaCard } from "@bigtablet/design-system";
 |---|------------|------------|-------------|
 | 의도 | "지금은 비어있어요" | "불러오지 못했어요" | "알아 둘 것이 있어요" |
 | 톤 | 중립적, 안내/온보딩 | 오류, 재시도 유도 | 정보 · 경고 · 오류 (`tone`) |
-| 위치 | 콘텐츠 영역 전체 차지 | 콘텐츠 영역 전체(`variant="page"`) 또는 위젯 안(`"widget"`) | 콘텐츠 위 · 사이에 끼는 띠 - 내용은 그대로 보입니다 |
+| 위치 | 콘텐츠 영역 전체 차지 | 콘텐츠 영역 전체(`size="lg"`) 또는 카드 · 위젯 안(`"md"` · `"sm"`) | 콘텐츠 위 · 사이에 끼는 띠 - 내용은 그대로 보입니다 |
 | 아이콘 | Inbox, Search, FolderOpen 등 정보성 | 경고 아이콘 (기본) | `tone` 아이콘 |
 
 > [Alert](#alert) 는 화면을 막는 **확인 창**이라 비어 있음 · 실패 표시에 쓰지 않습니다.
@@ -3713,7 +3713,9 @@ import { MediaCard } from "@bigtablet/design-system";
 
 간격은 위계를 둡니다 - 제목·설명은 붙이고(4~8px), 아이콘 아래(12~20px)와 버튼 위(16~32px)는 더 띄웁니다.
 
-#### illustration 슬롯
+제목은 기본 `h3` 입니다. 페이지 제목 단계에 맞춰야 하면 `headingAs` 로 바꿉니다 (`ErrorState` · `Card` 와 같은 이름).
+
+#### icon 슬롯
 
 lucide 아이콘을 넘기면 원형 배지(`bg-additive`)에 올리고 아이콘 크기를 `size` 에 맞춰 고정합니다 -
 아이콘의 `size` prop 은 넘기지 않아도 되고, 넘겨도 무시됩니다. 이미지나 직접 그린 svg 일러스트는 배지 없이
@@ -3722,17 +3724,17 @@ lucide 아이콘을 넘기면 원형 배지(`bg-additive`)에 올리고 아이�
 ```tsx
 import { EmptyState } from '@bigtablet/design-system';
 
-<EmptyState illustration={<Inbox />} title="받은 메일이 없습니다" />
+<EmptyState icon={<Inbox />} title="받은 메일이 없습니다" />
 ```
 
 #### 구성 가이드
 
 각 슬롯은 모두 옵셔널 - 필요한 것만 채우면 됩니다:
 
-- **illustration only** - 가장 미니멀, 시각만 강조
+- **icon only** - 가장 미니멀, 시각만 강조
 - **title only** - 텍스트만으로 ("아직 데이터가 없습니다")
-- **illustration + title + description** - 권장 기본 패턴
-- **illustration + title + description + action** - 온보딩, 시작 가이드 (CTA 포함)
+- **icon + title + description** - 권장 기본 패턴
+- **icon + title + description + action** - 온보딩, 시작 가이드 (CTA 포함)
 
 #### action 슬롯
 
@@ -3755,9 +3757,9 @@ action={
 
 - 루트는 `<div>` - 의미 부여가 필요하면 `role="status"` (라이브 영역) 추가 고려
   - 검색 결과가 동적으로 바뀐다면 `role="status"`로 SR이 변경을 announce하도록
-- 제목은 `<h3>` 고정 - 페이지 위계와 다르면 wrap해서 시각만 가져가거나, 향후 `titleAs` prop 추가 검토
-- `illustration`은 `aria-hidden="true"` 자동 적용 - 일러스트가 의미 전달용이면 title/description에 텍스트로 동일 의미 포함시키세요
-- **`illustration` 에 포커스 가능한 요소(버튼/링크 등)를 넣지 마세요.** `aria-hidden` 조상 때문에 포커스는 가는데 보조기기엔 존재하지 않는 요소가 되어 WCAG 4.1.2 (Name/Role/Value) 위반이고, Chrome 은 `Blocked aria-hidden on an element because its descendant retained focus` 를 남기며 `aria-hidden` 적용을 거부합니다. 조작 요소는 `action` 슬롯으로 - 여기엔 `aria-hidden` 이 붙지 않습니다
+- 제목은 기본 `<h3>` - 페이지 위계와 다르면 `headingAs` 로 바꿉니다
+- `icon`은 `aria-hidden="true"` 자동 적용 - 일러스트가 의미 전달용이면 title/description에 텍스트로 동일 의미 포함시키세요
+- **`icon` 에 포커스 가능한 요소(버튼/링크 등)를 넣지 마세요.** `aria-hidden` 조상 때문에 포커스는 가는데 보조기기엔 존재하지 않는 요소가 되어 WCAG 4.1.2 (Name/Role/Value) 위반이고, Chrome 은 `Blocked aria-hidden on an element because its descendant retained focus` 를 남기며 `aria-hidden` 적용을 거부합니다. 조작 요소는 `action` 슬롯으로 - 여기엔 `aria-hidden` 이 붙지 않습니다
 - 색상은 caption tone - 너무 흐리지 않도록 description 길이는 1-2줄로 유지
 
 #### 화면 가운데 놓기 — `fillHeight`
@@ -3776,7 +3778,7 @@ action={
 
 ```
 div.empty_state (+ empty_state_size_md)
-├── div.empty_state_illustration   ← aria-hidden
+├── div.empty_state_icon   ← aria-hidden
 ├── h3.empty_state_title
 ├── p.empty_state_description       ← max-width 480
 └── div.empty_state_action
@@ -3790,7 +3792,7 @@ import { Inbox, Search } from "lucide-react";
 
 // 기본 - 받은 메일
 <EmptyState
-  illustration={<Inbox />}
+  icon={<Inbox />}
   title="받은 메일이 없습니다"
   description="새 메일이 오면 여기 표시됩니다."
   action={<Button>새 메일 작성</Button>}
@@ -3798,7 +3800,7 @@ import { Inbox, Search } from "lucide-react";
 
 // 검색 결과 없음 - sm 사이즈, action 없음
 <EmptyState
-  illustration={<Search />}
+  icon={<Search />}
   title="검색 결과가 없습니다"
   description="다른 키워드로 검색해보세요."
   size="sm"
@@ -3806,7 +3808,7 @@ import { Inbox, Search } from "lucide-react";
 
 // 온보딩 - lg + 2개 CTA
 <EmptyState
-  illustration={<Inbox />}
+  icon={<Inbox />}
   title="첫 프로젝트를 만들어보세요"
   description="프로젝트를 만들면 팀원과 협업하고 진행 상황을 추적할 수 있습니다."
   action={
@@ -3821,7 +3823,7 @@ import { Inbox, Search } from "lucide-react";
 // 라이브 검색 결과 (동적 변경) - role="status"
 <EmptyState
   role="status"
-  illustration={<Search />}
+  icon={<Search />}
   title={`"${query}"에 대한 결과가 없습니다`}
   size="sm"
 />
@@ -3846,20 +3848,25 @@ import { Inbox, Search } from "lucide-react";
 | 액션 | CTA (시작하기) | 재시도 버튼 |
 | role | (옵션) `status` | `alert` 자동 |
 
-#### variant - page vs widget
+#### size
 
-| variant | 용도 | 시각 |
+| size | 용도 | 시각 |
 |---------|------|------|
-| `page` (기본) | 전체 화면/영역 fallback (route error boundary) | 배지 96 / 아이콘 48 + `min-height: 320` + 넉넉한 패딩 |
-| `widget` | 위젯/카드 내부 인라인 fallback | 배지 40 / 아이콘 20 + 좁은 패딩 |
+| `lg` (기본) | 전체 화면/영역 fallback (route error boundary) | 배지 96 / 아이콘 48 + `min-height: 320` + 넉넉한 패딩 |
+| `md` | 카드 · 패널 안 | 배지 64 / 아이콘 32 |
+| `sm` | 위젯/카드 내부 인라인 fallback | 배지 40 / 아이콘 20 + 좁은 패딩 |
 
-`variant` 는 [EmptyState](#emptystate) 의 `size` 에 대응합니다 - `page` ≈ `lg`, `widget` ≈ `sm` (간격 위계·제목 크기가 같습니다). 같은 화면에 둘을 섞어 쓸 때 이 짝을 맞추면 높이와 리듬이 어긋나지 않습니다.
+[EmptyState](#emptystate) 의 `size` 와 같은 값이고 간격 위계·제목 크기도 같습니다 (`lg` 만 높이 하한 · 세로 가운데가 더해집니다). 같은 화면에 둘을 섞어 쓸 때 같은 `size` 를 주면 높이와 리듬이 어긋나지 않습니다. 5.3.0 전에는 `variant="page"` · `"widget"` 이었습니다 ([MIGRATION](./MIGRATION.md#v530-emptystate-illustration--icon--errorstate-variant--size)).
+
+#### 제목 요소
+
+제목은 기본 `h3` 입니다. 페이지 제목 단계에 맞춰야 하면 `headingAs` 로 바꿉니다 (`EmptyState` · `Card` 와 같은 이름).
 
 #### 아이콘
 
 미지정 시 기본 경고 아이콘(`TriangleAlert`). `icon` prop 으로 교체, `icon={null}` 로 숨김.
 
-> **`icon` 은 장식 전용입니다.** 래퍼의 `aria-hidden="true"` 는 필수입니다 - 기본 아이콘이 이름 없는 bare lucide svg 라서 래퍼를 빼면 `role="alert"` 이 이름 없는 그래픽까지 읽습니다. 포커스 가능한 요소는 `action` 슬롯으로 (WCAG 4.1.2). `EmptyState.illustration` 과 같은 계약입니다.
+> **`icon` 은 장식 전용입니다.** 래퍼의 `aria-hidden="true"` 는 필수입니다 - 기본 아이콘이 이름 없는 bare lucide svg 라서 래퍼를 빼면 `role="alert"` 이 이름 없는 그래픽까지 읽습니다. 포커스 가능한 요소는 `action` 슬롯으로 (WCAG 4.1.2). `EmptyState.icon` 과 같은 계약입니다.
 
 #### 접근성
 
@@ -3881,7 +3888,7 @@ import { ErrorState, Button } from "@bigtablet/design-system";
 
 // 위젯 인라인
 <ErrorState
-  variant="widget"
+  size="sm"
   title="데이터를 불러오지 못했어요"
   action={<Button variant="outline" size="sm" onClick={retry}>재시도</Button>}
 />

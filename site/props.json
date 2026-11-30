@@ -291,16 +291,23 @@
 	],
 	"EmptyStateProps": [
 		{
-			"name": "illustration",
+			"name": "icon",
 			"type": "ReactNode",
 			"required": false,
-			"doc": "일러스트 영역 (아이콘/이미지 등). lucide 아이콘은 `size` 에 맞는 원형 배지에 올라가고 크기가 고정된다(아이콘의 `size` prop 무시). 이미지·직접 그린 svg 는 그대로 렌더된다. **장식 전용**: `aria-hidden=\"true\"` 래퍼로 접근성 트리에서 제외된다. 포커스 가능한 요소 (버튼/링크 등)를 넣으면 포커스는 가는데 보조기기엔 없는 요소가 되므로(WCAG 4.1.2) `action` 을 쓸 것."
+			"doc": "그림 영역 (아이콘/이미지 등): `ErrorState` 와 같은 이름. lucide 아이콘은 `size` 에 맞는 원형 배지에 올라가고 크기가 고정된다(아이콘의 `size` prop 무시). 이미지·직접 그린 svg 는 그대로 렌더된다. **장식 전용**: `aria-hidden=\"true\"` 래퍼로 접근성 트리에서 제외된다. 포커스 가능한 요소 (버튼/링크 등)를 넣으면 포커스는 가는데 보조기기엔 없는 요소가 되므로(WCAG 4.1.2) `action` 을 쓸 것."
 		},
 		{
 			"name": "title",
 			"type": "ReactNode",
 			"required": false,
 			"doc": "제목"
+		},
+		{
+			"name": "headingAs",
+			"type": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+			"required": false,
+			"default": "\"h3\"",
+			"doc": "제목 요소: 페이지 제목 단계에 맞춘다"
 		},
 		{
 			"name": "description",
@@ -337,6 +344,13 @@
 			"doc": "제목"
 		},
 		{
+			"name": "headingAs",
+			"type": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+			"required": false,
+			"default": "\"h3\"",
+			"doc": "제목 요소: 페이지 제목 단계에 맞춘다"
+		},
+		{
 			"name": "description",
 			"type": "ReactNode",
 			"required": false,
@@ -346,7 +360,7 @@
 			"name": "icon",
 			"type": "ReactNode",
 			"required": false,
-			"doc": "아이콘/일러스트 (미지정 시 기본 경고 아이콘. `null` 로 숨김). lucide 아이콘은 `variant` 에 맞는 원형 배지에 올라가고 크기가 고정된다(아이콘의 `size` prop 무시). 이미지·직접 그린 svg 는 그대로 렌더된다. **장식 전용**: `aria-hidden=\"true\"` 래퍼로 접근성 트리에서 제외된다. 래퍼는 필수다: 기본 아이콘이 이름 없는 bare lucide svg 라서, 빼면 `role=\"alert\"` 이 이름 없는 그래픽까지 읽는다. 포커스 가능한 요소는 `action` 을 쓸 것 (WCAG 4.1.2)."
+			"doc": "아이콘/일러스트 (미지정 시 기본 경고 아이콘. `null` 로 숨김). lucide 아이콘은 `size` 에 맞는 원형 배지에 올라가고 크기가 고정된다(아이콘의 `size` prop 무시). 이미지·직접 그린 svg 는 그대로 렌더된다. **장식 전용**: `aria-hidden=\"true\"` 래퍼로 접근성 트리에서 제외된다. 래퍼는 필수다: 기본 아이콘이 이름 없는 bare lucide svg 라서, 빼면 `role=\"alert\"` 이 이름 없는 그래픽까지 읽는다. 포커스 가능한 요소는 `action` 을 쓸 것 (WCAG 4.1.2)."
 		},
 		{
 			"name": "action",
@@ -355,11 +369,11 @@
 			"doc": "액션 영역 (재시도 버튼 등). `aria-hidden` 을 붙이지 않아 보조기기에 그대로 노출된다."
 		},
 		{
-			"name": "variant",
-			"type": "\"page\" | \"widget\"",
+			"name": "size",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
-			"default": "\"page\"",
-			"doc": "레이아웃 모드.\n\n`page`: 전체 화면/영역 채움: error boundary fallback. 배지 96 / 아이콘 48 + 넉넉한 패딩 + min-height.\n\n`widget`: 인라인 컴팩트: 위젯/카드 내부 error fallback. 배지 40 / 아이콘 20 + 좁은 패딩."
+			"default": "\"lg\"",
+			"doc": "크기: `EmptyState` 와 같은 값.\n\n`lg`: 화면 전체: error boundary fallback. 넉넉한 패딩 + 높이 320 이상, 세로 가운데.\n\n`md`: 카드 · 패널 안.\n\n`sm`: 위젯 안 컴팩트: 설명 글자도 한 단계 작다."
 		}
 	],
 	"InlineAlertProps": [

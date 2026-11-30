@@ -283,8 +283,8 @@ Organized by category. **Always** import from the package root (`@bigtablet/desi
 | `TopLoading` | Top-of-page progress bar. | `progress` (0-100, or undefined for indeterminate), `height`, `color`, `isLoading`, `ariaLabel` |
 | `LinearProgress` | Step progress with dots. | `totalSteps`, `currentStep`, `aria-label`. Renders N+1 checkpoints. |
 | `Skeleton` | Loading placeholder. | `variant` (text/title/avatar/rect), `width`, `height`, `radius` |
-| `EmptyState` | "Nothing here" block. | `illustration`, `title`, `description`, `action`, `size` (sm/md/lg). Vertically centers when parent is flex column. |
-| `ErrorState` | Error block (boundary / load failure). | `title` (default "문제가 발생했습니다"), `description`, `icon` (default warning, `null` to hide), `action` (retry button), `variant` (page = full-area fallback / widget = inline compact). Uses `status-error` token, `role="alert"`. |
+| `EmptyState` | "Nothing here" block. | `icon`, `title`, `description`, `action`, `size` (sm/md/lg), `headingAs`. Vertically centers when parent is flex column. |
+| `ErrorState` | Error block (boundary / load failure). | `title` (default "문제가 발생했습니다"), `description`, `icon` (default warning, `null` to hide), `action` (retry button), `size` (lg = full-area fallback (default) / md = card / sm = inline compact), `headingAs`. Uses `status-error` token, `role="alert"`. |
 
 ### Navigation
 

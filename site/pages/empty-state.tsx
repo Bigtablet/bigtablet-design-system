@@ -12,9 +12,12 @@ export const emptyState: DocPage = {
 		["불러오다 실패함", "ErrorState", false],
 		["검색 결과 없음", "EmptyState (검색어를 바꾸라는 안내)", true],
 	],
-	examples: [{ id: "empty-state/basic", title: "기본" }],
+	examples: [
+		{ id: "empty-state/basic", title: "기본" },
+		{ id: "empty-state/search", title: "검색 결과 없음" },
+	],
 	props: "EmptyStateProps",
 	playground: {
-		base: { title: "아직 주문이 없습니다", description: "첫 주문이 들어오면 여기에 보입니다." },
+		base: { title: "아직 주문이 없습니다", description: "첫 주문이 들어오면 여기에 보입니다" },
 	},
 };

@@ -3,7 +3,7 @@
 
 // ErrorState - EmptyState 형제. error boundary / widget fallback.
 // 아이콘은 EmptyState 처럼 원형 배지에 올린다 - 배경 status-error-container, 아이콘 status-error-on-container.
-// variant 는 EmptyState size 에 대응한다 - page ≈ lg, widget ≈ sm (간격·제목 크기가 같다).
+// size 는 EmptyState 와 같은 값이다(간격·제목 크기가 같다). lg 만 화면 전체 fallback 이라 높이 하한 · 세로 가운데를 더한다.
 
 .error_state {
   @include token.wrap_keep_all;
@@ -19,18 +19,25 @@
     }
   }
 
-  // ── Variant: page (전체 화면 fallback) ─────────────────────────────────
+  // ── Size: lg (전체 화면 fallback - 예전 variant="page") ───────────────
 
-  &_variant_page {
+  &_size_lg {
     justify-content: center;
     min-height: 320px;
     @include state_spacing(lg, error_state, icon);
     @include state_badge_size(error_state, icon, lg);
   }
 
-  // ── Variant: widget (인라인 컴팩트) ────────────────────────────────────
+  // ── Size: md (카드 · 패널 안) ─────────────────────────────────────────
 
-  &_variant_widget {
+  &_size_md {
+    @include state_spacing(md, error_state, icon);
+    @include state_badge_size(error_state, icon, md);
+  }
+
+  // ── Size: sm (위젯 안 컴팩트 - 예전 variant="widget") ──────────────────
+
+  &_size_sm {
     @include state_spacing(sm, error_state, icon);
     @include state_badge_size(error_state, icon, sm);
 

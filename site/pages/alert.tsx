@@ -17,6 +17,8 @@ export const alert: DocPage = {
 		{
 			id: "alert/confirm",
 			open: true,
+			// 대화 상자가 작아 기본 420 이면 닫은 뒤 빈칸만 크게 남는다
+			frame: 280,
 			title: "확인 받기",
 			desc: "`await confirm(...)` 이 `true` / `false` 를 돌려줍니다.",
 		},

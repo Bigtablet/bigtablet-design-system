@@ -28,7 +28,7 @@
 
 // 간격 위계: 제목-설명은 `gap` 으로 붙이고, 그림 아래와 버튼 위는 margin 으로 더 띄운다.
 // 한 gap 으로 다 띄우면 네 요소가 같은 거리로 늘어서 한 덩어리로 안 읽힌다.
-// $root - 블록 이름 (`empty_state`), $media - 그림 칸 꼬리 (`illustration` / `icon`)
+// $root - 블록 이름 (`empty_state`), $media - 그림 칸 꼬리 (`icon`)
 @mixin state_spacing($size, $root, $media) {
   @if $size == sm {
     padding: token.$spacing_24 token.$spacing_16;
