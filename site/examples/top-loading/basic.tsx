@@ -1,5 +1,5 @@
 import { Button, TopLoading } from "@bigtablet/design-system";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // 화면 맨 위에 붙는 진행 줄입니다. 페이지 이동 · 큰 저장에 씁니다
 export default function Example() {
@@ -11,18 +11,13 @@ export default function Example() {
 		setPending((n) => n + 1);
 		setTimeout(() => setPending((n) => n - 1), 2000);
 	};
-	const upload = () => {
-		setProgress(0);
-		const timer = setInterval(() => {
-			setProgress((p = 0) => {
-				if (p >= 100) {
-					clearInterval(timer);
-					return undefined;
-				}
-				return p + 20;
-			});
-		}, 400);
-	};
+
+	// 진행률은 값이 바뀔 때마다 다음 단계를 예약한다 - 화면을 떠나면 cleanup 이 타이머를 지운다
+	useEffect(() => {
+		if (progress === undefined) return;
+		const timer = setTimeout(() => setProgress(progress >= 100 ? undefined : progress + 20), 400);
+		return () => clearTimeout(timer);
+	}, [progress]);
 
 	return (
 		<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
@@ -30,7 +25,7 @@ export default function Example() {
 			<Button variant="outline" onClick={load}>
 				2초 동안 불러오기
 			</Button>
-			<Button variant="outline" onClick={upload} disabled={progress !== undefined}>
+			<Button variant="outline" onClick={() => setProgress(0)} disabled={progress !== undefined}>
 				진행률로 올리기
 			</Button>
 			{/* 줄은 화면 맨 위에 그려진다 - 예제 칸 안에서도 진행 중인지 보이게 */}

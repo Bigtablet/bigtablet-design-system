@@ -12,7 +12,8 @@
   // 끝나면 줄이 끝까지 차는 것(폭 transition)을 본 뒤 흐려진다 - usePresence 가 이 opacity transition 을 기다려 지운다
   &[data-state="closed"] {
     opacity: 0;
-    transition: opacity token.$transition_base token.$duration_base;
+    // 세 번째 값은 delay - 폭 transition(duration_base)이 끝난 뒤 흐려지기 시작한다
+    transition: opacity token.$duration_base token.$easing_exit token.$duration_base;
   }
 
   &_bar {
