@@ -28,7 +28,7 @@ export interface ToastOptions {
 	 * 반환값도 이 id 라 `dismiss`·`update` 에 그대로 넘길 수 있다
 	 */
 	id?: string;
-	/** 자동 닫힘까지의 ms (기본값: 3000). `Infinity`(또는 0 이하)면 닫기 버튼·`dismiss` 로만 닫힌다 - 진행 토스트용 */
+	/** 자동 닫힘까지의 ms (기본값: 3000). `error` 톤은 6000 이 기본이다. `Infinity`(또는 0 이하)면 닫기 버튼·`dismiss` 로만 닫힌다 - 진행 토스트용 */
 	duration?: number;
 	/** 메시지 옆 버튼. 한 번 누를 수 있는 되돌리기 같은 동작에 쓴다 */
 	action?: ToastAction;
@@ -226,6 +226,8 @@ const ToastItemComponent = ({
  * 쓰이므로 페이지 안에서 겹치지 않기만 하면 된다.
  */
 let toastSeq = 0;
+const DEFAULT_DURATION = 3000;
+const ERROR_DURATION = 6000;
 
 // ── ToastProvider ────────────────────────────────────────────────────────────
 
@@ -313,24 +315,32 @@ export const ToastProvider = ({
 	 * 그 토스트의 퇴출 모션이 끝난 뒤 `removeToast` 가 한다. `options.id` 가 떠 있으면 그것을 갱신한다.
 	 * @param message 표시할 메시지
 	 * @param tone 의미 색
-	 * @param options 자동 닫힘 시간(기본값 3000ms)·액션 버튼
+	 * @param options 자동 닫힘 시간(기본값 3000ms, error 6000ms)·액션 버튼
 	 * @returns 토스트 id - `dismiss`·`update` 에 넘긴다
 	 */
 	const addToast = React.useCallback(
 		(message: string, tone: ToastTone, options: ToastOptions = {}) => {
-			const { duration = 3000, action } = options;
+			const { duration = tone === "error" ? ERROR_DURATION : DEFAULT_DURATION, action } = options;
 			const uid = ++toastSeq;
-			let id = options.id ?? `toast_${uid}`;
+			// id 를 안 줘도 같은 톤 · 같은 문구가 떠 있으면 그것을 갱신한다 - 저장을 연타해도 하나만 남는다.
+			// 액션이 붙은 토스트는 합치지 않는다 - 같은 "삭제했습니다 · 되돌리기" 라도 되돌릴 대상이 다르다
+			const twin =
+				options.id === undefined && !action
+					? toastsRef.current.find(
+							(t) => !t.dismissing && !t.action && t.tone === tone && t.message === message,
+						)
+					: undefined;
+			const reuse = options.id !== undefined || twin !== undefined;
+			let id = options.id ?? twin?.id ?? `toast_${uid}`;
 			// 자동 id 가 큐에 있는 직접 고른 id(`toast_N` 모양)와 겹치면 다음 번호로 - 열린 두 토스트가 한 id 를
 			// 나눠 가지면 dismiss · update 가 둘 다에 걸린다
-			while (options.id === undefined && toastsRef.current.some((t) => t.id === id))
-				id = `toast_${++toastSeq}`;
+			while (!reuse && toastsRef.current.some((t) => t.id === id)) id = `toast_${++toastSeq}`;
 			// 0 이하는 지원 범위 밖이다. 예전 `slice(0, maxCount)` 는 아무것도 넣지 않았는데,
 			// 표시만 하는 지금 방식이면 새 토스트가 진입과 동시에 퇴출 모션을 타며 깜빡인다.
 			if (maxCount <= 0) return id;
 			commit((prev) => {
 				// 같은 id 가 떠 있으면 그 자리에서 갱신한다 - 같은 문구를 다섯 번 쌓아도 정보가 늘지 않는다 (#1154)
-				if (options.id !== undefined && prev.some((t) => t.id === id && !t.dismissing)) {
+				if (reuse && prev.some((t) => t.id === id && !t.dismissing)) {
 					return prev.map((t) =>
 						t.id === id && !t.dismissing
 							? { ...t, message, tone, duration, action, version: t.version + 1 }

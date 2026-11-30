@@ -1699,7 +1699,7 @@ toast.dismiss(id);
 
 | 함수 | 시그니처 | 설명 |
 |------|---------|------|
-| `success` `error` `warning` `info` `message` | `(message, options?) => string` | 토스트를 띄우고 **id** 를 반환합니다. `options` 는 ms 숫자(예전 방식) 또는 `ToastOptions`. `options.id` 를 주면 그 값을 돌려주고, 같은 id 가 떠 있으면 새로 쌓지 않고 그 토스트를 갱신합니다 |
+| `success` `error` `warning` `info` `message` | `(message, options?) => string` | 토스트를 띄우고 **id** 를 반환합니다. `options` 는 ms 숫자(예전 방식) 또는 `ToastOptions`. `options.id` 를 주면 그 값을 돌려주고, 같은 id 가 떠 있으면 새로 쌓지 않고 그 토스트를 갱신합니다. id 가 없어도 같은 톤 · 같은 문구(액션 없는 것끼리)는 하나로 합칩니다. 기본 `duration` 은 3000ms, `error` 는 6000ms 입니다 |
 | `dismiss` | `(id) => void` | 닫기 버튼과 같은 퇴출 모션으로 닫습니다. 없는 id·퇴출 중인 id 는 무시 |
 | `update` | `(id, patch) => void` | `message`·`tone`·`duration`·`action` 을 바꿉니다. `duration` 이 바뀌면 진행 바가 새 값으로 다시 시작합니다. `action: null` 이면 버튼을 뗍니다 |
 

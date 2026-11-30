@@ -501,6 +501,19 @@ describe("Toast tone classes", () => {
 		const progress = document.querySelector(".toast_progress") as HTMLElement | null;
 		expect(progress?.style.getPropertyValue("--toast-duration")).toBe("3000ms");
 	});
+
+	it("keeps error toasts for 6000ms by default", () => {
+		render(
+			<ToastProvider>
+				<ToastTrigger fn={(t) => t.error("실패")} />
+			</ToastProvider>,
+		);
+
+		fireEvent.click(screen.getByRole("button", { name: "trigger" }));
+
+		const progress = document.querySelector(".toast_progress") as HTMLElement | null;
+		expect(progress?.style.getPropertyValue("--toast-duration")).toBe("6000ms");
+	});
 });
 
 // ── Toast auto-dismiss ──────────────────────────────────────────────────────
@@ -684,22 +697,26 @@ describe("Toast stack & ids", () => {
 		expect(document.activeElement).toBe(remainingClose);
 	});
 
-	it("assigns a unique id to every toast (separate DOM nodes)", () => {
+	it("merges the same tone and message into one toast without an id", () => {
 		function MultiTrigger() {
 			const t = useToast();
 			return (
 				<button
 					type="button"
 					onClick={() => {
-						t.success("같은 메시지");
-						t.success("같은 메시지");
-						t.success("같은 메시지");
+						const a = t.success("같은 메시지");
+						const b = t.success("같은 메시지");
+						t.error("같은 메시지");
+						t.success("다른 메시지");
+						t.success("같은 메시지", { action: { label: "되돌리기", onClick: () => {} } });
+						ids.push(a, b);
 					}}
 				>
 					dup
 				</button>
 			);
 		}
+		const ids: string[] = [];
 
 		render(
 			<ToastProvider>
@@ -709,9 +726,9 @@ describe("Toast stack & ids", () => {
 
 		fireEvent.click(screen.getByRole("button", { name: "dup" }));
 
-		// 동일한 메시지라도 별도의 DOM 노드(서로 다른 id)로 렌더링되어야 함
-		expect(screen.getAllByText("같은 메시지", { selector: ".toast_message" })).toHaveLength(3);
-		expect(document.querySelectorAll(".toast_item")).toHaveLength(3);
+		// 같은 톤 · 같은 문구는 하나로 합치고 같은 id 를 돌려준다. 톤이 다르거나 액션이 붙으면 따로 쌓는다
+		expect(ids[0]).toBe(ids[1]);
+		expect(document.querySelectorAll(".toast_item")).toHaveLength(4);
 	});
 
 	it("hands focus to an adjacent toast when a focused toast is closed (WCAG 2.4.3)", async () => {

@@ -818,8 +818,8 @@ Alert는 JavaScript로만 사용합니다.
 |------|------|---------|-------------|
 | `message` | `string` | - | 본문. 텍스트로 넣는다 (HTML 은 해석하지 않음) |
 | `tone` | `string` | `'neutral'` | `'success'`, `'error'`, `'warning'`, `'info'`, `'neutral'` |
-| `options.id` | `string` | - | 같은 id 의 토스트가 떠 있으면 새로 쌓지 않고 그 자리에서 내용을 바꾸고 남은 시간을 다시 셉니다. 문구는 화면 낭독기에 다시 알립니다 (React `ToastOptions.id` 와 같음). 저장을 연달아 눌러도 토스트가 하나만 남습니다 |
-| `options.duration` | `number` | `3000` | 자동 닫힘까지 ms. `Infinity` 이거나 0 이하면 시간이 지나도 닫히지 않고 진행 막대도 없습니다. 이때도 닫기 버튼 · `dismiss` · `action` 버튼으로 닫히고, 토스트가 5개를 넘으면 가장 오래된 것부터 닫힙니다 |
+| `options.id` | `string` | - | 같은 id 의 토스트가 떠 있으면 새로 쌓지 않고 그 자리에서 내용을 바꾸고 남은 시간을 다시 셉니다. 문구는 화면 낭독기에 다시 알립니다 (React `ToastOptions.id` 와 같음). 저장을 연달아 눌러도 토스트가 하나만 남습니다. id 가 없어도 같은 tone · 같은 문구(액션 없는 것끼리)는 하나로 합칩니다 |
+| `options.duration` | `number` | `3000` (`error` 는 `6000`) | 자동 닫힘까지 ms. `Infinity` 이거나 0 이하면 시간이 지나도 닫히지 않고 진행 막대도 없습니다. 이때도 닫기 버튼 · `dismiss` · `action` 버튼으로 닫히고, 토스트가 5개를 넘으면 가장 오래된 것부터 닫힙니다 |
 | `options.action` | `{ label, onClick }` | - | 메시지 옆 텍스트 버튼. 한 번만 실행되고 토스트를 닫는다 |
 | `options.closeLabel` | `string` | `'닫기'` | 닫기 버튼 `aria-label` |
 | `options.regionLabel` | `string` | `'알림'` | 토스트 리전(`.bt-toast-container`) 이름. 리전은 토스트가 하나 이상 있을 때만 `role="region"` + `aria-label` 을 달고, 비면 둘 다 뗍니다. 이름은 리전을 처음 만들 때(서버가 그린 리전이면 그 `aria-label`)만 정합니다. 읽어 주기는 리전이 아니라 JS 가 안에 만드는 숨은 `.bt-toast__announcer`(`role="status"` · `role="alert"`) 둘이 맡습니다 |
