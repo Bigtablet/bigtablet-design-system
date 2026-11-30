@@ -256,7 +256,7 @@ import { Chip } from '@bigtablet/design-system';
 
 ### LocaleProvider
 
-DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 86개 있습니다 —
+DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 87개 있습니다 —
 `Modal` 의 닫기 버튼, `Table` 의 빈 목록, `Pagination` 의 이전/다음, `TagInput` 의 라이브 영역
 안내 등. 지금까지는 인스턴스마다 prop 을 넘겨야 했고, `Modal` 을 40번 쓰는 앱이면 `closeLabel`
 을 40번 적어야 했습니다 — 하나 빠지면 그 화면만 한국어로 남습니다.

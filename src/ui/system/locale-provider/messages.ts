@@ -29,11 +29,11 @@ export interface LocaleMessages {
 	"alert.confirm": string;
 	"errorState.title": string;
 	"inlineAlert.dismiss": string;
+	"linearProgress.valueText": string; // {current} {total}
 	"spinner.label": string;
 	"toast.close": string;
 	"toast.region": string;
 	"topLoading.label": string;
-	"linearProgress.valueText": string; // {current} {total}
 
 	// ── forms ───────────────────────────────────────────────────────────────
 	"combobox.empty": string;
@@ -129,11 +129,11 @@ export const ko: LocaleMessages = {
 	"alert.confirm": "확인",
 	"errorState.title": "문제가 발생했습니다",
 	"inlineAlert.dismiss": "알림 닫기",
+	"linearProgress.valueText": "{total}단계 중 {current}단계",
 	"spinner.label": "로딩 중",
 	"toast.close": "닫기",
 	"toast.region": "알림",
 	"topLoading.label": "페이지 로딩 중",
-	"linearProgress.valueText": "{total}단계 중 {current}단계",
 
 	"combobox.empty": "일치하는 항목이 없습니다",
 	"combobox.idle": "검색어를 입력하세요",
@@ -225,11 +225,11 @@ export const en: LocaleMessages = {
 	"alert.confirm": "OK",
 	"errorState.title": "Something went wrong",
 	"inlineAlert.dismiss": "Dismiss",
+	"linearProgress.valueText": "Step {current} of {total}",
 	"spinner.label": "Loading",
 	"toast.close": "Close",
 	"toast.region": "Notifications",
 	"topLoading.label": "Loading page",
-	"linearProgress.valueText": "Step {current} of {total}",
 
 	"combobox.empty": "No matches",
 	"combobox.idle": "Type to search",
