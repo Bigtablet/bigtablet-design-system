@@ -11,7 +11,7 @@ export default function Example() {
 				// 글자를 눌러도 스위치가 켜지게 라벨로 잇는다 - 설정 목록은 줄 어디를 눌러도 바뀌길 기대한다
 				label={<label htmlFor={alarmId}>알림</label>}
 				supportingText="주문이 들어오면 알려 줍니다"
-				trailingElement={<Switch id={alarmId} ariaLabel="알림" defaultChecked />}
+				trailingElement={<Switch id={alarmId} aria-label="알림" defaultChecked />}
 			/>
 			<ListItem
 				leadingElement={<Lock size={20} />}

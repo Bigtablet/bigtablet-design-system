@@ -89,13 +89,13 @@ describe("SegmentedControl", () => {
 		expect(screen.getByRole("radiogroup")).not.toHaveAttribute("aria-disabled");
 	});
 
-	it("names icon-only items from ariaLabel and hides the icon", () => {
+	it("names icon-only items from aria-label and hides the icon", () => {
 		render(
 			<SegmentedControl
 				aria-label="보기"
 				items={[
-					{ value: "list", icon: <svg data-testid="i" />, ariaLabel: "목록" },
-					{ value: "grid", icon: <svg />, ariaLabel: "격자" },
+					{ value: "list", icon: <svg data-testid="i" />, "aria-label": "목록" },
+					{ value: "grid", icon: <svg />, "aria-label": "격자" },
 				]}
 			/>,
 		);

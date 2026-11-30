@@ -18,7 +18,7 @@ const columns: TableColumn<Member>[] = [
 export default function Example() {
 	return (
 		<Table
-			ariaLabel="구성원"
+			aria-label="구성원"
 			columns={columns}
 			data={[]}
 			keyExtractor={(m) => m.id}

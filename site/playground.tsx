@@ -92,7 +92,7 @@ export function usePlayground(page: DocPage, config?: PlaygroundConfig): Playgro
 					<code>{p.name}</code>
 					<Switch
 						size="sm"
-						ariaLabel={p.name}
+						aria-label={p.name}
 						checked={valueOf(p) === true}
 						onCheckedChange={(on) => set(p.name, on)}
 					/>

@@ -202,7 +202,7 @@ a11y 검사도 잡지 못합니다.
 
 ```tsx
 // deprecated-ok: 구 prop 이 아직 동작함을 보이는 예제
-<Toggle onChange={setOn} ariaLabel="알림" />
+<Toggle onChange={setOn} aria-label="알림" />
 ```
 
 **폐기 표시는 산문이 아니라 선언에 붙입니다.** 주석에 "구 `onChange` 도 허용(@deprecated)" 처럼

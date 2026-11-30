@@ -176,7 +176,7 @@ export function Landing({ pages }: { pages: DocPage[] }) {
 						<Badge tone="success" appearance="soft">
 							진행 중
 						</Badge>
-						<Switch size="sm" defaultChecked ariaLabel="알림" />
+						<Switch size="sm" defaultChecked aria-label="알림" />
 						<TextField size="sm" placeholder="이메일" aria-label="이메일" />
 					</div>
 				</Tile>
@@ -485,7 +485,7 @@ function Ai() {
 				</P>
 				{/* 에이전트마다 넣을 파일 · 내용이 다른 패널이라 Tabs (값 하나 고르기가 아니다) */}
 				<Tabs defaultValue="agents">
-					<TabList ariaLabel="에이전트">
+					<TabList aria-label="에이전트">
 						{AGENTS.map(([value, label]) => (
 							<Tab key={value} value={value}>
 								{label}

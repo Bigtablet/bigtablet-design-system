@@ -100,7 +100,7 @@ export const RadioGroup = ({
 	const labelId = label ? `${idPrefix}-label` : undefined;
 	const helperId = supportingText ? `${idPrefix}-help` : undefined;
 	// 소비자 aria-* 는 래퍼가 아니라 role="radiogroup" 요소로 간다 - 래퍼에 붙으면 이름 없는
-	// 그룹이 남는다. 이 컴포넌트에는 ariaLabel 같은 탈출구도 없다.
+	// 그룹이 남는다. 이 컴포넌트에는 aria-label 같은 탈출구도 없다.
 	const { ariaProps, restProps } = splitAriaProps(props);
 
 	const onChange = React.useCallback(

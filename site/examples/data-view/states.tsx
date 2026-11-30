@@ -41,7 +41,7 @@ export default function Example() {
 					{ value: "error", label: "오류" },
 				]}
 			/>
-			<DataView ariaLabel="멤버 목록" query={query} columns={columns} rowKey={(m) => m.id} />
+			<DataView aria-label="멤버 목록" query={query} columns={columns} rowKey={(m) => m.id} />
 		</div>
 	);
 }

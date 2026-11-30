@@ -31,7 +31,7 @@ export interface TagInputProps
 	/** 전체 너비 차지 */
 	fullWidth?: boolean;
 	/** 접근성 이름 - `Field` 로 감싸면 그쪽 라벨이 우선한다 */
-	ariaLabel?: string;
+	"aria-label"?: string;
 }
 
 /** 쉼표·탭·줄바꿈으로 끊는다. 붙여넣기 한 번에 여러 태그가 들어오는 경로다. */
@@ -69,7 +69,7 @@ export const TagInput = ({
 	size = "md",
 	disabled = false,
 	fullWidth = false,
-	ariaLabel,
+	"aria-label": ariaLabel,
 	className,
 	...props
 }: TagInputProps) => {
@@ -254,7 +254,7 @@ export const TagInput = ({
 					placeholder={isFull || disabled ? "" : placeholder}
 					{...ariaProps}
 					aria-labelledby={labelledBy}
-					aria-label={labelledBy ? undefined : (ariaLabel ?? ariaProps["aria-label"])}
+					aria-label={labelledBy ? undefined : ariaLabel}
 					aria-describedby={field?.describedBy ?? ariaProps["aria-describedby"]}
 					aria-invalid={field ? field.invalid || undefined : ariaProps["aria-invalid"]}
 					aria-required={field ? field.required || undefined : ariaProps["aria-required"]}

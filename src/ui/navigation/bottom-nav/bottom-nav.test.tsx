@@ -29,7 +29,7 @@ describe("BottomNav", () => {
 
 	it("custom aria-label", () => {
 		render(
-			<BottomNav ariaLabel="하단 네비">
+			<BottomNav aria-label="하단 네비">
 				<BottomNavItem icon={<Home />} label="홈" />
 			</BottomNav>,
 		);

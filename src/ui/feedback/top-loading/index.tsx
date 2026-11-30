@@ -15,8 +15,8 @@ export interface TopLoadingProps
 	height?: number;
 	/** 표시 여부. false 가 되면 줄을 끝까지 채운 뒤 사라진다 */
 	isLoading?: boolean;
-	/** 진행 줄의 접근성 이름 (기본값: 로케일 `topLoading.label`). HTML `aria-label` 로 줘도 된다 */
-	ariaLabel?: string;
+	/** 진행 줄의 접근성 이름 (기본값: 로케일 `topLoading.label`) */
+	"aria-label"?: string;
 }
 
 /**
@@ -31,14 +31,13 @@ export const TopLoading = ({
 	color,
 	height = 3,
 	isLoading = true,
-	ariaLabel: ariaLabelProp,
-	"aria-label": ariaLabelAttr,
+	"aria-label": ariaLabelProp,
 	className,
 	style,
 	...props
 }: TopLoadingProps) => {
 	const t = useLocaleText();
-	const ariaLabel = ariaLabelProp ?? ariaLabelAttr ?? t("topLoading.label");
+	const ariaLabel = ariaLabelProp ?? t("topLoading.label");
 	const rootRef = React.useRef<HTMLDivElement>(null);
 	const mounted = usePresence(isLoading, [rootRef]);
 	if (!mounted) return null;

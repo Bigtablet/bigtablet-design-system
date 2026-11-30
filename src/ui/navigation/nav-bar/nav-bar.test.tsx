@@ -118,8 +118,8 @@ describe("NavBar", () => {
 			expect(screen.getByRole("button", { name: "JA" })).toBeInTheDocument();
 		});
 
-		it("ariaLabel overrides the derived accessible name", () => {
-			render(<NavBar locale={{ ...makeLocale(), showLabel: false, ariaLabel: "언어 선택" }} />);
+		it("aria-label overrides the derived accessible name", () => {
+			render(<NavBar locale={{ ...makeLocale(), showLabel: false, "aria-label": "언어 선택" }} />);
 			expect(screen.getByRole("button", { name: "언어 선택" })).toBeInTheDocument();
 		});
 

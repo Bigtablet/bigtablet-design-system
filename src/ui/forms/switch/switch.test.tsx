@@ -5,23 +5,23 @@ import { Switch } from "./index";
 
 describe("Switch", () => {
 	it("renders with aria-label", () => {
-		render(<Switch ariaLabel="Dark mode" />);
+		render(<Switch aria-label="Dark mode" />);
 		expect(screen.getByRole("switch")).toHaveAttribute("aria-label", "Dark mode");
 	});
 
 	it("renders in off state by default", () => {
-		render(<Switch ariaLabel="Switch" />);
+		render(<Switch aria-label="Switch" />);
 		expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "false");
 	});
 
 	it("renders in on state when defaultChecked", () => {
-		render(<Switch ariaLabel="Switch" defaultChecked />);
+		render(<Switch aria-label="Switch" defaultChecked />);
 		expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
 	});
 
 	it("toggles on click", () => {
 		const onChange = vi.fn();
-		render(<Switch ariaLabel="Switch" onCheckedChange={onChange} />);
+		render(<Switch aria-label="Switch" onCheckedChange={onChange} />);
 
 		fireEvent.click(screen.getByRole("switch"));
 		expect(onChange).toHaveBeenCalledWith(true);
@@ -29,52 +29,52 @@ describe("Switch", () => {
 
 	it("toggles off when already on", () => {
 		const onChange = vi.fn();
-		render(<Switch ariaLabel="Switch" defaultChecked onCheckedChange={onChange} />);
+		render(<Switch aria-label="Switch" defaultChecked onCheckedChange={onChange} />);
 
 		fireEvent.click(screen.getByRole("switch"));
 		expect(onChange).toHaveBeenCalledWith(false);
 	});
 
 	it("is disabled when disabled prop is true", () => {
-		render(<Switch ariaLabel="Switch" disabled />);
+		render(<Switch aria-label="Switch" disabled />);
 		expect(screen.getByRole("switch")).toBeDisabled();
 	});
 
 	it("does not toggle when disabled", () => {
 		const onChange = vi.fn();
-		render(<Switch ariaLabel="Switch" disabled onCheckedChange={onChange} />);
+		render(<Switch aria-label="Switch" disabled onCheckedChange={onChange} />);
 
 		fireEvent.click(screen.getByRole("switch"));
 		expect(onChange).not.toHaveBeenCalled();
 	});
 
 	it("applies size class", () => {
-		render(<Switch ariaLabel="Switch" size="md" />);
+		render(<Switch aria-label="Switch" size="md" />);
 		expect(screen.getByRole("switch")).toHaveClass("switch_size_md");
 	});
 
 	it("applies switch_on class when checked", () => {
-		render(<Switch ariaLabel="Switch" checked />);
+		render(<Switch aria-label="Switch" checked />);
 		expect(screen.getByRole("switch")).toHaveClass("switch_on");
 	});
 
 	it("controlled mode works correctly", () => {
-		const { rerender } = render(<Switch ariaLabel="Switch" checked={false} />);
+		const { rerender } = render(<Switch aria-label="Switch" checked={false} />);
 		expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "false");
 
-		rerender(<Switch ariaLabel="Switch" checked={true} />);
+		rerender(<Switch aria-label="Switch" checked={true} />);
 		expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
 	});
 
 	it("forwards ref correctly", () => {
 		const ref = vi.fn();
-		render(<Switch ariaLabel="Switch" ref={ref} />);
+		render(<Switch aria-label="Switch" ref={ref} />);
 		expect(ref).toHaveBeenCalled();
 	});
 
 	it("calls onChange but keeps controlled value in controlled mode", () => {
 		const onChange = vi.fn();
-		render(<Switch ariaLabel="Switch" checked={false} onCheckedChange={onChange} />);
+		render(<Switch aria-label="Switch" checked={false} onCheckedChange={onChange} />);
 
 		fireEvent.click(screen.getByRole("switch"));
 
@@ -85,7 +85,7 @@ describe("Switch", () => {
 
 	it("calls onCheckedChange (canonical) on click", () => {
 		const onCheckedChange = vi.fn();
-		render(<Switch ariaLabel="Switch" onCheckedChange={onCheckedChange} />);
+		render(<Switch aria-label="Switch" onCheckedChange={onCheckedChange} />);
 		fireEvent.click(screen.getByRole("switch"));
 		expect(onCheckedChange).toHaveBeenCalledWith(true);
 	});
@@ -93,7 +93,7 @@ describe("Switch", () => {
 	it("runs consumer onClick AND still toggles ({...props} spread must not replace toggle handler)", () => {
 		const onClick = vi.fn();
 		const onCheckedChange = vi.fn();
-		render(<Switch ariaLabel="Switch" onClick={onClick} onCheckedChange={onCheckedChange} />);
+		render(<Switch aria-label="Switch" onClick={onClick} onCheckedChange={onCheckedChange} />);
 
 		fireEvent.click(screen.getByRole("switch"));
 
@@ -106,7 +106,7 @@ describe("Switch", () => {
 		const onCheckedChange = vi.fn();
 		render(
 			<Switch
-				ariaLabel="Switch"
+				aria-label="Switch"
 				onClick={(e) => e.preventDefault()}
 				onCheckedChange={onCheckedChange}
 			/>,
@@ -123,7 +123,7 @@ describe("Switch", () => {
 		// (axe 4.13 ariaRoles.switch.allowedAttrs).
 		render(
 			<Field name="alerts" label="알림" required>
-				<Switch ariaLabel="알림" />
+				<Switch aria-label="알림" />
 			</Field>,
 		);
 
@@ -133,7 +133,7 @@ describe("Switch", () => {
 	it("does not claim required when the Field is optional", () => {
 		render(
 			<Field name="alerts" label="알림">
-				<Switch ariaLabel="알림" />
+				<Switch aria-label="알림" />
 			</Field>,
 		);
 

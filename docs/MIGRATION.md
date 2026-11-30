@@ -8,7 +8,7 @@
 
 - [업그레이드 체크리스트](#업그레이드-체크리스트)
 - [개요](#개요)
-- [v5.3.0 (EmptyState illustration → icon · ErrorState variant → size)](#v530-emptystate-illustration--icon--errorstate-variant--size)
+- [v5.3.0 (EmptyState illustration → icon · ErrorState variant → size · ariaLabel → aria-label)](#v530-emptystate-illustration--icon--errorstate-variant--size--arialabel--aria-label)
 - [v5.2.0 (입력 error → invalid · Field help → supportingText · Button isLoading)](#v520-입력-error--invalid--field-help--supportingtext--button-isloading)
 - [v5.0.0 (deprecated API 제거 · Toggle → Switch 마무리)](#v500-deprecated-api-제거--toggle--switch-마무리)
 - [v4.10.0 (쓰이지 않는 SCSS 믹스인 4개 · Tabs fills deprecate · Toast 기본 위치)](#v4100-쓰이지-않는-scss-믹스인-4개--tabs-fills-deprecate--toast-기본-위치)
@@ -42,7 +42,7 @@
 | 지금 버전 | 읽을 섹션 |
 |------|------|
 | 5.3.0 이상 | 없음. API 는 그대로입니다. CHANGELOG 의 `(렌더 변경)` 만 확인합니다 |
-| 5.0.0 ~ 5.2.x | [v5.2.0](#v520-입력-error--invalid--field-help--supportingtext--button-isloading) (5.2.0 미만일 때) + [v5.3.0](#v530-emptystate-illustration--icon--errorstate-variant--size) |
+| 5.0.0 ~ 5.2.x | [v5.2.0](#v520-입력-error--invalid--field-help--supportingtext--button-isloading) (5.2.0 미만일 때) + [v5.3.0](#v530-emptystate-illustration--icon--errorstate-variant--size--arialabel--aria-label) |
 | 4.10.0 ~ 4.14.x | [v5.0.0](#v500-deprecated-api-제거--toggle--switch-마무리) (날짜 · 시간 prop 이름 · `Toggle` → `Switch` · 표기만 다르던 prop 이름 · `fills` · SCSS 믹스인 제거) |
 | 4.1.0 ~ 4.9.x | [v4.10.0](#v4100-쓰이지-않는-scss-믹스인-4개--tabs-fills-deprecate--toast-기본-위치) (Toast 기본 위치) + [v5.0.0](#v500-deprecated-api-제거--toggle--switch-마무리) |
 | 4.0.x | [v4.1.0](#v410-옛-이름-일괄-제거--의미-색-prop-을-tone-으로--variant-값-이름-통일) + 위 |
@@ -62,7 +62,7 @@
 
 ---
 
-## v5.3.0 (EmptyState illustration → icon · ErrorState variant → size)
+## v5.3.0 (EmptyState illustration → icon · ErrorState variant → size · ariaLabel → aria-label)
 
 형제 컴포넌트인 `EmptyState` · `ErrorState` 가 같은 자리를 다른 이름으로 부르던 것을 맞췄습니다. 별칭은 없습니다. JSX 에 직접 쓴 prop 은 타입 체크(`tsc --noEmit`)가 짚습니다.
 
@@ -89,11 +89,31 @@
 
 **클래스 이름도 바뀌어 타입 체크가 못 짚습니다.** `.empty_state_illustration` → `.empty_state_icon`, `.error_state_variant_page` → `.error_state_size_lg`, `.error_state_variant_widget` → `.error_state_size_sm`. CSS 로 덮어쓰거나 테스트가 클래스를 확인하는 곳을 찾습니다: `grep -rnE "empty_state_illustration|error_state_variant" --include=*.ts --include=*.tsx --include=*.css --include=*.scss`.
 
+### 접근성 이름 `ariaLabel` → `aria-label`
+
+컴포넌트마다 `ariaLabel`(낙타 표기)과 HTML 그대로의 `aria-label` 이 갈려 있었습니다. 전부 **`aria-label`** 로 맞췄습니다. 값 · 동작은 그대로입니다.
+
+| 컴포넌트 | 예전 | 새 이름 |
+|------|------|------|
+| `Switch` (필수) · `Spinner` · `TopLoading` · `OtpInput` · `Combobox` · `TagInput` · `TabList` · `BottomNav` · `Table` · `DataView` · `Modal` · `Drawer` | `ariaLabel="…"` | `aria-label="…"` |
+| `SegmentedControl` `items` 항목 | `{ ariaLabel: "…" }` | `{ "aria-label": "…" }` |
+| `NavBar` `locale` | `{ ariaLabel: "…" }` | `{ "aria-label": "…" }` |
+
+Vanilla CopyButton 옵션 `ariaLabel`(`data-aria-label`)은 **그대로**입니다 - Vanilla 이름은 이번에 바꾸지 않았습니다.
+
+**앱 쪽에서 할 일:** `tsc --noEmit` 이 JSX 의 `ariaLabel` 을 모두 짚습니다(`'ariaLabel' does not exist ... Did you mean '"aria-label"'?`). **`vi.mock` 으로 DS 를 가린 테스트는 짚지 못합니다** - stub 이 `({ ariaLabel }) => …` 로 받고 있으면 이름이 비어 테스트가 깨지거나 엉뚱하게 통과합니다. `grep -rnE "ariaLabel[=:]" --include=*.ts --include=*.tsx` 로 찾습니다.
+
+### 함께 바뀐 것
+
+- `Chip` 에 `size="lg"`(32px) 추가 - 지정하지 않았을 때의 크기에 이름을 붙였습니다. 렌더는 그대로입니다
+- (렌더 변경) 날짜를 보여 주는 글자를 로케일 형식으로 맞췄습니다 - 달력형 `DatePicker` 칸 `"2026. 10. 12. (월)"` → `"2026년 10월 12일 (월)"`, 범위 안내 `"최소 날짜: 2026-10-01"` → `"최소 날짜: 2026년 10월 1일"` (Vanilla 포함). 값은 그대로 `"YYYY-MM-DD"` 입니다. 화면 글자로 단언하는 테스트는 고쳐야 합니다
+- (렌더 변경) 버튼형 `FileInput` 이 고른 파일 이름과 지우기 버튼을 아래에 보입니다. 이름을 직접 그리고 있었다면 `showFileName={false}` 로 끕니다
+
 ### 사내 저장소 사용처 (5.3.0 작업 시점 grep)
 
 | 저장소 | 걸리는 곳 |
 |------|------|
-| notiiv-monorepo-web | `EmptyState` `illustration` 5곳, `ErrorState` `variant` 8곳, 테스트의 `error_state_variant_*` 클래스 확인 2곳 (`apps/owner/src/__tests__/shared/error-fallback.component.test.tsx`) |
+| notiiv-monorepo-web | `EmptyState` `illustration` 5곳, `ErrorState` `variant` 8곳, 테스트의 `error_state_variant_*` 클래스 확인 2곳 (`apps/owner/src/__tests__/shared/error-fallback.component.test.tsx`), JSX `ariaLabel` 24곳(Spinner 8 · TabList 6 · TopLoading 5 · Modal 3 · BottomNav 1 · Table 1), `vi.mock` stub 의 `ariaLabel` 6곳 |
 | coupon-web | `ErrorState` `variant` 1곳 |
 
 ---

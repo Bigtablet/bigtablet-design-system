@@ -44,7 +44,7 @@ export default function Example() {
 	const pageSize = 5;
 	return (
 		<DataView
-			ariaLabel="주문 목록"
+			aria-label="주문 목록"
 			query={{ data: filtered.slice((page - 1) * pageSize, page * pageSize) }}
 			columns={columns}
 			rowKey={(o) => o.id}
