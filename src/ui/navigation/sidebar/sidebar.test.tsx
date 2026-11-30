@@ -175,3 +175,21 @@ describe("Sidebar", () => {
 		expect(onAncestorClick).not.toHaveBeenCalled();
 	});
 });
+
+describe("SidebarItem title when collapsed", () => {
+	// 접으면 아이콘만 남는다 - 마우스로도 이름을 알 수 있게 title 을 띄운다
+	it("shows the label as a title only while collapsed", () => {
+		const { rerender } = render(
+			<Sidebar collapsed>
+				<SidebarItem icon={<svg />}>주문</SidebarItem>
+			</Sidebar>,
+		);
+		expect(screen.getByRole("button", { name: "주문" })).toHaveAttribute("title", "주문");
+		rerender(
+			<Sidebar collapsed={false}>
+				<SidebarItem icon={<svg />}>주문</SidebarItem>
+			</Sidebar>,
+		);
+		expect(screen.getByRole("button", { name: "주문" })).not.toHaveAttribute("title");
+	});
+});

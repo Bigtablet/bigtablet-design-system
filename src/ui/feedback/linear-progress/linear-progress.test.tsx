@@ -58,4 +58,23 @@ describe("LinearProgress", () => {
 		expect(el).toHaveClass("linear_progress");
 		expect(el).toHaveClass("my-custom");
 	});
+
+	it("reads the step in words", () => {
+		render(<LinearProgress totalSteps={4} currentStep={2} aria-label="가입 진행" />);
+		expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "4단계 중 2단계");
+	});
+
+	// 점이 totalSteps + 1 개 보이면 "4단계" 가 점 5개로 읽혔다 - 출발점은 자리만 잡는다
+	it("shows one visible dot per step", () => {
+		const { container } = render(
+			<LinearProgress totalSteps={4} currentStep={2} aria-label="가입 진행" />,
+		);
+		const visible = container.querySelectorAll(
+			".linear_progress_step:not(.linear_progress_step_start)",
+		);
+		expect(visible).toHaveLength(4);
+		expect(
+			container.querySelectorAll(".linear_progress_step_done:not(.linear_progress_step_start)"),
+		).toHaveLength(2);
+	});
 });

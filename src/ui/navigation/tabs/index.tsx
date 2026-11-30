@@ -155,7 +155,7 @@ const tabIds = (prefix: string, value: string) => {
 };
 
 export interface TabListProps extends SafeHTMLProps<React.HTMLAttributes<HTMLDivElement>> {
-	/** 스크린리더 라벨 */
+	/** 스크린리더 라벨. HTML `aria-label` 로 줘도 된다 (SegmentedControl 과 같은 쓰임) */
 	ariaLabel?: string;
 }
 

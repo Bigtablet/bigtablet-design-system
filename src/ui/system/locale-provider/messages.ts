@@ -29,6 +29,7 @@ export interface LocaleMessages {
 	"alert.confirm": string;
 	"errorState.title": string;
 	"inlineAlert.dismiss": string;
+	"linearProgress.valueText": string; // {current} {total}
 	"spinner.label": string;
 	"toast.close": string;
 	"toast.region": string;
@@ -128,6 +129,7 @@ export const ko: LocaleMessages = {
 	"alert.confirm": "확인",
 	"errorState.title": "문제가 발생했습니다",
 	"inlineAlert.dismiss": "알림 닫기",
+	"linearProgress.valueText": "{total}단계 중 {current}단계",
 	"spinner.label": "로딩 중",
 	"toast.close": "닫기",
 	"toast.region": "알림",
@@ -223,6 +225,7 @@ export const en: LocaleMessages = {
 	"alert.confirm": "OK",
 	"errorState.title": "Something went wrong",
 	"inlineAlert.dismiss": "Dismiss",
+	"linearProgress.valueText": "Step {current} of {total}",
 	"spinner.label": "Loading",
 	"toast.close": "Close",
 	"toast.region": "Notifications",

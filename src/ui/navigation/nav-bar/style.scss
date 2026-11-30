@@ -62,6 +62,31 @@
     @include token.compact {
       gap: 0;
     }
+
+    // 칸 밖에 링크가 더 있으면 그쪽 끝을 흐린다 - 스크롤바를 숨겨 두어 다른 표시가 없다.
+    // mask 는 색의 알파만 읽는다 - 양 테마에서 불투명한 accent_default 를 "보임" 값으로 쓴다.
+    // -webkit- 은 Safari 15.4 미만(구형 iOS 인앱 웹뷰) - 위 스크롤바 처리와 같은 지원 범위
+    @mixin fade($gradient) {
+      -webkit-mask-image: $gradient;
+      mask-image: $gradient;
+    }
+    &[data-fade-end="true"] {
+      @include fade(linear-gradient(to right, token.$color_accent_default calc(100% - #{token.$spacing_24}), transparent));
+    }
+    &[data-fade-start="true"] {
+      @include fade(linear-gradient(to left, token.$color_accent_default calc(100% - #{token.$spacing_24}), transparent));
+    }
+    &[data-fade-start="true"][data-fade-end="true"] {
+      @include fade(
+        linear-gradient(
+          to right,
+          transparent,
+          token.$color_accent_default token.$spacing_24,
+          token.$color_accent_default calc(100% - #{token.$spacing_24}),
+          transparent
+        )
+      );
+    }
   }
 
   // ── Sliding indicator ───────────────────────────────────────────────
