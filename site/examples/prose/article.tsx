@@ -12,7 +12,7 @@ export default function Example() {
 			<ul>
 				<li>제주 · 도서 지역은 1~2일 더 걸립니다</li>
 				<li>
-					자세한 내용은 <a href="/help/shipping">배송 안내</a>를 봅니다
+					자세한 내용은 <a href="https://example.com/help/shipping">배송 안내</a>를 봅니다
 				</li>
 			</ul>
 		</Prose>

@@ -58,3 +58,23 @@ describe("Button focus in forced-colors mode (Chromium)", () => {
 		}
 	});
 });
+
+describe("Button as a link (Chromium)", () => {
+	// <a> 는 UA 기본 box-sizing 이 content-box 라, 높이 지정에 패딩이 더해져 Hero CTA 가 74px 로 부풀었다
+	it.each(["sm", "md", "lg"] as const)(
+		"keeps the %s height of a <button> when rendered as <a>",
+		(size) => {
+			render(
+				<>
+					<Button size={size}>버튼</Button>
+					<Button size={size} as="a" href="#">
+						링크
+					</Button>
+				</>,
+			);
+			const button = screen.getByRole("button", { name: "버튼" }).getBoundingClientRect();
+			const link = screen.getByRole("link", { name: "링크" }).getBoundingClientRect();
+			expect(link.height).toBe(button.height);
+		},
+	);
+});

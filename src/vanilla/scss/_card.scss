@@ -47,9 +47,9 @@
     }
   }
 
-  /* Variant: outline - 투명 배경 + 테두리만, shadow 무시 (React card_variant_outline) */
+  /* Variant: outline - 기본 면 + 테두리, shadow 무시 (React card_variant_outline). 투명이면 흰 화면이 아닌 곳에서 뒤가 비쳤다 */
   &--outline {
-    background: transparent;
+    background: var(--bt-color-background);
     border: 1px solid var(--bt-color-border);
     box-shadow: none;
   }
