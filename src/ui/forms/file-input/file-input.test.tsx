@@ -444,3 +444,30 @@ describe("FileInput preview - non-image picks", () => {
 		expect(document.querySelector("img")).not.toBeInTheDocument();
 	});
 });
+
+describe("FileInput file name (variant=button)", () => {
+	const pick = (input: HTMLInputElement, ...names: string[]) => {
+		const files = names.map((n) => new File(["x"], n, { type: "application/pdf" }));
+		fireEvent.change(input, { target: { files } });
+	};
+
+	// 버튼형은 골라도 보이는 게 없어 무엇을 골랐는지 · 지울 수 있는지 알 수 없었다
+	it("shows the picked file names with a remove button that clears them", () => {
+		const onFiles = vi.fn();
+		const { container } = render(<FileInput onFiles={onFiles} />);
+		const input = container.querySelector("input[type=file]") as HTMLInputElement;
+		pick(input, "견적서.pdf", "계약서.pdf");
+		expect(screen.getByText("견적서.pdf, 계약서.pdf")).toBeInTheDocument();
+
+		fireEvent.click(screen.getByRole("button", { name: "고른 파일 지우기" }));
+		expect(screen.queryByText("견적서.pdf, 계약서.pdf")).not.toBeInTheDocument();
+		expect(onFiles).toHaveBeenLastCalledWith(null);
+		expect(input).toHaveFocus();
+	});
+
+	it("hides the file name when showFileName is false", () => {
+		const { container } = render(<FileInput showFileName={false} />);
+		pick(container.querySelector("input[type=file]") as HTMLInputElement, "견적서.pdf");
+		expect(screen.queryByText("견적서.pdf")).not.toBeInTheDocument();
+	});
+});
