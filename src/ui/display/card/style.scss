@@ -17,6 +17,22 @@
     box-shadow: token.$focus_ring;
   }
 
+  // 다크에서는 그림자가 검정이라 안 보여, 바탕과 같은 색 면(bg_solid) 위에서 카드 경계가 사라졌다.
+  // 배경을 밝히면 회색 바탕(bg_solid_dim)을 쓰는 앱에서 거꾸로 바탕과 같아지므로, 레이아웃을 건드리지 않는
+  // outline 으로 옅은 선만 긋는다. 기본 variant 만 - 나머지는 테두리 · 자기 면이 있다
+  &:not([class*="card_variant_"]) {
+    [data-theme="dark"] & {
+      outline: token.$border_width_standard solid token.$color_border_subtle;
+      outline-offset: calc(-1 * #{token.$border_width_standard});
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) & {
+        outline: token.$border_width_standard solid token.$color_border_subtle;
+        outline-offset: calc(-1 * #{token.$border_width_standard});
+      }
+    }
+  }
+
   &_interactive {
     cursor: pointer;
 

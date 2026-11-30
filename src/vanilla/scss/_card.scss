@@ -20,6 +20,20 @@
     border: 1px solid var(--bt-color-border);
   }
 
+  /* 다크: 그림자가 안 보여 바탕과 같은 면에서 경계가 사라진다 - 옅은 outline (React 와 같음, variant 없는 기본만) */
+  &:not(.bt-card--accent, .bt-card--glass, .bt-card--outline) {
+    [data-theme="dark"] & {
+      outline: token.$border_width_standard solid token.$color_border_subtle;
+      outline-offset: calc(-1 * #{token.$border_width_standard});
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) & {
+        outline: token.$border_width_standard solid token.$color_border_subtle;
+        outline-offset: calc(-1 * #{token.$border_width_standard});
+      }
+    }
+  }
+
   /* Shadow - React Card `shadow` prop(none/sm/md/lg) 과 동일 (기본값 sm) */
   &--shadow-none { box-shadow: none; }
   &--shadow-sm { box-shadow: var(--bt-elevation-1); }
