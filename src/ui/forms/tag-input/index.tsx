@@ -258,7 +258,11 @@ export const TagInput = ({
 					aria-describedby={field?.describedBy ?? ariaProps["aria-describedby"]}
 					aria-invalid={field ? field.invalid || undefined : ariaProps["aria-invalid"]}
 					aria-required={field ? field.required || undefined : ariaProps["aria-required"]}
-					onChange={(event) => setDraft(event.target.value)}
+					onChange={(event) => {
+						setDraft(event.target.value);
+						// 고치기 시작하면 중복 강조를 푼다 - reduced-motion 에서는 animationend 가 없어 이 경로로만 풀린다
+						setFlash(null);
+					}}
 					onKeyDown={onKeyDown}
 					onPaste={onPaste}
 					onBlur={() => {

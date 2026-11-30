@@ -126,19 +126,11 @@ $flash_ring: 0 0 0 token.$border_width_thick token.$color_border_focus;
     transition: none;
   }
 
-  // 움직임 대신 테두리만 잠깐 켠다 - 끄기만 하면 눈으로는 중복이 막힌 걸 알 수 없다.
-  // 애니메이션이 돌아야 animationend 로 강조가 풀린다
+  // 움직임은 끄고 테두리를 켜 둔다 - 끄기만 하면 눈으로는 중복이 막힌 걸 알 수 없다.
+  // animationend 가 오지 않으므로 강조는 입력을 고칠 때 풀린다 (index.tsx onChange)
   .tag_input_tag_flash_0,
   .tag_input_tag_flash_1 {
-    animation-duration: token.$duration_slow * 2;
-    animation-timing-function: linear;
-  }
-
-  @keyframes tag_input_tag_flash_0 {
-    0%, 100% { box-shadow: $flash_ring; }
-  }
-
-  @keyframes tag_input_tag_flash_1 {
-    0%, 100% { box-shadow: $flash_ring; }
+    animation: none;
+    box-shadow: $flash_ring;
   }
 }

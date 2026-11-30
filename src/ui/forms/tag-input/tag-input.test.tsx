@@ -310,6 +310,15 @@ describe("TagInput", () => {
 		expect(screen.getAllByRole("listitem")[0]?.className).toMatch(/tag_input_tag_flash_/);
 	});
 
+	it("drops the flash once the user edits the draft (the only exit under reduced motion)", () => {
+		render(<TagInput defaultValue={["a"]} />);
+		type("a");
+		enter();
+		expect(screen.getByRole("listitem").className).toMatch(/flash/);
+		type("ab");
+		expect(screen.getByRole("listitem").className).not.toMatch(/flash/);
+	});
+
 	it("drops the flash when the flashed tag leaves a controlled value", () => {
 		const { rerender } = render(<TagInput value={["a"]} />);
 		type("a");
