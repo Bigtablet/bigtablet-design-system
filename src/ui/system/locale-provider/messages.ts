@@ -33,6 +33,7 @@ export interface LocaleMessages {
 	"toast.close": string;
 	"toast.region": string;
 	"topLoading.label": string;
+	"linearProgress.valueText": string; // {current} {total}
 
 	// ── forms ───────────────────────────────────────────────────────────────
 	"combobox.empty": string;
@@ -132,6 +133,7 @@ export const ko: LocaleMessages = {
 	"toast.close": "닫기",
 	"toast.region": "알림",
 	"topLoading.label": "페이지 로딩 중",
+	"linearProgress.valueText": "{total}단계 중 {current}단계",
 
 	"combobox.empty": "일치하는 항목이 없습니다",
 	"combobox.idle": "검색어를 입력하세요",
@@ -227,6 +229,7 @@ export const en: LocaleMessages = {
 	"toast.close": "Close",
 	"toast.region": "Notifications",
 	"topLoading.label": "Loading page",
+	"linearProgress.valueText": "Step {current} of {total}",
 
 	"combobox.empty": "No matches",
 	"combobox.idle": "Type to search",

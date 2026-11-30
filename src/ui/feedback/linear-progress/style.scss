@@ -53,6 +53,12 @@
             background: token.$color_accent_default;
             border-color: token.$color_accent_default;
         }
+
+        // 출발점은 자리만 잡는다(폭 0) - 점은 단계 수만큼만 보인다
+        &_start {
+            width: 0;
+            border: none;
+        }
     }
 }
 
