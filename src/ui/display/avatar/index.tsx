@@ -32,8 +32,8 @@ function getInitials(name: string): string {
  *
  * @example
  * ```tsx
- * <Avatar src="/me.jpg" name="박상민" />
- * <Avatar name="박상민" /> // initials "박"
+ * <Avatar src="/me.jpg" name="홍길동" />
+ * <Avatar name="홍길동" /> // initials "홍"
  * <Avatar name="Sangmin Park" size="lg" /> // initials "SP"
  * ```
  */

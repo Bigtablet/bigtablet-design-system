@@ -9,7 +9,7 @@ interface Member {
 }
 
 const DATA: Member[] = [
-	{ id: "1", name: "박상민", role: "관리자", joined: "2024-03-02" },
+	{ id: "1", name: "홍길동", role: "관리자", joined: "2024-03-02" },
 	{ id: "2", name: "김지원", role: "디자이너", joined: "2025-01-15" },
 	{ id: "3", name: "이수아", role: "개발자", joined: "2025-07-30" },
 ];

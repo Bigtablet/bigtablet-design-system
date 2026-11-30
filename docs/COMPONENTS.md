@@ -2972,7 +2972,7 @@ const [open, setOpen] = useState(false);
   trigger={<Button>프로필</Button>}
   content={
     <Stack gap={8}>
-      <strong id="pop-title">박상민</strong>
+      <strong id="pop-title">홍길동</strong>
       <Button size="sm" onClick={() => setOpen(false)}>닫기</Button>
     </Stack>
   }
@@ -3152,11 +3152,11 @@ import { User, MoreVertical } from 'lucide-react';
 #### initials 추출 규칙
 
 `name`을 공백으로 split해서:
-- **1단어** (한글 "박상민", 영문 "Madonna") → 첫 글자 1자 (`박`, `M`)
+- **1단어** (한글 "홍길동", 영문 "Madonna") → 첫 글자 1자 (`홍`, `M`)
 - **2단어 이상** (영문 "Sangmin Park") → 첫 단어 + 마지막 단어의 첫 글자 (`SP`)
 - 결과는 항상 `toUpperCase()`
 
-> 한글 이름은 보통 1단어이므로 "박상민" → "박"이 됩니다. 성+이름을 분리해서 보여주고 싶다면 `name="박 상민"`처럼 띄어쓰기를 넣어주세요.
+> 한글 이름은 보통 1단어이므로 "홍길동" → "홍"이 됩니다. 성+이름을 분리해서 보여주고 싶다면 `name="홍 길동"`처럼 띄어쓰기를 넣어주세요.
 
 #### size 선택 가이드
 
@@ -3202,10 +3202,10 @@ span.avatar (+ avatar_size_md + avatar_shape_circle)
 import { Avatar } from "@bigtablet/design-system";
 
 // 기본
-<Avatar src="/me.jpg" name="박상민" />
+<Avatar src="/me.jpg" name="홍길동" />
 
-// 이미지 없음 → "박"으로 표시
-<Avatar name="박상민" />
+// 이미지 없음 → "홍"으로 표시
+<Avatar name="홍길동" />
 
 // 영문 → "SP"
 <Avatar name="Sangmin Park" size="lg" />
@@ -3216,12 +3216,12 @@ import { Avatar } from "@bigtablet/design-system";
 // 클릭 가능한 아바타 - button으로 감싸기
 <button type="button" onClick={openProfile} aria-label="내 프로필 열기"
         style={{ all: "unset", cursor: "pointer" }}>
-  <Avatar src="/me.jpg" name="박상민" />
+  <Avatar src="/me.jpg" name="홍길동" />
 </button>
 
 // Avatar + Badge (알림 점)
 <span style={{ position: "relative", display: "inline-block" }}>
-  <Avatar src="/me.jpg" name="박상민" />
+  <Avatar src="/me.jpg" name="홍길동" />
   <span style={{ position: "absolute", top: 0, right: 0 }}>
     <Badge shape="dot" tone="error" aria-label="읽지 않은 알림" />
   </span>
@@ -4424,8 +4424,8 @@ import { Stack } from "@bigtablet/design-system";
 
 // 수평 스택
 <Stack direction="horizontal" gap={16} align="center">
-  <Avatar name="박상민" />
-  <span>박상민</span>
+  <Avatar name="홍길동" />
+  <span>홍길동</span>
 </Stack>
 
 // 수직 스택

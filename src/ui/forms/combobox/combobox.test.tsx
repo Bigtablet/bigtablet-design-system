@@ -4,7 +4,7 @@ import { Field } from "../field";
 import { Combobox, type ComboboxOption } from "./index";
 
 const OPTIONS: ComboboxOption[] = [
-	{ value: "1", label: "박상민" },
+	{ value: "1", label: "홍길동" },
 	{ value: "2", label: "김민준" },
 ];
 
@@ -69,7 +69,7 @@ describe("Combobox", () => {
 		open();
 		type("박");
 		type("박상");
-		type("박상민");
+		type("홍길동");
 
 		// 경계 직전까지는 호출되지 않는다. 동기 시점만 보면 0ms 타이머도 통과해버린다.
 		await vi.advanceTimersByTimeAsync(150);
@@ -77,7 +77,7 @@ describe("Combobox", () => {
 
 		await vi.advanceTimersByTimeAsync(60);
 		expect(onSearch).toHaveBeenCalledTimes(1);
-		expect(onSearch).toHaveBeenCalledWith("박상민");
+		expect(onSearch).toHaveBeenCalledWith("홍길동");
 	});
 
 	it("drops a stale response that lands after a newer one", async () => {
@@ -99,8 +99,8 @@ describe("Combobox", () => {
 		await vi.advanceTimersByTimeAsync(10);
 
 		// 최신(두 번째)이 먼저 도착
-		second.resolve([{ value: "2", label: "박상민" }]);
-		await waitFor(() => expect(screen.getByText("박상민")).toBeInTheDocument());
+		second.resolve([{ value: "2", label: "홍길동" }]);
+		await waitFor(() => expect(screen.getByText("홍길동")).toBeInTheDocument());
 
 		// 뒤늦게 도착한 첫 번째 응답은 무시돼야 한다.
 		// act 로 감싸 렌더까지 흘려보낸다 - 안 그러면 상태 갱신이 아직 반영되지 않아
@@ -109,7 +109,7 @@ describe("Combobox", () => {
 			first.resolve([{ value: "1", label: "김민준(옛 결과)" }]);
 		});
 
-		expect(screen.queryAllByRole("option").map((o) => o.textContent)).toEqual(["박상민"]);
+		expect(screen.queryAllByRole("option").map((o) => o.textContent)).toEqual(["홍길동"]);
 	});
 
 	it("shows a loading indicator while the search is in flight", async () => {
@@ -137,7 +137,7 @@ describe("Combobox", () => {
 
 		type("박");
 		await vi.advanceTimersByTimeAsync(10);
-		await waitFor(() => expect(screen.getByText("박상민")).toBeInTheDocument());
+		await waitFor(() => expect(screen.getByText("홍길동")).toBeInTheDocument());
 
 		type("박상");
 		await vi.advanceTimersByTimeAsync(10);
@@ -157,9 +157,9 @@ describe("Combobox", () => {
 		open();
 		type("박");
 		await vi.advanceTimersByTimeAsync(10);
-		await waitFor(() => expect(screen.getByText("박상민")).toBeInTheDocument());
+		await waitFor(() => expect(screen.getByText("홍길동")).toBeInTheDocument());
 
-		fireEvent.click(screen.getByText("박상민"));
+		fireEvent.click(screen.getByText("홍길동"));
 		expect(onValueChange).toHaveBeenCalledWith(OPTIONS[0]);
 
 		// 닫지 않으면 검색어가 비워지면서 effect 가 idle 로 되돌려, 방금 고른 라벨 대신
@@ -178,7 +178,7 @@ describe("Combobox", () => {
 		fireEvent.focus(input);
 		type("박");
 		await vi.advanceTimersByTimeAsync(10);
-		await waitFor(() => expect(screen.getByText("박상민")).toBeInTheDocument());
+		await waitFor(() => expect(screen.getByText("홍길동")).toBeInTheDocument());
 
 		fireEvent.keyDown(input, { key: "Escape" });
 
@@ -232,7 +232,7 @@ describe("Combobox", () => {
 		open();
 		type("박");
 		await vi.advanceTimersByTimeAsync(10);
-		await waitFor(() => expect(screen.getByText("박상민")).toBeInTheDocument());
+		await waitFor(() => expect(screen.getByText("홍길동")).toBeInTheDocument());
 
 		const input = screen.getByRole("combobox");
 
@@ -242,7 +242,7 @@ describe("Combobox", () => {
 		await waitFor(() =>
 			expect(
 				document.getElementById(input.getAttribute("aria-activedescendant") ?? ""),
-			).toHaveTextContent("박상민"),
+			).toHaveTextContent("홍길동"),
 		);
 
 		fireEvent.keyDown(input, { key: "ArrowDown" });
@@ -299,7 +299,7 @@ describe("Combobox", () => {
 			<Combobox onSearch={vi.fn().mockResolvedValue(OPTIONS)} debounceMs={10} value={OPTIONS[0]} />,
 		);
 
-		expect(screen.getByRole("combobox")).toHaveValue("박상민");
+		expect(screen.getByRole("combobox")).toHaveValue("홍길동");
 	});
 	it("still searches when the parent re-renders faster than the debounce", async () => {
 		// 문서에 적힌 사용법이 인라인 화살표라 부모가 리렌더할 때마다 onSearch 의 정체가 바뀐다.
@@ -315,7 +315,7 @@ describe("Combobox", () => {
 
 		const { rerender } = render(<Parent tick={0} />);
 		open();
-		type("박상민");
+		type("홍길동");
 
 		// 조용해지는 구간을 주지 않는다 - 디바운스 경계를 한참 지나도록 계속 리렌더한다.
 		for (let i = 1; i <= 8; i++) {
@@ -324,7 +324,7 @@ describe("Combobox", () => {
 		}
 
 		expect(search).toHaveBeenCalledTimes(1);
-		expect(search).toHaveBeenCalledWith("박상민");
+		expect(search).toHaveBeenCalledWith("홍길동");
 	});
 
 	it("puts consumer aria-* on the input, not on the wrapper", () => {
@@ -384,7 +384,7 @@ describe("Combobox", () => {
 	// ── 뮤테이션 테스트(`pnpm test:mutation`)에서 살아남은 분기 ──────────────────
 
 	const PICKS: ComboboxOption[] = [
-		{ value: "1", label: "박상민" },
+		{ value: "1", label: "홍길동" },
 		{ value: "2", label: "김민준", disabled: true },
 		{ value: "3", label: "이서연" },
 	];
@@ -474,7 +474,7 @@ describe("Combobox", () => {
 	it("commits without an onValueChange handler", () => {
 		render(<Combobox onSearch={vi.fn()} defaultOptions={PICKS} />);
 		open();
-		expect(() => fireEvent.click(screen.getByText("박상민"))).not.toThrow();
+		expect(() => fireEvent.click(screen.getByText("홍길동"))).not.toThrow();
 		expect(screen.getByRole("combobox")).toHaveAttribute("aria-expanded", "false");
 	});
 
@@ -506,7 +506,7 @@ describe("Combobox", () => {
 		await act(async () => {
 			second.resolve(OPTIONS);
 		});
-		expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["박상민", "김민준"]);
+		expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["홍길동", "김민준"]);
 	});
 
 	it("hides the no-results message while the next search is loading", async () => {

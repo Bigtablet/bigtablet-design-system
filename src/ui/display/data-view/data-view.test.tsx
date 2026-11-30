@@ -11,7 +11,7 @@ interface User extends Record<string, unknown> {
 const COLUMNS: TableColumn<User>[] = [{ key: "name", header: "이름", render: (u) => u.name }];
 
 const USERS: User[] = [
-	{ id: "1", name: "박상민" },
+	{ id: "1", name: "홍길동" },
 	{ id: "2", name: "김민준" },
 ];
 
@@ -27,7 +27,7 @@ describe("DataView", () => {
 			render(<DataView query={{ data: USERS }} columns={COLUMNS} rowKey={rowKey} />);
 
 			expect(screen.getByRole("table")).toBeInTheDocument();
-			expect(screen.getByText("박상민")).toBeInTheDocument();
+			expect(screen.getByText("홍길동")).toBeInTheDocument();
 		});
 
 		it("shows the error state instead of the table when the query failed", () => {
@@ -182,7 +182,7 @@ describe("DataView", () => {
 		expect(screen.getByRole("navigation")).toBeInTheDocument();
 	});
 	it("drops selections that the new data no longer contains", () => {
-		// 검색어를 바꾸면 박상민은 목록에서 사라지는데 선택은 남았다. 화면에는 체크된 칸이
+		// 검색어를 바꾸면 홍길동은 목록에서 사라지는데 선택은 남았다. 화면에는 체크된 칸이
 		// 하나도 없는데 액션 줄이 "1개 선택됨" 이고, 삭제를 누르면 보이지 않는 그 행이 지워진다.
 		const onRun = vi.fn();
 		const View = ({ data }: { data: User[] }) => (
@@ -247,7 +247,7 @@ describe("DataView", () => {
 		);
 
 		expect(screen.getByRole("checkbox", { name: "사용자 전체 선택" })).toBeInTheDocument();
-		expect(screen.getByRole("checkbox", { name: "박상민 선택" })).toBeInTheDocument();
+		expect(screen.getByRole("checkbox", { name: "홍길동 선택" })).toBeInTheDocument();
 		expect(screen.getByRole("checkbox", { name: "김민준 선택" })).toBeInTheDocument();
 	});
 
@@ -265,7 +265,7 @@ describe("DataView", () => {
 		);
 
 		// 첫 인자는 전체 순번, 둘째는 그 쪽의 행 - 오프셋을 소비자가 다시 계산할 필요가 없다.
-		expect(screen.getByRole("checkbox", { name: "21행 박상민 선택" })).toBeInTheDocument();
+		expect(screen.getByRole("checkbox", { name: "21행 홍길동 선택" })).toBeInTheDocument();
 		expect(screen.getByRole("checkbox", { name: "22행 김민준 선택" })).toBeInTheDocument();
 	});
 

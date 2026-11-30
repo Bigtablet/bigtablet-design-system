@@ -29,7 +29,7 @@ describe("FilterBar (Chromium)", () => {
 			</FilterBar>,
 		);
 		await userEvent.click(screen.getByLabelText("이름"));
-		await userEvent.keyboard("박상민{Enter}");
+		await userEvent.keyboard("홍길동{Enter}");
 		expect(onSubmit).toHaveBeenCalledTimes(1);
 
 		rerender(

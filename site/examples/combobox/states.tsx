@@ -7,7 +7,7 @@ export default function Example() {
 		<div style={{ maxWidth: 320 }}>
 			<Combobox
 				ariaLabel="담당자"
-				value={{ value: "박상민", label: "박상민" }}
+				value={{ value: "홍길동", label: "홍길동" }}
 				onSearch={search}
 				disabled
 			/>

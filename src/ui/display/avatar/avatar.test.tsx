@@ -4,15 +4,15 @@ import { Avatar } from "./index";
 
 describe("Avatar", () => {
 	it("renders image when src provided", () => {
-		const { container } = render(<Avatar src="/me.jpg" name="박상민" />);
+		const { container } = render(<Avatar src="/me.jpg" name="홍길동" />);
 		const img = container.querySelector("img");
 		expect(img).toBeInTheDocument();
-		expect(img).toHaveAttribute("alt", "박상민");
+		expect(img).toHaveAttribute("alt", "홍길동");
 	});
 
 	it("renders initials when no src", () => {
-		const { container } = render(<Avatar name="박상민" />);
-		expect(container.querySelector(".avatar_initials")).toHaveTextContent("박");
+		const { container } = render(<Avatar name="홍길동" />);
+		expect(container.querySelector(".avatar_initials")).toHaveTextContent("홍");
 	});
 
 	it("extracts initials from multi-word name (first + last)", () => {
@@ -37,12 +37,12 @@ describe("Avatar", () => {
 	it("shows the image again when a new src replaces a broken one", () => {
 		// 실패 여부를 boolean 으로 들고 있으면 한 번 깨진 뒤 사진을 새로 올려도 계속 이니셜만
 		// 나온다. 목록에서 같은 자리를 재사용하는 행도 앞 행의 실패 상태를 물려받는다.
-		const { rerender, container } = render(<Avatar src="/broken.png" name="박상민" />);
+		const { rerender, container } = render(<Avatar src="/broken.png" name="홍길동" />);
 		const img = container.querySelector("img") as HTMLImageElement;
 		fireEvent.error(img);
 		expect(container.querySelector("img")).toBeNull();
 
-		rerender(<Avatar src="/fresh.png" name="박상민" />);
+		rerender(<Avatar src="/fresh.png" name="홍길동" />);
 		expect(container.querySelector("img")).toHaveAttribute("src", "/fresh.png");
 	});
 });
