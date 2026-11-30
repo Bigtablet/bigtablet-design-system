@@ -24,6 +24,12 @@ describe("Skeleton", () => {
 		expect(container.firstChild).toHaveClass("skeleton_radius_full");
 	});
 
+	it("applies a custom radius value inline instead of a class", () => {
+		const { container } = render(<Skeleton radius="4px" />);
+		expect(container.firstChild).toHaveStyle({ borderRadius: "4px" });
+		expect(container.firstChild).not.toHaveClass("skeleton_radius_4px");
+	});
+
 	it("converts numeric width/height to px", () => {
 		const { container } = render(<Skeleton width={120} height={40} />);
 		const el = container.firstChild as HTMLElement;

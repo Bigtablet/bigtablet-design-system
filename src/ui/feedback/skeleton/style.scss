@@ -20,10 +20,11 @@
     height: token.$skeleton_height_xl;
   }
 
+  // Avatar 기본 모양(원)과 같게 - 둥근 네모였다가 불러온 뒤 원으로 바뀌었다. 네모 아바타면 radius="lg"
   &_variant_avatar {
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: token.$skeleton_radius_lg;
+    border-radius: token.$radius_full;
   }
 
   &_variant_rect {

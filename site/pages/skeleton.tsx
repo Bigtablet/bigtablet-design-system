@@ -14,4 +14,8 @@ export const skeleton: DocPage = {
 	],
 	examples: [{ id: "skeleton/card", title: "카드 자리" }],
 	props: "SkeletonProps",
+	notes: [
+		'스켈레톤은 스크린리더에서 숨겨집니다 - 불러오는 영역에 `aria-busy="true"` 를 달아 불러오는 중임을 알립니다',
+		'`variant="avatar"` 는 Avatar 기본처럼 원입니다. 네모 아바타 자리는 `radius="lg"`',
+	],
 };
