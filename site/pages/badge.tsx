@@ -15,5 +15,9 @@ export const badge: DocPage = {
 	examples: [{ id: "badge/basic", title: "tone · shape" }],
 	props: "BadgeProps",
 	playground: { children: "결제 완료", omit: ["shape"] },
-	notes: ['`shape="dot"` 처럼 글자가 없으면 `aria-label` 로 뜻을 줍니다'],
+	notes: [
+		'`shape="dot"` 처럼 글자가 없거나 `shape="count"` 처럼 숫자만 있으면 `aria-label` 로 뜻을 줍니다 ("읽지 않은 알림 128개")',
+		'`shape="count"` 는 `count` 가 0 이하이거나 없으면 그리지 않습니다',
+		'`tone="neutral"` 은 `appearance` 와 상관없이 같은 회색입니다',
+	],
 };

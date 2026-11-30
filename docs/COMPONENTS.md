@@ -3308,6 +3308,9 @@ import { Badge } from '@bigtablet/design-system';
 // SR에게 "읽지 않은 알림" 이라고 알려줌
 <Badge shape="dot" tone="error" aria-label="읽지 않은 알림" />
 
+// count 도 aria-label 을 주면 이미지로 읽힘 - "99+" 만으로는 무엇의 개수인지 모름
+<Badge shape="count" count={128} tone="error" aria-label="읽지 않은 알림 128개" />
+
 // 부모가 의미를 전달하면 Badge는 aria-hidden으로 중복 제거
 <button aria-label={`알림 ${count}개`}>
   <BellIcon />
@@ -3333,6 +3336,7 @@ import { Badge } from "@bigtablet/design-system";
 // count - 알림 개수
 <Badge shape="count" count={5} tone="error" />
 <Badge shape="count" count={120} max={99} /> // "99+"
+<Badge shape="count" count={0} /> // 그리지 않음 - 0 이하이거나 count 가 없으면 배지가 없다
 
 // label - tone 비교
 <Badge tone="success">Active</Badge>
@@ -3359,7 +3363,9 @@ import { Badge } from "@bigtablet/design-system";
 | 상황 | 선택 |
 |------|------|
 | 태그·카테고리 라벨, 상태 라벨 (`tone`) | ✅ Chip `type="static"` |
-| 필터 토글, 입력된 값 토큰 (지우기 가능) | ✅ Chip `type="filter"` · `"input"` |
+| 누르면 바로 골라지는 필터 토글 | ✅ Chip `selected` (기본 `type`) |
+| 누르면 목록이 열리는 필터 (▼) | ✅ Chip `type="filter"` + `open` |
+| 입력된 값 토큰 (지우기 가능) | ✅ Chip `type="input"` |
 | 개수 · 점 · `New` 같은 짧은 표시 | ❌ [Badge](#badge) |
 | 사용자가 목록에 없는 값을 직접 여러 개 입력 | ❌ [TagInput](#taginput) |
 

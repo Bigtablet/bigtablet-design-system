@@ -23,11 +23,11 @@ export interface BadgeProps extends SafeHTMLProps<React.HTMLAttributes<HTMLSpanE
 	size?: BadgeSize;
 	/**
 	 * 시각 강도 (기본값: "solid").
-	 * - `solid`: 강한 fill bg + 흰/검 텍스트 - 기존 동작 (notification dot, status emphasis)
-	 * - `soft`: tint 배경 + 진한 텍스트 - 차분한 정보 라벨 (WCAG AA 통과)
+	 * - `solid`: 진한 배경 + 흰 글자 - 알림 점 · 눈에 띄어야 하는 상태
+	 * - `soft`: 옅은 배경 + 진한 글자 - 차분한 정보 라벨 (WCAG AA 통과). `neutral` 은 둘이 같다
 	 */
 	appearance?: BadgeAppearance;
-	/** count shape 일 때 표시할 숫자. max를 넘으면 "max+" */
+	/** count shape 일 때 표시할 숫자. max를 넘으면 "max+", 0 이하이거나 없으면 배지를 그리지 않는다 */
 	count?: number;
 	/** count 최댓값 (기본 99) */
 	max?: number;
@@ -55,6 +55,9 @@ export const Badge = ({
 	children,
 	...props
 }: BadgeProps) => {
+	// 알림 0개에 "0" 을 띄우지 않는다 - 숫자가 없으면 배지 자체가 없다
+	if (shape === "count" && !(count && count > 0)) return null;
+
 	const content = (() => {
 		if (shape === "dot") return null;
 		if (shape === "count" && count !== undefined) {
@@ -74,9 +77,10 @@ export const Badge = ({
 				`badge_appearance_${appearance}`,
 				className,
 			)}
-			// 글자 없는 dot 은 aria-label(ledby) 로 뜻을 준다 - 역할 없는 span 에는 aria-label 을 달 수 없어(axe aria-prohibited-attr) 이미지로 읽힌다
+			// dot · count 는 aria-label(ledby) 로 뜻을 준다("알림 128개" - "99+" 만으로는 무엇의 개수인지 모른다).
+			// 역할 없는 span 에는 aria-label 을 달 수 없어(axe aria-prohibited-attr) 이미지로 읽힌다
 			role={
-				shape === "dot" && (props["aria-label"] || props["aria-labelledby"]) ? "img" : undefined
+				shape !== "label" && (props["aria-label"] || props["aria-labelledby"]) ? "img" : undefined
 			}
 			{...props}
 		>

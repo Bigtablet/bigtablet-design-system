@@ -71,6 +71,8 @@
     // neutral 은 solid / soft 동일 - 이미 subtle 톤
     background: token.$color_bg_solid_dim;
     color: token.$color_text_body;
+    // 다크에서 면(#141414)이 바탕(#0A0A0A)과 거의 같아 모양이 사라진다 - 안쪽 선으로 테두리를 그린다
+    box-shadow: inset 0 0 0 token.$border_width_standard token.$color_border_default;
   }
 
   &_variant_info {
