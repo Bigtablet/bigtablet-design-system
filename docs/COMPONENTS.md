@@ -1860,7 +1860,7 @@ import { Skeleton } from '@bigtablet/design-system';
 </Stack>
 ```
 
-> 루트는 `div` 이고 `aria-hidden="true"` 가 자동으로 붙습니다 (스크린리더 노이즈 방지). 로딩 상태 자체를 알려야 하면 부모에 `aria-busy` / `role="status"` 를 직접 걸어라. `children` 은 받지 않으며, 그 외 `div` 속성은 그대로 전달됩니다.
+> 루트는 `div` 이고 `aria-hidden="true"` 가 자동으로 붙습니다 (스크린리더 노이즈 방지). 로딩 상태 자체를 알려야 하면 영역 밖에 `role="status"` 문구("불러오는 중…")를 두고, 영역에는 `aria-busy="true"` 를 건다 - `aria-busy` 는 변경 공지를 미룰 뿐 스스로 읽어 주지 않는다. `children` 은 받지 않으며, 그 외 `div` 속성은 그대로 전달됩니다.
 
 ---
 
