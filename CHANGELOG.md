@@ -4,6 +4,10 @@
 
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
+## [5.3.1](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.3.1) - 2026-11-30
+- (렌더 변경) 선택하지 않은 `Radio` 의 원 테두리가 1px 연회색에서 `Checkbox` 와 같은 2px 진한 색(`$color_text_heading`)이 됐습니다. 배경 대비가 1.26:1(다크 1.57:1)로 누를 수 있는 원인지 보이지 않았습니다 - 이제 18.7:1(다크 19.8:1)로 WCAG 1.4.11 을 넘깁니다. Vanilla `.bt-radio` · `.bt-checkbox` 도 같습니다
+- (렌더 변경) Windows 고대비(`forced-colors`)에서 선택된 `Radio` 의 가운데 점이 사라지던 것을 시스템 선택색(`Highlight`)으로 그립니다. React · Vanilla 모두
+
 ## [5.3.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.3.0) - 2026-11-30
 - 컴포넌트마다 갈리던 prop 이름을 맞췄습니다. 옛 이름은 별칭 없이 지웠습니다 - 고칠 곳과 grep 은 [MIGRATION v5.3.0](https://github.com/Bigtablet/bigtablet-design-system/blob/main/docs/MIGRATION.md#v530-emptystate-illustration--icon--errorstate-variant--size--arialabel--aria-label) 에 있습니다. JSX 에 쓴 prop 은 타입 체크가 짚고, `vi.mock` stub 은 짚지 못합니다
 - `EmptyState` `illustration` → `icon`, `ErrorState` `variant`("page" · "widget") → `size`("lg" · "sm", 카드 안용 `md` 추가). `ErrorStateVariant` 타입은 지웠고, 클래스 `.empty_state_illustration` · `.error_state_variant_*` 도 `.empty_state_icon` · `.error_state_size_*` 로 바뀌었습니다
