@@ -10,6 +10,7 @@ import {
 	cn,
 	firstTabbable,
 	lockBodyScroll,
+	OverlayClosingContext,
 	type SafeHTMLProps,
 	unlockBodyScroll,
 	useFocusTrap,
@@ -153,6 +154,9 @@ export const Modal = ({
 	const overlayRef = React.useRef<HTMLDivElement>(null);
 	const shouldRender = usePresence(open, [overlayRef, panelRef], onExited);
 	const state = open ? "open" : "closed";
+	// 안쪽 오버레이는 바깥이 닫히는 동안에도 열려 있을 수 있다 - 그동안은 입력을 막는다
+	const parentClosing = React.useContext(OverlayClosingContext);
+	const closing = !open || parentClosing;
 
 	// 바디 스크롤 잠금(중첩 모달 지원)
 	React.useEffect(() => {
@@ -189,8 +193,9 @@ export const Modal = ({
 			ref={overlayRef}
 			className="modal"
 			data-state={state}
-			// 퇴출 중에는 입력을 받지 않는다 - CSS pointer-events 는 소비자가 패널에 준 인라인 style 에 진다
-			inert={!open || undefined}
+			// 퇴출 중에는 입력을 받지 않는다 - CSS pointer-events 는 소비자가 패널에 준 인라인 style 에 진다.
+			// 바깥 오버레이가 닫히는 중이어도 같다 (OverlayClosingContext)
+			inert={closing || undefined}
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby={hasTitle && !ariaLabel ? titleId : undefined}
@@ -248,7 +253,9 @@ export const Modal = ({
 					// 가능해야 화살표 키가 먹는다.
 					// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region needs keyboard scroll
 					<div ref={bodyRef} className="modal_body" tabIndex={0} data-focus-trap-skip-autofocus="">
-						{content.children}
+						<OverlayClosingContext.Provider value={closing}>
+							{content.children}
+						</OverlayClosingContext.Provider>
 					</div>
 				)}
 				{content.footer && (

@@ -7,6 +7,7 @@ import { iconSize } from "../../../styles/icon";
 import {
 	cn,
 	lockBodyScroll,
+	OverlayClosingContext,
 	type SafeHTMLProps,
 	unlockBodyScroll,
 	useFocusTrap,
@@ -153,6 +154,9 @@ export const Drawer = ({
 	const overlayRef = React.useRef<HTMLDivElement>(null);
 	const shouldRender = usePresence(open, [overlayRef, panelRef], onExited);
 	const state = open ? "open" : "closed";
+	// 안쪽 오버레이는 바깥이 닫히는 동안에도 열려 있을 수 있다 - 그동안은 입력을 막는다
+	const parentClosing = React.useContext(OverlayClosingContext);
+	const closing = !open || parentClosing;
 
 	// 바디 스크롤 잠금 - Modal 과 동일한 data-open-modals 카운터 공유.
 	// Modal/Drawer 를 동시에 열거나 중첩해도 카운터가 0 이 될 때만 원래 overflow 를 복원해
@@ -196,8 +200,9 @@ export const Drawer = ({
 				disableAnimation && "drawer_instant",
 			)}
 			data-state={state}
-			// 퇴출 중에는 입력을 받지 않는다 - CSS pointer-events 는 소비자가 패널에 준 인라인 style 에 진다
-			inert={!open || undefined}
+			// 퇴출 중에는 입력을 받지 않는다 - CSS pointer-events 는 소비자가 패널에 준 인라인 style 에 진다.
+			// 바깥 오버레이가 닫히는 중이어도 같다 (OverlayClosingContext)
+			inert={closing || undefined}
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby={hasTitle && !ariaLabel ? titleId : undefined}
@@ -254,7 +259,9 @@ export const Drawer = ({
 						tabIndex={0}
 						data-focus-trap-skip-autofocus=""
 					>
-						{content.children}
+						<OverlayClosingContext.Provider value={closing}>
+							{content.children}
+						</OverlayClosingContext.Provider>
 					</div>
 				)}
 				{content.footer && (
