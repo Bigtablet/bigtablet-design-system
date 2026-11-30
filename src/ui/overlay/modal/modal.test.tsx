@@ -1034,9 +1034,13 @@ describe("Modal closing", () => {
 			</>
 		);
 		const { rerender } = render(nested(true));
+		// 대조: 바깥이 열려 있으면 Escape 는 맨 위인 안쪽을 닫는다
+		fireEvent.keyDown(document, { key: "Escape" });
+		expect(innerClose).toHaveBeenCalledTimes(1);
+
 		rerender(nested(false));
 		fireEvent.keyDown(document, { key: "Escape" });
-		expect(innerClose).not.toHaveBeenCalled();
+		expect(innerClose).toHaveBeenCalledTimes(1);
 		expect(below).not.toHaveBeenCalled();
 	});
 });

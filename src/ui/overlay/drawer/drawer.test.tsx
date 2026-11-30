@@ -870,3 +870,60 @@ describe("Drawer", () => {
 		expect(document.querySelector(".drawer_panel")).toHaveAttribute("data-state", "open");
 	});
 });
+
+describe("Drawer closing", () => {
+	// 안쪽 오버레이는 body 에 따로 포털로 그려진다 - 바깥 Drawer 가 퇴출 중이면 본문 · footer 어디에 있든 입력을 막는다
+	it("makes overlays in its body and footer inert while it plays its exit", () => {
+		stubPendingAnimation();
+		const nested = (open: boolean) => (
+			<Drawer
+				open={open}
+				onClose={() => {}}
+				ariaLabel="바깥"
+				footer={
+					<Drawer open onClose={() => {}} ariaLabel="footer 안쪽">
+						확인
+					</Drawer>
+				}
+			>
+				<Drawer open onClose={() => {}} ariaLabel="본문 안쪽">
+					안쪽
+				</Drawer>
+			</Drawer>
+		);
+		const { rerender } = render(nested(true));
+		const el = (label: string) => document.querySelector(`[aria-label="${label}"]`);
+		expect(el("본문 안쪽")).not.toHaveAttribute("inert");
+		expect(el("footer 안쪽")).not.toHaveAttribute("inert");
+
+		rerender(nested(false));
+		expect(el("바깥")).toHaveAttribute("inert");
+		expect(el("본문 안쪽")).toHaveAttribute("inert");
+		expect(el("footer 안쪽")).toHaveAttribute("inert");
+	});
+
+	it("keeps Escape from closing a nested drawer while the parent closes, without letting it fall through", () => {
+		stubPendingAnimation();
+		const innerClose = vi.fn();
+		const below = vi.fn();
+		const nested = (open: boolean) => (
+			<>
+				<Drawer open onClose={below} ariaLabel="아래" />
+				<Drawer open={open} onClose={() => {}} ariaLabel="바깥">
+					<Drawer open onClose={innerClose} ariaLabel="안쪽">
+						안쪽
+					</Drawer>
+				</Drawer>
+			</>
+		);
+		const { rerender } = render(nested(true));
+		// 대조: 바깥이 열려 있으면 Escape 는 맨 위인 안쪽을 닫는다
+		fireEvent.keyDown(document, { key: "Escape" });
+		expect(innerClose).toHaveBeenCalledTimes(1);
+
+		rerender(nested(false));
+		fireEvent.keyDown(document, { key: "Escape" });
+		expect(innerClose).toHaveBeenCalledTimes(1);
+		expect(below).not.toHaveBeenCalled();
+	});
+});
