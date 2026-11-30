@@ -971,3 +971,27 @@ describe("ModalSteps", () => {
 		expect(screen.getByRole("textbox", { name: "나" })).toHaveFocus();
 	});
 });
+
+describe("Modal closing", () => {
+	// 안쪽 모달은 body 에 따로 포털로 그려져 바깥 오버레이의 inert 가 닿지 않는다 - 바깥이 퇴출 중일 때 안쪽 버튼을
+	// 다시 눌러 동작이 되풀이되지 않게 닫힘 상태를 이어 받는다
+	it("makes itself and a nested modal inert while it plays its exit", () => {
+		stubPendingAnimation();
+		const nested = (open: boolean) => (
+			<Modal open={open} onClose={() => {}} ariaLabel="바깥">
+				<Modal open onClose={() => {}} ariaLabel="안쪽">
+					<button type="button">다시 실행</button>
+				</Modal>
+			</Modal>
+		);
+		const { rerender } = render(nested(true));
+		const outer = () => document.querySelector('[aria-label="바깥"]');
+		const inner = () => document.querySelector('[aria-label="안쪽"]');
+		expect(outer()).not.toHaveAttribute("inert");
+		expect(inner()).not.toHaveAttribute("inert");
+
+		rerender(nested(false));
+		expect(outer()).toHaveAttribute("inert");
+		expect(inner()).toHaveAttribute("inert");
+	});
+});

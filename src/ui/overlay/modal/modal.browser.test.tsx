@@ -316,3 +316,18 @@ describe("ModalSteps transition (Chromium, #1162)", () => {
 		expect(after - before).toBeCloseTo(160, 0);
 	});
 });
+
+describe("Modal exit (Chromium)", () => {
+	// 퇴출 transition 동안 투명해진 딤이 클릭을 먹어, 닫자마자 다시 여는 클릭이 막혔다.
+	// browser-setup 이 transition 을 꺼 두어 실제 퇴출 구간은 못 잡으므로 닫힘 상태의 스타일을 본다.
+	it("lets clicks through the overlay and panel while closing", () => {
+		const { container } = render(
+			<div className="modal" data-state="closed">
+				<div className="modal_panel" data-state="closed" />
+			</div>,
+		);
+		for (const el of container.querySelectorAll("[data-state]")) {
+			expect(getComputedStyle(el).pointerEvents).toBe("none");
+		}
+	});
+});

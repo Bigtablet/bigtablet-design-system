@@ -7,7 +7,7 @@ import { Table, type TableColumn } from "./index";
 import "./style.scss";
 
 const rows = [
-	{ id: 1, name: "회의 A", owner: "박상민" },
+	{ id: 1, name: "회의 A", owner: "홍길동" },
 	{ id: 2, name: "회의 B", owner: "김민준" },
 ];
 type Row = (typeof rows)[number];
@@ -110,7 +110,7 @@ describe("Table fixed layout · cards (Chromium, #915)", () => {
 		{ key: "who", header: "사람", width: "8rem", truncate: true },
 		{ key: "body", header: "내용" },
 	];
-	const page1: Log[] = [{ id: 1, time: "2026-10-28 09:00:00", who: "박상민", body: "짧음" }];
+	const page1: Log[] = [{ id: 1, time: "2026-10-28 09:00:00", who: "홍길동", body: "짧음" }];
 	const page2: Log[] = [
 		{
 			id: 2,

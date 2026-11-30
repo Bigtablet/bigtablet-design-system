@@ -89,6 +89,13 @@ export const TagInput = ({
 	const [draft, setDraft] = useState("");
 	// 추가·제거는 화면 밖 변화라 눈으로 확인할 수 없는 경로가 있다(빈 입력에서 Backspace).
 	const [announcement, setAnnouncement] = useState("");
+	// 중복으로 막힌 태그를 칩 쪽에서 한 번 튕겨 보여 준다 - 안내가 스크린리더에만 가면 눈으로는 Enter 가 안 먹은 것처럼 보인다.
+	// n 의 홀짝으로 클래스를 번갈아 붙여, 같은 태그를 연달아 막아도 칩을 다시 만들지 않고 애니메이션만 처음부터 돈다
+	// (key 를 바꾸면 칩이 새로 마운트돼 제거 버튼에 있던 포커스가 사라진다).
+	const [flash, setFlash] = useState<{ tag: string; n: number } | null>(null);
+	// 강조할 칩이 사라지면(제어형 value 에서 빠짐) 강조도 버린다 - animationend 가 오지 않아 남으면, 나중에 같은 태그를
+	// 다시 넣었을 때 막지도 않았는데 튄다
+	if (flash !== null && !tags.includes(flash.tag)) setFlash(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	const isFull = maxTags !== undefined && tags.length >= maxTags;
@@ -96,6 +103,11 @@ export const TagInput = ({
 	const setTags = (next: string[]) => {
 		if (!isControlled) setInnerTags(next);
 		onValueChange?.(next);
+	};
+
+	const flashDuplicate = (duplicates: string[]) => {
+		const [tag] = duplicates;
+		if (tag !== undefined) setFlash((prev) => ({ tag, n: (prev?.n ?? 0) + 1 }));
 	};
 
 	/** 입력·붙여넣기로 들어온 텍스트를 태그로 확정한다. 넣은 개수를 돌려준다. */
@@ -126,8 +138,12 @@ export const TagInput = ({
 			} else if (duplicates.length > 0) {
 				setAnnouncement(t("tagInput.duplicate", { names: duplicates.join(", ") }));
 			}
+			flashDuplicate(duplicates);
 			return 0;
 		}
+
+		// 붙여넣기에서 새 태그와 함께 막힌 중복도 같은 방식으로 보여 준다
+		flashDuplicate(duplicates);
 
 		setTags(next);
 		// 한도를 채운 순간에 그 사실을 함께 알린다. 채운 뒤 입력이 readOnly 로 바뀌는데,
@@ -200,20 +216,30 @@ export const TagInput = ({
 			<div className="tag_input_control" onClick={() => inputRef.current?.focus()}>
 				{tags.length > 0 && (
 					<ul className="tag_input_tags">
-						{tags.map((tag, index) => (
-							/* biome-ignore lint/suspicious/noArrayIndexKey: allowDuplicates 면 같은 라벨이 여러 개라 값만으로는 구분되지 않는다 */
-							<li key={`${tag}-${index}`} className="tag_input_tag">
-								{/* disabled 를 Chip 에 넘기지 않는다 - Chip 의 disabled 라벨색은 대비가
+						{tags.map((tag, index) => {
+							const flashing = flash !== null && index === tags.indexOf(flash.tag);
+							return (
+								<li
+									// biome-ignore lint/suspicious/noArrayIndexKey: allowDuplicates 면 같은 라벨이 여러 개라 값만으로는 구분되지 않는다
+									key={`${tag}-${index}`}
+									className={cn("tag_input_tag", flashing && `tag_input_tag_flash_${flash.n % 2}`)}
+									// 칩 안쪽에서 끝난 다른 애니메이션은 버블돼 올라온다 - 자기 것만 본다
+									onAnimationEnd={(e) => {
+										if (e.target === e.currentTarget) setFlash(null);
+									}}
+								>
+									{/* disabled 를 Chip 에 넘기지 않는다 - Chip 의 disabled 라벨색은 대비가
 								    1.68 로 읽히지 않는다. 편집만 막고 값은 그대로 읽히게 둔다. */}
-								<Chip
-									type="static"
-									size="sm"
-									label={tag}
-									removable={!disabled}
-									onRemove={() => removeAt(index)}
-								/>
-							</li>
-						))}
+									<Chip
+										type="static"
+										size="sm"
+										label={tag}
+										removable={!disabled}
+										onRemove={() => removeAt(index)}
+									/>
+								</li>
+							);
+						})}
 					</ul>
 				)}
 				<input
@@ -225,14 +251,18 @@ export const TagInput = ({
 					value={draft}
 					disabled={disabled}
 					readOnly={isFull}
-					placeholder={isFull ? "" : placeholder}
+					placeholder={isFull || disabled ? "" : placeholder}
 					{...ariaProps}
 					aria-labelledby={labelledBy}
 					aria-label={labelledBy ? undefined : (ariaLabel ?? ariaProps["aria-label"])}
 					aria-describedby={field?.describedBy ?? ariaProps["aria-describedby"]}
 					aria-invalid={field ? field.invalid || undefined : ariaProps["aria-invalid"]}
 					aria-required={field ? field.required || undefined : ariaProps["aria-required"]}
-					onChange={(event) => setDraft(event.target.value)}
+					onChange={(event) => {
+						setDraft(event.target.value);
+						// 고치기 시작하면 중복 강조를 푼다 - reduced-motion 에서는 animationend 가 없어 이 경로로만 풀린다
+						setFlash(null);
+					}}
 					onKeyDown={onKeyDown}
 					onPaste={onPaste}
 					onBlur={() => {

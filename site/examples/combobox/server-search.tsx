@@ -1,7 +1,7 @@
 import { Combobox, type ComboboxOption } from "@bigtablet/design-system";
 import { useState } from "react";
 
-const PEOPLE = ["박상민", "김지원", "이수아", "최현우", "정다은"].map((name) => ({
+const PEOPLE = ["홍길동", "김지원", "이수아", "최현우", "정다은"].map((name) => ({
 	value: name,
 	label: name,
 }));

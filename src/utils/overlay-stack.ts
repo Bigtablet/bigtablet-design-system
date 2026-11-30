@@ -121,3 +121,10 @@ export function useOverlayEscape(active: boolean, onEscape: EscapeHandler): void
 		return registerOverlay(() => handlerRef.current());
 	}, [active]);
 }
+
+/**
+ * 바깥 오버레이(Modal · Drawer)가 닫히는 중인지. 안쪽 오버레이는 body 에 따로 포털로 그려져 바깥의 `inert` 가
+ * 닿지 않으므로, 이 값을 이어 받아 자기 루트도 `inert` 로 만든다 - 바깥이 퇴출 모션을 도는 동안 안쪽 버튼을
+ * 다시 눌러 동작이 되풀이되지 않게.
+ */
+export const OverlayClosingContext = React.createContext(false);

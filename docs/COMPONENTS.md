@@ -256,7 +256,7 @@ import { Chip } from '@bigtablet/design-system';
 
 ### LocaleProvider
 
-DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 82개 있습니다 —
+DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 83개 있습니다 —
 `Modal` 의 닫기 버튼, `Table` 의 빈 목록, `Pagination` 의 이전/다음, `TagInput` 의 라이브 영역
 안내 등. 지금까지는 인스턴스마다 prop 을 넘겨야 했고, `Modal` 을 40번 쓰는 앱이면 `closeLabel`
 을 40번 적어야 했습니다 — 하나 빠지면 그 화면만 한국어로 남습니다.
@@ -1699,7 +1699,7 @@ toast.dismiss(id);
 
 | 함수 | 시그니처 | 설명 |
 |------|---------|------|
-| `success` `error` `warning` `info` `message` | `(message, options?) => string` | 토스트를 띄우고 **id** 를 반환합니다. `options` 는 ms 숫자(예전 방식) 또는 `ToastOptions`. `options.id` 를 주면 그 값을 돌려주고, 같은 id 가 떠 있으면 새로 쌓지 않고 그 토스트를 갱신합니다 |
+| `success` `error` `warning` `info` `message` | `(message, options?) => string` | 토스트를 띄우고 **id** 를 반환합니다. `options` 는 ms 숫자(예전 방식) 또는 `ToastOptions`. `options.id` 를 주면 그 값을 돌려주고, 같은 id 가 떠 있으면 새로 쌓지 않고 그 토스트를 갱신합니다. id 가 없어도 같은 톤 · 같은 문구(액션 없는 것끼리)는 하나로 합칩니다. 기본 `duration` 은 3000ms, `error` 는 6000ms 입니다 |
 | `dismiss` | `(id) => void` | 닫기 버튼과 같은 퇴출 모션으로 닫습니다. 없는 id·퇴출 중인 id 는 무시 |
 | `update` | `(id, patch) => void` | `message`·`tone`·`duration`·`action` 을 바꿉니다. `duration` 이 바뀌면 진행 바가 새 값으로 다시 시작합니다. `action: null` 이면 버튼을 뗍니다 |
 
@@ -1862,8 +1862,8 @@ const [page, setPage] = useState(1);
 ```
 
 쪽이 수백·수천 개인 목록(접속 기록 등)은 `…` 와 이전·다음만으로는 원하는 쪽에 닿을 수 없습니다 - `showPageJump` 를 켭니다.
-켜면 현재 쪽이 검정 채움 대신 **테두리 있는 입력칸**으로 보여 처음부터 "적는 곳" 으로 읽힙니다. 컨트롤이 늘지 않아 좁은
-화면에서도 배치가 그대로입니다. `<form>` 이 아니라서 검색 폼 안에 두어도 중첩 폼이 되지 않고, Enter 가 바깥 폼을 제출하지 않습니다.
+켜면 현재 쪽이 검정 채움 대신 TextField 와 같은 **테두리 있는 입력칸**으로 보여 처음부터 "적는 곳" 으로 읽힙니다. 컨트롤이 늘지 않아 좁은
+화면에서도 배치가 그대로입니다. 범위 밖 숫자나 숫자가 아닌 값은 끝 쪽으로 맞추지 않고 오류로 표시하며, 칸 아래에 `1–{total} 사이 숫자를 적어 주세요` 를 띄웁니다(줄 높이는 그대로). `<form>` 이 아니라서 검색 폼 안에 두어도 중첩 폼이 되지 않고, Enter 가 바깥 폼을 제출하지 않습니다.
 
 ```tsx
 <Pagination page={page} totalPages={3650} onPageChange={setPage} showPageJump />
@@ -2972,7 +2972,7 @@ const [open, setOpen] = useState(false);
   trigger={<Button>프로필</Button>}
   content={
     <Stack gap={8}>
-      <strong id="pop-title">박상민</strong>
+      <strong id="pop-title">홍길동</strong>
       <Button size="sm" onClick={() => setOpen(false)}>닫기</Button>
     </Stack>
   }
@@ -3152,11 +3152,11 @@ import { User, MoreVertical } from 'lucide-react';
 #### initials 추출 규칙
 
 `name`을 공백으로 split해서:
-- **1단어** (한글 "박상민", 영문 "Madonna") → 첫 글자 1자 (`박`, `M`)
-- **2단어 이상** (영문 "Sangmin Park") → 첫 단어 + 마지막 단어의 첫 글자 (`SP`)
+- **1단어** (한글 "홍길동", 영문 "Madonna") → 첫 글자 1자 (`홍`, `M`)
+- **2단어 이상** (영문 "Gildong Hong") → 첫 단어 + 마지막 단어의 첫 글자 (`GH`)
 - 결과는 항상 `toUpperCase()`
 
-> 한글 이름은 보통 1단어이므로 "박상민" → "박"이 됩니다. 성+이름을 분리해서 보여주고 싶다면 `name="박 상민"`처럼 띄어쓰기를 넣어주세요.
+> 한글 이름은 보통 1단어이므로 "홍길동" → "홍"이 됩니다. 성+이름을 분리해서 보여주고 싶다면 `name="홍 길동"`처럼 띄어쓰기를 넣어주세요.
 
 #### size 선택 가이드
 
@@ -3202,13 +3202,13 @@ span.avatar (+ avatar_size_md + avatar_shape_circle)
 import { Avatar } from "@bigtablet/design-system";
 
 // 기본
-<Avatar src="/me.jpg" name="박상민" />
+<Avatar src="/me.jpg" name="홍길동" />
 
-// 이미지 없음 → "박"으로 표시
-<Avatar name="박상민" />
+// 이미지 없음 → "홍"으로 표시
+<Avatar name="홍길동" />
 
-// 영문 → "SP"
-<Avatar name="Sangmin Park" size="lg" />
+// 영문 → "GH"
+<Avatar name="Gildong Hong" size="lg" />
 
 // 사각형 + 브랜드 컬러 (팀/조직 아바타)
 <Avatar name="Bigtablet" size="xl" shape="square" bgColor="#0E1F4D" />
@@ -3216,12 +3216,12 @@ import { Avatar } from "@bigtablet/design-system";
 // 클릭 가능한 아바타 - button으로 감싸기
 <button type="button" onClick={openProfile} aria-label="내 프로필 열기"
         style={{ all: "unset", cursor: "pointer" }}>
-  <Avatar src="/me.jpg" name="박상민" />
+  <Avatar src="/me.jpg" name="홍길동" />
 </button>
 
 // Avatar + Badge (알림 점)
 <span style={{ position: "relative", display: "inline-block" }}>
-  <Avatar src="/me.jpg" name="박상민" />
+  <Avatar src="/me.jpg" name="홍길동" />
   <span style={{ position: "absolute", top: 0, right: 0 }}>
     <Badge shape="dot" tone="error" aria-label="읽지 않은 알림" />
   </span>
@@ -4424,8 +4424,8 @@ import { Stack } from "@bigtablet/design-system";
 
 // 수평 스택
 <Stack direction="horizontal" gap={16} align="center">
-  <Avatar name="박상민" />
-  <span>박상민</span>
+  <Avatar name="홍길동" />
+  <span>홍길동</span>
 </Stack>
 
 // 수직 스택

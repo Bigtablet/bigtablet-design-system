@@ -72,13 +72,17 @@ function announce(region, announcer, line, isClosed) {
  * @param {"success"|"error"|"warning"|"info"|"neutral"} [tone="neutral"]
  * @param {Object} [options]
  * @param {string} [options.id] - 같은 id 의 토스트가 떠 있으면 새로 쌓지 않고 그 자리에서 내용을 바꾸고
- *   남은 시간을 다시 센다. 문구는 화면 낭독기에 다시 알린다 (React `ToastOptions.id` 와 같음, #1154)
- * @param {number} [options.duration=3000] - 자동 닫힘까지 ms. `Infinity`(또는 0 이하)면 닫기 버튼·dismiss 로만 닫힌다
+ *   남은 시간을 다시 센다. 문구는 화면 낭독기에 다시 알린다 (React `ToastOptions.id` 와 같음, #1154).
+ *   id 가 없어도 같은 tone · 같은 문구(액션 없는 것끼리)가 떠 있으면 그것을 갱신한다
+ * @param {number} [options.duration=3000] - 자동 닫힘까지 ms (`error` 는 기본 6000). `Infinity`(또는 0 이하)면 닫기 버튼·dismiss 로만 닫힌다
  * @param {{label: string, onClick: Function}} [options.action] - 메시지 옆 텍스트 버튼. 누르면 실행 후 닫힌다
  * @param {string} [options.closeLabel="닫기"] - 닫기 버튼 aria-label
  * @param {string} [options.regionLabel="알림"] - 토스트 리전 이름. 리전을 처음 만들 때만 쓴다
  * @returns {{dismiss: Function}}
  */
+/** 모르는 tone 은 neutral - `in` 이 아니라 keys 라 "toString" 같은 상속 키도 거른다 */
+const toneOf = (tone) => (Object.keys(TOAST_ICONS).includes(tone) ? tone : "neutral");
+
 export function Toast(message, tone = "neutral", options = {}) {
 	const { id, regionLabel = t("toast.region") } = options;
 
@@ -115,7 +119,14 @@ export function Toast(message, tone = "neutral", options = {}) {
 
 	// 같은 id 가 떠 있으면 그 자리에서 갱신한다 - 같은 문구를 다섯 번 쌓아도 정보가 늘지 않는다 (#1154)
 	const live = () => $$('.bt-toast:not([data-state="closed"])', region);
-	const existing = id != null && live().find((el) => el._btId === id);
+	// id 가 없어도 같은 톤 · 같은 문구면 합친다 - 액션이 붙은 것은 되돌릴 대상이 달라 합치지 않는다 (React 와 같음)
+	const existing =
+		id != null
+			? live().find((el) => el._btId === id)
+			: !options.action &&
+				live().find(
+					(el) => !el._btHasAction && el._btTone === toneOf(tone) && el._btMessage === message,
+				);
 	if (existing) {
 		existing._btRender(message, tone, options);
 		// 스크롤된 목록 위쪽에 있던 것이면 갱신된 내용이 보이게
@@ -133,9 +144,15 @@ export function Toast(message, tone = "neutral", options = {}) {
 	let line = null;
 
 	function render(message, tone, options) {
-		const { duration = 3000, action, closeLabel = t("toast.close") } = options;
-		// 모르는 tone 은 neutral - `in` 이 아니라 keys 라 "toString" 같은 상속 키도 거른다
-		const safeTone = Object.keys(TOAST_ICONS).includes(tone) ? tone : "neutral";
+		const safeTone = toneOf(tone);
+		const {
+			duration = safeTone === "error" ? 6000 : 3000,
+			action,
+			closeLabel = t("toast.close"),
+		} = options;
+		item._btTone = safeTone;
+		item._btMessage = message;
+		item._btHasAction = Boolean(action);
 		// 갱신은 안쪽을 새로 그린다 - 닫기 버튼에 있던 포커스는 새 닫기 버튼으로 옮긴다
 		const hadFocus = item.contains(document.activeElement);
 

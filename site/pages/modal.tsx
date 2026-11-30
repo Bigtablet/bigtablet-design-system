@@ -10,7 +10,7 @@ export const modal: DocPage = {
 		"화면 위쪽(가로 가운데)에 뜨는 대화 상자입니다. 포커스 트랩 · Esc 닫기 · 배경 스크롤 잠금을 자동으로 처리합니다.",
 	when: [
 		["폼 · 상세 내용처럼 자유로운 내용을 화면 위에 띄움", "Modal", true],
-		['삭제 확인처럼 "예 / 아니요" 만 받으면 됨', "useConfirm", false],
+		['삭제 확인처럼 "예 / 아니요" 만 받으면 됨', "Alert `useConfirm`", false],
 		["옆에서 나와 뒤 화면을 일부 보여 줌, 모바일 하단 시트", "Drawer", false],
 		["결과를 잠깐 알림", "Toast", false],
 	],

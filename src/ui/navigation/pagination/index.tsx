@@ -19,8 +19,8 @@ interface PaginationBaseProps {
 	navLabel?: string;
 	/**
 	 * 현재 쪽 칸을 입력칸으로 바꿔, 번호를 적고 Enter 로 바로 가게 한다 (기본값: false). 쪽이 수백·수천 개라
-	 * 이전·다음과 `…` 로는 원하는 쪽에 닿기 어려운 목록에서 켠다. 범위 밖 값은 1 ~ 마지막 쪽으로 맞추고,
-	 * 숫자가 아니면 이동하지 않고 오류로 표시한다. Esc 나 포커스를 잃으면 현재 쪽 번호로 돌아간다
+	 * 이전·다음과 `…` 로는 원하는 쪽에 닿기 어려운 목록에서 켠다. 범위 밖 값이나
+	 * 숫자가 아닌 값은 이동하지 않고 오류로 표시하며 칸 아래에 안내 문구를 띄운다. Esc 나 포커스를 잃으면 현재 쪽 번호로 돌아간다
 	 */
 	showPageJump?: boolean;
 	/** 현재 쪽 입력칸의 `aria-label` (기본값: "현재 {page}쪽 - 이동할 쪽 번호 (1–{totalPages})") */
@@ -34,13 +34,15 @@ export type PaginationProps = PaginationBaseProps & {
 };
 
 /**
- * 쪽 이동 입력값을 쪽 번호로 바꾼다. 천 단위 쉼표·공백은 무시하고 1 ~ totalPages 로 맞춘다.
- * @returns 정수가 아니면 null
+ * 쪽 이동 입력값을 쪽 번호로 바꾼다. 천 단위 쉼표·공백은 무시한다.
+ * 범위 밖은 끝 쪽으로 맞추지 않고 null 이다 - 999 를 적었는데 말없이 20쪽으로 가면 없는 쪽인지 모른다.
+ * @returns 1 ~ totalPages 의 정수가 아니면 null
  */
 const parsePageJump = (raw: string, totalPages: number) => {
 	const text = raw.replace(/[\s,]/g, "");
 	if (!/^\d+$/.test(text)) return null;
-	return Math.min(Math.max(1, Number(text)), Math.max(1, totalPages));
+	const target = Number(text);
+	return target >= 1 && target <= Math.max(1, totalPages) ? target : null;
 };
 
 /**
@@ -67,6 +69,7 @@ export const Pagination = ({
 	const [jumpDraft, setJumpDraft] = React.useState<string | null>(null);
 	const [jumpInvalid, setJumpInvalid] = React.useState(false);
 	const jumpInputRef = React.useRef<HTMLInputElement>(null);
+	const jumpHintId = React.useId();
 
 	// 적어서 이동한 뒤에도 같은 입력칸에 포커스가 남는다 - 새 번호를 선택해 두어 다음 입력이 덮어쓰게
 	// biome-ignore lint/correctness/useExhaustiveDependencies: page 가 바뀔 때 다시 선택하려는 트리거다
@@ -91,7 +94,7 @@ export const Pagination = ({
 		if (jumpDraft === null) return;
 		const target = parsePageJump(jumpDraft, totalPages);
 		if (target === null) {
-			setJumpInvalid(true); // 숫자가 아니면 입력을 그대로 두어 고칠 수 있게
+			setJumpInvalid(true); // 숫자가 아니거나 범위 밖이면 입력을 그대로 두어 고칠 수 있게
 			return;
 		}
 		resetJump();
@@ -133,7 +136,7 @@ export const Pagination = ({
 					if (isActive && showPageJump) {
 						// 키를 고정해 쪽이 바뀌어도 같은 입력칸이 남는다 - 이동한 뒤에도 포커스가 그대로
 						return (
-							<li key="current">
+							<li key="current" className="pagination_page_jump">
 								<input
 									ref={jumpInputRef}
 									type="text"
@@ -146,6 +149,7 @@ export const Pagination = ({
 									value={jumpValue}
 									aria-current="page"
 									aria-invalid={jumpInvalid || undefined}
+									aria-describedby={jumpInvalid ? jumpHintId : undefined}
 									aria-label={
 										pageJumpLabelProp ?? t("pagination.jumpLabel", { page, total: totalPages })
 									}
@@ -168,6 +172,13 @@ export const Pagination = ({
 									}}
 									onBlur={resetJump}
 								/>
+								{/* 왜 안 갔는지 눈으로도 보이게 - 칸 아래에 띄워(absolute) 줄 높이를 바꾸지 않는다.
+								    늘 렌더해 두어야 문구가 들어갈 때 라이브 리전이 읽는다 */}
+								<span id={jumpHintId} className="pagination_page_hint" role="status">
+									{jumpInvalid
+										? t("pagination.jumpInvalid", { total: Math.max(1, totalPages) })
+										: ""}
+								</span>
 							</li>
 						);
 					}

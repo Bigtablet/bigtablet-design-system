@@ -304,9 +304,16 @@ describe("Pagination - showPageJump (#905)", () => {
 		expect(onPageChange).not.toHaveBeenCalled();
 	});
 
-	it("clamps out-of-range values", () => {
-		const { api, go } = make({ page: 5, totalPages: 100, showPageJump: true });
+	it("refuses out-of-range values and says why instead of jumping to an end", () => {
+		const { api, input, go } = make({ page: 5, totalPages: 100, showPageJump: true });
 		go("99999");
+		expect(api?.getPage()).toBe(5);
+		expect(input().getAttribute("aria-invalid")).toBe("true");
+		const hint = document.getElementById(input().getAttribute("aria-describedby") ?? "");
+		expect(hint?.textContent).toBe("1–100 사이 숫자를 적어 주세요");
+		go("0");
+		expect(api?.getPage()).toBe(5);
+		go("100");
 		expect(api?.getPage()).toBe(100);
 	});
 

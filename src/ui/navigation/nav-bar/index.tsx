@@ -76,7 +76,7 @@ export interface NavBarProps extends SafeHTMLProps<React.HTMLAttributes<HTMLElem
  *   searchSlot={<TextField placeholder="검색" />}
  *   actions={<IconButton icon={Calendar} aria-label="캘린더" />}
  *   locale={{ current: "ko", options: [...], onValueChange: setLocale }}
- *   profile={<Avatar name="박상민" />}
+ *   profile={<Avatar name="홍길동" />}
  * />
  * ```
  */
