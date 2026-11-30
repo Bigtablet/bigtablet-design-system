@@ -51,6 +51,7 @@ export interface LocaleMessages {
 	"datePicker.rangeUntilTodaySr": string;
 	"datePicker.year": string;
 	"dateRange.end": string;
+	"dateRange.endCleared": string;
 	"dateRange.start": string;
 	"dropdown.empty": string;
 	"dropdown.placeholder": string;
@@ -78,6 +79,7 @@ export interface LocaleMessages {
 	"textField.clear": string;
 	"textField.passwordHide": string;
 	"textField.passwordShow": string;
+	"timePicker.clear": string;
 	"timePicker.hour": string;
 	"timePicker.minute": string;
 	"timePicker.rangeSr": string;
@@ -147,6 +149,7 @@ export const ko: LocaleMessages = {
 	"datePicker.rangeUntilTodaySr": "오늘까지 선택 가능",
 	"datePicker.year": "년",
 	"dateRange.end": "종료일",
+	"dateRange.endCleared": "시작일이 종료일보다 늦어져 종료일을 비웠어요. 다시 골라 주세요",
 	"dateRange.start": "시작일",
 	"dropdown.empty": "결과 없음",
 	"dropdown.placeholder": "선택…",
@@ -175,6 +178,7 @@ export const ko: LocaleMessages = {
 	"textField.clear": "지우기",
 	"textField.passwordHide": "비밀번호 숨기기",
 	"textField.passwordShow": "비밀번호 표시",
+	"timePicker.clear": "시각 지우기",
 	"timePicker.hour": "시",
 	"timePicker.minute": "분",
 	"timePicker.rangeSr": "{min} 부터 {max} 까지 선택 가능",
@@ -240,6 +244,8 @@ export const en: LocaleMessages = {
 	"datePicker.rangeUntilTodaySr": "Selectable up to today",
 	"datePicker.year": "Year",
 	"dateRange.end": "End date",
+	"dateRange.endCleared":
+		"The end date was cleared because it fell before the new start date. Pick it again",
 	"dateRange.start": "Start date",
 	"dropdown.empty": "No results",
 	"dropdown.placeholder": "Select…",
@@ -268,6 +274,7 @@ export const en: LocaleMessages = {
 	"textField.clear": "Clear",
 	"textField.passwordHide": "Hide password",
 	"textField.passwordShow": "Show password",
+	"timePicker.clear": "Clear time",
 	"timePicker.hour": "Hour",
 	"timePicker.minute": "Minute",
 	"timePicker.rangeSr": "Selectable from {min} to {max}",

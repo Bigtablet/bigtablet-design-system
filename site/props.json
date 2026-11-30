@@ -4389,6 +4389,19 @@
 			"type": "string",
 			"required": false,
 			"doc": "분 select 의 라벨/placeholder"
+		},
+		{
+			"name": "clearable",
+			"type": "boolean",
+			"required": false,
+			"doc": "지우기 버튼을 둔다: 고른 시각을 비울 수 있다 (DatePicker `clearable` 과 같음)"
+		},
+		{
+			"name": "clearLabel",
+			"type": "string",
+			"required": false,
+			"default": "\"시각 지우기\"",
+			"doc": "지우기 버튼 aria-label"
 		}
 	],
 	"ButtonProps": [

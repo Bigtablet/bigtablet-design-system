@@ -1,7 +1,10 @@
 "use client";
 
+import { X } from "lucide-react";
 import * as React from "react";
+import { iconSize } from "../../../styles/icon";
 import { cn } from "../../../utils";
+import { IconButton } from "../../general/icon-button";
 import { useLocaleText } from "../../system/locale-provider";
 import { Dropdown, type DropdownOption } from "../dropdown";
 import { FieldControlBoundary, useFieldControl } from "../field";
@@ -33,6 +36,10 @@ export interface TimePickerProps {
 	hourLabel?: string;
 	/** 분 select 의 라벨/placeholder */
 	minuteLabel?: string;
+	/** 지우기 버튼을 둔다 - 고른 시각을 비울 수 있다 (DatePicker `clearable` 과 같음) */
+	clearable?: boolean;
+	/** 지우기 버튼 aria-label (기본값: "시각 지우기") */
+	clearLabel?: string;
 }
 
 /** `"HH:mm"` 을 분 단위 정수로. 형식이 아니면 null */
@@ -80,8 +87,11 @@ export const TimePicker = ({
 	fullWidth = true,
 	hourLabel: hourLabelProp,
 	minuteLabel: minuteLabelProp,
+	clearable = false,
+	clearLabel: clearLabelProp,
 }: TimePickerProps) => {
 	const t = useLocaleText();
+	const clearLabel = clearLabelProp ?? t("timePicker.clear");
 	const hourLabel = hourLabelProp ?? t("timePicker.hour");
 	const minuteLabel = minuteLabelProp ?? t("timePicker.minute");
 
@@ -101,7 +111,11 @@ export const TimePicker = ({
 	const max = maxMinutes ?? 23 * 60 + 59;
 
 	const parsed = toMinutes(value);
-	const hour = parsed === null ? null : Math.floor(parsed / 60);
+	// 값이 없을 때 고르는 중인 시. 시만 골라도 분을 첫 칸으로 채워 값을 확정하면 고르지 않은 분이 저장된다 -
+	// 분까지 고를 때까지 들고 있는다 (DatePicker 와 같음)
+	const [draftHour, setDraftHour] = React.useState<number | null>(null);
+	if (parsed !== null && draftHour !== null) setDraftHour(null);
+	const hour = parsed === null ? draftHour : Math.floor(parsed / 60);
 	const minute = parsed === null ? null : parsed % 60;
 
 	/** 그 시에 고를 수 있는 분 - 간격과 범위를 함께 본다 */
@@ -130,11 +144,18 @@ export const TimePicker = ({
 		[hour, minutesFor],
 	);
 
-	const emit = (h: number, m: number) => onValueChange(`${pad(h)}:${pad(m)}`);
+	const emit = (h: number, m: number) => {
+		setDraftHour(null);
+		onValueChange(`${pad(h)}:${pad(m)}`);
+	};
 
 	const handleHourChange = (raw: string | null) => {
 		if (!raw) return;
 		const h = Number(raw);
+		if (parsed === null) {
+			setDraftHour(h);
+			return;
+		}
 		// 시를 바꾸면 지금 분이 범위 밖일 수 있다 (09:00~ 에서 09시로 옮기면 00분은 밖).
 		const candidates = minutesFor(h);
 		const firstCandidate = candidates[0];
@@ -203,6 +224,26 @@ export const TimePicker = ({
 						disabled={disabled || hour === null}
 					/>
 				</FieldControlBoundary>
+				{/* 지울 값이 없어도 자리는 남긴다 - 버튼이 생기고 없어질 때 칸 폭이 흔들리지 않게 (DatePicker 와 같음) */}
+				{clearable && !disabled && (
+					<IconButton
+						className={cn("time_picker_clear", { time_picker_clear_idle: hour === null })}
+						size="sm"
+						icon={<X size={iconSize.sm} />}
+						aria-label={clearLabel}
+						aria-hidden={hour === null || undefined}
+						tabIndex={hour === null ? -1 : undefined}
+						disabled={hour === null}
+						onClick={(e) => {
+							const first = e.currentTarget
+								.closest(".time_picker_fields")
+								?.querySelector<HTMLButtonElement>('[role="combobox"]');
+							setDraftHour(null);
+							onValueChange("");
+							first?.focus();
+						}}
+					/>
+				)}
 			</div>
 		</div>
 	);
