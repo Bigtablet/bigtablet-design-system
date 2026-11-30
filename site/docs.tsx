@@ -406,7 +406,8 @@ export function Page({ page, theme }: { page: DocPage; theme: string }) {
 								<tr key={situation}>
 									<td>{situation}</td>
 									<td className={self ? "doc_pick_self" : "doc_pick_other"}>
-										{self ? "✓ " : "→ "}
+										{/* 붙임표(nbsp) - 좁은 폭에서 화살표만 한 줄에 남고 이름이 다음 줄로 떨어졌다 */}
+										{self ? "✓\u00a0" : "→\u00a0"}
 										<Md>{pick}</Md>
 									</td>
 								</tr>
