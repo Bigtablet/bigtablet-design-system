@@ -92,3 +92,11 @@
     cursor: not-allowed;
   }
 }
+
+/* 고대비(forced-colors, #1216) - 선택 점은 배경으로만 그려져 고대비가 지우면 선택 전과 같아진다. 시스템 선택색으로 칠한다 */
+@media (forced-colors: active) {
+  .bt-radio__input:checked + .bt-radio__dot::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

@@ -150,6 +150,16 @@
   }
 }
 
+// ── 고대비(forced-colors, #1216) ─────────────────────────────────────────
+// 선택은 가운데 점(배경을 칠한 요소)으로만 그린다 - 고대비가 배경을 지우면 선택 전 링과 같아진다.
+// 링 두께도 선택 전후 같은 2px 이라 남는 단서가 없다. 시스템 선택색으로 칠한다 (Tabs · Sidebar 와 같은 방식)
+@media (forced-colors: active) {
+  .radio_input:checked ~ .radio_state_layer .radio_dot::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+
 @keyframes radio_dot_in {
   from {
     opacity: 0;
