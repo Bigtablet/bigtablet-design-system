@@ -51,7 +51,6 @@ const NATIVE: Record<string, string[]> = {
 		"type",
 	],
 	TextareaProps: ["placeholder", "disabled", "readOnly", "required", "name", "maxLength"],
-	IconProps: ["size", "color", "strokeWidth"],
 };
 // `as` 로 요소를 고르는 컴포넌트(PolymorphicProps<T>)는 물려받는 속성이 T 에 달려 타입만으로는 안 나온다.
 // 기본 요소에서 늘 쓰는 것만 손으로 적는다 - NavLink 는 기본이 <a> 라 href 가 곧 핵심 prop 이다

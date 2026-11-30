@@ -127,13 +127,13 @@
 			"type": "\"solid\" | \"soft\"",
 			"required": false,
 			"default": "\"solid\"",
-			"doc": "시각 강도.\n\n`solid`: 강한 fill bg + 흰/검 텍스트: 기존 동작 (notification dot, status emphasis)\n\n`soft`: tint 배경 + 진한 텍스트: 차분한 정보 라벨 (WCAG AA 통과)"
+			"doc": "시각 강도.\n\n`solid`: 진한 배경 + 흰 글자: 알림 점 · 눈에 띄어야 하는 상태\n\n`soft`: 옅은 배경 + 진한 글자: 차분한 정보 라벨 (WCAG AA 통과). `neutral` 은 둘이 같다"
 		},
 		{
 			"name": "count",
 			"type": "number",
 			"required": false,
-			"doc": "count shape 일 때 표시할 숫자. max를 넘으면 \"max+\""
+			"doc": "count shape 일 때 표시할 숫자. max를 넘으면 \"max+\", 0 이하이거나 없으면 배지를 그리지 않는다"
 		},
 		{
 			"name": "max",
@@ -1522,22 +1522,24 @@
 			"doc": "lucide-react 아이콘 컴포넌트"
 		},
 		{
+			"name": "size",
+			"type": "number | string",
+			"required": false,
+			"default": "24",
+			"doc": "크기(px). `iconSize` 토큰(xs 14 · sm 16 · md 18 · lg 20 · xl 32)으로 준다: 기본값 24 는 lucide 기본이라 토큰에 없다"
+		},
+		{
 			"name": "color",
 			"type": "string",
 			"required": false,
-			"doc": "HTML `color` 속성을 그대로 넘깁니다"
+			"doc": "선 색. 안 주면 글자색(`currentColor`)을 따른다"
 		},
 		{
 			"name": "strokeWidth",
 			"type": "number | string",
 			"required": false,
-			"doc": "HTML `strokeWidth` 속성을 그대로 넘깁니다"
-		},
-		{
-			"name": "size",
-			"type": "string | number",
-			"required": false,
-			"doc": "HTML `size` 속성을 그대로 넘깁니다"
+			"default": "2",
+			"doc": "선 굵기"
 		}
 	],
 	"ListItemProps": [

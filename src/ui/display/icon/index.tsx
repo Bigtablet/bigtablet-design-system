@@ -7,6 +7,12 @@ export type { LucideIcon, LucideProps } from "lucide-react";
 export interface IconProps extends Omit<LucideProps, "ref" | "dangerouslySetInnerHTML"> {
 	/** lucide-react 아이콘 컴포넌트 */
 	icon: LucideIcon;
+	/** 크기(px). `iconSize` 토큰(xs 14 · sm 16 · md 18 · lg 20 · xl 32)으로 준다 - 기본값 24 는 lucide 기본이라 토큰에 없다 (기본값: 24) */
+	size?: number | string;
+	/** 선 색. 안 주면 글자색(`currentColor`)을 따른다 */
+	color?: string;
+	/** 선 굵기 (기본값: 2) */
+	strokeWidth?: number | string;
 }
 
 /**
