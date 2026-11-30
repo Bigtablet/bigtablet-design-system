@@ -14,6 +14,7 @@ export const topLoading: DocPage = {
 	examples: [{ id: "top-loading/basic", title: "불러오기" }],
 	props: "TopLoadingProps",
 	notes: [
-		"`progress`(0~100)를 주면 그 값만큼, 없으면 끝을 모르는 진행으로 흐릅니다. `isLoading` 이 false 면 사라집니다",
+		"`progress`(0~100)를 주면 그 값만큼, 없으면 끝을 모르는 진행으로 흐릅니다. `isLoading` 이 false 가 되면 끝까지 채운 뒤 흐려지며 사라집니다",
+		"불러오기가 겹칠 수 있으면 진행 중인 건수를 세어 0 일 때만 끕니다 - 먼저 끝난 쪽이 줄을 끄지 않게",
 	],
 };

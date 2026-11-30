@@ -76,6 +76,18 @@ describe("TopLoading", () => {
 		expect(bar).toHaveStyle({ backgroundColor: "#ff0000" });
 	});
 
+	it("fills to 100% and closes when loading ends", () => {
+		const { rerender } = render(<TopLoading isLoading progress={40} />);
+		rerender(<TopLoading isLoading={false} progress={40} />);
+		// jsdom 에는 돌고 있는 transition 이 없어 같은 effect 에서 지워진다 - 브라우저에서는 채운 뒤 흐려진다
+		expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+	});
+
+	it("passes className and other HTML attributes to the root", () => {
+		render(<TopLoading className="app_loading" data-testid="tl" />);
+		expect(screen.getByTestId("tl")).toHaveClass("top_loading", "app_loading");
+	});
+
 	// 0~100 으로 자른다 (#982)
 	it("clamps progress into 0-100", () => {
 		const { rerender } = render(<TopLoading progress={140} />);
