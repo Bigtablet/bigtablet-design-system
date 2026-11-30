@@ -31,7 +31,9 @@
     height: token.$font_size_16;
     box-sizing: border-box;
 
-    border: token.$border_width_standard solid token.$color_border_default;
+    // 선택 전 링도 Checkbox 와 같은 굵기 · 색 - border_default(1px)는 배경 대비 1.26:1 로
+    // 누를 수 있는 원인지 안 보였다 (WCAG 1.4.11 은 3:1). 선택은 가운데 점으로 구분된다 (#1216)
+    border: token.$border_width_thick solid token.$color_text_heading;
     border-radius: token.$radius_full;
     background: token.$color_bg_solid;
 
