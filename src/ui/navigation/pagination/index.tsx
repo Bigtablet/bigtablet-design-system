@@ -175,7 +175,9 @@ export const Pagination = ({
 								{/* 왜 안 갔는지 눈으로도 보이게 - 칸 아래에 띄워(absolute) 줄 높이를 바꾸지 않는다.
 								    늘 렌더해 두어야 문구가 들어갈 때 라이브 리전이 읽는다 */}
 								<span id={jumpHintId} className="pagination_page_hint" role="status">
-									{jumpInvalid ? t("pagination.jumpInvalid", { total: Math.max(1, totalPages) }) : ""}
+									{jumpInvalid
+										? t("pagination.jumpInvalid", { total: Math.max(1, totalPages) })
+										: ""}
 								</span>
 							</li>
 						);
