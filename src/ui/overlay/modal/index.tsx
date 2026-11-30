@@ -139,14 +139,20 @@ export const Modal = ({
 		initialFocus: initialFocusRef,
 	});
 
+	// 안쪽 오버레이는 바깥이 닫히는 동안에도 열려 있을 수 있다 - 그동안은 입력을 막는다
+	const parentClosing = React.useContext(OverlayClosingContext);
+	const closing = !open || parentClosing;
+
 	// Escape 닫기 - 공유 오버레이 스택에 등록해 최상단일 때만 닫는다 (overlay-stack.ts 참고).
 	// Tooltip/Popover 등 다른 오버레이와 조합될 때도 "최상단만 닫힘"(APG)이 일관되게 지켜진다.
 	// 마운트 전(하이드레이션)엔 등록하지 않아 화면에 없는 모달이 Escape 스택 순서를 교란하지 않게 한다.
 	// 등록 조건에 escapeDismissible 을 넣지 않는다. 등록하지 않으면 이 오버레이가 스택 최상단
 	// 자리를 비워, Escape 가 아래에 있는 다른 오버레이로 내려가 그것이 대신 닫힌다. 등록해서
 	// 최상단을 차지하고 - 스택이 stopImmediatePropagation 으로 전파를 끊는다 - 닫을지만 여기서 판정한다.
+	// 바깥이 닫히는 중이면 스택 자리는 지키되(Escape 가 아래 오버레이로 새지 않게) 닫지는 않는다 - 퇴출 중 배경에서
+	// 누른 Escape 가 안쪽 onClose 를 부르지 않게
 	useOverlayEscape(open && isMounted, () => {
-		if (escapeDismissible) onClose?.();
+		if (escapeDismissible && !parentClosing) onClose?.();
 	});
 
 	// 퇴출 transition 이 끝날 때까지 마운트를 붙잡는다. 모션은 style.scss 의 token.presence 가 한다.
@@ -154,9 +160,6 @@ export const Modal = ({
 	const overlayRef = React.useRef<HTMLDivElement>(null);
 	const shouldRender = usePresence(open, [overlayRef, panelRef], onExited);
 	const state = open ? "open" : "closed";
-	// 안쪽 오버레이는 바깥이 닫히는 동안에도 열려 있을 수 있다 - 그동안은 입력을 막는다
-	const parentClosing = React.useContext(OverlayClosingContext);
-	const closing = !open || parentClosing;
 
 	// 바디 스크롤 잠금(중첩 모달 지원)
 	React.useEffect(() => {
@@ -212,62 +215,68 @@ export const Modal = ({
 				onClose?.();
 			}}
 		>
-			{/* biome-ignore lint/a11y/noStaticElementInteractions: Escape 외 키가 오버레이 밖으로 새지 않게 막을 뿐이다 */}
-			<div
-				ref={panelRef}
-				// {...props} 를 먼저 펼쳐 소비자의 data-*/aria-*/id/role 등은 통과시키되,
-				// 아래 className/style(애니메이션)/onKeyDown 은 컴포넌트가 항상 이기도록 뒤에 배치한다.
-				// Escape 는 공유 스택(useOverlayEscape)이 처리하고, 여기서는 그 외 키가 모달 밖으로
-				// 새어 소비자 단축키를 건드리지 않게 막는다.
-				// 패널 클릭을 stopPropagation 하지 않는다 - 오버레이가 target 으로 판정하므로 불필요하고,
-				// 소비자 핸들러가 상위에서 이벤트를 못 받는 부작용만 남는다.
-				{...props}
-				className={cn("modal_panel", className)}
-				data-state={state}
-				style={{ ...props.style, width }}
-				onKeyDown={(e) => {
-					if (e.key !== "Escape") e.stopPropagation();
-				}}
-			>
-				{showCloseIcon && onClose && (
-					<button type="button" className="modal_close" onClick={onClose} aria-label={closeLabel}>
-						<X size={iconSize.md} aria-hidden="true" />
-					</button>
-				)}
-				{content.title && (
-					<h2 id={titleId} className="modal_title">
-						{content.title}
-					</h2>
-				)}
-				{content.description && (
-					<div className="modal_description">{renderSentences(content.description)}</div>
-				)}
-				{content.children && (
-					// 본문이 스크롤 컨테이너라 키보드로도 스크롤할 수 있어야 한다(axe
-					// `scrollable-region-focusable`). 넘치는지 여부를 측정해 조건부로 주는 방법도 있지만
-					// ResizeObserver 를 들일 만큼의 이득이 없고, 포커스 트랩 안에서 탭 정지 하나가
-					// 늘어나는 정도의 비용이다.
-					// 다만 초기 포커스 대상에서는 제외한다 - 안쪽에 첫 입력이 있는데 빈 wrapper 에
-					// 포커스가 놓이면 열자마자 어디에 있는지 알 수 없다.
-					// 스크롤 가능한 영역은 키보드로도 스크롤할 수 있어야 한다 (WCAG 2.1.1) - 포커스
-					// 가능해야 화살표 키가 먹는다.
-					// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region needs keyboard scroll
-					<div ref={bodyRef} className="modal_body" tabIndex={0} data-focus-trap-skip-autofocus="">
-						<OverlayClosingContext.Provider value={closing}>
+			{/* 본문 · footer 어디에 둔 안쪽 오버레이든 이 오버레이가 닫히는 중인지 이어 받는다 */}
+			<OverlayClosingContext.Provider value={closing}>
+				{/* biome-ignore lint/a11y/noStaticElementInteractions: Escape 외 키가 오버레이 밖으로 새지 않게 막을 뿐이다 */}
+				<div
+					ref={panelRef}
+					// {...props} 를 먼저 펼쳐 소비자의 data-*/aria-*/id/role 등은 통과시키되,
+					// 아래 className/style(애니메이션)/onKeyDown 은 컴포넌트가 항상 이기도록 뒤에 배치한다.
+					// Escape 는 공유 스택(useOverlayEscape)이 처리하고, 여기서는 그 외 키가 모달 밖으로
+					// 새어 소비자 단축키를 건드리지 않게 막는다.
+					// 패널 클릭을 stopPropagation 하지 않는다 - 오버레이가 target 으로 판정하므로 불필요하고,
+					// 소비자 핸들러가 상위에서 이벤트를 못 받는 부작용만 남는다.
+					{...props}
+					className={cn("modal_panel", className)}
+					data-state={state}
+					style={{ ...props.style, width }}
+					onKeyDown={(e) => {
+						if (e.key !== "Escape") e.stopPropagation();
+					}}
+				>
+					{showCloseIcon && onClose && (
+						<button type="button" className="modal_close" onClick={onClose} aria-label={closeLabel}>
+							<X size={iconSize.md} aria-hidden="true" />
+						</button>
+					)}
+					{content.title && (
+						<h2 id={titleId} className="modal_title">
+							{content.title}
+						</h2>
+					)}
+					{content.description && (
+						<div className="modal_description">{renderSentences(content.description)}</div>
+					)}
+					{content.children && (
+						// 본문이 스크롤 컨테이너라 키보드로도 스크롤할 수 있어야 한다(axe
+						// `scrollable-region-focusable`). 넘치는지 여부를 측정해 조건부로 주는 방법도 있지만
+						// ResizeObserver 를 들일 만큼의 이득이 없고, 포커스 트랩 안에서 탭 정지 하나가
+						// 늘어나는 정도의 비용이다.
+						// 다만 초기 포커스 대상에서는 제외한다 - 안쪽에 첫 입력이 있는데 빈 wrapper 에
+						// 포커스가 놓이면 열자마자 어디에 있는지 알 수 없다.
+						// 스크롤 가능한 영역은 키보드로도 스크롤할 수 있어야 한다 (WCAG 2.1.1) - 포커스
+						// 가능해야 화살표 키가 먹는다.
+						<div
+							ref={bodyRef}
+							className="modal_body"
+							// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region needs keyboard scroll
+							tabIndex={0}
+							data-focus-trap-skip-autofocus=""
+						>
 							{content.children}
-						</OverlayClosingContext.Provider>
-					</div>
-				)}
-				{content.footer && (
-					// footer 는 초기 포커스 대상이 아니다 - 영역에 skip 표시 (useFocusTrap, #982)
-					<div
-						className={cn("modal_footer", `modal_footer_${footerAlign}`)}
-						data-focus-trap-skip-autofocus=""
-					>
-						{content.footer}
-					</div>
-				)}
-			</div>
+						</div>
+					)}
+					{content.footer && (
+						// footer 는 초기 포커스 대상이 아니다 - 영역에 skip 표시 (useFocusTrap, #982)
+						<div
+							className={cn("modal_footer", `modal_footer_${footerAlign}`)}
+							data-focus-trap-skip-autofocus=""
+						>
+							{content.footer}
+						</div>
+					)}
+				</div>
+			</OverlayClosingContext.Provider>
 		</div>,
 		document.body,
 	);
