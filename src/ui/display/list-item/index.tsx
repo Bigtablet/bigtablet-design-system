@@ -101,7 +101,9 @@ export const ListItem = ({
 					<div className="list_item_trailing">{trailingElement}</div>
 				) : (
 					// 누를 수 있는 줄인데 끝이 비어 있으면 누르는 건지 알 수 없었다 - 이동 표시를 둔다
-					onClick && (
+					// 비활성 줄은 눌리지 않는다 - 표시도 붙이지 않는다
+					onClick &&
+					!disabled && (
 						<div className="list_item_trailing list_item_chevron" aria-hidden="true">
 							<ChevronRight size={iconSize.md} />
 						</div>

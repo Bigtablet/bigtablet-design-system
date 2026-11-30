@@ -242,5 +242,8 @@ describe("ListItem affordance", () => {
 		// 누를 수 없는 줄에는 붙이지 않는다
 		rerender(<ListItem label="버전" />);
 		expect(container.querySelector(".list_item_chevron")).not.toBeInTheDocument();
+		// 비활성 줄도 눌리지 않으니 붙이지 않는다
+		rerender(<ListItem label="비밀번호 변경" onClick={() => {}} disabled />);
+		expect(container.querySelector(".list_item_chevron")).not.toBeInTheDocument();
 	});
 });

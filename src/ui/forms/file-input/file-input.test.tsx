@@ -425,4 +425,22 @@ describe("FileInput preview - non-image picks", () => {
 		expect(document.querySelector("img")).toHaveAttribute("src", "blob:mock-photo");
 		expect(onFiles).toHaveBeenCalledTimes(1);
 	});
+
+	it("forgets the preview and the last file when the surrounding form resets", async () => {
+		const onFiles = vi.fn();
+		render(
+			<form data-testid="form">
+				<FileInput variant="preview" label="프로필 사진" onFiles={onFiles} />
+			</form>,
+		);
+		const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+		fireEvent.change(input, {
+			target: { files: [new File(["x"], "me.png", { type: "image/png" })] },
+		});
+		expect(document.querySelector("img")).toBeInTheDocument();
+		fireEvent.reset(screen.getByTestId("form"));
+		await new Promise((r) => setTimeout(r, 0));
+		await screen.findByText("프로필 사진");
+		expect(document.querySelector("img")).not.toBeInTheDocument();
+	});
 });

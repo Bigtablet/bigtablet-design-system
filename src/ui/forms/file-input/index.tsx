@@ -4,7 +4,7 @@ import { Image as ImageIcon, X } from "lucide-react";
 import * as React from "react";
 import { iconSize } from "../../../styles/icon";
 import { renderSentences } from "../../../text";
-import { cn, type SafeHTMLProps } from "../../../utils";
+import { cn, type SafeHTMLProps, useFormReset } from "../../../utils";
 import { useLocaleText } from "../../system/locale-provider";
 import { useFieldControl } from "../field";
 import "./style.scss";
@@ -63,6 +63,14 @@ export const FileInput = ({
 	const previewUrlsRef = React.useRef<string[]>([]);
 	/** 마지막으로 받은 파일 - 미리보기에 이미지가 아닌 파일을 고르면 input 을 이 값으로 되돌린다 */
 	const lastFilesRef = React.useRef<FileList | null>(null);
+	// 감싼 <form> 이 reset 되면 네이티브 input 만 비고 미리보기 · 직전 파일 기억은 남았다 - 함께 비운다.
+	// 기억이 남으면 이후 이미지가 아닌 파일을 골랐을 때 이미 지운 파일이 되살아났다
+	useFormReset(inputRef, () => {
+		lastFilesRef.current = null;
+		for (const url of previewUrlsRef.current) URL.revokeObjectURL(url);
+		previewUrlsRef.current = [];
+		setPreviewUrls([]);
+	});
 
 	const isPreviewVariant = variant === "preview";
 	const showPreview = isPreviewVariant || preview;
