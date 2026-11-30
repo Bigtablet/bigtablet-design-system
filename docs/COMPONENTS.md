@@ -1781,12 +1781,14 @@ import { InlineAlert, Button } from "@bigtablet/design-system";
 ### Spinner
 
 ```tsx
-import { Spinner } from '@bigtablet/design-system';
+import { Spinner, iconSize } from '@bigtablet/design-system';
 
-<Spinner />           // 기본 (24px)
-<Spinner size={16} /> // 작은 크기
-<Spinner size={48} /> // 큰 크기
+<Spinner />           // 기본 (24px - Icon 기본과 같음)
+<Spinner size={iconSize.sm} ariaLabel="저장하는 중" /> // 옆 아이콘과 맞출 때는 iconSize 토큰
+<Spinner size={48} className="page_spinner" />       // className · style 등 span 속성을 받는다
 ```
+
+`role="status"` 라 스피너마다 스크린리더가 읽습니다 - 한 영역에는 하나만 둡니다. 이름은 `ariaLabel` 또는 HTML `aria-label` 둘 다 받습니다.
 
 > ℹ️ React 는 12개 bar 가 순차 페이드하는 iOS 스타일이고, `prefers-reduced-motion: reduce` 에서는 애니메이션을 완전히 정지시키고 12개 bar 를 모두 50% 불투명도로 둡니다(멈춰 있어도 12개 spoke 형태가 로딩 위젯으로 읽히기 때문). Vanilla `.bt-spinner` 는 서버 템플릿의 마크업 단순성(빈 요소 하나)을 위해 단일 border ring 이고, 정지 대신 회전을 늦춥니다(0.8s → 2.4s). **의도된 차이이며 통일 계획은 없습니다** - 자세한 근거는 [VANILLA.md#spinner](./VANILLA.md#spinner).
 
@@ -1806,9 +1808,11 @@ import { TopLoading } from '@bigtablet/design-system';
 // 커스텀 스타일
 <TopLoading isLoading color="#ff0000" height={5} />
 
-// 숨기기
+// 끝내기 - 줄을 끝까지 채운 뒤 흐려지며 사라진다 (reduced-motion 이면 바로)
 <TopLoading isLoading={false} />
 ```
+
+불러오기가 겹칠 수 있으면 진행 중인 건수를 세어 0 일 때만 `isLoading={false}` 로 둡니다 - 먼저 끝난 요청이 줄을 끄지 않게. `prefers-reduced-motion: reduce` 에서 끝을 모르는 진행은 흐르지 않고 폭 전체를 흐리게 채웁니다 (30% 에 멈춘 줄은 진행률로 읽힙니다).
 
 ---
 
@@ -1840,11 +1844,12 @@ import { Skeleton } from '@bigtablet/design-system';
 // 제목
 <Skeleton variant="title" width={240} />
 
-// 아바타 (width 만 주면 height 자동 동일)
+// 아바타 (width 만 주면 height 자동 동일) - Avatar 기본처럼 원. 네모 아바타 자리는 radius="lg"
 <Skeleton variant="avatar" width={40} />
 
 // 임의 블록
 <Skeleton variant="rect" width="100%" height={180} radius="md" />
+<Skeleton variant="rect" height={120} radius="4px" /> // 토큰 밖의 값은 border-radius 로 그대로
 
 // 카드 스켈레톤 조합
 <Stack gap={12}>
@@ -1855,7 +1860,7 @@ import { Skeleton } from '@bigtablet/design-system';
 </Stack>
 ```
 
-> 루트는 `div` 이고 `aria-hidden="true"` 가 자동으로 붙습니다 (스크린리더 노이즈 방지). 로딩 상태 자체를 알려야 하면 부모에 `aria-busy` / `role="status"` 를 직접 걸어라. `children` 은 받지 않으며, 그 외 `div` 속성은 그대로 전달됩니다.
+> 루트는 `div` 이고 `aria-hidden="true"` 가 자동으로 붙습니다 (스크린리더 노이즈 방지). 로딩 상태 자체를 알려야 하면 영역 밖에 `role="status"` 문구("불러오는 중…")를 두고, 영역에는 `aria-busy="true"` 를 건다 - `aria-busy` 는 변경 공지를 미룰 뿐 스스로 읽어 주지 않는다. `children` 은 받지 않으며, 그 외 `div` 속성은 그대로 전달됩니다.
 
 ---
 

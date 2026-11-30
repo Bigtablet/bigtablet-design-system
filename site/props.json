@@ -2142,7 +2142,7 @@
 			"name": "radius",
 			"type": "\"sm\" | \"md\" | \"lg\" | \"full\" | string",
 			"required": false,
-			"doc": "border-radius 토큰 (sm/md/lg) 또는 임의 CSS 값"
+			"doc": "border-radius 토큰 (sm/md/lg/full) 또는 임의 CSS 값 (예: \"4px\")"
 		}
 	],
 	"SpinnerProps": [
@@ -2151,13 +2151,14 @@
 			"type": "number",
 			"required": false,
 			"default": "24",
-			"doc": "스피너 크기(px)"
+			"doc": "스피너 크기(px): 옆 아이콘과 맞출 때는 `iconSize` 토큰을 준다. 기본 24 는 Icon 기본(lucide)과 같다"
 		},
 		{
 			"name": "ariaLabel",
 			"type": "string",
 			"required": false,
-			"doc": "스피너 접근성 레이블"
+			"default": "로케일 `spinner.label`",
+			"doc": "무엇을 기다리는지. HTML `aria-label` 로 줘도 된다"
 		}
 	],
 	"ToastAction": [
@@ -2255,13 +2256,14 @@
 			"name": "isLoading",
 			"type": "boolean",
 			"required": false,
-			"doc": "표시 여부"
+			"doc": "표시 여부. false 가 되면 줄을 끝까지 채운 뒤 사라진다"
 		},
 		{
 			"name": "ariaLabel",
 			"type": "string",
 			"required": false,
-			"doc": "프로그레스 바의 접근성 레이블"
+			"default": "로케일 `topLoading.label`",
+			"doc": "진행 줄의 접근성 이름. HTML `aria-label` 로 줘도 된다"
 		}
 	],
 	"CheckboxProps": [
