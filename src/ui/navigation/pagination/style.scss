@@ -117,6 +117,28 @@
     }
   }
 
+  // 현재 쪽 칸 - 안내 문구를 칸 아래에 띄우는 기준
+  &_page_jump {
+    position: relative;
+  }
+
+  // 범위 밖 · 숫자 아님 안내. absolute 라 나타나도 줄 높이 · 이웃 칸 위치가 그대로다
+  &_page_hint {
+    position: absolute;
+    top: calc(100% + #{token.$spacing_4});
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: token.$font_size_12;
+    line-height: token.$line_height_16;
+    color: token.$color_status_error_on_surface;
+    pointer-events: none;
+
+    &:empty {
+      display: none;
+    }
+  }
+
   // 번호 버튼과 같은 폭 - 앞·뒤쪽(… 하나)과 가운데(… 둘)의 너비가 같아야 ‹ › 가 움직이지 않는다 (#935)
   &_ellipsis {
     min-width: 36px;

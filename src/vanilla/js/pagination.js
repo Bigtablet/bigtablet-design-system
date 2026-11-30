@@ -11,6 +11,9 @@ import { $, $$, escapeHtml } from "./utils.js";
  * @param {HTMLElement|string} element - Pagination container or selector
  * @param {Object} options - Configuration options
  */
+/** 쪽 이동 안내 문구 id - 한 화면에 Pagination 이 여럿이어도 겹치지 않게 */
+let hintSeq = 0;
+
 export function Pagination(element, options = {}) {
 	const container = typeof element === "string" ? $(element) : element;
 	if (!container) return null;
@@ -38,6 +41,7 @@ export function Pagination(element, options = {}) {
 		pageJumpLabel: t("pagination.jumpLabel"),
 		...options,
 	};
+	const hintId = `bt-pagination-hint-${++hintSeq}`;
 
 	// 범위 보정 - data-page 가 total 을 넘거나 음수여도 활성 쪽·이전/다음 링크가 범위 안에 있게
 	// 숫자가 아니면(NaN · undefined) 1 로 - Math.max(1, NaN) 은 NaN 이라 보정이 그대로 번진다
@@ -97,7 +101,8 @@ export function Pagination(element, options = {}) {
 				const label = String(config.pageJumpLabel)
 					.replace("{page}", String(config.page))
 					.replace("{total}", String(config.totalPages));
-				html += `<input type="text" inputmode="numeric" class="bt-pagination__page-input" data-action="jump-input" aria-current="page" value="${config.page}" size="${String(config.page).length}" aria-label="${escapeHtml(label)}">`;
+				// 안내 문구는 칸 아래에 띄운다(absolute) - 늘 그려 두어야 문구가 들어갈 때 라이브 리전이 읽는다 (React 와 같음)
+				html += `<span class="bt-pagination__page-jump"><input type="text" inputmode="numeric" class="bt-pagination__page-input" data-action="jump-input" aria-current="page" value="${config.page}" size="${String(config.page).length}" aria-label="${escapeHtml(label)}"><span class="bt-pagination__page-hint" id="${hintId}" role="status"></span></span>`;
 			} else {
 				const isActive = item === config.page;
 				html += control(
@@ -173,17 +178,28 @@ export function Pagination(element, options = {}) {
 		}
 	}
 
-	/** 적은 값을 쪽 번호로 - 천 단위 쉼표·공백 무시, 1 ~ 마지막 쪽으로 맞춘다. 정수가 아니면 null (React parsePageJump 와 같음) */
+	/** 적은 값을 쪽 번호로 - 천 단위 쉼표·공백 무시. 1 ~ 마지막 쪽의 정수가 아니면 null - 범위 밖을 끝 쪽으로 맞추지 않는다 (React parsePageJump 와 같음) */
 	function parsePageJump(raw) {
 		const text = String(raw).replace(/[\s,]/g, "");
 		if (!/^\d+$/.test(text)) return null;
-		return Math.min(Math.max(1, Number(text)), Math.max(1, config.totalPages));
+		const target = Number(text);
+		return target >= 1 && target <= Math.max(1, config.totalPages) ? target : null;
 	}
 
 	function setJumpInvalid(input, invalid) {
 		input.classList.toggle("bt-pagination__page-input--invalid", invalid);
-		if (invalid) input.setAttribute("aria-invalid", "true");
-		else input.removeAttribute("aria-invalid");
+		const hint = container.querySelector(".bt-pagination__page-hint");
+		if (hint)
+			hint.textContent = invalid
+				? t("pagination.jumpInvalid").replace("{total}", String(config.totalPages))
+				: "";
+		if (invalid) {
+			input.setAttribute("aria-invalid", "true");
+			input.setAttribute("aria-describedby", hintId);
+		} else {
+			input.removeAttribute("aria-invalid");
+			input.removeAttribute("aria-describedby");
+		}
 	}
 
 	function resetJump(input) {
@@ -195,7 +211,7 @@ export function Pagination(element, options = {}) {
 	function jump(input) {
 		const target = parsePageJump(input.value);
 		if (target === null) {
-			setJumpInvalid(input, true); // 숫자가 아니면 입력을 그대로 두어 고칠 수 있게
+			setJumpInvalid(input, true); // 숫자가 아니거나 범위 밖이면 입력을 그대로 두어 고칠 수 있게
 			return;
 		}
 		if (target === config.page) {

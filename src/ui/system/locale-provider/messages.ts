@@ -89,6 +89,7 @@ export interface LocaleMessages {
 	"appShell.skipLink": string;
 	"bottomNav.label": string;
 	"breadcrumb.label": string;
+	"pagination.jumpInvalid": string; // {total}
 	"pagination.jumpLabel": string; // {page} {total}
 	"pagination.label": string;
 	"pagination.next": string;
@@ -184,6 +185,7 @@ export const ko: LocaleMessages = {
 	"appShell.skipLink": "본문으로 건너뛰기",
 	"bottomNav.label": "주요 메뉴",
 	"breadcrumb.label": "현재 위치",
+	"pagination.jumpInvalid": "1–{total} 사이 숫자를 적어 주세요",
 	"pagination.jumpLabel": "현재 {page}쪽 - 이동할 쪽 번호 (1–{total})",
 	"pagination.label": "페이지 이동",
 	"pagination.next": "다음 페이지",
@@ -276,6 +278,7 @@ export const en: LocaleMessages = {
 	"appShell.skipLink": "Skip to main content",
 	"bottomNav.label": "Main menu",
 	"breadcrumb.label": "Breadcrumb",
+	"pagination.jumpInvalid": "Enter a page from 1 to {total}",
 	"pagination.jumpLabel": "Page {page} - go to page (1–{total})",
 	"pagination.label": "Pagination",
 	"pagination.next": "Next page",
