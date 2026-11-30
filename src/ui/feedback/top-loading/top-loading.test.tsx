@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { TopLoading } from "./index";
 
 describe("TopLoading", () => {
@@ -81,6 +81,32 @@ describe("TopLoading", () => {
 		rerender(<TopLoading isLoading={false} progress={40} />);
 		// jsdom 에는 돌고 있는 transition 이 없어 같은 effect 에서 지워진다 - 브라우저에서는 채운 뒤 흐려진다
 		expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+	});
+
+	it("keeps the bar at 100% until the closing transition finishes", async () => {
+		let finish = () => {};
+		const finished = new Promise<void>((resolve) => {
+			finish = resolve;
+		});
+		// jsdom 에는 getAnimations 가 없다 - 끝나지 않은 transition 하나를 돌려준다
+		const spy = vi.fn(() => [{ finished }] as unknown as Animation[]);
+		Object.defineProperty(Element.prototype, "getAnimations", { value: spy, configurable: true });
+		try {
+			const { rerender } = render(<TopLoading isLoading progress={40} />);
+			rerender(<TopLoading isLoading={false} progress={40} />);
+			const bar = screen.getByRole("progressbar");
+			expect(bar).toHaveAttribute("data-state", "closed");
+			expect(bar).toHaveAttribute("aria-valuenow", "100");
+			expect(bar.firstChild).toHaveStyle({ width: "100%" });
+
+			await act(async () => {
+				finish();
+				await finished;
+			});
+			expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+		} finally {
+			delete (Element.prototype as { getAnimations?: unknown }).getAnimations;
+		}
 	});
 
 	it("passes className and other HTML attributes to the root", () => {
