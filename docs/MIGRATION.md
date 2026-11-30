@@ -8,6 +8,7 @@
 
 - [업그레이드 체크리스트](#업그레이드-체크리스트)
 - [개요](#개요)
+- [v5.3.0 (EmptyState illustration → icon · ErrorState variant → size)](#v530-emptystate-illustration--icon--errorstate-variant--size)
 - [v5.2.0 (입력 error → invalid · Field help → supportingText · Button isLoading)](#v520-입력-error--invalid--field-help--supportingtext--button-isloading)
 - [v5.0.0 (deprecated API 제거 · Toggle → Switch 마무리)](#v500-deprecated-api-제거--toggle--switch-마무리)
 - [v4.10.0 (쓰이지 않는 SCSS 믹스인 4개 · Tabs fills deprecate · Toast 기본 위치)](#v4100-쓰이지-않는-scss-믹스인-4개--tabs-fills-deprecate--toast-기본-위치)
@@ -40,7 +41,8 @@
 
 | 지금 버전 | 읽을 섹션 |
 |------|------|
-| 5.0.0 이상 | 없음. API 는 그대로입니다. CHANGELOG 의 `(렌더 변경)` 만 확인합니다 |
+| 5.3.0 이상 | 없음. API 는 그대로입니다. CHANGELOG 의 `(렌더 변경)` 만 확인합니다 |
+| 5.0.0 ~ 5.2.x | [v5.2.0](#v520-입력-error--invalid--field-help--supportingtext--button-isloading) (5.2.0 미만일 때) + [v5.3.0](#v530-emptystate-illustration--icon--errorstate-variant--size) |
 | 4.10.0 ~ 4.14.x | [v5.0.0](#v500-deprecated-api-제거--toggle--switch-마무리) (날짜 · 시간 prop 이름 · `Toggle` → `Switch` · 표기만 다르던 prop 이름 · `fills` · SCSS 믹스인 제거) |
 | 4.1.0 ~ 4.9.x | [v4.10.0](#v4100-쓰이지-않는-scss-믹스인-4개--tabs-fills-deprecate--toast-기본-위치) (Toast 기본 위치) + [v5.0.0](#v500-deprecated-api-제거--toggle--switch-마무리) |
 | 4.0.x | [v4.1.0](#v410-옛-이름-일괄-제거--의미-색-prop-을-tone-으로--variant-값-이름-통일) + 위 |
@@ -57,6 +59,42 @@
 - 각 버전 섹션은 그 버전 시점에 코드에 있던 deprecated prop 기준입니다. 지금 남아 있는 것은 `grep -rn "@deprecated" src/ui --include=index.tsx` 로 확인하세요.
 - **Vanilla JS 패키지(`/vanilla`)는 deprecated 유예 없이 한 번에 정리**했습니다. 클래스 이름은 컴파일러가 잡아주지 않으므로 [v3.8.0 섹션](#v380-vanilla-패키지-정리)의 old → new 표와 치환 스크립트를 그대로 사용하세요.
 - 버전은 semver 내림차순으로 정렬되어 있습니다.
+
+---
+
+## v5.3.0 (EmptyState illustration → icon · ErrorState variant → size)
+
+형제 컴포넌트인 `EmptyState` · `ErrorState` 가 같은 자리를 다른 이름으로 부르던 것을 맞췄습니다. 별칭은 없습니다. JSX 에 직접 쓴 prop 은 타입 체크(`tsc --noEmit`)가 짚습니다.
+
+| 컴포넌트 | 예전 | 새 이름 | 왜 |
+|------|------|------|------|
+| `EmptyState` | `illustration` | `icon` | `ErrorState` 의 `icon` 과 같은 자리(그림 칸 · 장식 전용)입니다. 받는 값은 그대로입니다 - lucide 아이콘 · 이미지 · svg |
+| `ErrorState` | `variant="page"` (기본) | `size="lg"` (기본) | `EmptyState` 의 `size`(sm · md · lg)와 같은 값으로 맞췄습니다. 렌더 결과는 그대로입니다 (높이 320 이상 · 세로 가운데) |
+| `ErrorState` | `variant="widget"` | `size="sm"` | 렌더 결과는 그대로입니다 |
+| 타입 | `ErrorStateVariant` | 없음 | `ErrorStateProps["size"]` 를 씁니다 |
+
+`ErrorState` 에 `size="md"`(카드 · 패널 안)가 새로 생겼고, 둘 다 제목 요소를 고르는 `headingAs`(기본 `"h3"`)를 받습니다 - `Card` · `Accordion` 과 같은 이름입니다.
+
+```tsx
+// Before
+<EmptyState illustration={<Inbox />} title="받은 메일이 없습니다" />
+<ErrorState variant="widget" title="불러오기 실패" />
+
+// After
+<EmptyState icon={<Inbox />} title="받은 메일이 없습니다" />
+<ErrorState size="sm" title="불러오기 실패" />
+```
+
+**앱 쪽에서 할 일:** 버전을 올리고 `tsc --noEmit` 을 돌립니다. 미리 세어 보려면 `grep -rnE "illustration=|<ErrorState" -A6 --include=*.tsx | grep -E "illustration=|variant="`.
+
+**클래스 이름도 바뀌어 타입 체크가 못 짚습니다.** `.empty_state_illustration` → `.empty_state_icon`, `.error_state_variant_page` → `.error_state_size_lg`, `.error_state_variant_widget` → `.error_state_size_sm`. CSS 로 덮어쓰거나 테스트가 클래스를 확인하는 곳을 찾습니다: `grep -rnE "empty_state_illustration|error_state_variant" --include=*.ts --include=*.tsx --include=*.css --include=*.scss`.
+
+### 사내 저장소 사용처 (5.3.0 작업 시점 grep)
+
+| 저장소 | 걸리는 곳 |
+|------|------|
+| notiiv-monorepo-web | `EmptyState` `illustration` 5곳, `ErrorState` `variant` 8곳, 테스트의 `error_state_variant_*` 클래스 확인 2곳 (`apps/owner/src/__tests__/shared/error-fallback.component.test.tsx`) |
+| coupon-web | `ErrorState` `variant` 1곳 |
 
 ---
 
