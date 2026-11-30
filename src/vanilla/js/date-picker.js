@@ -276,13 +276,19 @@ export function DatePicker(element, options = {}) {
 		year: new Intl.DateTimeFormat(locale, { year: "numeric" }),
 		month: new Intl.DateTimeFormat(locale, { month: "short" }),
 		full: new Intl.DateTimeFormat(locale, { dateStyle: "full" }),
-		// React CalendarField 와 같은 표기 - ko "2026. 10. 16. (금)", en "Fri, Oct 16, 2026"
-		value: new Intl.DateTimeFormat(
-			locale,
-			locale === "ko-KR"
-				? { year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" }
-				: { year: "numeric", month: "short", day: "numeric", weekday: "short" },
-		),
+		// React CalendarField 와 같은 표기 - ko "2026년 10월 16일 (금)", en "Fri, Oct 16, 2026".
+		// Intl 은 한국어 요일을 괄호 없이 붙이므로 요일만 따로 감싼다
+		value: {
+			format: (d) =>
+				locale === "ko-KR"
+					? `${new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric" }).format(d)} (${new Intl.DateTimeFormat(locale, { weekday: "short" }).format(d)})`
+					: new Intl.DateTimeFormat(locale, {
+							year: "numeric",
+							month: "short",
+							day: "numeric",
+							weekday: "short",
+						}).format(d),
+		},
 	};
 	const headRow = panel.querySelector("thead tr");
 	for (let i = 0; i < 7; i++) {
