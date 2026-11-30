@@ -34,7 +34,7 @@ function getInitials(name: string): string {
  * ```tsx
  * <Avatar src="/me.jpg" name="홍길동" />
  * <Avatar name="홍길동" /> // initials "홍"
- * <Avatar name="Sangmin Park" size="lg" /> // initials "SP"
+ * <Avatar name="Gildong Hong" size="lg" /> // initials "GH"
  * ```
  */
 export const Avatar = ({

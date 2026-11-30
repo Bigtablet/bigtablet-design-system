@@ -67,8 +67,8 @@ describe("Combobox", () => {
 		render(<Combobox onSearch={onSearch} debounceMs={200} />);
 
 		open();
-		type("박");
-		type("박상");
+		type("홍");
+		type("홍길");
 		type("홍길동");
 
 		// 경계 직전까지는 호출되지 않는다. 동기 시점만 보면 0ms 타이머도 통과해버린다.
@@ -95,7 +95,7 @@ describe("Combobox", () => {
 
 		type("김");
 		await vi.advanceTimersByTimeAsync(10);
-		type("박");
+		type("홍");
 		await vi.advanceTimersByTimeAsync(10);
 
 		// 최신(두 번째)이 먼저 도착
@@ -117,7 +117,7 @@ describe("Combobox", () => {
 		render(<Combobox onSearch={() => pending.promise} debounceMs={10} loadingLabel="검색 중" />);
 
 		open();
-		type("박");
+		type("홍");
 		await vi.advanceTimersByTimeAsync(10);
 
 		expect(screen.getByLabelText("검색 중")).toBeInTheDocument();
@@ -135,11 +135,11 @@ describe("Combobox", () => {
 		render(<Combobox onSearch={onSearch} debounceMs={10} />);
 		open();
 
-		type("박");
+		type("홍");
 		await vi.advanceTimersByTimeAsync(10);
 		await waitFor(() => expect(screen.getByText("홍길동")).toBeInTheDocument());
 
-		type("박상");
+		type("홍길");
 		await vi.advanceTimersByTimeAsync(10);
 		await waitFor(() => expect(screen.getByText("일치하는 항목이 없습니다")).toBeInTheDocument());
 	});
@@ -155,7 +155,7 @@ describe("Combobox", () => {
 		);
 
 		open();
-		type("박");
+		type("홍");
 		await vi.advanceTimersByTimeAsync(10);
 		await waitFor(() => expect(screen.getByText("홍길동")).toBeInTheDocument());
 
@@ -176,7 +176,7 @@ describe("Combobox", () => {
 		const input = screen.getByRole("combobox");
 		input.focus();
 		fireEvent.focus(input);
-		type("박");
+		type("홍");
 		await vi.advanceTimersByTimeAsync(10);
 		await waitFor(() => expect(screen.getByText("홍길동")).toBeInTheDocument());
 
@@ -192,7 +192,7 @@ describe("Combobox", () => {
 		render(<Combobox onSearch={() => pending.promise} debounceMs={10} />);
 
 		open();
-		type("박");
+		type("홍");
 		await vi.advanceTimersByTimeAsync(10);
 
 		type("");
@@ -217,7 +217,7 @@ describe("Combobox", () => {
 		expect(screen.getByText("검색어를 입력하세요")).toBeInTheDocument();
 		expect(input).not.toHaveAttribute("aria-controls");
 
-		type("박");
+		type("홍");
 		await vi.advanceTimersByTimeAsync(10);
 		await waitFor(() => expect(screen.getByRole("listbox")).toBeInTheDocument());
 		expect(document.getElementById(input.getAttribute("aria-controls") as string)).toBe(
@@ -230,7 +230,7 @@ describe("Combobox", () => {
 		render(<Combobox onSearch={vi.fn().mockResolvedValue(OPTIONS)} debounceMs={10} />);
 
 		open();
-		type("박");
+		type("홍");
 		await vi.advanceTimersByTimeAsync(10);
 		await waitFor(() => expect(screen.getByText("홍길동")).toBeInTheDocument());
 
@@ -402,7 +402,7 @@ describe("Combobox", () => {
 	it("labels the spinner with the locale default while searching", async () => {
 		render(<Combobox onSearch={() => new Promise(() => {})} debounceMs={10} />);
 		open();
-		type("박");
+		type("홍");
 		expect(screen.getByLabelText("검색 중")).toBeInTheDocument();
 	});
 
@@ -410,10 +410,10 @@ describe("Combobox", () => {
 		const onSearch = vi.fn().mockResolvedValue(OPTIONS);
 		render(<Combobox onSearch={onSearch} debounceMs={10} />);
 		// focus 없이 바로 입력 - onChange 가 패널을 연다
-		type("박");
-		expect(screen.getByRole("combobox")).toHaveValue("박");
+		type("홍");
+		expect(screen.getByRole("combobox")).toHaveValue("홍");
 		await vi.advanceTimersByTimeAsync(10);
-		expect(onSearch).toHaveBeenCalledWith("박");
+		expect(onSearch).toHaveBeenCalledWith("홍");
 	});
 
 	it("shows defaultOptions before any search and marks selected, disabled and active options", () => {
@@ -493,7 +493,7 @@ describe("Combobox", () => {
 		open();
 		type("김");
 		await vi.advanceTimersByTimeAsync(10);
-		type("박");
+		type("홍");
 		await vi.advanceTimersByTimeAsync(10);
 
 		// 옛 요청이 실패로 끝나도 최신 요청의 스피너와 목록을 건드리지 않는다
@@ -533,7 +533,7 @@ describe("Combobox", () => {
 		);
 		const input = screen.getByRole("combobox");
 		fireEvent.focus(input);
-		fireEvent.change(input, { target: { value: "박" } });
+		fireEvent.change(input, { target: { value: "홍" } });
 		expect(document.querySelector(".combobox_spinner")).not.toBeNull();
 		fireEvent.keyDown(input, { key: "Escape" });
 		expect(document.querySelector(".combobox_spinner")).toBeNull();

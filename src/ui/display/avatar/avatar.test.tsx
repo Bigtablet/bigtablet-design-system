@@ -16,8 +16,8 @@ describe("Avatar", () => {
 	});
 
 	it("extracts initials from multi-word name (first + last)", () => {
-		const { container } = render(<Avatar name="Sangmin Park" />);
-		expect(container.querySelector(".avatar_initials")).toHaveTextContent("SP");
+		const { container } = render(<Avatar name="Gildong Hong" />);
+		expect(container.querySelector(".avatar_initials")).toHaveTextContent("GH");
 	});
 
 	it("applies size class", () => {

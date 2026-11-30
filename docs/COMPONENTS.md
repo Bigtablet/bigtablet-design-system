@@ -3153,7 +3153,7 @@ import { User, MoreVertical } from 'lucide-react';
 
 `name`을 공백으로 split해서:
 - **1단어** (한글 "홍길동", 영문 "Madonna") → 첫 글자 1자 (`홍`, `M`)
-- **2단어 이상** (영문 "Sangmin Park") → 첫 단어 + 마지막 단어의 첫 글자 (`SP`)
+- **2단어 이상** (영문 "Gildong Hong") → 첫 단어 + 마지막 단어의 첫 글자 (`GH`)
 - 결과는 항상 `toUpperCase()`
 
 > 한글 이름은 보통 1단어이므로 "홍길동" → "홍"이 됩니다. 성+이름을 분리해서 보여주고 싶다면 `name="홍 길동"`처럼 띄어쓰기를 넣어주세요.
@@ -3207,8 +3207,8 @@ import { Avatar } from "@bigtablet/design-system";
 // 이미지 없음 → "홍"으로 표시
 <Avatar name="홍길동" />
 
-// 영문 → "SP"
-<Avatar name="Sangmin Park" size="lg" />
+// 영문 → "GH"
+<Avatar name="Gildong Hong" size="lg" />
 
 // 사각형 + 브랜드 컬러 (팀/조직 아바타)
 <Avatar name="Bigtablet" size="xl" shape="square" bgColor="#0E1F4D" />

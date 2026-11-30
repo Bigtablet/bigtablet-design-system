@@ -1,7 +1,10 @@
 import { Button, ToastProvider, useToast } from "@bigtablet/design-system";
+import { useRef } from "react";
 
 function Buttons() {
 	const toast = useToast();
+	// 업로드마다 id 를 따로 준다 - 같은 문구는 합쳐지므로, 안 주면 두 업로드가 한 토스트를 나눠 써 먼저 끝난 쪽이 "완료" 로 바꾼다
+	const uploads = useRef(0);
 	return (
 		<div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
 			<Button onClick={() => toast.success("저장했습니다")}>성공</Button>
@@ -11,7 +14,10 @@ function Buttons() {
 			<Button
 				variant="outline"
 				onClick={() => {
-					const id = toast.info("업로드 중…", { duration: Infinity });
+					const id = toast.info("업로드 중…", {
+						id: `upload-${++uploads.current}`,
+						duration: Infinity,
+					});
 					setTimeout(
 						() => toast.update(id, { tone: "success", message: "업로드 완료", duration: 3000 }),
 						1500,
