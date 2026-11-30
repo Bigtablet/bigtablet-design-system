@@ -1,4 +1,5 @@
 @use "src/styles/token" as token;
+@use "src/ui/dark-edge" as *;
 
 // ── Close 버튼 기하 ─────────────────────────────────────────────────────────
 // Modal 과 같은 규칙 - inset 은 내용 열 패딩에서 파생된다. 32px 박스에 18px 아이콘이라 내부
@@ -36,24 +37,15 @@ $close_clearance: calc(#{$close_inset} + #{token.$tap_target_dense});
     flex-direction: column;
     background: token.$color_bg_solid;
     box-shadow: token.$elevation_level3;
-
-    // 다크: 패널(bg_solid)이 딤 아래 바탕과 거의 같고 그림자는 검정이라 경계가 안 보였다 - Card 와 같은 옅은 outline
-    [data-theme="dark"] & {
-      outline: token.$border_width_standard solid token.$color_border_subtle;
-      outline-offset: calc(-1 * #{token.$border_width_standard});
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme]) & {
-        outline: token.$border_width_standard solid token.$color_border_subtle;
-        outline-offset: calc(-1 * #{token.$border_width_standard});
-      }
-    }
     max-width: 100%;
     max-height: 100%;
     overflow: hidden; // body 영역만 스크롤
     will-change: transform;
     // 패널은 페이드 없이 placement 축으로만 미끄러진다 - 오버레이(딤)가 페이드를 맡는다.
     transition: transform token.$duration_presence token.$easing_presence;
+
+    // 다크에서 경계가 사라지지 않게 - Card · Modal 과 같은 옅은 outline
+    @include dark_edge;
 
     &[data-state="closed"] { transform: var(--drawer-slide-from); }
     @starting-style { transform: var(--drawer-slide-from); }
