@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { cn } from "../../../utils";
 import { useLocaleText } from "../../system/locale-provider";
 import { DatePicker } from "../date-picker";
@@ -84,16 +85,28 @@ export const DateRangePicker = ({
 
 	const start = value?.start;
 	const end = value?.end;
+	// 시작일을 옮겨 비운 종료일 값. 말없이 비우면 사용자는 골라 둔 종료일이 사라진 걸 모른다.
+	// 값으로 들고 있는 이유 - 비운 직후 렌더에는 바깥 value 가 아직 옛 종료일이라, 불리언이면
+	// "종료일이 다시 채워졌다" 로 읽혀 안내가 바로 지워졌다. 지금 종료일이 비운 값과 다를 때만 거둔다
+	const [clearedEnd, setClearedEnd] = React.useState<string | null>(null);
+	if (clearedEnd !== null && end && end !== clearedEnd) setClearedEnd(null);
+	const endCleared = clearedEnd !== null && end !== clearedEnd;
 
 	const handleStartChange = (next: string) => {
 		// 시작일을 지우면 종료일도 비운다 - 종료일은 시작일 없이 열리지 않는다
-		if (!next) return onValueChange({ start: undefined, end: undefined });
+		if (!next) {
+			setClearedEnd(null);
+			return onValueChange({ start: undefined, end: undefined });
+		}
 		// 시작일이 종료일을 넘어서면 종료일을 비운다. 시작일로 맞춰 버리면 사용자가 고르지
-		// 않은 날짜가 그대로 조회·저장된다.
-		onValueChange({ start: next, end: end && end < next ? undefined : end });
+		// 않은 날짜가 그대로 조회·저장된다. 비웠다는 사실은 아래 안내로 알린다.
+		const clears = !!end && end < next;
+		setClearedEnd(clears && end ? end : null);
+		onValueChange({ start: next, end: clears ? undefined : end });
 	};
 
 	const handleEndChange = (next: string) => {
+		setClearedEnd(null);
 		onValueChange({ start, end: next || undefined });
 	};
 
@@ -147,6 +160,10 @@ export const DateRangePicker = ({
 					/>
 				</FieldControlBoundary>
 			</div>
+			{/* 늘 그려 두어야 문구가 들어갈 때 라이브 리전이 읽는다 */}
+			<span className="date_range_picker_note" role="status">
+				{endCleared ? t("dateRange.endCleared") : ""}
+			</span>
 		</div>
 	);
 };

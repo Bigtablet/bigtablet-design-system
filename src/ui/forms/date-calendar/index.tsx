@@ -155,10 +155,9 @@ export const DateCalendar = ({
 		if (max && compare(date, max) > 0) return max;
 		return date;
 	};
-	const isDisabled = (date: Ymd) =>
-		(!!min && compare(date, min) < 0) ||
-		(!!max && compare(date, max) > 0) ||
-		!!isDateDisabled?.(format(date));
+	const isOutOfRange = (date: Ymd) =>
+		(!!min && compare(date, min) < 0) || (!!max && compare(date, max) > 0);
+	const isDisabled = (date: Ymd) => isOutOfRange(date) || !!isDateDisabled?.(format(date));
 
 	// 포커스된 칸이 보이는 달을 정한다. 처음은 고른 날 → 오늘 → 그 달 1일 순으로, 보이는 달을
 	// 주면 그 달 안에서 고른다 - 범위 밖이면 끝으로 붙인다.
@@ -371,6 +370,8 @@ export const DateCalendar = ({
 											className={cn("date_calendar_day", {
 												date_calendar_day_selected: isSelected,
 												date_calendar_day_today: isToday,
+												// 범위 안인데 막힌 날(휴일 · 마감)은 범위 밖과 다르게 그린다 - 둘 다 같은 회색이면 왜 못 누르는지 모른다
+												date_calendar_day_blocked: disabled && !isOutOfRange(cell),
 											})}
 											// 기기의 오늘에서 시작한 칸은 마운트 전(SSR · 하이드레이트)에 tab stop 을 주지 않는다 -
 											// 서버와 클라이언트 날짜가 다르면 tabindex 가 어긋난다. 마운트 뒤 effect 가 맞춘 칸이 받는다

@@ -12,6 +12,7 @@ export default function Example() {
 				minuteStep={15}
 				min="09:00"
 				max="18:00"
+				clearable
 			/>
 		</div>
 	);

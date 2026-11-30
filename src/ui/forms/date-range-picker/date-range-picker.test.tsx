@@ -198,4 +198,39 @@ describe("DateRangePicker", () => {
 		const outer = container.querySelector(".date_range_picker_fields");
 		expect(outer).toHaveAttribute("aria-invalid", "true");
 	});
+
+	it("says so when moving the start past the end clears the end date", () => {
+		const onValueChange = vi.fn();
+		const { rerender } = render(
+			<DateRangePicker
+				value={{ start: "2026-01-01", end: "2026-03-01" }}
+				onValueChange={onValueChange}
+				min="2026-01-01"
+				max="2026-12-31"
+			/>,
+		);
+		expect(screen.getByRole("status")).toHaveTextContent("");
+		// 시작 월을 5월로 - 종료일(3월)보다 늦다
+		pick(1, "05");
+		expect(onValueChange).toHaveBeenLastCalledWith({ start: "2026-05-01", end: undefined });
+		rerender(
+			<DateRangePicker
+				value={{ start: "2026-05-01" }}
+				onValueChange={onValueChange}
+				min="2026-01-01"
+				max="2026-12-31"
+			/>,
+		);
+		expect(screen.getByRole("status")).toHaveTextContent("종료일을 비웠어요");
+		// 종료일이 다시 채워지면 안내를 거둔다
+		rerender(
+			<DateRangePicker
+				value={{ start: "2026-05-01", end: "2026-05-20" }}
+				onValueChange={onValueChange}
+				min="2026-01-01"
+				max="2026-12-31"
+			/>,
+		);
+		expect(screen.getByRole("status")).toHaveTextContent("");
+	});
 });

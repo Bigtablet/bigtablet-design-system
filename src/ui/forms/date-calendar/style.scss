@@ -114,6 +114,11 @@
       color: token.$color_text_disabled;
       cursor: not-allowed;
     }
+
+    // 범위 안에서 따로 막은 날(isDateDisabled) - 지난 날 · 범위 밖과 구분되게 취소선을 긋는다
+    &_blocked {
+      text-decoration: line-through;
+    }
   }
 }
 

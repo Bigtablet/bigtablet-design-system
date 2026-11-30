@@ -33,3 +33,13 @@
     min-width: 0;
   }
 }
+
+// 시작일을 옮겨 종료일을 비웠을 때의 안내. 비었을 때는 자리를 차지하지 않는다
+.date_range_picker_note {
+  @include token.body_small;
+  color: token.$color_text_caption;
+
+  &:empty {
+    display: none;
+  }
+}
