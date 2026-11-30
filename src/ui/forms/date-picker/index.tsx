@@ -212,9 +212,15 @@ export const DateFields = ({
 	}, [minProp, maxProp, todayYear, todayMonth, todayDay]);
 	// 스크린리더 안내 - 상한이 오늘이면 "오늘까지", 아니면 날짜를 그대로 읽는다
 	const intlLocale = localeName === "en" ? "en-US" : "ko-KR";
-	const minLabel = lo ? boundLabel(lo, intlLocale) : undefined;
+	// Intl 포매터는 만드는 비용이 커 범위 · 로케일이 바뀔 때만 다시 만든다
+	const { minLabel, maxLabel } = React.useMemo(
+		() => ({
+			minLabel: lo ? boundLabel(lo, intlLocale) : undefined,
+			maxLabel: hi ? boundLabel(hi, intlLocale) : undefined,
+		}),
+		[lo, hi, intlLocale],
+	);
 	const untilToday = maxProp === "today";
-	const maxLabel = hi ? boundLabel(hi, intlLocale) : undefined;
 
 	const { year, month, day } = parsed;
 
