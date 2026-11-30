@@ -994,4 +994,49 @@ describe("Modal closing", () => {
 		expect(outer()).toHaveAttribute("inert");
 		expect(inner()).toHaveAttribute("inert");
 	});
+
+	it("passes the closing state to an overlay placed in the footer too", () => {
+		stubPendingAnimation();
+		const nested = (open: boolean) => (
+			<Modal
+				open={open}
+				onClose={() => {}}
+				ariaLabel="바깥"
+				footer={
+					<Modal open onClose={() => {}} ariaLabel="footer 안쪽">
+						확인
+					</Modal>
+				}
+			>
+				본문
+			</Modal>
+		);
+		const { rerender } = render(nested(true));
+		const inner = () => document.querySelector('[aria-label="footer 안쪽"]');
+		expect(inner()).not.toHaveAttribute("inert");
+		rerender(nested(false));
+		expect(inner()).toHaveAttribute("inert");
+	});
+
+	it("keeps Escape from closing a nested modal while the parent closes, without letting it fall through", () => {
+		stubPendingAnimation();
+		const outerClose = vi.fn();
+		const innerClose = vi.fn();
+		const below = vi.fn();
+		const nested = (open: boolean) => (
+			<>
+				<Modal open onClose={below} ariaLabel="아래" />
+				<Modal open={open} onClose={outerClose} ariaLabel="바깥">
+					<Modal open onClose={innerClose} ariaLabel="안쪽">
+						안쪽
+					</Modal>
+				</Modal>
+			</>
+		);
+		const { rerender } = render(nested(true));
+		rerender(nested(false));
+		fireEvent.keyDown(document, { key: "Escape" });
+		expect(innerClose).not.toHaveBeenCalled();
+		expect(below).not.toHaveBeenCalled();
+	});
 });
