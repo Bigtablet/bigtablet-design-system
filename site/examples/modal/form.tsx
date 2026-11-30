@@ -46,7 +46,14 @@ export default function Example() {
 					}}
 				>
 					<Field name="project" label="새 이름" required>
-						<TextField value={name} onValueChange={setName} fullWidth />
+						<TextField
+							value={name}
+							onValueChange={(v) => {
+								setName(v);
+								setError(undefined);
+							}}
+							fullWidth
+						/>
 					</Field>
 				</Form>
 			</Modal>

@@ -44,7 +44,16 @@ export default function Example() {
 					}}
 				>
 					<Field name="email" label="이메일" required>
-						<TextField type="email" value={email} onValueChange={setEmail} fullWidth />
+						<TextField
+							type="email"
+							value={email}
+							// 고치기 시작하면 안내를 지운다 - 다시 제출할 때까지 틀렸다고 남아 있지 않게
+							onValueChange={(v) => {
+								setEmail(v);
+								setError(undefined);
+							}}
+							fullWidth
+						/>
 					</Field>
 				</Form>
 			</Modal>
