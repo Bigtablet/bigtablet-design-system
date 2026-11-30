@@ -29,7 +29,7 @@ describe("Vanilla Table (Chromium, #915)", () => {
 
 	it("--fixed keeps columns in place across pages and truncates one-line cells", async () => {
 		await page.viewport(1000, 800);
-		const short = mount("bt-table--fixed", [["2026-10-28 09:00:00", "박상민", "짧음"]]);
+		const short = mount("bt-table--fixed", [["2026-10-28 09:00:00", "홍길동", "짧음"]]);
 		const before = colLefts(short);
 		short.remove();
 		const long = mount("bt-table--fixed", [
@@ -44,7 +44,7 @@ describe("Vanilla Table (Chromium, #915)", () => {
 
 	it("keeps the visually hidden header text inside the scroll box", async () => {
 		await page.viewport(375, 667);
-		mount("bt-table--fixed", [["2026-10-28 09:00:00", "박상민", "본문"]], "60rem");
+		mount("bt-table--fixed", [["2026-10-28 09:00:00", "홍길동", "본문"]], "60rem");
 		// sr-only 가 상자 밖 기준이면 문서 폭이 넓어진다
 		expect(document.documentElement.scrollWidth).toBe(document.documentElement.clientWidth);
 	});
@@ -53,7 +53,7 @@ describe("Vanilla Table (Chromium, #915)", () => {
 		await page.viewport(375, 667);
 		const wrap = mount(
 			"bt-table--fixed bt-table--cards",
-			[["2026-10-28 09:00:00", "박상민", "본문"]],
+			[["2026-10-28 09:00:00", "홍길동", "본문"]],
 			"60rem",
 		);
 		expect(wrap.scrollWidth).toBe(wrap.clientWidth);
@@ -68,7 +68,7 @@ describe("Vanilla Table (Chromium, #915)", () => {
 	});
 
 	it("vertically centres a small button with the row text", () => {
-		const wrap = mount("", [["2026-10-28 09:00:00", "박상민", ""]]);
+		const wrap = mount("", [["2026-10-28 09:00:00", "홍길동", ""]]);
 		const cell = wrap.querySelectorAll("td")[2] as HTMLElement;
 		cell.innerHTML =
 			'<button type="button" class="bt-button bt-button--sm bt-button--outline">수정</button>';

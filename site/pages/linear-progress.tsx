@@ -2,8 +2,8 @@ import type { DocPage } from "../docs";
 
 export const linearProgress: DocPage = {
 	slug: "linear-progress",
-	category: "내비게이션",
-	order: 6.5,
+	category: "로딩",
+	order: 2,
 	title: "LinearProgress",
 	name: "진행 막대",
 	aka: "단계 진행 막대",

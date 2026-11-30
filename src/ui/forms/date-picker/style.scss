@@ -141,8 +141,18 @@
 
 // 지우기(×, #965) - 드롭다운형은 칸들 끝에, 달력형은 칸 오른쪽에 겹친다
 // 드롭다운형은 IconButton sm(칸과 같은 40px) 그대로 칸들 끝에 둔다
+// 칸 묶음의 `> * { flex: 1 }` 보다 강하게 - 지우기 버튼은 늘어나지 않는다
+.date_picker_full_width .date_picker_fields > .date_picker_clear {
+  flex: none;
+}
+
 .date_picker_clear {
   flex-shrink: 0;
+
+  // 지울 값이 없을 때 - 자리만 차지한다
+  &.date_picker_clear_idle {
+    visibility: hidden;
+  }
 }
 
 .date_picker_field {

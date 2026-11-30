@@ -8,7 +8,12 @@ import { useAnchoredPosition } from "./use-anchored-position";
 export interface ListboxItem {
 	/** 비활성 항목은 키보드 이동에서 건너뛰고 선택되지 않는다 */
 	disabled?: boolean;
+	/** 트리거에서 글자를 치면 이 라벨로 찾아간다 (APG typeahead) */
+	label?: string;
 }
+
+/** 글자 입력을 한 단어로 이어 붙이는 간격 - 이보다 늦게 치면 새로 찾는다 (APG 권장 500ms) */
+const TYPEAHEAD_MS = 500;
 
 export interface UseListboxPopupArgs<T extends ListboxItem> {
 	/** 현재 목록에 보이는 항목 (검색 필터가 적용된 뒤의 배열) */
@@ -112,6 +117,8 @@ export function useListboxPopup<T extends ListboxItem>({
 }: UseListboxPopupArgs<T>): UseListboxPopupResult {
 	const [isOpen, setIsOpen] = useState(false);
 	const [activeIndex, setActiveIndex] = useState(-1);
+	/** typeahead 로 친 글자와 마지막 입력 시각 */
+	const typeaheadRef = useRef({ text: "", at: 0 });
 	/** Home/End 가 "열면서 이 자리로" 라고 지정한 인덱스. 열림 효과가 한 번 쓰고 비운다. */
 	const pendingActiveRef = useRef<number | null>(null);
 
@@ -184,9 +191,55 @@ export function useListboxPopup<T extends ListboxItem>({
 		return -1;
 	}, [items]);
 
+	/**
+	 * 친 글자로 시작하는 항목으로 간다 (APG listbox typeahead). 연 목록처럼 항목이 많으면 방향키로
+	 * 한참 내려가야 했다 - "2000" 을 치면 2000 으로 간다. 같은 글자를 거듭 치면 그 글자로 시작하는
+	 * 다음 항목으로 넘어간다. 닫혀 있으면 열면서 그 자리로 간다.
+	 */
+	const typeahead = useCallback(
+		(char: string) => {
+			const now = Date.now();
+			const prev = typeaheadRef.current;
+			const text = now - prev.at > TYPEAHEAD_MS ? char : prev.text + char;
+			typeaheadRef.current = { text, at: now };
+			const query = text.toLowerCase();
+			// 같은 글자만 거듭 쳤으면 그 글자 하나로 다음 항목을 찾는다
+			const repeated = [...query].every((c) => c === query[0]);
+			const needle = repeated ? (query[0] ?? "") : query;
+			const len = items.length;
+			// 한 글자 · 반복 입력은 현재 다음부터, 이어 치는 중이면 현재 자리부터 본다 - 지금 항목이 계속 맞으면 머문다
+			const from = repeated ? activeIndex + 1 : Math.max(0, activeIndex);
+			for (let step = 0; step < len; step++) {
+				const i = (from + step) % len;
+				const item = items[i];
+				if (item && !item.disabled && item.label?.toLowerCase().startsWith(needle)) {
+					if (!isOpen) pendingActiveRef.current = i;
+					setIsOpen(true);
+					setActiveIndex(i);
+					return;
+				}
+			}
+		},
+		[items, activeIndex, isOpen],
+	);
+
 	const onTriggerKeyDown = useCallback(
 		(event: React.KeyboardEvent<HTMLElement>) => {
 			if (disabled) return;
+			// 글자 하나(조합키 없이)는 typeahead. 공백은 이어 치는 중일 때만 글자로 본다 - 아니면 열기 키다
+			if (
+				event.key.length === 1 &&
+				!event.ctrlKey &&
+				!event.metaKey &&
+				!event.altKey &&
+				!event.nativeEvent.isComposing &&
+				(event.key !== " " ||
+					(typeaheadRef.current.text && Date.now() - typeaheadRef.current.at <= TYPEAHEAD_MS))
+			) {
+				event.preventDefault();
+				typeahead(event.key);
+				return;
+			}
 			switch (event.key) {
 				case " ":
 				case "Enter":
@@ -233,7 +286,7 @@ export function useListboxPopup<T extends ListboxItem>({
 					break;
 			}
 		},
-		[disabled, isOpen, commitActive, moveActive, firstEnabled, lastEnabled],
+		[disabled, isOpen, commitActive, moveActive, firstEnabled, lastEnabled, typeahead],
 	);
 
 	const onInputKeyDown = useCallback(

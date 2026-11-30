@@ -187,12 +187,32 @@ describe("TimePicker", () => {
 		expect(screen.getByRole("option", { name: "10" })).toBeInTheDocument();
 	});
 
-	it("starts at the first minute when an hour is picked with no value yet", () => {
+	it("holds the hour until a minute is picked when there is no value yet", () => {
 		const onValueChange = vi.fn();
 		render(<TimePicker onValueChange={onValueChange} />);
 		fireEvent.click(hourTrigger());
 		fireEvent.click(screen.getByRole("option", { name: "10" }));
-		expect(onValueChange).toHaveBeenCalledWith("10:00");
+		// 시만 골랐을 때 분을 대신 채워 값을 확정하지 않는다
+		expect(onValueChange).not.toHaveBeenCalled();
+		expect(hourTrigger()).toHaveTextContent("10");
+		fireEvent.click(minuteTrigger());
+		fireEvent.click(screen.getByRole("option", { name: "05" }));
+		expect(onValueChange).toHaveBeenCalledWith("10:05");
+	});
+
+	it("clears the time and returns focus to the hour field when clearable", () => {
+		const onValueChange = vi.fn();
+		render(<TimePicker value="10:30" onValueChange={onValueChange} clearable />);
+		fireEvent.click(screen.getByRole("button", { name: "시각 지우기" }));
+		expect(onValueChange).toHaveBeenCalledWith("");
+		expect(document.activeElement).toBe(hourTrigger());
+	});
+
+	it("keeps the clear button slot but hides it while there is nothing to clear", () => {
+		const { container } = render(<TimePicker onValueChange={vi.fn()} clearable />);
+		const clear = container.querySelector(".time_picker_clear");
+		expect(clear).toHaveClass("time_picker_clear_idle");
+		expect(clear).toBeDisabled();
 	});
 
 	it("announces a one-sided range and nothing without a range", () => {

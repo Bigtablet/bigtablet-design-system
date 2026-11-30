@@ -421,15 +421,15 @@ it("calls callback with correct arguments", () => {
 
 ### 현재 커버리지 현황
 
-`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2002 passed · 1 skipped.
+`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2046 passed · 1 skipped.
 
 > 아래 표와 CI 리포트는 모두 `unit` 프로젝트 기준입니다.
 
 | 전체 | Stmts | Branch | Funcs | Lines |
 |------|-------|--------|-------|-------|
-| **All files** | **91.9%** | **90.27%** | **93.19%** | **93.78%** |
+| **All files** | **92.09%** | **90.41%** | **93.3%** | **94.02%** |
 
-아래는 **100% 미만**인 것만 나열한 것입니다 (44개는 전 지표 100% 라 빠져 있습니다).
+아래는 **100% 미만**인 것만 나열한 것입니다 (43개는 전 지표 100% 라 빠져 있습니다).
 
 | 파일 | Stmts | Branch | Funcs | Lines |
 |------|-------|--------|-------|-------|
@@ -442,49 +442,50 @@ it("calls callback with correct arguments", () => {
 | text/react.tsx | 100% | 93.1% | 100% | 100% |
 | ui/display/accordion | 100% | 94.74% | 100% | 100% |
 | ui/display/avatar | 100% | 82.76% | 100% | 100% |
-| ui/display/chip | 96.43% | 98.04% | 85.71% | 100% |
+| ui/display/chip | 96.43% | 98.08% | 85.71% | 100% |
 | ui/display/data-view | 100% | 98.51% | 100% | 100% |
 | ui/display/hero | 92.86% | 88.89% | 100% | 100% |
-| ui/display/list-item | 100% | 93.55% | 100% | 100% |
+| ui/display/list-item | 100% | 94.12% | 100% | 100% |
 | ui/display/media-card | 93.75% | 88.24% | 100% | 100% |
 | ui/display/prose | 75.68% | 53.33% | 100% | 78.79% |
 | ui/display/table | 98.32% | 96.86% | 96.97% | 99.01% |
 | ui/feedback/alert | 99.06% | 93.75% | 100% | 100% |
-| ui/feedback/linear-progress | 100% | 66.67% | 100% | 100% |
-| ui/feedback/toast | 97.81% | 91.03% | 100% | 99.13% |
+| ui/feedback/linear-progress | 100% | 75% | 100% | 100% |
+| ui/feedback/toast | 97.89% | 92.31% | 100% | 100% |
+| ui/feedback/top-loading | 100% | 95% | 100% | 100% |
 | ui/forms/checkbox | 95.83% | 91.67% | 100% | 100% |
-| ui/forms/combobox | 100% | 99.12% | 95% | 100% |
-| ui/forms/date-calendar | 99.4% | 98.64% | 100% | 100% |
-| ui/forms/date-picker | 96.49% | 93.75% | 100% | 100% |
-| ui/forms/dropdown | 97.83% | 92.99% | 100% | 98.75% |
-| ui/forms/file-input | 89.47% | 89.23% | 100% | 93.06% |
+| ui/forms/combobox | 100% | 99.1% | 95% | 100% |
+| ui/forms/date-calendar | 99.41% | 98.67% | 100% | 100% |
+| ui/forms/date-picker | 95.96% | 92.96% | 100% | 100% |
+| ui/forms/dropdown | 98.91% | 93.63% | 100% | 98.75% |
+| ui/forms/file-input | 90.91% | 90.36% | 100% | 93.41% |
 | ui/forms/form | 100% | 92% | 100% | 100% |
-| ui/forms/image-cropper | 81.82% | 82.24% | 71.88% | 83.23% |
+| ui/forms/image-cropper | 83.13% | 82.24% | 78.12% | 84.62% |
 | ui/forms/segmented-control | 97.22% | 94.34% | 100% | 100% |
-| ui/forms/tag-input | 98.85% | 95.35% | 100% | 100% |
+| ui/forms/tag-input | 97.03% | 94% | 94.12% | 98.85% |
 | ui/forms/text-field | 94.03% | 93.4% | 100% | 96.72% |
 | ui/forms/textarea | 80% | 70.64% | 85.71% | 81.94% |
-| ui/forms/time-picker | 95.31% | 96% | 100% | 100% |
+| ui/forms/time-picker | 93.75% | 94.62% | 94.44% | 100% |
 | ui/navigation/bottom-nav | 95.83% | 91.67% | 100% | 95.83% |
 | ui/navigation/menu | 98.92% | 96.92% | 100% | 100% |
-| ui/navigation/nav-bar | 80.17% | 69.05% | 79.17% | 85.44% |
-| ui/navigation/pagination | 100% | 98.57% | 100% | 100% |
-| ui/navigation/sidebar | 85.29% | 91.94% | 80% | 87.88% |
+| ui/navigation/nav-bar | 81.3% | 69.05% | 80% | 86.36% |
+| ui/navigation/pagination | 100% | 98.72% | 100% | 100% |
+| ui/navigation/sidebar | 86.84% | 90.91% | 80% | 89.19% |
 | ui/navigation/stepper | 86.67% | 86.84% | 87.5% | 96.15% |
 | ui/navigation/tabs | 96.83% | 89.23% | 100% | 99.07% |
-| ui/overlay/modal | 76.56% | 81.72% | 73.91% | 80.58% |
+| ui/overlay/modal | 76.92% | 82.83% | 73.91% | 80.95% |
 | ui/overlay/popover | 97.73% | 97.3% | 100% | 100% |
 | ui/overlay/tooltip | 100% | 91.43% | 100% | 100% |
 | ui/system/theme-provider | 96.08% | 89.19% | 100% | 100% |
 | utils/cn.ts | 100% | 87.5% | 100% | 100% |
-| utils/overlay-stack.ts | 93.94% | 83.33% | 87.5% | 96.3% |
+| utils/overlay-stack.ts | 94.12% | 83.33% | 87.5% | 96.43% |
 | utils/reveal-inline.ts | 71.43% | 50% | 100% | 100% |
 | utils/scroll-lock.ts | 97.7% | 95.83% | 100% | 100% |
 | utils/use-anchored-position.ts | 97.73% | 95% | 100% | 100% |
 | utils/use-clipboard.ts | 98.68% | 83.33% | 100% | 98.63% |
 | utils/use-focus-trap.ts | 100% | 98.04% | 100% | 100% |
 | utils/use-form-reset.ts | 100% | 87.5% | 100% | 100% |
-| utils/use-listbox-popup.ts | 99.33% | 100% | 100% | 99.18% |
+| utils/use-listbox-popup.ts | 99.44% | 98.33% | 100% | 99.32% |
 | utils/use-reduced-motion.ts | 95.24% | 100% | 85.71% | 94.74% |
 | utils/use-safe-layout-effect.ts | 100% | 50% | 100% | 100% |
 

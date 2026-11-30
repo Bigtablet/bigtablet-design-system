@@ -93,7 +93,7 @@ export interface DataViewProps<T extends object>
 	/** 행 클릭 */
 	onRowClick?: (row: T, index: number) => void;
 	/** 표의 접근성 이름 */
-	ariaLabel?: string;
+	"aria-label"?: string;
 	/** 전체 선택 체크박스의 라벨 (기본값: `Table` 의 기본 라벨) */
 	selectAllLabel?: string;
 	/**
@@ -149,7 +149,7 @@ export const DataView = <T extends object>({
 	sort,
 	onSortChange,
 	onRowClick,
-	ariaLabel,
+	"aria-label": ariaLabel,
 	selectAllLabel,
 	selectRowLabel,
 	selectionSummary: selectionSummaryProp,
@@ -253,7 +253,7 @@ export const DataView = <T extends object>({
 			{query.error ? (
 				// 툴바는 남긴다 - 조건(검색 · 필터)이 원인일 때 그걸 고칠 수 있어야 한다 (#983)
 				<ErrorState
-					variant="widget"
+					size="sm"
 					title={errorTitle}
 					action={
 						query.refetch ? (
@@ -302,7 +302,7 @@ export const DataView = <T extends object>({
 					sort={sort}
 					onSortChange={onSortChange}
 					onRowClick={onRowClick}
-					ariaLabel={ariaLabel}
+					aria-label={ariaLabel}
 					selectable
 					selectAllLabel={selectAllLabel}
 					selectRowLabel={selectRowLabel}
@@ -320,7 +320,7 @@ export const DataView = <T extends object>({
 					sort={sort}
 					onSortChange={onSortChange}
 					onRowClick={onRowClick}
-					ariaLabel={ariaLabel}
+					aria-label={ariaLabel}
 				/>
 			)}
 

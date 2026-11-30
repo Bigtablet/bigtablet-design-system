@@ -6,6 +6,13 @@ import { AGENT_RULES, componentDoc } from "./llms";
 import { type PlaygroundConfig, usePlayground } from "./playground";
 import props from "./props.json";
 
+/**
+ * 낙타 표기 이름의 단어 경계에 줄바꿈 기회(<wbr>)를 둔다. 좁은 props 칸에서 글자 단위로 끊겨
+ * "defaultOpenKey" / "s" 처럼 나뉘었다 - 끊어야 하면 "defaultOpen" / "Keys" 처럼 단어 사이에서 끊는다
+ */
+const camelBreaks = (name: string) =>
+	name.split(/(?=[A-Z][a-z])/).flatMap((part, i) => (i === 0 ? [part] : [<wbr key={i} />, part]));
+
 export type PropsName = keyof typeof props;
 
 export interface DocPage {
@@ -345,7 +352,7 @@ function PropsTable({ name, titled }: { name: PropsName; titled: boolean }) {
 						{props[name].map((p) => (
 							<tr key={p.name}>
 								<td>
-									<code>{p.name}</code>
+									<code>{camelBreaks(p.name)}</code>
 									{p.required && <span className="doc_required">필수</span>}
 								</td>
 								<td>
@@ -406,7 +413,8 @@ export function Page({ page, theme }: { page: DocPage; theme: string }) {
 								<tr key={situation}>
 									<td>{situation}</td>
 									<td className={self ? "doc_pick_self" : "doc_pick_other"}>
-										{self ? "✓ " : "→ "}
+										{/* 붙임표(nbsp) - 좁은 폭에서 화살표만 한 줄에 남고 이름이 다음 줄로 떨어졌다 */}
+										{self ? "✓\u00a0" : "→\u00a0"}
 										<Md>{pick}</Md>
 									</td>
 								</tr>

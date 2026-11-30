@@ -10,12 +10,12 @@ export type SegmentedControlSize = "sm" | "md";
 export interface SegmentedControlItem<T extends string = string> {
 	/** 이 칸의 값 */
 	value: T;
-	/** 칸에 보이는 라벨. 아이콘만 둘 때는 `ariaLabel` 을 함께 준다 */
+	/** 칸에 보이는 라벨. 아이콘만 둘 때는 `"aria-label"` 을 함께 준다 */
 	label?: React.ReactNode;
 	/** 라벨 앞 아이콘 (장식 - 보조기기에는 숨긴다) */
 	icon?: React.ReactNode;
 	/** 접근성 이름. 라벨이 없거나 라벨만으로 뜻이 모자랄 때 */
-	ariaLabel?: string;
+	"aria-label"?: string;
 	/** 이 칸만 비활성화 */
 	disabled?: boolean;
 }
@@ -158,7 +158,7 @@ export const SegmentedControl = <T extends string = string>({
 							// 모든 칸에 건다 - 표준상 한 칸만 required 여도 그룹 전체가 검증되지만, 어느 칸이
 							// disabled 인지와 무관하게 의도가 바로 읽힌다. 하나만 골라도 충족된다.
 							required={isRequired}
-							aria-label={item.ariaLabel}
+							aria-label={item["aria-label"]}
 							onChange={() => select(item.value)}
 						/>
 						{item.icon && (

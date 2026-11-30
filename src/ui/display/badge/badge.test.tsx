@@ -18,6 +18,21 @@ describe("Badge", () => {
 		expect(screen.getByText("99+")).toBeInTheDocument();
 	});
 
+	it("renders nothing for a zero or missing count", () => {
+		const { container } = render(
+			<>
+				<Badge shape="count" count={0} />
+				<Badge shape="count" />
+			</>,
+		);
+		expect(container).toBeEmptyDOMElement();
+	});
+
+	it("reads a labelled count as an image", () => {
+		render(<Badge shape="count" count={128} aria-label="읽지 않은 알림 128개" />);
+		expect(screen.getByRole("img", { name: "읽지 않은 알림 128개" })).toHaveTextContent("99+");
+	});
+
 	it("renders empty dot", () => {
 		const { container } = render(<Badge shape="dot" tone="error" />);
 		const dot = container.firstChild as HTMLElement;

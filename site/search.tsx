@@ -58,7 +58,7 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
 				<span>검색</span>
 				<kbd>{isMac ? "⌘K" : "Ctrl K"}</kbd>
 			</button>
-			<Modal open={open} onClose={close} ariaLabel="문서 검색" width={560} showCloseIcon={false}>
+			<Modal open={open} onClose={close} aria-label="문서 검색" width={560} showCloseIcon={false}>
 				<div className="site_search">
 					<TextField
 						aria-label="문서 검색"

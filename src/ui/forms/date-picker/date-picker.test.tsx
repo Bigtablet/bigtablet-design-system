@@ -84,12 +84,15 @@ describe("DatePicker", () => {
 			<DateFields mode="year-month" min="2020-01-01" max="2025-12-31" onValueChange={onChange} />,
 		);
 
-		// 첫 Select 버튼(연도) 열고 "2024" 클릭
+		// 연만 골랐을 때는 값을 확정하지 않는다 - 월을 01 로 채워 내보내면 고르지 않은 달이 저장된다
 		const buttons = screen.getAllByRole("combobox");
 		fireEvent.click(buttons[0]!);
 		fireEvent.click(screen.getByText("2024"));
+		expect(onChange).not.toHaveBeenCalled();
 
-		expect(onChange).toHaveBeenCalledWith("2024-01");
+		fireEvent.click(screen.getAllByRole("combobox")[1]!);
+		fireEvent.click(screen.getByText("03"));
+		expect(onChange).toHaveBeenCalledWith("2024-03");
 	});
 
 	it("calls onChange when month is changed", () => {
@@ -165,7 +168,13 @@ describe("DatePicker", () => {
 
 	it("renders sr-only constraint description when min is set", () => {
 		render(<DatePicker min="2020-01-01" onValueChange={() => {}} />);
-		expect(screen.getByText(/최소 날짜: 2020-01-01/)).toBeInTheDocument();
+		expect(screen.getByText(/최소 날짜: 2020년 1월 1일/)).toBeInTheDocument();
+	});
+
+	// 숫자 인자 Date 생성자는 0~99 년에 1900 을 더한다 - 안내가 실제 하한과 달라지면 안 된다
+	it("keeps years below 100 in the constraint description", () => {
+		render(<DatePicker min="0099-01-01" onValueChange={() => {}} />);
+		expect(screen.getByText(/최소 날짜: 99년 1월 1일/)).toBeInTheDocument();
 	});
 
 	it("renders sr-only constraint description when max is today", () => {
@@ -199,7 +208,7 @@ describe("DatePicker", () => {
 				<DatePicker min="2020-01-01" max="today" onValueChange={() => {}} />
 			</LocaleProvider>,
 		);
-		expect(screen.getByText("2020-01-01 부터. 오늘까지만")).toBeInTheDocument();
+		expect(screen.getByText("2020년 1월 1일 부터. 오늘까지만")).toBeInTheDocument();
 	});
 
 	it("calls onValueChange (canonical) when year is selected", () => {
@@ -215,7 +224,60 @@ describe("DatePicker", () => {
 		const buttons = screen.getAllByRole("combobox");
 		fireEvent.click(buttons[0]!);
 		fireEvent.click(screen.getByText("2024"));
+		expect(onValueChange).not.toHaveBeenCalled();
+		fireEvent.click(screen.getAllByRole("combobox")[1]!);
+		fireEvent.click(screen.getByText("01"));
 		expect(onValueChange).toHaveBeenCalledWith("2024-01");
+	});
+
+	it("holds year and month until the day is picked, then emits once", () => {
+		const onValueChange = vi.fn();
+		render(<DatePicker min="2020-01-01" max="2025-12-31" onValueChange={onValueChange} />);
+		fireEvent.click(screen.getAllByRole("combobox")[0]!);
+		fireEvent.click(screen.getByText("2024"));
+		fireEvent.click(screen.getAllByRole("combobox")[1]!);
+		fireEvent.click(screen.getByText("02"));
+		expect(onValueChange).not.toHaveBeenCalled();
+		// 고르는 중인 연 · 월은 칸에 보인다
+		expect(screen.getAllByRole("combobox")[0]).toHaveTextContent("2024");
+		expect(screen.getAllByRole("combobox")[1]).toHaveTextContent("02");
+		fireEvent.click(screen.getAllByRole("combobox")[2]!);
+		fireEvent.click(screen.getByText("29"));
+		expect(onValueChange).toHaveBeenCalledTimes(1);
+		expect(onValueChange).toHaveBeenCalledWith("2024-02-29");
+	});
+
+	it("drops the picked year and month when the surrounding form resets", async () => {
+		render(
+			<form data-testid="form">
+				<DatePicker min="2020-01-01" max="2025-12-31" onValueChange={vi.fn()} />
+			</form>,
+		);
+		fireEvent.click(screen.getAllByRole("combobox")[0]!);
+		fireEvent.click(screen.getByText("2024"));
+		expect(screen.getAllByRole("combobox")[0]).toHaveTextContent("2024");
+		fireEvent.reset(screen.getByTestId("form"));
+		// reset 핸들러는 다음 틱에 돈다 (네이티브 값을 되돌린 뒤)
+		await act(() => new Promise((r) => setTimeout(r, 0)));
+		expect(screen.getAllByRole("combobox")[0]).not.toHaveTextContent("2024");
+	});
+
+	it("does not emit an empty value again when clearing a half-picked date", () => {
+		const onValueChange = vi.fn();
+		render(
+			<DatePicker min="2020-01-01" max="2025-12-31" onValueChange={onValueChange} clearable />,
+		);
+		fireEvent.click(screen.getAllByRole("combobox")[0]!);
+		fireEvent.click(screen.getByText("2024"));
+		fireEvent.click(screen.getByRole("button", { name: "날짜 지우기" }));
+		expect(onValueChange).not.toHaveBeenCalled();
+		expect(screen.getAllByRole("combobox")[0]).not.toHaveTextContent("2024");
+	});
+
+	it("keeps focus on the year field after clearing", () => {
+		render(<DatePicker value="2024-02-29" onValueChange={() => {}} clearable />);
+		fireEvent.click(screen.getByRole("button", { name: "날짜 지우기" }));
+		expect(document.activeElement).toBe(screen.getAllByRole("combobox")[0]);
 	});
 
 	it("keeps years before minDate out of the list", () => {
@@ -419,7 +481,7 @@ describe("DatePicker variant=calendar", () => {
 	it("값은 요일과 함께 보인다", () => {
 		render(<DatePicker variant="calendar" value="2026-10-12" onValueChange={vi.fn()} />);
 
-		expect(screen.getByText("2026. 10. 12. (월)")).toBeInTheDocument();
+		expect(screen.getByText("2026년 10월 12일 (월)")).toBeInTheDocument();
 	});
 
 	it("열면 고른 달이 보이고, 날을 누르면 YYYY-MM-DD 로 내보낸 뒤 닫힌다", async () => {
@@ -557,7 +619,7 @@ describe("DatePicker variant=calendar", () => {
 			</Field>,
 		);
 
-		const trigger = screen.getByRole("button", { name: "시작일 2026. 10. 12. (월)" });
+		const trigger = screen.getByRole("button", { name: "시작일 2026년 10월 12일 (월)" });
 		expect(screen.getByText("시작일").closest("label")).toHaveAttribute("for", trigger.id);
 		expect(trigger).toHaveAttribute("aria-invalid", "true");
 	});
@@ -757,7 +819,7 @@ describe("DatePicker variant=calendar 분기", () => {
 		);
 		expect(screen.getByRole("dialog", { name: "시작일" })).toBeInTheDocument();
 		const constraint = document.querySelector(".date_picker_sr_only") as HTMLElement;
-		expect(constraint).toHaveTextContent("최소 날짜: 2026-10-01");
+		expect(constraint).toHaveTextContent("최소 날짜: 2026년 10월 1일");
 		expect(trigger()).toHaveAttribute("aria-describedby", constraint.id);
 		expect(document.querySelector(".date_picker_label")).toHaveTextContent("시작일");
 	});
@@ -844,8 +906,8 @@ describe("DatePicker variant=calendar 분기", () => {
 		render(
 			<DatePicker
 				variant="calendar"
-				min="2026-10-10"
 				value="2026-10-12"
+				isDateDisabled={(iso) => iso === "2026-10-09"}
 				onValueChange={onValueChange}
 			/>,
 		);
@@ -853,6 +915,24 @@ describe("DatePicker variant=calendar 분기", () => {
 		fireEvent.click(day(9));
 		expect(onValueChange).not.toHaveBeenCalled();
 		expect(day(9)).toHaveAttribute("tabindex", "0");
+	});
+
+	it("draws days blocked by isDateDisabled differently from days outside min", () => {
+		render(
+			<DatePicker
+				variant="calendar"
+				min="2026-10-10"
+				value="2026-10-12"
+				isDateDisabled={(iso) => iso === "2026-10-17"}
+				onValueChange={vi.fn()}
+			/>,
+		);
+		open();
+		// 9일은 범위 밖, 17일은 범위 안에서 막은 날 - 둘 다 못 누르지만 막은 날만 취소선 표시가 붙는다
+		expect(day(9)).toHaveAttribute("aria-disabled", "true");
+		expect(day(9)).not.toHaveClass("date_calendar_day_blocked");
+		expect(day(17)).toHaveAttribute("aria-disabled", "true");
+		expect(day(17)).toHaveClass("date_calendar_day_blocked");
 	});
 
 	it("starts on the selected day inside the bounding months and clamps outside ones", () => {
@@ -874,16 +954,18 @@ describe("DatePicker variant=calendar 분기", () => {
 			<DatePicker variant="calendar" min="2026-10-10" value="2026-08-01" onValueChange={vi.fn()} />,
 		);
 		open();
+		// 범위 앞의 값은 고를 수 있는 첫날(min)로 붙인다 - DateCalendar 단독과 같다
 		expect(title()).toBe("2026년 10월");
-		expect(focusedDay()).toBe("1");
+		expect(focusedDay()).toBe("10");
 		third.unmount();
 
 		render(
 			<DatePicker variant="calendar" max="today" value="2026-12-01" onValueChange={vi.fn()} />,
 		);
 		open();
+		// 범위 뒤의 값은 고를 수 있는 마지막 날(오늘)로 붙인다
 		expect(title()).toBe("2026년 10월");
-		expect(focusedDay()).toBe("31");
+		expect(focusedDay()).toBe("12");
 	});
 });
 
@@ -935,7 +1017,7 @@ describe("DatePicker min · max · isDateDisabled (#1167)", () => {
 
 	it("max 를 스크린리더에 알린다", () => {
 		render(<DatePicker max="2030-12-31" onValueChange={vi.fn()} />);
-		expect(screen.getByText("최대 날짜: 2030-12-31")).toBeInTheDocument();
+		expect(screen.getByText("최대 날짜: 2030년 12월 31일")).toBeInTheDocument();
 	});
 
 	it("isDateDisabled 가 막은 날은 일 목록에서 빠지고, 다 막힌 달은 월 목록에서 빠진다", () => {

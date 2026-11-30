@@ -28,6 +28,19 @@ function stubExitAnimation() {
 }
 
 describe("Toast", () => {
+	it("merges the same tone and message without an id, but not across tones or actions", () => {
+		Toast("저장했습니다", "success");
+		Toast("저장했습니다", "success");
+		Toast("저장했습니다", "error");
+		Toast("저장했습니다", "success", { action: { label: "되돌리기", onClick: () => {} } });
+		expect(toasts()).toHaveLength(3);
+	});
+
+	it("keeps error toasts for 6000ms by default", () => {
+		Toast("실패", "error");
+		expect(progressOf(nth(0)).style.getPropertyValue("--bt-toast-duration")).toBe("6000ms");
+	});
+
 	beforeEach(() => {
 		// jsdom 은 getAnimations 를 정의하지 않아 spyOn 할 자리를 먼저 만든다
 		if (!("getAnimations" in HTMLElement.prototype)) {

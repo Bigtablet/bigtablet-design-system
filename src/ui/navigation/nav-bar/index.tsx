@@ -34,7 +34,7 @@ export interface NavBarLocaleConfig {
 	 * 보이는 라벨 텍스트를 **포함**하는 문자열이어야 한다. 그렇지 않으면 음성 제어 사용자가
 	 * 보이는 대로 말해도 버튼이 잡히지 않는다 (WCAG 2.1 SC 2.5.3 Label in Name 위반).
 	 */
-	ariaLabel?: string;
+	"aria-label"?: string;
 }
 
 export interface NavBarProps extends SafeHTMLProps<React.HTMLAttributes<HTMLElement>> {
@@ -76,7 +76,7 @@ export interface NavBarProps extends SafeHTMLProps<React.HTMLAttributes<HTMLElem
  *   searchSlot={<TextField placeholder="검색" />}
  *   actions={<IconButton icon={Calendar} aria-label="캘린더" />}
  *   locale={{ current: "ko", options: [...], onValueChange: setLocale }}
- *   profile={<Avatar name="박상민" />}
+ *   profile={<Avatar name="홍길동" />}
  * />
  * ```
  */
@@ -109,12 +109,21 @@ export const NavBar = ({
 		const links = linksRef.current;
 		if (!links) return;
 
+		// 좁은 화면에서 링크가 칸 밖으로 밀려나도 스크롤바를 숨겨 두어 "메뉴가 더 있다" 는 표시가 없었다 -
+		// 잘린 쪽 끝을 흐리게 하는 표시를 단다 (React 가 다루지 않는 data-* 라 리렌더에 지워지지 않는다)
+		const markEdges = () => {
+			links.dataset.fadeStart = String(links.scrollLeft > 1);
+			links.dataset.fadeEnd = String(links.scrollLeft + links.clientWidth < links.scrollWidth - 1);
+		};
+
 		const update = () => {
+			markEdges();
 			const active = links.querySelector<HTMLElement>(".nav_bar_link_active");
 			if (active) {
 				setIndicator({ left: active.offsetLeft, width: active.offsetWidth });
 				// 링크 영역이 가로로 스크롤될 때 활성 링크가 잘린 자리에 있으면 보이게 옮긴다
 				revealInline(links, active);
+				markEdges();
 			} else {
 				setIndicator(null);
 			}
@@ -142,6 +151,7 @@ export const NavBar = ({
 
 		const handleResize = () => update();
 		window.addEventListener("resize", handleResize);
+		links.addEventListener("scroll", markEdges, { passive: true });
 
 		// 웹폰트가 마운트 뒤에 들어오면 링크 폭이 바뀌는데 `.nav_bar_links` 박스는 그대로라 위
 		// 어느 것도 발화하지 않는다 - 폴백 글꼴 폭으로 잰 indicator 가 어긋난 채 남는다.
@@ -156,6 +166,7 @@ export const NavBar = ({
 			mo.disconnect();
 			ro?.disconnect();
 			window.removeEventListener("resize", handleResize);
+			links.removeEventListener("scroll", markEdges);
 		};
 	}, [hasLinks]);
 
@@ -303,7 +314,7 @@ const LocaleSwitcher = ({ locale }: { locale: NavBarLocaleConfig }) => {
 				aria-controls={menuId}
 				// Globe/Chevron 은 aria-hidden 이라 showLabel 이 false 면 버튼에 접근성 이름이 전혀 없다.
 				// 보이는 라벨과 동일한 문자열을 쓰므로 label-in-name(WCAG 2.5.3)도 유지된다.
-				aria-label={locale.ariaLabel ?? currentLabel}
+				aria-label={locale["aria-label"] ?? currentLabel}
 				onClick={() => setOpen((p) => !p)}
 			>
 				<Globe size={iconSize.sm} aria-hidden="true" />

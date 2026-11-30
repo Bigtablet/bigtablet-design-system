@@ -1,4 +1,5 @@
 @use "src/styles/token" as token;
+@use "src/ui/dark-edge" as *;
 
 // ── Close 버튼 기하 ─────────────────────────────────────────────────────────
 // Modal 과 같은 규칙 - inset 은 내용 열 패딩에서 파생된다. 32px 박스에 18px 아이콘이라 내부
@@ -42,6 +43,9 @@ $close_clearance: calc(#{$close_inset} + #{token.$tap_target_dense});
     will-change: transform;
     // 패널은 페이드 없이 placement 축으로만 미끄러진다 - 오버레이(딤)가 페이드를 맡는다.
     transition: transform token.$duration_presence token.$easing_presence;
+
+    // 다크에서 경계가 사라지지 않게 - Card · Modal 과 같은 옅은 outline
+    @include dark_edge;
 
     &[data-state="closed"] { transform: var(--drawer-slide-from); }
     @starting-style { transform: var(--drawer-slide-from); }

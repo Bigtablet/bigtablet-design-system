@@ -94,6 +94,16 @@ html:has(.bottom_nav) {
       .bottom_nav_item_label {
         font-weight: token.$font_weight_semi_bold;
       }
+
+      // 글자색 · 굵기만 바뀌어 지금 탭이 약하게 보였다 - 아이콘 뒤에 알약을 깐다
+      .bottom_nav_item_icon::before {
+        content: "";
+        position: absolute;
+        inset: calc(-1 * #{token.$spacing_4}) calc(-1 * #{token.$spacing_16});
+        z-index: -1;
+        border-radius: token.$radius_full;
+        background: token.$color_accent_subtle;
+      }
     }
   }
 

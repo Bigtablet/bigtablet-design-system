@@ -106,7 +106,7 @@ export type TableProps<T extends object> = {
 	 */
 	cards?: boolean;
 	/** 스크린 리더용 테이블 레이블 */
-	ariaLabel?: string;
+	"aria-label"?: string;
 	/** 루트 wrapper에 추가할 className */
 	className?: string;
 	/**
@@ -166,7 +166,7 @@ export const Table = <T extends object>({
 	layout = "auto",
 	minWidth,
 	cards = false,
-	ariaLabel,
+	"aria-label": ariaLabel,
 	className,
 	onRowClick,
 	rowClickHint: rowClickHintProp,

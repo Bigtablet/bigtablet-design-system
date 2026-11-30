@@ -23,7 +23,7 @@ export interface OtpInputProps {
 	/** 첫 번째 입력에 자동 포커스 */
 	autoFocus?: boolean;
 	/** 접근성 레이블 */
-	ariaLabel?: string;
+	"aria-label"?: string;
 	/** 추가 className */
 	className?: string;
 }
@@ -42,7 +42,7 @@ export const OtpInput = ({
 	disabled = false,
 	supportingText,
 	autoFocus = false,
-	ariaLabel: ariaLabelProp,
+	"aria-label": ariaLabelProp,
 	className,
 }: OtpInputProps) => {
 	const t = useLocaleText();
@@ -202,7 +202,7 @@ export const OtpInput = ({
 		<div
 			className={rootClassName}
 			role="group"
-			// Field 가 감싸면 그 라벨이 그룹 이름이 된다. 밖에서는 기존 ariaLabel.
+			// Field 가 감싸면 그 라벨이 그룹 이름이 된다. 밖에서는 aria-label.
 			aria-labelledby={field?.labelId}
 			aria-label={field?.labelId ? undefined : ariaLabel}
 		>

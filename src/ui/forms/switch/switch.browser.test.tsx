@@ -31,11 +31,11 @@ const ON = { top: 2, right: 2 };
 
 describe("Switch thumb position (Chromium)", () => {
 	it.each(["sm", "md"] as const)("centers the React %s thumb with equal insets", async (size) => {
-		const { rerender } = render(<Switch ariaLabel="알림" size={size} checked={false} />);
+		const { rerender } = render(<Switch aria-label="알림" size={size} checked={false} />);
 		const track = screen.getByRole("switch");
 		await expect.poll(() => insets(track)).toMatchObject(OFF);
 
-		rerender(<Switch ariaLabel="알림" size={size} checked />);
+		rerender(<Switch aria-label="알림" size={size} checked />);
 		await expect.poll(() => insets(track)).toMatchObject(ON);
 	});
 
@@ -65,8 +65,8 @@ describe("Switch in forced-colors mode (Chromium)", () => {
 		try {
 			render(
 				<>
-					<Switch ariaLabel="끔" />
-					<Switch ariaLabel="켬" defaultChecked />
+					<Switch aria-label="끔" />
+					<Switch aria-label="켬" defaultChecked />
 				</>,
 			);
 			const host = document.createElement("div");

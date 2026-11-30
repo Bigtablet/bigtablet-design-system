@@ -23,7 +23,7 @@ interface Order {
 
 const ORDERS: Order[] = Array.from({ length: 12 }, (_, i) => ({
 	id: `A-${1000 + i}`,
-	customer: ["박상민", "김지원", "이수아"][i % 3] as string,
+	customer: ["홍길동", "김지원", "이수아"][i % 3] as string,
 	amount: 12000 + i * 3100,
 	status: i % 4 === 0 ? "refund" : "paid",
 }));
@@ -75,7 +75,7 @@ export default function Example() {
 				actions={<Button>주문 추가</Button>}
 			/>
 			<DataView
-				ariaLabel="주문 목록"
+				aria-label="주문 목록"
 				query={{ data: rows.slice((page - 1) * pageSize, page * pageSize) }}
 				columns={columns}
 				rowKey={(o) => o.id}

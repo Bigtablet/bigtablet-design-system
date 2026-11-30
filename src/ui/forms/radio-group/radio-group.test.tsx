@@ -190,7 +190,7 @@ describe("Radio standalone (no RadioGroup) — 기존 동작 보존", () => {
 
 	it("puts consumer aria-* on the radiogroup, not on the wrapper", () => {
 		// `{...props}` 가 래퍼에 펼쳐지면 이름 없는 라디오 그룹이 남는다. RadioGroup 에는
-		// ariaLabel 같은 탈출구도 없어서 라벨을 붙일 방법이 아예 사라진다.
+		// aria-label 같은 탈출구도 없어서 라벨을 붙일 방법이 아예 사라진다.
 		const { container } = render(
 			<RadioGroup aria-label="배송 방법" aria-describedby="ship-help">
 				<Radio value="a" label="A" />

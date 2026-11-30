@@ -7,7 +7,7 @@ export default function Example() {
 			<PageHeader
 				title="주문"
 				tabs={
-					<TabList ariaLabel="주문 상태">
+					<TabList aria-label="주문 상태">
 						<Tab value="all">전체</Tab>
 						<Tab value="paid">결제 완료</Tab>
 						<Tab value="refund">환불</Tab>

@@ -1,11 +1,13 @@
 import { Button, EmptyState } from "@bigtablet/design-system";
+import { Inbox } from "lucide-react";
 
 export default function Example() {
 	return (
 		<EmptyState
+			icon={<Inbox />}
 			title="아직 주문이 없습니다"
-			description="첫 상품을 등록하면 주문이 여기에 쌓입니다"
-			action={<Button>상품 등록</Button>}
+			description="첫 주문이 들어오면 여기에 보입니다"
+			action={<Button variant="outline">상품 둘러보기</Button>}
 		/>
 	);
 }

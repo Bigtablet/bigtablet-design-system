@@ -155,11 +155,16 @@ const tabIds = (prefix: string, value: string) => {
 };
 
 export interface TabListProps extends SafeHTMLProps<React.HTMLAttributes<HTMLDivElement>> {
-	/** 스크린리더 라벨 */
-	ariaLabel?: string;
+	/** 스크린리더 라벨. HTML `aria-label` 로 줘도 된다 (SegmentedControl 과 같은 쓰임) */
+	"aria-label"?: string;
 }
 
-export const TabList = ({ ariaLabel, className, children, ...props }: TabListProps) => {
+export const TabList = ({
+	"aria-label": ariaLabel,
+	className,
+	children,
+	...props
+}: TabListProps) => {
 	const { variant } = useTabsContext();
 	const listRef = React.useRef<HTMLDivElement>(null);
 	const [indicator, setIndicator] = React.useState<{ left: number; width: number } | null>(null);

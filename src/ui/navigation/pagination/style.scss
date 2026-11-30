@@ -80,14 +80,15 @@
     }
   }
 
-  // 현재 쪽 입력칸 (showPageJump) - 검정 채움 대신 테두리로 현재 쪽을 표시해 처음부터 "적는 곳" 으로 보이게 한다
+  // 현재 쪽 입력칸 (showPageJump) - TextField 와 같은 테두리로 그려 "적는 곳" 으로 읽히게 한다. 굵은 검정 테두리는
+  // 선택된 번호 버튼처럼 보여 입력할 수 있는 칸인지 몰랐다. 현재 쪽 표시는 테두리 없는 번호들 사이의 유일한 칸이 맡는다
   &_page_input {
     min-width: 36px;
     height: 36px;
     box-sizing: border-box;
     padding: 0 token.$spacing_6;
-    border: token.$border_width_thick solid token.$color_accent_default;
-    border-radius: token.$radius_md;
+    border: token.$border_width_standard solid token.$color_border_default;
+    border-radius: token.$radius_lg;
     background: token.$color_bg_solid;
     text-align: center;
     cursor: text;
@@ -96,14 +97,15 @@
     color: token.$color_text_heading;
     font-weight: token.$font_weight_medium;
 
-    transition: background token.$transition_fast,
+    transition: border-color token.$transition_fast,
     box-shadow token.$transition_fast;
 
     &:hover {
-      background: token.$color_bg_solid_dim;
+      border-color: token.$color_border_hover;
     }
 
     &:focus-visible {
+      border-color: token.$color_border_focus;
       outline: 2px solid transparent; // 고대비 모드용
       box-shadow: token.$focus_ring;
     }
@@ -112,6 +114,28 @@
     &_invalid:focus-visible {
       border-color: token.$color_status_error;
       box-shadow: token.$focus_ring_error;
+    }
+  }
+
+  // 현재 쪽 칸 - 안내 문구를 칸 아래에 띄우는 기준
+  &_page_jump {
+    position: relative;
+  }
+
+  // 범위 밖 · 숫자 아님 안내. absolute 라 나타나도 줄 높이 · 이웃 칸 위치가 그대로다
+  &_page_hint {
+    position: absolute;
+    top: calc(100% + #{token.$spacing_4});
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: token.$font_size_12;
+    line-height: token.$line_height_16;
+    color: token.$color_status_error_on_surface;
+    pointer-events: none;
+
+    &:empty {
+      display: none;
     }
   }
 

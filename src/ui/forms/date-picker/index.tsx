@@ -3,7 +3,7 @@
 import { Calendar, X } from "lucide-react";
 import * as React from "react";
 import { iconSize } from "../../../styles/icon";
-import { cn } from "../../../utils";
+import { cn, useFormReset } from "../../../utils";
 import { IconButton } from "../../general/icon-button";
 import { Popover } from "../../overlay/popover";
 import { useLocaleName, useLocaleText } from "../../system/locale-provider";
@@ -30,7 +30,16 @@ const fromIso = (iso: string): CalendarDate => {
 const pointOf = ({ year, month, day }: CalendarDate, emptyDay: number) =>
 	year * 10000 + month * 100 + (day || emptyDay);
 /** 범위 안내 문구에 넣을 값 - 일이 없으면(월까지만 준 값) `"YYYY-MM"` */
-const boundLabel = (d: CalendarDate) => (d.day ? toIso(d) : `${d.year}-${pad2(d.month)}`);
+/** 범위 안내에 보일 날짜 - 달력 머리 · 고른 값과 같은 로케일 형식("2026년 11월 30일"). ISO 는 값에만 쓴다 */
+const boundLabel = (d: CalendarDate, intlLocale: string) => {
+	// setFullYear - 숫자 인자 Date 생성자는 0~99 년에 1900 을 더한다 ("0099-01-01" 이 1999년으로 보였다)
+	const date = new Date(2000, 0, 1);
+	date.setFullYear(d.year, d.month - 1, d.day || 1);
+	return new Intl.DateTimeFormat(
+		intlLocale,
+		d.day ? { year: "numeric", month: "long", day: "numeric" } : { year: "numeric", month: "long" },
+	).format(date);
+};
 /** `min` · `max` 값 - `"today"` 또는 `"YYYY-MM(-DD)"`. 읽을 수 없으면 null */
 const parseBound = (raw: string | undefined, today: CalendarDate): CalendarDate | null => {
 	if (!raw) return null;
@@ -157,8 +166,25 @@ export const DateFields = ({
 	// 안쪽 컨트롤마다 내려보낸다. Field 가 감싸면 Field 가 출처다.
 	const isRequired = field ? field.required || undefined : required || undefined;
 	const clearLabel = clearLabelProp ?? t("datePicker.clear");
-	// 값이 있을 때만 - 비활성 칸은 지울 수 없다
-	const onClear = clearable && value && !disabled ? () => onValueChange("") : undefined;
+	// 값이 없을 때 고르는 중인 연 · 월. 연만 골라도 월 · 일을 01 로 채워 값을 확정하면, 일을 안 고르고
+	// 넘어간 사용자의 값이 말없이 1월 1일로 저장된다 - 다 고를 때까지 여기 들고 있다가 그때 내보낸다.
+	const [draft, setDraft] = React.useState({ year: 0, month: 0 });
+	const resetDraft = React.useCallback(() => setDraft({ year: 0, month: 0 }), []);
+	// 값이 바깥에서 채워지면 고르던 것은 버린다 - 나중에 값을 비웠을 때 지난 연 · 월이 되살아나지 않게
+	if (value && (draft.year || draft.month)) setDraft({ year: 0, month: 0 });
+	// 감싼 <form> 이 reset 되어도 버린다 - 값은 이미 "" 라 바뀐 게 없어 위 조건으로는 알 수 없고, 칸에만 연 · 월이 남아
+	// 폼 값과 어긋났다. 소비자 상태로 리셋하는 경우는 알 수 없다 - 그때는 `key` 를 바꿔 다시 마운트한다 (COMPONENTS 문서)
+	const rootRef = React.useRef<HTMLDivElement>(null);
+	useFormReset(rootRef, resetDraft);
+	// 값이 있거나 고르는 중일 때만 - 비활성 칸은 지울 수 없다
+	const onClear =
+		clearable && (value || draft.year) && !disabled
+			? () => {
+					resetDraft();
+					// 고르는 중이면 값은 이미 비어 있다 - 같은 "" 를 또 내보내면 소비자 쪽 dirty · 요청이 한 번 더 돈다
+					if (value) onValueChange("");
+				}
+			: undefined;
 	const groupId = React.useId();
 	const constraintId = React.useId();
 
@@ -172,16 +198,16 @@ export const DateFields = ({
 		};
 	}, []);
 
-	// value 파싱 (NaN → 0으로 통일)
+	// value 파싱 (NaN → 0으로 통일). 값이 없으면 고르는 중인 연 · 월을 보인다
 	const parsed = React.useMemo(() => {
-		if (!value) return { year: 0, month: 0, day: 0 };
+		if (!value) return { year: draft.year, month: draft.month, day: 0 };
 		const [y, m, d] = value.split("-").map(Number);
 		return {
 			year: y || 0,
 			month: m || 0,
 			day: d || 0,
 		};
-	}, [value]);
+	}, [value, draft]);
 
 	// 범위 - 월까지만 주면(`"YYYY-MM"`) 일은 0. 아래 계산이 하한은 1일, 상한은 그 달 말일로 읽는다.
 	const { lo, hi } = React.useMemo(() => {
@@ -189,9 +215,16 @@ export const DateFields = ({
 		return { lo: parseBound(minProp, today), hi: parseBound(maxProp, today) };
 	}, [minProp, maxProp, todayYear, todayMonth, todayDay]);
 	// 스크린리더 안내 - 상한이 오늘이면 "오늘까지", 아니면 날짜를 그대로 읽는다
-	const minLabel = lo ? boundLabel(lo) : undefined;
+	const intlLocale = localeName === "en" ? "en-US" : "ko-KR";
+	// Intl 포매터는 만드는 비용이 커 범위 · 로케일이 바뀔 때만 다시 만든다
+	const { minLabel, maxLabel } = React.useMemo(
+		() => ({
+			minLabel: lo ? boundLabel(lo, intlLocale) : undefined,
+			maxLabel: hi ? boundLabel(hi, intlLocale) : undefined,
+		}),
+		[lo, hi, intlLocale],
+	);
 	const untilToday = maxProp === "today";
-	const maxLabel = hi ? boundLabel(hi) : undefined;
 
 	const { year, month, day } = parsed;
 
@@ -319,6 +352,7 @@ export const DateFields = ({
 				// 목록과 **같은 계산**을 쓴다. 대표일을 하나 골라 검사하면 목록에는 있는데 고르면
 				// 아무 반응이 없는 달이 생긴다.
 				if (!monthSelectable(yy, mm)) return;
+				resetDraft();
 				onValueChange(`${yy}-${pad(mm)}`);
 				return;
 			}
@@ -332,9 +366,10 @@ export const DateFields = ({
 				? want
 				: (days.find((d) => d > want) ?? days[days.length - 1] ?? first);
 			if (!withinRange(yy, mm, safeDay)) return;
+			resetDraft();
 			onValueChange(`${yy}-${pad(mm)}-${pad(safeDay)}`);
 		},
-		[mode, onValueChange, monthSelectable, daysFor, withinRange],
+		[mode, onValueChange, monthSelectable, daysFor, withinRange, resetDraft],
 	);
 
 	// ── 핸들러: 연/월 변경 시 하위 값 자동 보정 ──────────────────────────
@@ -349,21 +384,27 @@ export const DateFields = ({
 			if (newMonth > 0 && newMonth < newMinMonth) newMonth = newMinMonth;
 			if (newMonth > newMaxMonth) newMonth = newMaxMonth;
 
-			if (newMonth > 0) {
-				emit(newYear, newMonth, day || undefined);
-			} else {
-				emit(newYear, newMinMonth, day || undefined);
+			// 아직 다 고르지 않았으면 연만 바꿔 들고 있는다 - 월 · 일을 대신 채워 값을 확정하지 않는다
+			if (!value) {
+				setDraft({ year: newYear, month: draft.month ? newMonth : 0 });
+				return;
 			}
+			emit(newYear, newMonth || newMinMonth, day || undefined);
 		},
-		[month, day, lo, hi, emit],
+		[value, draft.month, month, day, lo, hi, emit],
 	);
 
 	const handleMonthChange = React.useCallback(
 		(raw: string | null) => {
 			if (!raw || !year) return;
+			// 고르는 중이면 연 · 월까지만 들고 있는다. 월까지 고르는 MonthPicker 는 여기서 다 골랐다
+			if (!value && mode === "year-month-day") {
+				setDraft({ year, month: Number(raw) });
+				return;
+			}
 			emit(year, Number(raw), day || undefined);
 		},
-		[year, day, emit],
+		[value, mode, year, day, emit],
 	);
 
 	const handleDayChange = React.useCallback(
@@ -407,21 +448,24 @@ export const DateFields = ({
 				disabled={disabled}
 				selected={year && month && day ? { year, month, day } : null}
 				today={{ year: todayYear, month: todayMonth, day: todayDay }}
-				isSelectable={({ year: yy, month: mm, day: dd }) =>
-					yy >= minYear &&
-					yy <= maxYear &&
-					withinRange(yy, mm, dd) &&
-					!isDateDisabled?.(`${yy}-${pad(mm)}-${pad(dd)}`)
-				}
-				minMonth={{
-					year: minYear,
-					month: lo && minYear === lo.year ? Math.max(1, lo.month) : 1,
-				}}
-				maxMonth={{
-					year: maxYear,
-					month: hi && maxYear === hi.year ? hi.month || 12 : 12,
-				}}
-				intlLocale={localeName === "en" ? "en-US" : "ko-KR"}
+				// 범위(min · max)와 막는 날(isDateDisabled)을 따로 넘긴다 - 하나로 합치면 달력이 "지난 날" 과
+				// "주말이라 막힌 날" 을 같은 회색으로 그려 왜 못 누르는지 구분되지 않았다
+				isDateDisabled={isDateDisabled}
+				minDate={(() => {
+					const month = lo && minYear === lo.year ? Math.max(1, lo.month) : 1;
+					const day = lo && minYear === lo.year && lo.month === month ? Math.max(1, lo.day) : 1;
+					return { year: minYear, month, day };
+				})()}
+				maxDate={(() => {
+					const month = hi && maxYear === hi.year ? hi.month || 12 : 12;
+					const last = getDaysInMonth(maxYear, month);
+					const day =
+						hi && maxYear === hi.year && hi.month === month && hi.day
+							? Math.min(last, hi.day)
+							: last;
+					return { year: maxYear, month, day };
+				})()}
+				intlLocale={intlLocale}
 				placeholder={placeholderProp ?? t("datePicker.placeholder")}
 				dialogLabel={label ?? t("datePicker.calendar")}
 				prevLabel={t("datePicker.prevMonth")}
@@ -434,7 +478,7 @@ export const DateFields = ({
 	}
 
 	return (
-		<div className={rootClassName}>
+		<div ref={rootRef} className={rootClassName}>
 			{label && (
 				<span className="date_picker_label" id={groupId}>
 					{label}
@@ -496,17 +540,23 @@ export const DateFields = ({
 						/>
 					)}
 				</FieldControlBoundary>
-				{onClear && (
+				{/* 지울 값이 없어도 자리는 남긴다 - 값을 고를 때 버튼이 생기며 세 칸 폭이 줄고, 지우면 다시 늘었다 */}
+				{clearable && !disabled && (
 					<IconButton
-						className="date_picker_clear"
+						className={cn("date_picker_clear", { date_picker_clear_idle: !onClear })}
 						size="sm"
 						icon={<X size={iconSize.sm} />}
 						aria-label={clearLabel}
+						aria-hidden={!onClear || undefined}
+						tabIndex={onClear ? undefined : -1}
+						disabled={!onClear}
 						onClick={(e) => {
-							// 지우면 이 버튼이 사라져 포커스가 body 로 떨어진다 - 연도 칸으로 돌린다
-							const first =
-								e.currentTarget.parentElement?.querySelector<HTMLButtonElement>("button");
-							onClear();
+							// 지우면 이 버튼이 숨어 포커스가 body 로 떨어진다 - 연도 칸으로 돌린다.
+							// 버튼의 부모가 아니라 칸 묶음에서 찾는다 - IconButton 이 감싸는 요소가 있으면 부모가 묶음이 아니다
+							const first = e.currentTarget
+								.closest(".date_picker_fields")
+								?.querySelector<HTMLButtonElement>('[role="combobox"]');
+							onClear?.();
 							first?.focus();
 						}}
 					/>
@@ -529,9 +579,10 @@ interface CalendarFieldProps {
 	disabled: boolean | undefined;
 	selected: CalendarDate | null;
 	today: CalendarDate;
-	isSelectable: (date: CalendarDate) => boolean;
-	minMonth: { year: number; month: number };
-	maxMonth: { year: number; month: number };
+	/** 그 밖에 막는 날 (범위와 따로 - 달력이 다르게 그린다) */
+	isDateDisabled: ((date: string) => boolean) | undefined;
+	minDate: CalendarDate;
+	maxDate: CalendarDate;
 	intlLocale: string;
 	placeholder: string;
 	dialogLabel: string;
@@ -547,7 +598,7 @@ interface CalendarFieldProps {
  * `variant="calendar"` - 날짜 칸 하나 + 월 달력 팝오버. 칸은 Dropdown 트리거와 같은 높이 · 테두리라
  * 옆에 TimePicker · Dropdown 을 나란히 둬도 줄이 맞는다.
  *
- * 칸에는 요일까지 보인다("2026. 10. 12. (월)") - 일정은 "다음 주 화요일" 처럼 요일로 생각하는데,
+ * 칸에는 요일까지 보인다("2026년 10월 12일 (월)") - 일정은 "다음 주 화요일" 처럼 요일로 생각하는데,
  * 드롭다운 3개에서는 요일을 따로 계산해야 했다.
  */
 const CalendarField = ({
@@ -563,9 +614,9 @@ const CalendarField = ({
 	disabled,
 	selected,
 	today,
-	isSelectable,
-	minMonth,
-	maxMonth,
+	isDateDisabled,
+	minDate,
+	maxDate,
 	intlLocale,
 	placeholder,
 	dialogLabel,
@@ -579,12 +630,24 @@ const CalendarField = ({
 	const valueId = React.useId();
 	const valueText = React.useMemo(() => {
 		if (!selected) return null;
-		const options: Intl.DateTimeFormatOptions = intlLocale.startsWith("ko")
-			? { year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" }
-			: { year: "numeric", month: "short", day: "numeric", weekday: "short" };
-		return new Intl.DateTimeFormat(intlLocale, options).format(
-			new Date(selected.year, selected.month - 1, selected.day),
-		);
+		const date = new Date(selected.year, selected.month - 1, selected.day);
+		// 달력 머리("2026년 11월") · 범위 안내와 같은 형식("2026년 11월 30일 (월)") - 예전에는 "2026. 11. 30. (월)" 로
+		// 자리마다 달랐다. Intl 은 한국어 요일을 괄호 없이 붙여("… 30일 월") 요일만 따로 감싼다
+		if (intlLocale.startsWith("ko")) {
+			const day = new Intl.DateTimeFormat(intlLocale, {
+				year: "numeric",
+				month: "long",
+				day: "numeric",
+			}).format(date);
+			const weekday = new Intl.DateTimeFormat(intlLocale, { weekday: "short" }).format(date);
+			return `${day} (${weekday})`;
+		}
+		return new Intl.DateTimeFormat(intlLocale, {
+			year: "numeric",
+			month: "short",
+			day: "numeric",
+			weekday: "short",
+		}).format(date);
 	}, [selected, intlLocale]);
 
 	return (
@@ -646,13 +709,9 @@ const CalendarField = ({
 						<DateCalendar
 							value={selected ? toIso(selected) : null}
 							today={toIso(today)}
-							// 넘김 범위는 달 단위 - 그 안의 날별 판정은 isDateDisabled 가 맡는다
-							min={toIso({ ...minMonth, day: 1 })}
-							max={toIso({
-								...maxMonth,
-								day: new Date(maxMonth.year, maxMonth.month, 0).getDate(),
-							})}
-							isDateDisabled={(iso) => !isSelectable(fromIso(iso))}
+							min={toIso(minDate)}
+							max={toIso(maxDate)}
+							isDateDisabled={isDateDisabled}
 							prevMonthLabel={prevLabel}
 							nextMonthLabel={nextLabel}
 							onValueChange={(iso) => {

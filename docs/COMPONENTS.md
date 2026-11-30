@@ -256,7 +256,7 @@ import { Chip } from '@bigtablet/design-system';
 
 ### LocaleProvider
 
-DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 82개 있습니다 —
+DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 88개 있습니다 —
 `Modal` 의 닫기 버튼, `Table` 의 빈 목록, `Pagination` 의 이전/다음, `TagInput` 의 라이브 영역
 안내 등. 지금까지는 인스턴스마다 prop 을 넘겨야 했고, `Modal` 을 40번 쓰는 앱이면 `closeLabel`
 을 40번 적어야 했습니다 — 하나 빠지면 그 화면만 한국어로 남습니다.
@@ -768,7 +768,7 @@ const [noAffiliation, setNoAffiliation] = useState(false);
   label="소속"
   required
   labelAction={
-    <Switch ariaLabel="소속 없음" size="sm" checked={noAffiliation} onCheckedChange={setNoAffiliation} />
+    <Switch aria-label="소속 없음" size="sm" checked={noAffiliation} onCheckedChange={setNoAffiliation} />
   }
 >
   <TextField disabled={noAffiliation} />
@@ -1150,7 +1150,7 @@ import { RadioGroup, Radio } from "@bigtablet/design-system";
 - 루트가 `role="radiogroup"`, 각 칸이 `radio`. 이름은 `aria-label` 또는 `Field` 라벨(`aria-labelledby`)
 - 키보드: <kbd>←</kbd>/<kbd>→</kbd>(<kbd>↑</kbd>/<kbd>↓</kbd>) 이동 + 선택(끝에서 wrap, 비활성 칸 건너뜀), <kbd>Home</kbd>/<kbd>End</kbd> 처음/마지막 칸
 - 선택 상태를 색만으로 전달하지 않습니다 - 선택된 칸은 떠오른 표면(그림자)입니다
-- 아이콘만 둔 칸은 `ariaLabel` 로 이름을 줍니다. 아이콘은 `aria-hidden`
+- 아이콘만 둔 칸은 `"aria-label"` 로 이름을 줍니다. 아이콘은 `aria-hidden`
 - 포커스 링은 키보드 포커스에만(`:focus-visible`) 칸에 그려집니다
 
 **Usage**
@@ -1212,16 +1212,16 @@ const [currency, setCurrency] = useState<"USD" | "KRW">("USD");
 ```tsx
 import { Switch } from '@bigtablet/design-system';
 
-// 기본 사용 - ariaLabel 은 필수다 (보이는 라벨이 없는 스위치의 이름)
-<Switch ariaLabel="알림 받기" onCheckedChange={(checked) => console.log(checked)} />
+// 기본 사용 - aria-label 은 필수다 (보이는 라벨이 없는 스위치의 이름)
+<Switch aria-label="알림 받기" onCheckedChange={(checked) => console.log(checked)} />
 
 // Controlled
 const [isOn, setIsOn] = useState(false);
-<Switch ariaLabel="알림 받기" checked={isOn} onCheckedChange={setIsOn} />
+<Switch aria-label="알림 받기" checked={isOn} onCheckedChange={setIsOn} />
 
 // Sizes
-<Switch ariaLabel="알림 받기" size="sm" />
-<Switch ariaLabel="알림 받기" size="md" />
+<Switch aria-label="알림 받기" size="sm" />
+<Switch aria-label="알림 받기" size="md" />
 ```
 
 #### 히트 영역은 트랙보다 넓습니다
@@ -1257,6 +1257,17 @@ const [date, setDate] = useState('');
   onValueChange={setDate}
 />
 ```
+
+**다 고를 때까지 값을 내보내지 않습니다.** 값이 없을 때 연만 고르면 그 연을 칸에 보여 주며 들고 있고, 월 · 일까지
+고르는 순간 `onValueChange` 가 한 번 불립니다(MonthPicker 는 월까지). 연만 골라도 월 · 일을 01 로 채워 확정하면, 일을 안
+고르고 넘어간 사용자의 값이 말없이 1월 1일로 저장됩니다. 이미 값이 있을 때 연 · 월을 바꾸면 지금처럼 바로 내보냅니다.
+
+- 연 · 월만 고른 상태에서 바깥 값은 여전히 `""` 입니다 - `required` 검증에서는 빈 값으로 걸립니다(화면에 연 · 월이 보여도).
+- 감싼 `<form>` 이 reset 되면 고르던 연 · 월도 버립니다. 소비자 상태만 `""` 로 되돌리는 리셋은 컴포넌트가 알 수
+  없으니(값이 이미 `""` 라 바뀐 게 없다), 그때는 `key` 를 바꿔 다시 마운트합니다. TimePicker 의 시도 같습니다.
+
+`clearable` 의 지우기 버튼은 값이 없을 때도 자리를 차지해, 값을 고르고 지울 때 칸 폭이 바뀌지 않습니다.
+달력형에서 `isDateDisabled` 로 막은 날은 취소선으로, `min` · `max` 밖의 날은 흐리게만 그려 이유가 구분됩니다.
 
 #### 고를 수 있는 날 정하기
 
@@ -1343,8 +1354,8 @@ import { DateRangePicker, Field } from '@bigtablet/design-system';
 ```
 
 **거꾸로 된 범위를 만들 수 없습니다.** 종료일의 `min` 이 시작일이라 이전 날짜가 목록에 없고,
-시작일을 종료일보다 뒤로 옮기면 **종료일이 비워집니다**(`{ start, end: undefined }`). 조용히
-시작일로 맞추지 않는 이유 — 사용자가 고르지 않은 날짜가 그대로 조회·저장됩니다.
+시작일을 종료일보다 뒤로 옮기면 **종료일이 비워지고** 아래에 그 사실을 알리는 문구가 뜹니다(`{ start, end: undefined }`,
+문구는 로케일 키 `dateRange.endCleared`). 조용히 시작일로 맞추지 않는 이유 — 사용자가 고르지 않은 날짜가 그대로 조회·저장됩니다.
 
 시작일을 고르기 전에는 종료일이 잠깁니다. 순서가 뒤집힌 입력을 애초에 막습니다.
 
@@ -1365,6 +1376,9 @@ import { Field, TimePicker } from '@bigtablet/design-system';
 `min`/`max` 는 **시 목록까지** 좁힙니다 (`"HH:mm"`, 예전 이름 `minTime`/`maxTime`). 분만 걸러 두면 09:00 이 최소인데 08시를 고를 수
 있고, 그때 분 목록이 비어 막힌 화면이 됩니다. 경계 시각에서는 분도 좁힙니다 — 최소가 09:30 이면
 09시의 분은 30분부터입니다. 시를 바꿀 때 지금 분이 범위 밖이면 가장 이른 분으로 옮깁니다.
+
+값이 없을 때 시만 고르면 분까지 고를 때까지 값을 내보내지 않습니다(DatePicker 와 같은 이유). `clearable` 을 주면
+지우기 버튼이 생겨 고른 시각을 비울 수 있습니다.
 
 값은 24시간 `"HH:mm"` 입니다. 12시간 표기는 화면 표시의 문제라 소비자가 포맷합니다.
 
@@ -1389,6 +1403,9 @@ import { FileInput } from '@bigtablet/design-system';
   supportingText="PNG, JPG 파일만 업로드 가능합니다"
   onFiles={(files) => console.log(files)}
 />
+
+// 고른 파일 이름 · 지우기는 기본으로 보인다 - 이름을 직접 그리는 화면이면 끈다
+<FileInput label="첨부" showFileName={false} onFiles={setFiles} />
 
 // 썸네일 미리보기 (variant="button" + preview)
 <FileInput label="사진 첨부" accept="image/*" multiple preview />
@@ -1699,7 +1716,7 @@ toast.dismiss(id);
 
 | 함수 | 시그니처 | 설명 |
 |------|---------|------|
-| `success` `error` `warning` `info` `message` | `(message, options?) => string` | 토스트를 띄우고 **id** 를 반환합니다. `options` 는 ms 숫자(예전 방식) 또는 `ToastOptions`. `options.id` 를 주면 그 값을 돌려주고, 같은 id 가 떠 있으면 새로 쌓지 않고 그 토스트를 갱신합니다 |
+| `success` `error` `warning` `info` `message` | `(message, options?) => string` | 토스트를 띄우고 **id** 를 반환합니다. `options` 는 ms 숫자(예전 방식) 또는 `ToastOptions`. `options.id` 를 주면 그 값을 돌려주고, 같은 id 가 떠 있으면 새로 쌓지 않고 그 토스트를 갱신합니다. id 가 없어도 같은 톤 · 같은 문구(액션 없는 것끼리)는 하나로 합칩니다. 기본 `duration` 은 3000ms, `error` 는 6000ms 입니다 |
 | `dismiss` | `(id) => void` | 닫기 버튼과 같은 퇴출 모션으로 닫습니다. 없는 id·퇴출 중인 id 는 무시 |
 | `update` | `(id, patch) => void` | `message`·`tone`·`duration`·`action` 을 바꿉니다. `duration` 이 바뀌면 진행 바가 새 값으로 다시 시작합니다. `action: null` 이면 버튼을 뗍니다 |
 
@@ -1767,12 +1784,14 @@ import { InlineAlert, Button } from "@bigtablet/design-system";
 ### Spinner
 
 ```tsx
-import { Spinner } from '@bigtablet/design-system';
+import { Spinner, iconSize } from '@bigtablet/design-system';
 
-<Spinner />           // 기본 (24px)
-<Spinner size={16} /> // 작은 크기
-<Spinner size={48} /> // 큰 크기
+<Spinner />           // 기본 (24px - Icon 기본과 같음)
+<Spinner size={iconSize.sm} aria-label="저장하는 중" /> // 옆 아이콘과 맞출 때는 iconSize 토큰
+<Spinner size={48} className="page_spinner" />       // className · style 등 span 속성을 받는다
 ```
+
+`role="status"` 라 스피너마다 스크린리더가 읽습니다 - 한 영역에는 하나만 둡니다. 이름은 `aria-label` 로 줍니다.
 
 > ℹ️ React 는 12개 bar 가 순차 페이드하는 iOS 스타일이고, `prefers-reduced-motion: reduce` 에서는 애니메이션을 완전히 정지시키고 12개 bar 를 모두 50% 불투명도로 둡니다(멈춰 있어도 12개 spoke 형태가 로딩 위젯으로 읽히기 때문). Vanilla `.bt-spinner` 는 서버 템플릿의 마크업 단순성(빈 요소 하나)을 위해 단일 border ring 이고, 정지 대신 회전을 늦춥니다(0.8s → 2.4s). **의도된 차이이며 통일 계획은 없습니다** - 자세한 근거는 [VANILLA.md#spinner](./VANILLA.md#spinner).
 
@@ -1792,9 +1811,11 @@ import { TopLoading } from '@bigtablet/design-system';
 // 커스텀 스타일
 <TopLoading isLoading color="#ff0000" height={5} />
 
-// 숨기기
+// 끝내기 - 줄을 끝까지 채운 뒤 흐려지며 사라진다 (reduced-motion 이면 바로)
 <TopLoading isLoading={false} />
 ```
+
+불러오기가 겹칠 수 있으면 진행 중인 건수를 세어 0 일 때만 `isLoading={false}` 로 둡니다 - 먼저 끝난 요청이 줄을 끄지 않게. `prefers-reduced-motion: reduce` 에서 끝을 모르는 진행은 흐르지 않고 폭 전체를 흐리게 채웁니다 (30% 에 멈춘 줄은 진행률로 읽힙니다).
 
 ---
 
@@ -1809,6 +1830,8 @@ import { LinearProgress } from '@bigtablet/design-system';
 // 완료 상태
 <LinearProgress totalSteps={10} currentStep={10} aria-label="업로드 진행률" />
 ```
+
+점은 단계 수만큼(`totalSteps` 개) 보이고, 출발점 자리는 비워 둡니다. 스크린리더에는 `aria-valuetext` 로 "5단계 중 3단계" 처럼 읽힙니다 (`LocaleProvider` 의 `linearProgress.valueText`).
 
 ---
 
@@ -1826,11 +1849,12 @@ import { Skeleton } from '@bigtablet/design-system';
 // 제목
 <Skeleton variant="title" width={240} />
 
-// 아바타 (width 만 주면 height 자동 동일)
+// 아바타 (width 만 주면 height 자동 동일) - Avatar 기본처럼 원. 네모 아바타 자리는 radius="lg"
 <Skeleton variant="avatar" width={40} />
 
 // 임의 블록
 <Skeleton variant="rect" width="100%" height={180} radius="md" />
+<Skeleton variant="rect" height={120} radius="4px" /> // 토큰 밖의 값은 border-radius 로 그대로
 
 // 카드 스켈레톤 조합
 <Stack gap={12}>
@@ -1841,7 +1865,7 @@ import { Skeleton } from '@bigtablet/design-system';
 </Stack>
 ```
 
-> 루트는 `div` 이고 `aria-hidden="true"` 가 자동으로 붙습니다 (스크린리더 노이즈 방지). 로딩 상태 자체를 알려야 하면 부모에 `aria-busy` / `role="status"` 를 직접 걸어라. `children` 은 받지 않으며, 그 외 `div` 속성은 그대로 전달됩니다.
+> 루트는 `div` 이고 `aria-hidden="true"` 가 자동으로 붙습니다 (스크린리더 노이즈 방지). 로딩 상태 자체를 알려야 하면 영역 밖에 `role="status"` 문구("불러오는 중…")를 두고, 영역에는 `aria-busy="true"` 를 건다 - `aria-busy` 는 변경 공지를 미룰 뿐 스스로 읽어 주지 않는다. `children` 은 받지 않으며, 그 외 `div` 속성은 그대로 전달됩니다.
 
 ---
 
@@ -1862,8 +1886,8 @@ const [page, setPage] = useState(1);
 ```
 
 쪽이 수백·수천 개인 목록(접속 기록 등)은 `…` 와 이전·다음만으로는 원하는 쪽에 닿을 수 없습니다 - `showPageJump` 를 켭니다.
-켜면 현재 쪽이 검정 채움 대신 **테두리 있는 입력칸**으로 보여 처음부터 "적는 곳" 으로 읽힙니다. 컨트롤이 늘지 않아 좁은
-화면에서도 배치가 그대로입니다. `<form>` 이 아니라서 검색 폼 안에 두어도 중첩 폼이 되지 않고, Enter 가 바깥 폼을 제출하지 않습니다.
+켜면 현재 쪽이 검정 채움 대신 TextField 와 같은 **테두리 있는 입력칸**으로 보여 처음부터 "적는 곳" 으로 읽힙니다. 컨트롤이 늘지 않아 좁은
+화면에서도 배치가 그대로입니다. 범위 밖 숫자나 숫자가 아닌 값은 끝 쪽으로 맞추지 않고 오류로 표시하며, 칸 아래에 `1–{total} 사이 숫자를 적어 주세요` 를 띄웁니다(줄 높이는 그대로). `<form>` 이 아니라서 검색 폼 안에 두어도 중첩 폼이 되지 않고, Enter 가 바깥 폼을 제출하지 않습니다.
 
 ```tsx
 <Pagination page={page} totalPages={3650} onPageChange={setPage} showPageJump />
@@ -1942,7 +1966,7 @@ import { Tabs, TabList, Tab, TabPanel } from "@bigtablet/design-system";
 
 // line variant - 제품 상세 페이지의 섹션 전환 (가장 흔한 케이스)
 <Tabs defaultValue="overview" variant="line">
-  <TabList ariaLabel="제품 정보">
+  <TabList aria-label="제품 정보">
     <Tab value="overview">개요</Tab>
     <Tab value="specs">스펙</Tab>
     <Tab value="reviews">리뷰</Tab>
@@ -1955,7 +1979,7 @@ import { Tabs, TabList, Tab, TabPanel } from "@bigtablet/design-system";
 // 같은 데이터의 보기 전환 (패널마다 다른 화면) - 패널을 바꾸니 Tabs, 모양은 밑줄
 const [view, setView] = useState("list");
 <Tabs value={view} onValueChange={setView} size="sm">
-  <TabList ariaLabel="보기 방식">
+  <TabList aria-label="보기 방식">
     <Tab value="list">목록</Tab>
     <Tab value="board">보드</Tab>
   </TabList>
@@ -2027,6 +2051,7 @@ Admin/dashboard 좌측 메인 네비게이션. **표면 배경(`$color_bg_solid`
 - icon은 `aria-hidden="true"` (label이 정보 전달자)
 - focus ring: `token.$focus_ring` (아이템 · 접기 버튼 공통)
 - collapsed 모드에서도 label은 `visually_hidden` 으로 DOM 유지 (스크린리더 접근 가능, 시각만 숨김)
+- collapsed 모드에서는 문자열 라벨이 `title` 로도 붙어, 아이콘에 마우스를 올리면 이름이 뜹니다 (직접 준 `title` 이 이깁니다)
 
 #### 애니메이션
 
@@ -2113,7 +2138,7 @@ import Link from "next/link";
 #### 구성
 
 - `<BottomNav>` - `<nav>` 컨테이너 (암묵적 navigation 랜드마크) + `aria-label`. 2-5 `BottomNavItem` 자식.
-- `<BottomNavItem>` - icon + label 수직 스택. `active` 시 `aria-current="page"` 자동.
+- `<BottomNavItem>` - icon + label 수직 스택. `active` 시 `aria-current="page"` 자동, 아이콘 뒤에 알약(`accent_subtle`)이 깔립니다.
 - `<BottomNavSpacer>` - 본문 끝에 두면 fixed bar 가 콘텐츠를 가리지 않게 공간 확보.
 
 #### CSS 변수 (layout 계산용)
@@ -2205,6 +2230,8 @@ function App() {
 - NavLink `active={true}` → `aria-current="page"` 자동
 - 모든 link/button에 `:focus-visible` 시 `focus_ring` 표시
 - 좁은 화면(compact, 600px 미만)에서 padding과 gap 자동 축소
+- 링크가 칸에 다 안 들어가면 링크 줄만 가로로 스크롤되고, 가려진 쪽 끝이 흐려져 링크가 더 있음을 알립니다
+- 로그인 버튼 · 아바타는 맨 끝 `profile` 자리에 둡니다 - `actions` 는 언어 선택 앞에 놓이는 아이콘 버튼 자리입니다
 
 #### 애니메이션
 
@@ -2441,13 +2468,17 @@ const [isOpen, setIsOpen] = useState(false);
 
 #### 접근성 이름은 필수입니다
 
-`title` 이나 `ariaLabel` 중 **하나는 반드시** 줘야 합니다. 폴백이 없으므로 둘 다 비우면 이름 없는 대화상자가 되고, axe 의 `aria-dialog-name`(serious)이 잡습니다.
+`title` 이나 `aria-label` 중 **하나는 반드시** 줘야 합니다. 폴백이 없으므로 둘 다 비우면 이름 없는 대화상자가 되고, axe 의 `aria-dialog-name`(serious)이 잡습니다.
 
 > 이전에는 이름이 없으면 영어 `"Dialog"` 로 조용히 채워졌습니다. 한국어 제품의 유일한 영어 문자열이었고, 이름을 빼먹은 사실을 감추기만 했습니다.
 
 #### 배치 — 윗변 고정
 
 패널 윗변은 화면 높이의 15%(최소 32px · 최대 128px) 자리에 고정되고, 내용이 늘면 아래로만 자랍니다. 오류 안내가 나타나거나 단계가 바뀌어도 모달이 위아래로 튀지 않습니다. 예전에는 세로 가운데 정렬이라 늘어난 높이의 절반만큼 위로 올라갔습니다.
+
+다크 테마에서는 패널에 옅은 테두리(`border_subtle` outline)가 그려집니다 - 그림자가 검정이라 딤 아래 바탕과 패널이 붙어 보였습니다. Drawer 도 같습니다.
+
+폼 모달은 `Form` 에 `id` 를 주고 footer 의 제출 버튼에 `form` 속성으로 잇습니다 - 입력칸에서 Enter 로 제출되고, 버튼을 잠그는 대신 제출할 때 `errors` 로 이유를 보여 줄 수 있습니다.
 
 #### 단계 바꾸기 — `ModalSteps`
 
@@ -2571,7 +2602,7 @@ const [isOpen, setIsOpen] = useState(false);
 
 #### 접근성 이름은 필수입니다
 
-`title` 이나 `ariaLabel` 중 **하나는 반드시** 줘야 합니다. 폴백이 없으므로 둘 다 비우면 이름 없는 대화상자가 되고, axe 의 `aria-dialog-name`(serious)이 잡습니다.
+`title` 이나 `aria-label` 중 **하나는 반드시** 줘야 합니다. 폴백이 없으므로 둘 다 비우면 이름 없는 대화상자가 되고, axe 의 `aria-dialog-name`(serious)이 잡습니다.
 
 > 이전에는 이름이 없으면 영어 `"Dialog"` 로 조용히 채워졌습니다. Modal 과 같은 이유로 제거했습니다.
 
@@ -2740,7 +2771,7 @@ trigger 클릭으로 펼쳐지는 **액션 메뉴**. **컨텍스트 메뉴, 케�
 | 폼에서 단일 값 선택 (Country, Status) | ❌ Dropdown 권장 |
 | 다중 선택 / 검색 가능한 옵션 | ❌ Dropdown(multi) 또는 Combobox |
 | 사이트 전역 내비게이션 (Nav 하위) | ❌ NavBar의 dropdown 패턴 사용 |
-| destructive 액션 (삭제 등) 포함 | ✅ Menu - `destructive: true`로 시각 구분 |
+| destructive 액션 (삭제 등) 포함 | ✅ Menu - `destructive: true`로 시각 구분. 일반 항목 바로 아래 오면 구분선이 자동으로 들어갑니다 - 위험 항목은 맨 아래에 둡니다 |
 
 **Menu vs Dropdown**
 - **Menu**: 액션을 실행 (`onSelect` → 사이드 이펙트). `<button role="menuitem">`. 값을 들고 있지 않음.
@@ -2972,7 +3003,7 @@ const [open, setOpen] = useState(false);
   trigger={<Button>프로필</Button>}
   content={
     <Stack gap={8}>
-      <strong id="pop-title">박상민</strong>
+      <strong id="pop-title">홍길동</strong>
       <Button size="sm" onClick={() => setOpen(false)}>닫기</Button>
     </Stack>
   }
@@ -2997,7 +3028,7 @@ import { Card, Button } from '@bigtablet/design-system';
   내용
 </Card>
 
-// variant - glass 는 컬러/이미지 배경 위에서 빛난다, outline 은 투명 + 테두리
+// variant - glass 는 컬러/이미지 배경 위에서 빛난다, outline 은 그림자 대신 테두리
 <Card variant="glass" heading="Glass">내용</Card>
 <Card variant="outline" heading="Outline">내용</Card>
 
@@ -3152,11 +3183,11 @@ import { User, MoreVertical } from 'lucide-react';
 #### initials 추출 규칙
 
 `name`을 공백으로 split해서:
-- **1단어** (한글 "박상민", 영문 "Madonna") → 첫 글자 1자 (`박`, `M`)
-- **2단어 이상** (영문 "Sangmin Park") → 첫 단어 + 마지막 단어의 첫 글자 (`SP`)
+- **1단어** (한글 "홍길동", 영문 "Madonna") → 첫 글자 1자 (`홍`, `M`)
+- **2단어 이상** (영문 "Gildong Hong") → 첫 단어 + 마지막 단어의 첫 글자 (`GH`)
 - 결과는 항상 `toUpperCase()`
 
-> 한글 이름은 보통 1단어이므로 "박상민" → "박"이 됩니다. 성+이름을 분리해서 보여주고 싶다면 `name="박 상민"`처럼 띄어쓰기를 넣어주세요.
+> 한글 이름은 보통 1단어이므로 "홍길동" → "홍"이 됩니다. 성+이름을 분리해서 보여주고 싶다면 `name="홍 길동"`처럼 띄어쓰기를 넣어주세요.
 
 #### size 선택 가이드
 
@@ -3202,13 +3233,13 @@ span.avatar (+ avatar_size_md + avatar_shape_circle)
 import { Avatar } from "@bigtablet/design-system";
 
 // 기본
-<Avatar src="/me.jpg" name="박상민" />
+<Avatar src="/me.jpg" name="홍길동" />
 
-// 이미지 없음 → "박"으로 표시
-<Avatar name="박상민" />
+// 이미지 없음 → "홍"으로 표시
+<Avatar name="홍길동" />
 
-// 영문 → "SP"
-<Avatar name="Sangmin Park" size="lg" />
+// 영문 → "GH"
+<Avatar name="Gildong Hong" size="lg" />
 
 // 사각형 + 브랜드 컬러 (팀/조직 아바타)
 <Avatar name="Bigtablet" size="xl" shape="square" bgColor="#0E1F4D" />
@@ -3216,12 +3247,12 @@ import { Avatar } from "@bigtablet/design-system";
 // 클릭 가능한 아바타 - button으로 감싸기
 <button type="button" onClick={openProfile} aria-label="내 프로필 열기"
         style={{ all: "unset", cursor: "pointer" }}>
-  <Avatar src="/me.jpg" name="박상민" />
+  <Avatar src="/me.jpg" name="홍길동" />
 </button>
 
 // Avatar + Badge (알림 점)
 <span style={{ position: "relative", display: "inline-block" }}>
-  <Avatar src="/me.jpg" name="박상민" />
+  <Avatar src="/me.jpg" name="홍길동" />
   <span style={{ position: "absolute", top: 0, right: 0 }}>
     <Badge shape="dot" tone="error" aria-label="읽지 않은 알림" />
   </span>
@@ -3294,6 +3325,9 @@ import { Badge } from '@bigtablet/design-system';
 // SR에게 "읽지 않은 알림" 이라고 알려줌
 <Badge shape="dot" tone="error" aria-label="읽지 않은 알림" />
 
+// count 도 aria-label 을 주면 이미지로 읽힘 - "99+" 만으로는 무엇의 개수인지 모름
+<Badge shape="count" count={128} tone="error" aria-label="읽지 않은 알림 128개" />
+
 // 부모가 의미를 전달하면 Badge는 aria-hidden으로 중복 제거
 <button aria-label={`알림 ${count}개`}>
   <BellIcon />
@@ -3319,6 +3353,7 @@ import { Badge } from "@bigtablet/design-system";
 // count - 알림 개수
 <Badge shape="count" count={5} tone="error" />
 <Badge shape="count" count={120} max={99} /> // "99+"
+<Badge shape="count" count={0} /> // 그리지 않음 - 0 이하이거나 count 가 없으면 배지가 없다
 
 // label - tone 비교
 <Badge tone="success">Active</Badge>
@@ -3345,7 +3380,9 @@ import { Badge } from "@bigtablet/design-system";
 | 상황 | 선택 |
 |------|------|
 | 태그·카테고리 라벨, 상태 라벨 (`tone`) | ✅ Chip `type="static"` |
-| 필터 토글, 입력된 값 토큰 (지우기 가능) | ✅ Chip `type="filter"` · `"input"` |
+| 누르면 바로 골라지는 필터 토글 | ✅ Chip `selected` (기본 `type`) |
+| 누르면 목록이 열리는 필터 (▼) | ✅ Chip `type="filter"` + `open` |
+| 입력된 값 토큰 (지우기 가능) | ✅ Chip `type="input"` |
 | 개수 · 점 · `New` 같은 짧은 표시 | ❌ [Badge](#badge) |
 | 사용자가 목록에 없는 값을 직접 여러 개 입력 | ❌ [TagInput](#taginput) |
 
@@ -3659,7 +3696,7 @@ import { MediaCard } from "@bigtablet/design-system";
 
 ### EmptyState
 
-데이터가 없는 영역을 채우는 **placeholder 컴포넌트**. illustration + title + description + action 슬롯으로 구성.
+데이터가 없는 영역을 채우는 **placeholder 컴포넌트**. icon + title + description + action 슬롯으로 구성 (`ErrorState` 와 같은 이름).
 
 #### 언제 쓰는가
 
@@ -3667,7 +3704,7 @@ import { MediaCard } from "@bigtablet/design-system";
 |------|------|
 | 데이터/항목이 아직 없음 (받은 메일 0개, 첫 프로젝트) | ✅ EmptyState |
 | 검색 결과 없음 | ✅ EmptyState `size="sm"` |
-| 권한 없어서 못 봄 | ✅ EmptyState (illustration: Lock 아이콘) |
+| 권한 없어서 못 봄 | ✅ EmptyState (`icon`: Lock 아이콘) |
 | 로딩 중 | ❌ [Spinner](#spinner) 또는 Skeleton 권장 |
 | 페이지 없음 (404) | ✅ EmptyState `size="lg"` + `fillHeight`  |
 | 불러오기 실패 · 서버 · 네트워크 오류 (500 등) | ❌ [ErrorState](#errorstate) - 재시도 버튼을 붙일 수 있습니다 |
@@ -3678,7 +3715,7 @@ import { MediaCard } from "@bigtablet/design-system";
 |---|------------|------------|-------------|
 | 의도 | "지금은 비어있어요" | "불러오지 못했어요" | "알아 둘 것이 있어요" |
 | 톤 | 중립적, 안내/온보딩 | 오류, 재시도 유도 | 정보 · 경고 · 오류 (`tone`) |
-| 위치 | 콘텐츠 영역 전체 차지 | 콘텐츠 영역 전체(`variant="page"`) 또는 위젯 안(`"widget"`) | 콘텐츠 위 · 사이에 끼는 띠 - 내용은 그대로 보입니다 |
+| 위치 | 콘텐츠 영역 전체 차지 | 콘텐츠 영역 전체(`size="lg"`) 또는 카드 · 위젯 안(`"md"` · `"sm"`) | 콘텐츠 위 · 사이에 끼는 띠 - 내용은 그대로 보입니다 |
 | 아이콘 | Inbox, Search, FolderOpen 등 정보성 | 경고 아이콘 (기본) | `tone` 아이콘 |
 
 > [Alert](#alert) 는 화면을 막는 **확인 창**이라 비어 있음 · 실패 표시에 쓰지 않습니다.
@@ -3693,7 +3730,9 @@ import { MediaCard } from "@bigtablet/design-system";
 
 간격은 위계를 둡니다 - 제목·설명은 붙이고(4~8px), 아이콘 아래(12~20px)와 버튼 위(16~32px)는 더 띄웁니다.
 
-#### illustration 슬롯
+제목은 기본 `h3` 입니다. 페이지 제목 단계에 맞춰야 하면 `headingAs` 로 바꿉니다 (`ErrorState` · `Card` 와 같은 이름).
+
+#### icon 슬롯
 
 lucide 아이콘을 넘기면 원형 배지(`bg-additive`)에 올리고 아이콘 크기를 `size` 에 맞춰 고정합니다 -
 아이콘의 `size` prop 은 넘기지 않아도 되고, 넘겨도 무시됩니다. 이미지나 직접 그린 svg 일러스트는 배지 없이
@@ -3702,17 +3741,17 @@ lucide 아이콘을 넘기면 원형 배지(`bg-additive`)에 올리고 아이�
 ```tsx
 import { EmptyState } from '@bigtablet/design-system';
 
-<EmptyState illustration={<Inbox />} title="받은 메일이 없습니다" />
+<EmptyState icon={<Inbox />} title="받은 메일이 없습니다" />
 ```
 
 #### 구성 가이드
 
 각 슬롯은 모두 옵셔널 - 필요한 것만 채우면 됩니다:
 
-- **illustration only** - 가장 미니멀, 시각만 강조
+- **icon only** - 가장 미니멀, 시각만 강조
 - **title only** - 텍스트만으로 ("아직 데이터가 없습니다")
-- **illustration + title + description** - 권장 기본 패턴
-- **illustration + title + description + action** - 온보딩, 시작 가이드 (CTA 포함)
+- **icon + title + description** - 권장 기본 패턴
+- **icon + title + description + action** - 온보딩, 시작 가이드 (CTA 포함)
 
 #### action 슬롯
 
@@ -3735,9 +3774,9 @@ action={
 
 - 루트는 `<div>` - 의미 부여가 필요하면 `role="status"` (라이브 영역) 추가 고려
   - 검색 결과가 동적으로 바뀐다면 `role="status"`로 SR이 변경을 announce하도록
-- 제목은 `<h3>` 고정 - 페이지 위계와 다르면 wrap해서 시각만 가져가거나, 향후 `titleAs` prop 추가 검토
-- `illustration`은 `aria-hidden="true"` 자동 적용 - 일러스트가 의미 전달용이면 title/description에 텍스트로 동일 의미 포함시키세요
-- **`illustration` 에 포커스 가능한 요소(버튼/링크 등)를 넣지 마세요.** `aria-hidden` 조상 때문에 포커스는 가는데 보조기기엔 존재하지 않는 요소가 되어 WCAG 4.1.2 (Name/Role/Value) 위반이고, Chrome 은 `Blocked aria-hidden on an element because its descendant retained focus` 를 남기며 `aria-hidden` 적용을 거부합니다. 조작 요소는 `action` 슬롯으로 - 여기엔 `aria-hidden` 이 붙지 않습니다
+- 제목은 기본 `<h3>` - 페이지 위계와 다르면 `headingAs` 로 바꿉니다
+- `icon`은 `aria-hidden="true"` 자동 적용 - 일러스트가 의미 전달용이면 title/description에 텍스트로 동일 의미 포함시키세요
+- **`icon` 에 포커스 가능한 요소(버튼/링크 등)를 넣지 마세요.** `aria-hidden` 조상 때문에 포커스는 가는데 보조기기엔 존재하지 않는 요소가 되어 WCAG 4.1.2 (Name/Role/Value) 위반이고, Chrome 은 `Blocked aria-hidden on an element because its descendant retained focus` 를 남기며 `aria-hidden` 적용을 거부합니다. 조작 요소는 `action` 슬롯으로 - 여기엔 `aria-hidden` 이 붙지 않습니다
 - 색상은 caption tone - 너무 흐리지 않도록 description 길이는 1-2줄로 유지
 
 #### 화면 가운데 놓기 — `fillHeight`
@@ -3756,7 +3795,7 @@ action={
 
 ```
 div.empty_state (+ empty_state_size_md)
-├── div.empty_state_illustration   ← aria-hidden
+├── div.empty_state_icon   ← aria-hidden
 ├── h3.empty_state_title
 ├── p.empty_state_description       ← max-width 480
 └── div.empty_state_action
@@ -3770,7 +3809,7 @@ import { Inbox, Search } from "lucide-react";
 
 // 기본 - 받은 메일
 <EmptyState
-  illustration={<Inbox />}
+  icon={<Inbox />}
   title="받은 메일이 없습니다"
   description="새 메일이 오면 여기 표시됩니다."
   action={<Button>새 메일 작성</Button>}
@@ -3778,7 +3817,7 @@ import { Inbox, Search } from "lucide-react";
 
 // 검색 결과 없음 - sm 사이즈, action 없음
 <EmptyState
-  illustration={<Search />}
+  icon={<Search />}
   title="검색 결과가 없습니다"
   description="다른 키워드로 검색해보세요."
   size="sm"
@@ -3786,7 +3825,7 @@ import { Inbox, Search } from "lucide-react";
 
 // 온보딩 - lg + 2개 CTA
 <EmptyState
-  illustration={<Inbox />}
+  icon={<Inbox />}
   title="첫 프로젝트를 만들어보세요"
   description="프로젝트를 만들면 팀원과 협업하고 진행 상황을 추적할 수 있습니다."
   action={
@@ -3801,7 +3840,7 @@ import { Inbox, Search } from "lucide-react";
 // 라이브 검색 결과 (동적 변경) - role="status"
 <EmptyState
   role="status"
-  illustration={<Search />}
+  icon={<Search />}
   title={`"${query}"에 대한 결과가 없습니다`}
   size="sm"
 />
@@ -3826,20 +3865,25 @@ import { Inbox, Search } from "lucide-react";
 | 액션 | CTA (시작하기) | 재시도 버튼 |
 | role | (옵션) `status` | `alert` 자동 |
 
-#### variant - page vs widget
+#### size
 
-| variant | 용도 | 시각 |
+| size | 용도 | 시각 |
 |---------|------|------|
-| `page` (기본) | 전체 화면/영역 fallback (route error boundary) | 배지 96 / 아이콘 48 + `min-height: 320` + 넉넉한 패딩 |
-| `widget` | 위젯/카드 내부 인라인 fallback | 배지 40 / 아이콘 20 + 좁은 패딩 |
+| `lg` (기본) | 전체 화면/영역 fallback (route error boundary) | 배지 96 / 아이콘 48 + `min-height: 320` + 넉넉한 패딩 |
+| `md` | 카드 · 패널 안 | 배지 64 / 아이콘 32 |
+| `sm` | 위젯/카드 내부 인라인 fallback | 배지 40 / 아이콘 20 + 좁은 패딩 |
 
-`variant` 는 [EmptyState](#emptystate) 의 `size` 에 대응합니다 - `page` ≈ `lg`, `widget` ≈ `sm` (간격 위계·제목 크기가 같습니다). 같은 화면에 둘을 섞어 쓸 때 이 짝을 맞추면 높이와 리듬이 어긋나지 않습니다.
+[EmptyState](#emptystate) 의 `size` 와 같은 값이고 간격 위계·제목 크기도 같습니다 (`lg` 만 높이 하한 · 세로 가운데가 더해집니다). 같은 화면에 둘을 섞어 쓸 때 같은 `size` 를 주면 높이와 리듬이 어긋나지 않습니다. 5.3.0 전에는 `variant="page"` · `"widget"` 이었습니다 ([MIGRATION](./MIGRATION.md#v530-emptystate-illustration--icon--errorstate-variant--size)).
+
+#### 제목 요소
+
+제목은 기본 `h3` 입니다. 페이지 제목 단계에 맞춰야 하면 `headingAs` 로 바꿉니다 (`EmptyState` · `Card` 와 같은 이름).
 
 #### 아이콘
 
 미지정 시 기본 경고 아이콘(`TriangleAlert`). `icon` prop 으로 교체, `icon={null}` 로 숨김.
 
-> **`icon` 은 장식 전용입니다.** 래퍼의 `aria-hidden="true"` 는 필수입니다 - 기본 아이콘이 이름 없는 bare lucide svg 라서 래퍼를 빼면 `role="alert"` 이 이름 없는 그래픽까지 읽습니다. 포커스 가능한 요소는 `action` 슬롯으로 (WCAG 4.1.2). `EmptyState.illustration` 과 같은 계약입니다.
+> **`icon` 은 장식 전용입니다.** 래퍼의 `aria-hidden="true"` 는 필수입니다 - 기본 아이콘이 이름 없는 bare lucide svg 라서 래퍼를 빼면 `role="alert"` 이 이름 없는 그래픽까지 읽습니다. 포커스 가능한 요소는 `action` 슬롯으로 (WCAG 4.1.2). `EmptyState.icon` 과 같은 계약입니다.
 
 #### 접근성
 
@@ -3861,7 +3905,7 @@ import { ErrorState, Button } from "@bigtablet/design-system";
 
 // 위젯 인라인
 <ErrorState
-  variant="widget"
+  size="sm"
   title="데이터를 불러오지 못했어요"
   action={<Button variant="outline" size="sm" onClick={retry}>재시도</Button>}
 />
@@ -4084,7 +4128,7 @@ function UserTable({ users, isLoading }: { users: User[]; isLoading: boolean }) 
     // stickyHeader 는 감싼 요소의 확정된 높이를 표 래퍼가 물려받아 동작한다
     <div style={{ height: 240 }}>
       <Table
-        ariaLabel="사용자 목록"
+        aria-label="사용자 목록"
         columns={columns}
         data={rows}
         keyExtractor={(u) => u.id}
@@ -4424,8 +4468,8 @@ import { Stack } from "@bigtablet/design-system";
 
 // 수평 스택
 <Stack direction="horizontal" gap={16} align="center">
-  <Avatar name="박상민" />
-  <span>박상민</span>
+  <Avatar name="홍길동" />
+  <span>홍길동</span>
 </Stack>
 
 // 수직 스택

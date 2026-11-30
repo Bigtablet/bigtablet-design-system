@@ -29,6 +29,7 @@ export interface LocaleMessages {
 	"alert.confirm": string;
 	"errorState.title": string;
 	"inlineAlert.dismiss": string;
+	"linearProgress.valueText": string; // {current} {total}
 	"spinner.label": string;
 	"toast.close": string;
 	"toast.region": string;
@@ -51,12 +52,14 @@ export interface LocaleMessages {
 	"datePicker.rangeUntilTodaySr": string;
 	"datePicker.year": string;
 	"dateRange.end": string;
+	"dateRange.endCleared": string;
 	"dateRange.start": string;
 	"dropdown.empty": string;
 	"dropdown.placeholder": string;
 	"dropdown.searchPlaceholder": string;
 	"dropdown.selectedSummary": string; // {count}
 	"fileInput.label": string;
+	"fileInput.removeFile": string;
 	"fileInput.removeImage": string;
 	"filterBar.reset": string;
 	"filterBar.submit": string;
@@ -78,6 +81,7 @@ export interface LocaleMessages {
 	"textField.clear": string;
 	"textField.passwordHide": string;
 	"textField.passwordShow": string;
+	"timePicker.clear": string;
 	"timePicker.hour": string;
 	"timePicker.minute": string;
 	"timePicker.rangeSr": string;
@@ -89,6 +93,7 @@ export interface LocaleMessages {
 	"appShell.skipLink": string;
 	"bottomNav.label": string;
 	"breadcrumb.label": string;
+	"pagination.jumpInvalid": string; // {total}
 	"pagination.jumpLabel": string; // {page} {total}
 	"pagination.label": string;
 	"pagination.next": string;
@@ -125,6 +130,7 @@ export const ko: LocaleMessages = {
 	"alert.confirm": "확인",
 	"errorState.title": "문제가 발생했습니다",
 	"inlineAlert.dismiss": "알림 닫기",
+	"linearProgress.valueText": "{total}단계 중 {current}단계",
 	"spinner.label": "로딩 중",
 	"toast.close": "닫기",
 	"toast.region": "알림",
@@ -146,12 +152,14 @@ export const ko: LocaleMessages = {
 	"datePicker.rangeUntilTodaySr": "오늘까지 선택 가능",
 	"datePicker.year": "년",
 	"dateRange.end": "종료일",
+	"dateRange.endCleared": "시작일이 종료일보다 늦어져 종료일을 비웠어요. 다시 골라 주세요",
 	"dateRange.start": "시작일",
 	"dropdown.empty": "결과 없음",
 	"dropdown.placeholder": "선택…",
 	"dropdown.searchPlaceholder": "검색…",
 	"dropdown.selectedSummary": "{count}개 선택",
 	"fileInput.label": "파일 선택",
+	"fileInput.removeFile": "고른 파일 지우기",
 	"fileInput.removeImage": "이미지 제거",
 	"filterBar.reset": "초기화",
 	"filterBar.submit": "검색",
@@ -174,6 +182,7 @@ export const ko: LocaleMessages = {
 	"textField.clear": "지우기",
 	"textField.passwordHide": "비밀번호 숨기기",
 	"textField.passwordShow": "비밀번호 표시",
+	"timePicker.clear": "시각 지우기",
 	"timePicker.hour": "시",
 	"timePicker.minute": "분",
 	"timePicker.rangeSr": "{min} 부터 {max} 까지 선택 가능",
@@ -184,6 +193,7 @@ export const ko: LocaleMessages = {
 	"appShell.skipLink": "본문으로 건너뛰기",
 	"bottomNav.label": "주요 메뉴",
 	"breadcrumb.label": "현재 위치",
+	"pagination.jumpInvalid": "1–{total} 사이 숫자를 적어 주세요",
 	"pagination.jumpLabel": "현재 {page}쪽 - 이동할 쪽 번호 (1–{total})",
 	"pagination.label": "페이지 이동",
 	"pagination.next": "다음 페이지",
@@ -217,6 +227,7 @@ export const en: LocaleMessages = {
 	"alert.confirm": "OK",
 	"errorState.title": "Something went wrong",
 	"inlineAlert.dismiss": "Dismiss",
+	"linearProgress.valueText": "Step {current} of {total}",
 	"spinner.label": "Loading",
 	"toast.close": "Close",
 	"toast.region": "Notifications",
@@ -238,12 +249,15 @@ export const en: LocaleMessages = {
 	"datePicker.rangeUntilTodaySr": "Selectable up to today",
 	"datePicker.year": "Year",
 	"dateRange.end": "End date",
+	"dateRange.endCleared":
+		"The end date was cleared because it fell before the new start date. Pick it again",
 	"dateRange.start": "Start date",
 	"dropdown.empty": "No results",
 	"dropdown.placeholder": "Select…",
 	"dropdown.searchPlaceholder": "Search…",
 	"dropdown.selectedSummary": "{count} selected",
 	"fileInput.label": "Choose file",
+	"fileInput.removeFile": "Remove selected file",
 	"fileInput.removeImage": "Remove image",
 	"filterBar.reset": "Reset",
 	"filterBar.submit": "Search",
@@ -266,6 +280,7 @@ export const en: LocaleMessages = {
 	"textField.clear": "Clear",
 	"textField.passwordHide": "Hide password",
 	"textField.passwordShow": "Show password",
+	"timePicker.clear": "Clear time",
 	"timePicker.hour": "Hour",
 	"timePicker.minute": "Minute",
 	"timePicker.rangeSr": "Selectable from {min} to {max}",
@@ -276,6 +291,7 @@ export const en: LocaleMessages = {
 	"appShell.skipLink": "Skip to main content",
 	"bottomNav.label": "Main menu",
 	"breadcrumb.label": "Breadcrumb",
+	"pagination.jumpInvalid": "Enter a page from 1 to {total}",
 	"pagination.jumpLabel": "Page {page} - go to page (1–{total})",
 	"pagination.label": "Pagination",
 	"pagination.next": "Next page",

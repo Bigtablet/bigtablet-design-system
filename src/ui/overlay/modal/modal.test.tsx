@@ -363,7 +363,7 @@ describe("Modal", () => {
 	// ── 접근성 이름 ──────────────────────────────────────────────────────────
 	// 폴백("Dialog")을 없앴다 - 이름을 빼먹으면 조용히 영어로 채워지는 대신
 	// 이름 없는 대화상자가 되어 axe `aria-dialog-name` 이 잡는다.
-	it("leaves the dialog unnamed when neither title nor ariaLabel is given", () => {
+	it("leaves the dialog unnamed when neither title nor aria-label is given", () => {
 		render(
 			<Modal open onClose={() => {}}>
 				Content
@@ -374,9 +374,9 @@ describe("Modal", () => {
 		expect(overlay).not.toHaveAttribute("aria-labelledby");
 	});
 
-	it("names the dialog from ariaLabel when there is no title", () => {
+	it("names the dialog from aria-label when there is no title", () => {
 		render(
-			<Modal open onClose={() => {}} ariaLabel="설정">
+			<Modal open onClose={() => {}} aria-label="설정">
 				Content
 			</Modal>,
 		);
@@ -811,9 +811,9 @@ describe("Modal", () => {
 		expect(onKeyDown).not.toHaveBeenCalled();
 	});
 
-	it("names the dialog from ariaLabel even when a title exists", () => {
+	it("names the dialog from aria-label even when a title exists", () => {
 		render(
-			<Modal open onClose={() => {}} title="제목" ariaLabel="설정">
+			<Modal open onClose={() => {}} title="제목" aria-label="설정">
 				Content
 			</Modal>,
 		);
@@ -822,7 +822,7 @@ describe("Modal", () => {
 		expect(dialog).not.toHaveAttribute("aria-labelledby");
 	});
 
-	it("names the dialog from its title when there is no ariaLabel", () => {
+	it("names the dialog from its title when there is no aria-label", () => {
 		render(
 			<Modal open onClose={() => {}} title="제목">
 				Content
@@ -969,5 +969,78 @@ describe("ModalSteps", () => {
 		const { rerender } = render(<Wrapped step="a" />);
 		rerender(<Wrapped step="b" />);
 		expect(screen.getByRole("textbox", { name: "나" })).toHaveFocus();
+	});
+});
+
+describe("Modal closing", () => {
+	// 안쪽 모달은 body 에 따로 포털로 그려져 바깥 오버레이의 inert 가 닿지 않는다 - 바깥이 퇴출 중일 때 안쪽 버튼을
+	// 다시 눌러 동작이 되풀이되지 않게 닫힘 상태를 이어 받는다
+	it("makes itself and a nested modal inert while it plays its exit", () => {
+		stubPendingAnimation();
+		const nested = (open: boolean) => (
+			<Modal open={open} onClose={() => {}} aria-label="바깥">
+				<Modal open onClose={() => {}} aria-label="안쪽">
+					<button type="button">다시 실행</button>
+				</Modal>
+			</Modal>
+		);
+		const { rerender } = render(nested(true));
+		const outer = () => document.querySelector('[aria-label="바깥"]');
+		const inner = () => document.querySelector('[aria-label="안쪽"]');
+		expect(outer()).not.toHaveAttribute("inert");
+		expect(inner()).not.toHaveAttribute("inert");
+
+		rerender(nested(false));
+		expect(outer()).toHaveAttribute("inert");
+		expect(inner()).toHaveAttribute("inert");
+	});
+
+	it("passes the closing state to an overlay placed in the footer too", () => {
+		stubPendingAnimation();
+		const nested = (open: boolean) => (
+			<Modal
+				open={open}
+				onClose={() => {}}
+				aria-label="바깥"
+				footer={
+					<Modal open onClose={() => {}} aria-label="footer 안쪽">
+						확인
+					</Modal>
+				}
+			>
+				본문
+			</Modal>
+		);
+		const { rerender } = render(nested(true));
+		const inner = () => document.querySelector('[aria-label="footer 안쪽"]');
+		expect(inner()).not.toHaveAttribute("inert");
+		rerender(nested(false));
+		expect(inner()).toHaveAttribute("inert");
+	});
+
+	it("keeps Escape from closing a nested modal while the parent closes, without letting it fall through", () => {
+		stubPendingAnimation();
+		const outerClose = vi.fn();
+		const innerClose = vi.fn();
+		const below = vi.fn();
+		const nested = (open: boolean) => (
+			<>
+				<Modal open onClose={below} aria-label="아래" />
+				<Modal open={open} onClose={outerClose} aria-label="바깥">
+					<Modal open onClose={innerClose} aria-label="안쪽">
+						안쪽
+					</Modal>
+				</Modal>
+			</>
+		);
+		const { rerender } = render(nested(true));
+		// 대조: 바깥이 열려 있으면 Escape 는 맨 위인 안쪽을 닫는다
+		fireEvent.keyDown(document, { key: "Escape" });
+		expect(innerClose).toHaveBeenCalledTimes(1);
+
+		rerender(nested(false));
+		fireEvent.keyDown(document, { key: "Escape" });
+		expect(innerClose).toHaveBeenCalledTimes(1);
+		expect(below).not.toHaveBeenCalled();
 	});
 });

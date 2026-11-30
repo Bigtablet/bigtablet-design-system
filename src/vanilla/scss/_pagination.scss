@@ -87,14 +87,14 @@
     }
   }
 
-  // 현재 쪽 입력칸 (React showPageJump) - 검정 채움 대신 테두리로 현재 쪽을 표시해 처음부터 "적는 곳" 으로 보이게 한다
+  // 현재 쪽 입력칸 (React showPageJump) - TextField 와 같은 테두리로 그려 "적는 곳" 으로 읽히게 한다 (React 와 같은 규칙)
   &__page-input {
     min-width: 36px;
     height: 36px;
     box-sizing: border-box;
     padding: 0 var(--bt-spacing-6);
-    border: 2px solid var(--bt-color-accent);
-    border-radius: var(--bt-radius-md);
+    border: 1px solid var(--bt-color-border);
+    border-radius: token.$radius_lg;
     background: var(--bt-color-background);
     font-family: var(--bt-font-family);
     font-size: var(--bt-font-size-sm);
@@ -102,14 +102,15 @@
     color: var(--bt-color-text-primary);
     text-align: center;
     cursor: text;
-    transition: background var(--bt-transition-fast),
+    transition: border-color var(--bt-transition-fast),
                 box-shadow var(--bt-transition-fast);
 
     &:hover {
-      background: var(--bt-color-background-secondary);
+      border-color: var(--bt-color-border-light);
     }
 
     &:focus-visible {
+      border-color: token.$color_border_focus;
       outline: 2px solid transparent; // 고대비 모드용
       box-shadow: var(--bt-focus-ring);
     }
@@ -118,6 +119,28 @@
     &--invalid:focus-visible {
       border-color: var(--bt-color-error);
       box-shadow: var(--bt-focus-ring-error);
+    }
+  }
+
+  // 현재 쪽 칸 - 안내 문구를 칸 아래에 띄우는 기준 (React 와 같음)
+  &__page-jump {
+    position: relative;
+  }
+
+  // 범위 밖 · 숫자 아님 안내. absolute 라 나타나도 줄 높이 · 이웃 칸 위치가 그대로다
+  &__page-hint {
+    position: absolute;
+    top: calc(100% + var(--bt-spacing-4));
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: token.$font_size_12;
+    line-height: token.$line_height_16;
+    color: var(--bt-color-error-text);
+    pointer-events: none;
+
+    &:empty {
+      display: none;
     }
   }
 

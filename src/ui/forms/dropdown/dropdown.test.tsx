@@ -1088,3 +1088,36 @@ describe("Dropdown", () => {
 		vi.useRealTimers();
 	});
 });
+
+describe("Dropdown typeahead", () => {
+	const years = Array.from({ length: 77 }, (_, i) => {
+		const y = String(1950 + i);
+		return { value: y, label: y };
+	});
+	const activeLabel = () => {
+		const trigger = screen.getByRole("combobox");
+		const id = trigger.getAttribute("aria-activedescendant");
+		return id ? document.getElementById(id)?.textContent : null;
+	};
+
+	it("jumps to the option whose label starts with the typed text, opening the list", () => {
+		render(<Dropdown label="년" options={years} />);
+		const trigger = screen.getByRole("combobox");
+		for (const key of ["2", "0", "0", "0"]) fireEvent.keyDown(trigger, { key });
+		expect(trigger).toHaveAttribute("aria-expanded", "true");
+		expect(activeLabel()).toBe("2000");
+	});
+
+	it("cycles through options starting with the same letter when it is typed again", () => {
+		const fruits = ["Apple", "Banana", "Blueberry", "Cherry"].map((label) => ({
+			value: label,
+			label,
+		}));
+		render(<Dropdown label="과일" options={fruits} />);
+		const trigger = screen.getByRole("combobox");
+		fireEvent.keyDown(trigger, { key: "b" });
+		expect(activeLabel()).toBe("Banana");
+		fireEvent.keyDown(trigger, { key: "b" });
+		expect(activeLabel()).toBe("Blueberry");
+	});
+});

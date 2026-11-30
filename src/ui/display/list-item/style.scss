@@ -104,13 +104,14 @@
     color: token.$color_text_body;
   }
 
+  // 날짜 · 개수 같은 덧붙임 - 보조 설명과 같은 크기 · 색이면 설명의 한 줄로 읽혔다. 한 단계 작고 흐리게
   &_metadata {
     font-family: token.$font_family_primary;
-    font-size: token.$font_size_14;
+    font-size: token.$font_size_12;
     font-weight: token.$font_weight_regular;
-    line-height: token.$line_height_20;
-    color: token.$color_text_body;
-    margin-top: token.$spacing_8;
+    line-height: token.$line_height_16;
+    color: token.$color_text_caption;
+    margin-top: token.$spacing_4;
   }
 
   // ── Leading / Trailing ───────────────────────────────────────────────
@@ -127,6 +128,11 @@
     align-items: flex-start;
     justify-content: flex-end;
     flex-shrink: 0;
+  }
+
+  &_chevron {
+    align-self: center;
+    color: token.$color_text_caption;
   }
 
   // ── Disabled ─────────────────────────────────────────────────────────

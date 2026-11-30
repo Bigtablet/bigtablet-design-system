@@ -33,5 +33,6 @@ export const stepper: DocPage = {
 	props: ["StepperProps", "StepperStep"],
 	notes: [
 		'`<ol>` 로 렌더되고 현재 단계는 `aria-current="step"` 입니다. 지나간 단계는 "완료" 를 함께 읽습니다',
+		'단계 이름을 "완료" 로 짓지 않습니다 - 지나간 단계에 붙는 "완료" 표시와 겹쳐 끝난 단계인지 단계 이름인지 헷갈립니다',
 	],
 };

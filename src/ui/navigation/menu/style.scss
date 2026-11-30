@@ -83,6 +83,13 @@
       }
     }
 
+    // 위험 항목(삭제 등)이 일반 항목 바로 아래 붙으면 구분선으로 떼어 놓는다 - 실수로 누르기 쉬웠다
+    // 선은 항목 윗변에 - 가상 요소를 띄우면(position) 오버레이 기하 검사가 메뉴 위치 규칙으로 오인한다
+    &:not(.menu_item_destructive) + .menu_item_destructive {
+      margin-top: token.$spacing_4;
+      border-top: token.$border_width_standard solid token.$color_border_default;
+    }
+
     &_disabled {
       cursor: not-allowed;
       opacity: token.$opacity_38;

@@ -35,6 +35,8 @@ const ZOOM_STEP = 0.01;
 const PAN_STEP = 8;
 /** 키보드 `+`/`-` 한 번의 배율 변화량. */
 const ZOOM_KEY_STEP = 0.1;
+/** −/+ 버튼 한 번의 배율 변화량. 0.1 이면 눌러도 티가 나지 않았다 - 1 → 3 을 여덟 번에 간다 */
+const ZOOM_BUTTON_STEP = 0.25;
 /** 이 거리(px) 안에서 눌렀다 떼면 드래그가 아니라 탭 - 탭한 지점을 가운데로 옮긴다. */
 const TAP_SLOP = 4;
 /** 마우스 휠 한 번의 배율 변화 계수. */
@@ -424,13 +426,14 @@ export function ImageCropper({
 				{hint}
 			</p>
 
-			<div className="image_cropper_zoom">
+			{/* 자르기 영역 폭에 맞춘다 - 넓은 칸에서 슬라이더만 화면 끝까지 늘어나 영역과 따로 놀았다 */}
+			<div className="image_cropper_zoom" style={{ maxWidth: viewportSize }}>
 				<button
 					type="button"
 					className="image_cropper_zoom_button"
 					aria-label={zoomOutLabel}
 					disabled={!imageSize || zoom <= minZoom}
-					onClick={() => applyZoom(zoom - ZOOM_KEY_STEP)}
+					onClick={() => applyZoom(zoomRef.current - ZOOM_BUTTON_STEP)}
 				>
 					−
 				</button>
@@ -450,7 +453,7 @@ export function ImageCropper({
 					className="image_cropper_zoom_button"
 					aria-label={zoomInLabel}
 					disabled={!imageSize || zoom >= maxZoom}
-					onClick={() => applyZoom(zoom + ZOOM_KEY_STEP)}
+					onClick={() => applyZoom(zoomRef.current + ZOOM_BUTTON_STEP)}
 				>
 					＋
 				</button>

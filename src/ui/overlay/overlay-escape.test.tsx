@@ -108,8 +108,8 @@ describe("overlay Escape composition (shared stack)", () => {
 			<Modal open onClose={modalClose} title="M">
 				<Combobox
 					onSearch={vi.fn().mockResolvedValue([])}
-					defaultOptions={[{ value: "1", label: "박상민" }]}
-					ariaLabel="담당자"
+					defaultOptions={[{ value: "1", label: "홍길동" }]}
+					aria-label="담당자"
 				/>
 			</Modal>,
 		);

@@ -10,7 +10,7 @@ const openAt = async (pos: React.CSSProperties) => {
 	render(
 		<div style={{ position: "fixed", width: 260, ...pos }}>
 			<Combobox
-				ariaLabel="담당자"
+				aria-label="담당자"
 				fullWidth
 				onSearch={async () => options}
 				defaultOptions={options}

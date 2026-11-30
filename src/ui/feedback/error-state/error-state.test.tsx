@@ -19,14 +19,21 @@ describe("ErrorState", () => {
 		expect(screen.getByRole("alert")).toBeInTheDocument();
 	});
 
-	it("defaults to page variant", () => {
+	it("defaults to lg size", () => {
 		const { container } = render(<ErrorState title="에러" />);
-		expect(container.firstChild).toHaveClass("error_state_variant_page");
+		expect(container.firstChild).toHaveClass("error_state_size_lg");
 	});
 
-	it("applies widget variant class", () => {
-		const { container } = render(<ErrorState variant="widget" title="에러" />);
-		expect(container.firstChild).toHaveClass("error_state_variant_widget");
+	it.each(["sm", "md"] as const)("applies %s size class", (size) => {
+		const { container } = render(<ErrorState size={size} title="에러" />);
+		expect(container.firstChild).toHaveClass(`error_state_size_${size}`);
+	});
+
+	it("renders the title as h3 by default and follows headingAs", () => {
+		const { rerender } = render(<ErrorState title="에러" />);
+		expect(screen.getByRole("heading", { level: 3, name: "에러" })).toBeInTheDocument();
+		rerender(<ErrorState title="에러" headingAs="h2" />);
+		expect(screen.getByRole("heading", { level: 2, name: "에러" })).toBeInTheDocument();
 	});
 
 	it("renders default icon", () => {

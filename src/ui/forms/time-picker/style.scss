@@ -50,3 +50,16 @@
     @include token.visually_hidden;
   }
 }
+
+// 칸 묶음의 `> * { flex: 1 }` 보다 강하게 - 지우기 버튼은 늘어나지 않는다
+.time_picker .time_picker_fields > .time_picker_clear {
+  flex: none;
+}
+
+.time_picker_clear {
+
+  // 지울 값이 없을 때 - 자리만 차지한다
+  &.time_picker_clear_idle {
+    visibility: hidden;
+  }
+}

@@ -209,12 +209,18 @@ describe("Pagination", () => {
 			expect(onPageChange).not.toHaveBeenCalled();
 		});
 
-		it("clamps out-of-range values", () => {
-			const { onPageChange, go } = setup(5);
+		it("refuses out-of-range values and says why instead of jumping to an end", () => {
+			const { onPageChange, input, go } = setup(5);
 			go("99999");
-			expect(onPageChange).toHaveBeenLastCalledWith(3650);
+			expect(onPageChange).not.toHaveBeenCalled();
+			expect(input).toHaveAttribute("aria-invalid", "true");
+			expect(input).toHaveValue("99999");
+			expect(screen.getByRole("status")).toHaveTextContent("1–3650 사이 숫자를 적어 주세요");
+			expect(input).toHaveAccessibleDescription("1–3650 사이 숫자를 적어 주세요");
 			go("0");
-			expect(onPageChange).toHaveBeenLastCalledWith(1);
+			expect(onPageChange).not.toHaveBeenCalled();
+			go("3650");
+			expect(onPageChange).toHaveBeenLastCalledWith(3650);
 		});
 
 		it("marks non-numbers invalid without moving, and Escape or blur restores the page", () => {

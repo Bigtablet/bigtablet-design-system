@@ -14,7 +14,10 @@ export default function Example() {
 	return (
 		<NavBar
 			brand={<strong>Bigtablet</strong>}
-			actions={<Button size="sm">로그인</Button>}
+			// 로그인 · 프로필은 맨 끝 profile 자리에 - actions 는 언어 선택 앞에 놓이는 아이콘 버튼 자리다
+			profile={<Button size="sm">로그인</Button>}
+			// 구분선은 아이콘 버튼 · 언어와 아바타를 나눌 때 - 로그인 버튼 하나면 좁은 화면에서 링크 칸만 줄인다
+			divider={false}
 			locale={{
 				current: lang,
 				options: [

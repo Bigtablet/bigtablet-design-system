@@ -14,9 +14,11 @@ export interface SkeletonProps
 	width?: number | string;
 	/** CSS height 값 */
 	height?: number | string;
-	/** border-radius 토큰 (sm/md/lg) 또는 임의 CSS 값 */
+	/** border-radius 토큰 (sm/md/lg/full) 또는 임의 CSS 값 (예: "4px") */
 	radius?: "sm" | "md" | "lg" | "full" | string;
 }
+
+const RADIUS_TOKENS = new Set(["sm", "md", "lg", "full"]);
 
 /**
  * 로딩 상태를 표현하는 스켈레톤 플레이스홀더를 렌더링한다.
@@ -32,14 +34,17 @@ export const Skeleton = ({
 	style,
 	...props
 }: SkeletonProps) => {
+	// 토큰 이름은 클래스로, 그 밖의 값은 그대로 border-radius 로 - 예전에는 "4px" 도 클래스로 붙여 아무 효과가 없었다
+	const radiusToken = radius && RADIUS_TOKENS.has(radius) ? radius : undefined;
 	const skeletonClassName = cn(
 		"skeleton",
 		`skeleton_variant_${variant}`,
-		radius && `skeleton_radius_${radius}`,
+		radiusToken && `skeleton_radius_${radiusToken}`,
 		className,
 	);
 
 	const inlineStyle: React.CSSProperties = { ...style };
+	if (radius && !radiusToken) inlineStyle.borderRadius = radius;
 
 	if (width !== undefined) {
 		inlineStyle.width = typeof width === "number" ? `${width}px` : width;

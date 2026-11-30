@@ -153,7 +153,7 @@ describe.each(THEMES)("visual %s", (theme) => {
 		await shoot(
 			`empty-state-${theme}`,
 			<EmptyState
-				illustration={<Inbox />}
+				icon={<Inbox />}
 				title="받은 메일이 없습니다"
 				description="새 메일이 오면 여기 표시됩니다."
 				action={<Button>새 메일 작성</Button>}
@@ -165,11 +165,7 @@ describe.each(THEMES)("visual %s", (theme) => {
 		await shoot(
 			`error-state-${theme}`,
 			<div style={col}>
-				<ErrorState
-					variant="widget"
-					title="불러오기 실패"
-					action={<Button size="sm">재시도</Button>}
-				/>
+				<ErrorState size="sm" title="불러오기 실패" action={<Button size="sm">재시도</Button>} />
 				<ErrorState
 					title="페이지를 불러오지 못했습니다"
 					description="잠시 후 다시 시도해 주세요."
@@ -222,9 +218,9 @@ describe.each(THEMES)("visual %s", (theme) => {
 					<Radio name="r" value="b" label="미선택" />
 				</div>
 				<div style={row}>
-					<Switch ariaLabel="켜짐" defaultChecked />
-					<Switch ariaLabel="꺼짐" />
-					<Switch ariaLabel="비활성" disabled />
+					<Switch aria-label="켜짐" defaultChecked />
+					<Switch aria-label="꺼짐" />
+					<Switch aria-label="비활성" disabled />
 				</div>
 			</div>,
 		);
@@ -249,7 +245,7 @@ describe.each(THEMES)("visual %s", (theme) => {
 			<div style={col}>
 				{(["line"] as const).map((variant) => (
 					<Tabs key={variant} variant={variant} defaultValue="a">
-						<TabList ariaLabel={variant}>
+						<TabList aria-label={variant}>
 							<Tab value="a">첫째</Tab>
 							<Tab value="b">둘째</Tab>
 							<Tab value="c">셋째</Tab>
