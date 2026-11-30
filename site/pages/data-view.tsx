@@ -19,6 +19,11 @@ export const dataView: DocPage = {
 			title: "주문 목록",
 			desc: "`query` 에 `{ data, isLoading, error, refetch }` 를 그대로 넘깁니다. React Query 결과와 모양이 같습니다.",
 		},
+		{
+			id: "data-view/states",
+			title: "로딩 · 빈 상태 · 오류",
+			desc: "`isLoading` 이면 스켈레톤, `data` 가 비면 `empty`(기본 EmptyState), `error` 가 있으면 ErrorState 가 나옵니다. `refetch` 를 주면 다시 시도 버튼이 붙습니다.",
+		},
 	],
 	props: [
 		"DataViewProps",
