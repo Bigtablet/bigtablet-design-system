@@ -421,13 +421,13 @@ it("calls callback with correct arguments", () => {
 
 ### 현재 커버리지 현황
 
-`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2042 passed · 1 skipped.
+`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2046 passed · 1 skipped.
 
 > 아래 표와 CI 리포트는 모두 `unit` 프로젝트 기준입니다.
 
 | 전체 | Stmts | Branch | Funcs | Lines |
 |------|-------|--------|-------|-------|
-| **All files** | **92.06%** | **90.39%** | **93.28%** | **94%** |
+| **All files** | **92.09%** | **90.41%** | **93.3%** | **94.02%** |
 
 아래는 **100% 미만**인 것만 나열한 것입니다 (43개는 전 지표 100% 라 빠져 있습니다).
 
@@ -442,7 +442,7 @@ it("calls callback with correct arguments", () => {
 | text/react.tsx | 100% | 93.1% | 100% | 100% |
 | ui/display/accordion | 100% | 94.74% | 100% | 100% |
 | ui/display/avatar | 100% | 82.76% | 100% | 100% |
-| ui/display/chip | 96.43% | 98.04% | 85.71% | 100% |
+| ui/display/chip | 96.43% | 98.08% | 85.71% | 100% |
 | ui/display/data-view | 100% | 98.51% | 100% | 100% |
 | ui/display/hero | 92.86% | 88.89% | 100% | 100% |
 | ui/display/list-item | 100% | 94.12% | 100% | 100% |
@@ -452,17 +452,17 @@ it("calls callback with correct arguments", () => {
 | ui/feedback/alert | 99.06% | 93.75% | 100% | 100% |
 | ui/feedback/linear-progress | 100% | 75% | 100% | 100% |
 | ui/feedback/toast | 97.89% | 92.31% | 100% | 100% |
-| ui/feedback/top-loading | 100% | 95.24% | 100% | 100% |
+| ui/feedback/top-loading | 100% | 95% | 100% | 100% |
 | ui/forms/checkbox | 95.83% | 91.67% | 100% | 100% |
-| ui/forms/combobox | 100% | 99.12% | 95% | 100% |
+| ui/forms/combobox | 100% | 99.1% | 95% | 100% |
 | ui/forms/date-calendar | 99.41% | 98.67% | 100% | 100% |
-| ui/forms/date-picker | 95.81% | 92.91% | 100% | 100% |
+| ui/forms/date-picker | 95.96% | 92.96% | 100% | 100% |
 | ui/forms/dropdown | 98.91% | 93.63% | 100% | 98.75% |
-| ui/forms/file-input | 90.22% | 88.89% | 100% | 93.02% |
+| ui/forms/file-input | 90.91% | 90.36% | 100% | 93.41% |
 | ui/forms/form | 100% | 92% | 100% | 100% |
 | ui/forms/image-cropper | 83.13% | 82.24% | 78.12% | 84.62% |
 | ui/forms/segmented-control | 97.22% | 94.34% | 100% | 100% |
-| ui/forms/tag-input | 97.03% | 94.12% | 94.12% | 98.85% |
+| ui/forms/tag-input | 97.03% | 94% | 94.12% | 98.85% |
 | ui/forms/text-field | 94.03% | 93.4% | 100% | 96.72% |
 | ui/forms/textarea | 80% | 70.64% | 85.71% | 81.94% |
 | ui/forms/time-picker | 93.75% | 94.62% | 94.44% | 100% |
