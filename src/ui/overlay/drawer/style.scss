@@ -36,6 +36,18 @@ $close_clearance: calc(#{$close_inset} + #{token.$tap_target_dense});
     flex-direction: column;
     background: token.$color_bg_solid;
     box-shadow: token.$elevation_level3;
+
+    // 다크: 패널(bg_solid)이 딤 아래 바탕과 거의 같고 그림자는 검정이라 경계가 안 보였다 - Card 와 같은 옅은 outline
+    [data-theme="dark"] & {
+      outline: token.$border_width_standard solid token.$color_border_subtle;
+      outline-offset: calc(-1 * #{token.$border_width_standard});
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) & {
+        outline: token.$border_width_standard solid token.$color_border_subtle;
+        outline-offset: calc(-1 * #{token.$border_width_standard});
+      }
+    }
     max-width: 100%;
     max-height: 100%;
     overflow: hidden; // body 영역만 스크롤
