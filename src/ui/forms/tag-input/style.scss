@@ -22,7 +22,10 @@ $flash_ring: 0 0 0 token.$border_width_thick token.$color_border_focus;
     gap: token.$spacing_4;
     box-sizing: border-box;
     width: 100%;
-    padding: token.$spacing_8 token.$spacing_12;
+    // 한 줄일 때 높이는 TextField · Dropdown 과 같은 tap target 이다 - 태그가 줄을 넘기면
+    // min-height 라 그만큼 늘어난다 (#1221)
+    @include token.responsive_height(token.$tap_target_compact); // sm · md: 40 → 48 (mobile)
+    padding: token.$spacing_4 token.$spacing_12;
     background: token.$color_bg_solid;
     border: token.$border_width_standard solid token.$color_border_default;
     border-radius: token.$radius_lg;
@@ -78,7 +81,7 @@ $flash_ring: 0 0 0 token.$border_width_thick token.$color_border_focus;
     background: transparent;
     outline: none;
     color: token.$color_text_heading;
-    @include token.body_medium;
+    @include token.body_small; // TextField 입력 글자와 같다 - lg 는 아래 Size 에서
 
     &::placeholder {
       color: token.$color_text_caption;
@@ -96,7 +99,12 @@ $flash_ring: 0 0 0 token.$border_width_thick token.$color_border_focus;
   }
 
   &_size_lg &_control {
-    padding: token.$spacing_12 token.$spacing_16;
+    @include token.responsive_height(token.$tap_target_comfortable); // 48 → 56 (mobile)
+    padding: token.$spacing_8 token.$spacing_16;
+  }
+
+  &_size_lg &_field {
+    @include token.body_large;
   }
 
   // ── Disabled ─────────────────────────────────────────────────────────────
