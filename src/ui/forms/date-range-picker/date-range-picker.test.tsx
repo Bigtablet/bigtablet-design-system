@@ -234,3 +234,11 @@ describe("DateRangePicker", () => {
 		expect(screen.getByRole("status")).toHaveTextContent("");
 	});
 });
+
+// 같은 폼의 다른 입력과 높이를 맞추려면 크기를 받아야 한다 (#1223)
+describe("DateRangePicker size", () => {
+	it.each(["sm", "md", "lg"] as const)("passes %s to both date pickers", (size) => {
+		const { container } = render(<DateRangePicker size={size} onValueChange={() => {}} />);
+		expect(container.querySelectorAll(`.date_picker_size_${size}`)).toHaveLength(2);
+	});
+});

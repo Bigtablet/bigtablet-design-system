@@ -54,11 +54,12 @@ describe("Combobox layout (Chromium)", () => {
 });
 
 // 높이를 padding 으로만 만들던 동안 md 가 43px 이라 옆 Dropdown(40px)보다 컸고, 모바일에서는
-// Dropdown 만 48px 로 커져 차이가 더 벌어졌다 (#1221)
+// Dropdown 만 48px 로 커져 차이가 더 벌어졌다 (#1221). 가로 여백도 12px 이라 위아래로 쌓으면
+// 글자 시작이 어긋났다 (#1223)
 describe.each([
 	["desktop", 1280, 800],
 	["mobile", 375, 667],
-] as const)("Combobox height matches Dropdown at %s width (Chromium)", (_, width, height) => {
+] as const)("Combobox box matches Dropdown at %s width (Chromium)", (_, width, height) => {
 	beforeEach(async () => {
 		await page.viewport(width, height);
 	});
@@ -70,9 +71,14 @@ describe.each([
 				<Combobox aria-label="담당자" size={size} onSearch={async () => []} />
 			</>,
 		);
-		const h = (selector: string) =>
-			(container.querySelector(selector) as HTMLElement).getBoundingClientRect().height;
-		expect(h(".combobox_control")).toBe(h(".dropdown_fieldset"));
+		const rect = (selector: string) =>
+			(container.querySelector(selector) as HTMLElement).getBoundingClientRect();
+		expect(rect(".combobox_control").height).toBe(rect(".dropdown_fieldset").height);
+		// 글자가 상자 왼쪽에서 같은 거리에서 시작한다
+		const inset = (box: string, text: string) => rect(text).left - rect(box).left;
+		expect(inset(".combobox_control", ".combobox_input")).toBe(
+			inset(".dropdown_fieldset", ".dropdown_placeholder"),
+		);
 		unmount();
 	});
 });

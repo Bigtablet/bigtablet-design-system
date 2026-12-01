@@ -25,7 +25,8 @@
     // 높이는 Dropdown · TextField 와 같은 tap target 으로 잡는다 - padding 만으로 키우면 md 가
     // 43px 이 되고 모바일에서 다른 입력만 48px 로 커져 한 폼에서 어긋난다 (#1221)
     @include token.responsive_height(token.$tap_target_compact); // sm · md: 40 → 48 (mobile)
-    padding: token.$spacing_4 token.$spacing_12;
+    // 가로 여백도 Dropdown · TextField 와 같다 - 위아래로 쌓으면 글자 시작이 한 줄로 선다 (#1223)
+    padding: token.$spacing_4 token.$spacing_16;
     background: token.$color_bg_solid;
     border: token.$border_width_standard solid token.$color_border_default;
     border-radius: token.$radius_lg;
@@ -46,6 +47,8 @@
   &_input {
     flex: 1 1 auto;
     min-width: 0;
+    // 브라우저 기본 input padding(2px)을 지운다 - 남으면 글자가 Dropdown 보다 2px 안쪽에서 시작한다 (#1223)
+    padding: 0;
     border: none;
     background: transparent;
     outline: none;
@@ -76,13 +79,11 @@
 
   // ── Size ─────────────────────────────────────────────────────────────────
 
-  &_size_sm &_control {
-    padding: token.$spacing_4 token.$spacing_8;
-  }
+  // sm 은 Dropdown 처럼 md 와 같은 상자다 - 별도 override 없음
 
   &_size_lg &_control {
     @include token.responsive_height(token.$tap_target_comfortable); // 48 → 56 (mobile)
-    padding: token.$spacing_8 token.$spacing_16;
+    padding: token.$spacing_8 token.$spacing_20;
   }
 
   &_size_lg &_input {

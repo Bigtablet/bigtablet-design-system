@@ -2738,6 +2738,13 @@
 			"doc": "전체 너비 차지"
 		},
 		{
+			"name": "size",
+			"type": "\"sm\" | \"md\" | \"lg\"",
+			"required": false,
+			"default": "\"md\"",
+			"doc": "칸 크기. 안쪽 DatePicker 둘에 그대로 넘긴다: sm · md 40px, lg 48px (좁은 화면은 한 단계 위)."
+		},
+		{
 			"name": "clearable",
 			"type": "boolean",
 			"required": false,
@@ -4403,6 +4410,13 @@
 			"required": false,
 			"default": "true",
 			"doc": "전체 너비 차지"
+		},
+		{
+			"name": "size",
+			"type": "\"sm\" | \"md\" | \"lg\"",
+			"required": false,
+			"default": "\"md\"",
+			"doc": "칸 크기. DatePicker · Dropdown 과 같은 높이 단계라 한 줄에 두면 맞는다\n\nsm · md 40px, lg 48px (좁은 화면은 한 단계 위)."
 		},
 		{
 			"name": "hourLabel",

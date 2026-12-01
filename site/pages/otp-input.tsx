@@ -11,7 +11,10 @@ export const otpInput: DocPage = {
 		["문자 · 메일 인증 코드", "OtpInput", true],
 		["일반 숫자 입력", "TextField", false],
 	],
-	examples: [{ id: "otp-input/basic", title: "6자리" }],
+	examples: [
+		{ id: "otp-input/basic", title: "6자리" },
+		{ id: "otp-input/states", title: "비활성" },
+	],
 	props: "OtpInputProps",
 	playground: { base: { "aria-label": "인증 번호" }, omit: ["autoFocus"] },
 };

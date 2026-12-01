@@ -12,7 +12,10 @@ export const switchPage: DocPage = {
 		["누르는 즉시 적용되는 설정", "Switch", true],
 		["저장 버튼을 눌러야 적용되는 동의 · 선택", "Checkbox", false],
 	],
-	examples: [{ id: "switch/basic", title: "기본" }],
+	examples: [
+		{ id: "switch/basic", title: "기본" },
+		{ id: "switch/states", title: "비활성" },
+	],
 	props: "SwitchProps",
 	notes: [
 		"5.0.0 전 이름은 `Toggle` 입니다 - CSS 클래스와 Vanilla(`bt-switch`)도 함께 바뀌었습니다",

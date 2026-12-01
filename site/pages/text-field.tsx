@@ -14,7 +14,10 @@ export const textField: DocPage = {
 		["칩으로 여러 개", "TagInput", false],
 		["칸이 나뉜 인증 코드", "OtpInput", false],
 	],
-	examples: [{ id: "text-field/basic", title: "기본 · 아이콘 · 에러" }],
+	examples: [
+		{ id: "text-field/basic", title: "기본 · 아이콘 · 에러" },
+		{ id: "text-field/states", title: "비활성 · 읽기 전용" },
+	],
 	props: "TextFieldProps",
 	playground: {
 		base: { label: "이메일", placeholder: "name@bigtablet.com" },

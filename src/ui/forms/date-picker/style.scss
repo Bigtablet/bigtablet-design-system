@@ -109,9 +109,19 @@
     border-color: token.$color_status_error_on_surface;
   }
 
+  // 비활성은 Dropdown · TextField 와 같은 겉모습 - 흐린 배경 + 옅은 테두리 + disabled 글자.
+  // 상자 전체를 opacity 로 흐리면 테두리까지 사라져 옆 입력과 다르게 보였다 (#1223)
   &:disabled {
     cursor: not-allowed;
-    opacity: token.$opacity_38;
+    border-color: token.$color_bg_disabled;
+    background-color: token.$color_bg_solid_dim;
+    color: token.$color_text_disabled;
+  }
+
+  &:disabled &_icon,
+  &:disabled &_value,
+  &:disabled &_placeholder {
+    color: inherit;
   }
 
   &_icon {
