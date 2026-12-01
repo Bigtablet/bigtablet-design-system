@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Field } from "../field";
 import { DateRangePicker } from "./index";
@@ -252,5 +252,16 @@ describe("DateRangePicker uncontrolled", () => {
 		expect(triggers()[2]).toHaveTextContent("02");
 		pick(2, "15");
 		expect(triggers()[2]).toHaveTextContent("15");
+	});
+
+	it("returns to defaultValue when the form resets", async () => {
+		const { container } = render(
+			<form>
+				<DateRangePicker defaultValue={{ start: "2026-01-02" }} />
+			</form>,
+		);
+		pick(2, "15");
+		(container.querySelector("form") as HTMLFormElement).reset();
+		await waitFor(() => expect(triggers()[2]).toHaveTextContent("02"));
 	});
 });

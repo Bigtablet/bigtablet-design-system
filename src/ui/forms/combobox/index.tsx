@@ -5,7 +5,7 @@ import type * as React from "react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { iconSize } from "../../../styles/icon";
-import { cn, type SafeHTMLProps, splitAriaProps } from "../../../utils";
+import { cn, type SafeHTMLProps, splitAriaProps, useFormReset } from "../../../utils";
 import { useListboxPopup } from "../../../utils/use-listbox-popup";
 import { Spinner } from "../../feedback/spinner";
 import { useLocaleText } from "../../system/locale-provider";
@@ -27,7 +27,7 @@ export interface ComboboxProps
 	extends Omit<SafeHTMLProps<React.HTMLAttributes<HTMLDivElement>>, "onChange" | "defaultValue"> {
 	/** 선택된 값 (제어형). 주지 않으면 내부 상태로 동작한다 */
 	value?: ComboboxOption | null;
-	/** 비제어형 초기 선택 */
+	/** 비제어형 초기 선택. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다 */
 	defaultValue?: ComboboxOption | null;
 	/** 선택 변경 콜백. 열린 채 검색어가 비어 있을 때 Backspace · Delete 를 누르면 `null` 로 선택을 지운다 */
 	onValueChange?: (option: ComboboxOption | null) => void;
@@ -229,6 +229,11 @@ export const Combobox = (allProps: ComboboxProps) => {
 
 		return () => clearTimeout(timer);
 	}, [query, isOpen, debounceMs]);
+
+	// 비제어형이면 감싼 <form> reset 때 초기 선택으로 돌아간다 - 날짜 · 시각 입력과 같다 (#1225)
+	useFormReset(popup.wrapperRef, () => {
+		if (!isControlled) setInnerValue(defaultValue);
+	});
 
 	const rootClassName = cn(
 		"combobox",

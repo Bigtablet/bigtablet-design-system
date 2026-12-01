@@ -2360,7 +2360,7 @@
 			"name": "defaultValue",
 			"type": "ComboboxOption | null",
 			"required": false,
-			"doc": "비제어형 초기 선택"
+			"doc": "비제어형 초기 선택. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "onValueChange",
@@ -3597,12 +3597,6 @@
 	],
 	"MonthPickerProps": [
 		{
-			"name": "defaultValue",
-			"type": "string",
-			"required": false,
-			"doc": "비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다 비제어형 초기 값 (`\"YYYY-MM\"`). 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
-		},
-		{
 			"name": "label",
 			"type": "string",
 			"required": false,
@@ -3613,12 +3607,6 @@
 			"type": "boolean",
 			"required": false,
 			"doc": "비활성화 여부"
-		},
-		{
-			"name": "value",
-			"type": "string",
-			"required": false,
-			"doc": "제어형 날짜 값 (\"YYYY-MM\" 또는 \"YYYY-MM-DD\" 형식). 주지 않으면 내부 상태로 동작한다 제어형 값 (`\"YYYY-MM\"`). 주지 않으면 내부 상태로 동작한다"
 		},
 		{
 			"name": "max",
@@ -3677,10 +3665,22 @@
 			"doc": "월 select의 라벨/플레이스홀더"
 		},
 		{
+			"name": "value",
+			"type": "string",
+			"required": false,
+			"doc": "제어형 값 (`\"YYYY-MM\"`). 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"required": false,
+			"doc": "비제어형 초기 값 (`\"YYYY-MM\"`). 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
+		},
+		{
 			"name": "onValueChange",
 			"type": "(value: string) => void",
 			"required": false,
-			"doc": "값이 바뀔 때 호출된다: `YYYY-MM-DD` 값이 바뀔 때 호출된다: `\"YYYY-MM\"`"
+			"doc": "값이 바뀔 때 호출된다: `\"YYYY-MM\"`"
 		}
 	],
 	"OtpInputProps": [

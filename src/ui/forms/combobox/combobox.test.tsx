@@ -589,4 +589,22 @@ describe("Combobox uncontrolled", () => {
 		fireEvent.click(await screen.findByRole("option", { name: "김민준" }));
 		expect(input.value).toBe("김민준");
 	});
+
+	it("returns to defaultValue when the form resets", async () => {
+		const { container } = render(
+			<form>
+				<Combobox
+					aria-label="담당자"
+					defaultValue={OPTIONS[0]}
+					onSearch={async () => OPTIONS}
+					defaultOptions={OPTIONS}
+				/>
+			</form>,
+		);
+		const input = screen.getByRole("combobox") as HTMLInputElement;
+		fireEvent.focus(input);
+		fireEvent.click(await screen.findByRole("option", { name: "김민준" }));
+		(container.querySelector("form") as HTMLFormElement).reset();
+		await waitFor(() => expect(input.value).toBe("홍길동"));
+	});
 });

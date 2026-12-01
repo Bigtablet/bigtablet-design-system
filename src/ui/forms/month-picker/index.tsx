@@ -4,7 +4,14 @@ import { DateFields, type DatePickerProps } from "../date-picker";
 
 export type MonthPickerProps = Omit<
 	DatePickerProps,
-	"variant" | "placeholder" | "dayLabel" | "isDateDisabled"
+	// 값 · 콜백은 형식이 달라("YYYY-MM") 아래에서 다시 선언한다 - 상속한 문서와 겹쳐 props 표에 두 번 나오지 않게
+	| "variant"
+	| "placeholder"
+	| "dayLabel"
+	| "isDateDisabled"
+	| "value"
+	| "defaultValue"
+	| "onValueChange"
 > & {
 	/** 제어형 값 (`"YYYY-MM"`). 주지 않으면 내부 상태로 동작한다 */
 	value?: string;

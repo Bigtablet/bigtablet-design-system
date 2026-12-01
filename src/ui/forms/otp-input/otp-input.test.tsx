@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Field } from "../field";
@@ -581,5 +581,23 @@ describe("OtpInput uncontrolled", () => {
 		expect(boxes.map((b) => b.value)).toEqual(["1", "2", "", ""]);
 		fireEvent.change(boxes[2]!, { target: { value: "3" } });
 		expect((screen.getAllByRole("textbox") as HTMLInputElement[])[2]!.value).toBe("3");
+	});
+
+	it("returns to defaultValue when the form resets", async () => {
+		const { container } = render(
+			<form>
+				<OtpInput length={4} defaultValue="12" />
+			</form>,
+		);
+		fireEvent.change(screen.getAllByRole("textbox")[2]!, { target: { value: "3" } });
+		(container.querySelector("form") as HTMLFormElement).reset();
+		await waitFor(() =>
+			expect((screen.getAllByRole("textbox") as HTMLInputElement[]).map((b) => b.value)).toEqual([
+				"1",
+				"2",
+				"",
+				"",
+			]),
+		);
 	});
 });
