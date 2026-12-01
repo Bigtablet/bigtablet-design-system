@@ -1219,9 +1219,10 @@ import { Switch } from '@bigtablet/design-system';
 const [isOn, setIsOn] = useState(false);
 <Switch aria-label="알림 받기" checked={isOn} onCheckedChange={setIsOn} />
 
-// Sizes
+// Sizes - 기본은 md (예전 기본값은 sm, #1229)
 <Switch aria-label="알림 받기" size="sm" />
 <Switch aria-label="알림 받기" size="md" />
+<Switch aria-label="알림 받기" size="lg" />
 ```
 
 #### 히트 영역은 트랙보다 넓습니다

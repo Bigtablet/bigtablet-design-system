@@ -54,7 +54,7 @@
   }
 
   &_size_lg &_label {
-    @include token.body_medium;
+    @include token.body_large; // Radio · 입력칸 lg 와 같은 16 (#1229)
   }
 
   // ── Icon box (checkbox graphic) ────────────────────────────────────────

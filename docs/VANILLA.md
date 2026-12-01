@@ -247,7 +247,7 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
   <span class="bt-checkbox__label">선택됨</span>
 </label>
 
-<!-- Sizes -->
+<!-- Sizes - React Checkbox · Radio 와 같다: 상자 20 · 24 · 28px, 라벨 13 · 14 · 16px, 누르는 칸 48px -->
 <label class="bt-checkbox bt-checkbox--sm">...</label>
 <label class="bt-checkbox">...</label>  <!-- 기본 md -->
 <label class="bt-checkbox bt-checkbox--lg">...</label>
@@ -283,7 +283,7 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
   <span class="bt-radio__label">옵션 3</span>
 </label>
 
-<!-- Sizes -->
+<!-- Sizes - Checkbox 와 같다: 원 20 · 24 · 28px (가운데 점은 절반), 라벨 13 · 14 · 16px, 누르는 칸 48px -->
 <label class="bt-radio bt-radio--sm">...</label>
 <label class="bt-radio">...</label>  <!-- 기본 md -->
 <label class="bt-radio bt-radio--lg">...</label>
@@ -306,8 +306,8 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
 </button>
 
 <!-- Sizes (React Switch `size` 와 동일) -->
-<button type="button" class="bt-switch bt-switch--sm" data-bt-switch aria-label="...">...</button>  <!-- 기본값 -->
-<button type="button" class="bt-switch bt-switch--md" data-bt-switch aria-label="...">...</button>
+<button type="button" class="bt-switch bt-switch--sm" data-bt-switch aria-label="...">...</button>
+<button type="button" class="bt-switch bt-switch--md" data-bt-switch aria-label="...">...</button>  <!-- 기본값 (클래스 없어도 같다) -->
 <button type="button" class="bt-switch bt-switch--lg" data-bt-switch aria-label="...">...</button>
 
 <!-- 비활성화 - React Switch 와 동일하게 native disabled 속성을 쓴다 -->
