@@ -13,7 +13,7 @@ export interface SwitchProps
 	defaultChecked?: boolean;
 	/** 상태 변경 콜백 (canonical) */
 	onCheckedChange?: (checked: boolean) => void;
-	/** 토글 크기 (기본값: "sm"). 트랙 sm 40×24 · md 48×28 · lg 56×32 */
+	/** 토글 크기 (기본값: "md", 예전 기본값은 "sm" - #1229). 트랙 sm 40×24 · md 48×28 · lg 56×32 */
 	size?: "sm" | "md" | "lg";
 	/** 비활성화 여부 */
 	disabled?: boolean;
@@ -33,7 +33,7 @@ export const Switch = ({
 	checked,
 	defaultChecked,
 	onCheckedChange,
-	size = "sm",
+	size = "md",
 	disabled,
 	className,
 	"aria-label": ariaLabel,

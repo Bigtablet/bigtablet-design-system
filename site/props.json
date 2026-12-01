@@ -3962,8 +3962,8 @@
 			"name": "size",
 			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
-			"default": "\"sm\"",
-			"doc": "토글 크기. 트랙 sm 40×24 · md 48×28 · lg 56×32"
+			"default": "\"md\"",
+			"doc": "토글 크기. 트랙 sm 40×24 · md 48×28 · lg 56×32: 예전 기본값은 \"sm\": #1229"
 		},
 		{
 			"name": "disabled",

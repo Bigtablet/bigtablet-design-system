@@ -306,8 +306,8 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
 </button>
 
 <!-- Sizes (React Switch `size` 와 동일) -->
-<button type="button" class="bt-switch bt-switch--sm" data-bt-switch aria-label="...">...</button>  <!-- 기본값 -->
-<button type="button" class="bt-switch bt-switch--md" data-bt-switch aria-label="...">...</button>
+<button type="button" class="bt-switch bt-switch--sm" data-bt-switch aria-label="...">...</button>
+<button type="button" class="bt-switch bt-switch--md" data-bt-switch aria-label="...">...</button>  <!-- 기본값 (클래스 없어도 같다) -->
 <button type="button" class="bt-switch bt-switch--lg" data-bt-switch aria-label="...">...</button>
 
 <!-- 비활성화 - React Switch 와 동일하게 native disabled 속성을 쓴다 -->

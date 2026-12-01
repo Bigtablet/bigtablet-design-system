@@ -20,9 +20,13 @@
     margin: 0;
   }
 
+  // 크기는 React Radio 와 같다 - 원 sm 20 · md 24 · lg 28, 점은 원의 절반 (#1229)
+  --bt-radio-dot: 24px;
+  --bt-radio-inner: 12px;
+
   &__dot {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: var(--bt-radio-dot);
+    height: var(--bt-radio-dot);
     box-sizing: border-box;
     /* React Radio 와 같은 링 - --bt-color-border(1px)는 배경 대비 1.26:1 이었다 (WCAG 1.4.11, #1216) */
     border: token.$border_width_thick solid var(--bt-color-text-heading);
@@ -37,29 +41,26 @@
 
   &__label {
     font-family: var(--bt-font-family);
-    font-size: var(--bt-font-size-base);
-    line-height: var(--bt-line-height-normal);
+    @include token.body_small;
     color: var(--bt-color-text-primary);
   }
 
-  /* Sizes */
+  /* Sizes - React Radio size 와 같다 (md 는 기본 - 클래스 없음) */
   &--sm {
-    .bt-radio__dot {
-      width: 1rem;
-      height: 1rem;
-    }
+    --bt-radio-dot: 20px;
+    --bt-radio-inner: 10px;
+
     .bt-radio__label {
-      font-size: var(--bt-font-size-sm);
+      @include token.label_medium;
     }
   }
 
   &--lg {
-    .bt-radio__dot {
-      width: 1.25rem;
-      height: 1.25rem;
-    }
+    --bt-radio-dot: 28px;
+    --bt-radio-inner: 14px;
+
     .bt-radio__label {
-      font-size: var(--bt-font-size-md);
+      @include token.body_large;
     }
   }
 
@@ -79,8 +80,8 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 60%;
-    height: 60%;
+    width: var(--bt-radio-inner);
+    height: var(--bt-radio-inner);
     transform: translate(-50%, -50%);
     background: var(--bt-color-accent);
     border-radius: 9999px;
@@ -88,7 +89,7 @@
 
   &__input:disabled + .bt-radio__dot,
   &__input:disabled ~ .bt-radio__label {
-    opacity: 0.6;
+    opacity: token.$opacity_38; // React Radio 와 같은 비활성 투명도
     cursor: not-allowed;
   }
 }
