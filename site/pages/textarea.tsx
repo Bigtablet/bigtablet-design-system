@@ -11,7 +11,10 @@ export const textarea: DocPage = {
 		["메모 · 설명 · 문의 내용", "Textarea", true],
 		["한 줄 입력", "TextField", false],
 	],
-	examples: [{ id: "textarea/basic", title: "글자 수 표시" }],
+	examples: [
+		{ id: "textarea/basic", title: "글자 수 표시" },
+		{ id: "textarea/states", title: "비활성" },
+	],
 	props: "TextareaProps",
 	playground: {
 		base: { label: "메모", placeholder: "내용을 입력하세요" },

@@ -11,6 +11,9 @@ export const fileInput: DocPage = {
 		["문서 · 첨부 업로드", "FileInput", true],
 		["이미지에서 보일 영역을 잘라야 함", "ImageCropper", false],
 	],
-	examples: [{ id: "file-input/basic", title: "버튼 · 미리보기" }],
+	examples: [
+		{ id: "file-input/basic", title: "버튼 · 미리보기" },
+		{ id: "file-input/states", title: "비활성" },
+	],
 	props: "FileInputProps",
 };

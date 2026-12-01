@@ -259,3 +259,11 @@ describe("TimePicker", () => {
 		expect(document.getElementById(labelledBy)).toHaveTextContent("시각");
 	});
 });
+
+// DatePicker · Dropdown 과 한 줄에 둘 때 높이를 맞추려면 크기를 받아야 한다 (#1223)
+describe("TimePicker size", () => {
+	it.each(["sm", "md", "lg"] as const)("passes %s to both selects", (size) => {
+		const { container } = render(<TimePicker size={size} onValueChange={() => {}} />);
+		expect(container.querySelectorAll(`.dropdown_size_${size}`)).toHaveLength(2);
+	});
+});

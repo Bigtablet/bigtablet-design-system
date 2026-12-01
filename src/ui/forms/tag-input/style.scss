@@ -25,7 +25,8 @@ $flash_ring: 0 0 0 token.$border_width_thick token.$color_border_focus;
     // 한 줄일 때 높이는 TextField · Dropdown 과 같은 tap target 이다 - 태그가 줄을 넘기면
     // min-height 라 그만큼 늘어난다 (#1221)
     @include token.responsive_height(token.$tap_target_compact); // sm · md: 40 → 48 (mobile)
-    padding: token.$spacing_4 token.$spacing_12;
+    // 가로 여백도 TextField · Dropdown 과 같다 - 위아래로 쌓으면 글자 시작이 한 줄로 선다 (#1223)
+    padding: token.$spacing_4 token.$spacing_16;
     background: token.$color_bg_solid;
     border: token.$border_width_standard solid token.$color_border_default;
     border-radius: token.$radius_lg;
@@ -77,6 +78,8 @@ $flash_ring: 0 0 0 token.$border_width_thick token.$color_border_focus;
     // 태그가 줄을 채우면 입력이 다음 줄로 내려간다. 그때도 누를 만한 폭은 남겨 둔다.
     flex: 1 1 token.$spacing_96;
     min-width: 0;
+    // 브라우저 기본 input padding(2px)을 지운다 - 태그가 없을 때 글자가 TextField 보다 안쪽에서 시작한다 (#1223)
+    padding: 0;
     border: none;
     background: transparent;
     outline: none;
@@ -94,13 +97,11 @@ $flash_ring: 0 0 0 token.$border_width_thick token.$color_border_focus;
 
   // ── Size ─────────────────────────────────────────────────────────────────
 
-  &_size_sm &_control {
-    padding: token.$spacing_4 token.$spacing_8;
-  }
+  // sm 은 TextField 처럼 md 와 같은 상자다 - 별도 override 없음
 
   &_size_lg &_control {
     @include token.responsive_height(token.$tap_target_comfortable); // 48 → 56 (mobile)
-    padding: token.$spacing_8 token.$spacing_16;
+    padding: token.$spacing_8 token.$spacing_20;
   }
 
   &_size_lg &_field {

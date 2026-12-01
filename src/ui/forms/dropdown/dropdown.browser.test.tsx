@@ -3,6 +3,10 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { Dropdown as VanillaDropdown } from "../../../vanilla/bigtablet.js";
 import "../../../vanilla/scss/_dropdown.scss";
+import { DatePicker } from "../date-picker";
+import "../date-picker/style.scss";
+import { TextField } from "../text-field";
+import "../text-field/style.scss";
 import { Dropdown } from "./index";
 import "./style.scss";
 
@@ -128,5 +132,43 @@ describe("Vanilla Dropdown placement (Chromium)", () => {
 		expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(
 			panel.getBoundingClientRect().bottom + 0.5,
 		);
+	});
+});
+
+// 비활성 글자를 opacity 로 흐리던 동안 caption 색이 한 번 더 옅어져 같은 폼의 TextField 보다 밝게
+// 보였다. DatePicker 달력형은 상자 전체가 흐려져 테두리까지 사라졌다 (#1223)
+describe("Disabled text matches TextField (Chromium)", () => {
+	it("uses the same text colour and box surface without opacity", () => {
+		const { container } = render(
+			<>
+				<TextField aria-label="이름" defaultValue="홍길동" disabled />
+				<Dropdown
+					aria-label="국가"
+					options={[{ value: "kr", label: "한국" }]}
+					value="kr"
+					disabled
+				/>
+				<DatePicker
+					label="날짜"
+					variant="calendar"
+					value="2026-01-02"
+					onValueChange={() => {}}
+					disabled
+				/>
+			</>,
+		);
+		const q = (selector: string) => container.querySelector(selector) as HTMLElement;
+		const reference = getComputedStyle(q(".text_field_input"));
+		const box = getComputedStyle(q(".text_field_container"));
+		for (const [surface, text] of [
+			[".dropdown_fieldset", ".dropdown_value"],
+			[".date_picker_trigger", ".date_picker_trigger_value"],
+		] as const) {
+			expect(getComputedStyle(q(text)).color).toBe(reference.color);
+			expect(getComputedStyle(q(surface)).backgroundColor).toBe(box.backgroundColor);
+			for (let el: HTMLElement | null = q(text); el && el !== container; el = el.parentElement) {
+				expect(getComputedStyle(el).opacity).toBe("1");
+			}
+		}
 	});
 });

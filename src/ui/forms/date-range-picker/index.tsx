@@ -4,6 +4,7 @@ import * as React from "react";
 import { cn } from "../../../utils";
 import { useLocaleText } from "../../system/locale-provider";
 import { DatePicker } from "../date-picker";
+import type { DropdownSize } from "../dropdown";
 import { FieldControlBoundary, useFieldControl } from "../field";
 import "./style.scss";
 
@@ -39,6 +40,11 @@ export interface DateRangePickerProps {
 	/** 전체 너비 차지 (기본값: true) */
 	fullWidth?: boolean;
 	/**
+	 * 칸 크기 (기본값: "md"). 안쪽 DatePicker 둘에 그대로 넘긴다 - sm · md 40px, lg 48px
+	 * (좁은 화면은 한 단계 위).
+	 */
+	size?: DropdownSize;
+	/**
 	 * 날짜마다 지우기(×) 버튼 (#965). 시작일을 지우면 종료일도 함께 비운다 - 시작 없는 종료는 고를 수 없다
 	 */
 	clearable?: boolean;
@@ -72,6 +78,7 @@ export const DateRangePicker = ({
 	disabled,
 	required,
 	fullWidth = true,
+	size = "md",
 	clearable = false,
 }: DateRangePickerProps) => {
 	const t = useLocaleText();
@@ -110,8 +117,8 @@ export const DateRangePicker = ({
 		onValueChange({ start, end: next || undefined });
 	};
 
-	// 안쪽 DatePicker 둘이 같은 상한 · 막는 날을 받는다
-	const shared = { max, isDateDisabled };
+	// 안쪽 DatePicker 둘이 같은 상한 · 막는 날 · 크기를 받는다
+	const shared = { max, isDateDisabled, size };
 
 	return (
 		<div

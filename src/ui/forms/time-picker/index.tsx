@@ -6,7 +6,7 @@ import { iconSize } from "../../../styles/icon";
 import { cn, useFormReset } from "../../../utils";
 import { IconButton } from "../../general/icon-button";
 import { useLocaleText } from "../../system/locale-provider";
-import { Dropdown, type DropdownOption } from "../dropdown";
+import { Dropdown, type DropdownOption, type DropdownSize } from "../dropdown";
 import { FieldControlBoundary, useFieldControl } from "../field";
 import "./style.scss";
 
@@ -32,6 +32,11 @@ export interface TimePickerProps {
 	required?: boolean;
 	/** 전체 너비 차지 (기본값: true) */
 	fullWidth?: boolean;
+	/**
+	 * 칸 크기 (기본값: "md"). DatePicker · Dropdown 과 같은 높이 단계라 한 줄에 두면 맞는다
+	 * - sm · md 40px, lg 48px (좁은 화면은 한 단계 위).
+	 */
+	size?: DropdownSize;
 	/** 시 select 의 라벨/placeholder */
 	hourLabel?: string;
 	/** 분 select 의 라벨/placeholder */
@@ -85,6 +90,7 @@ export const TimePicker = ({
 	disabled,
 	required,
 	fullWidth = true,
+	size = "md",
 	hourLabel: hourLabelProp,
 	minuteLabel: minuteLabelProp,
 	clearable = false,
@@ -208,7 +214,7 @@ export const TimePicker = ({
 				    라벨·에러 연결은 바로 위 `role="group"` 이 담당한다. */}
 				<FieldControlBoundary>
 					<Dropdown
-						size="sm"
+						size={size}
 						label={hourLabel}
 						placeholder={hourLabel}
 						options={hourOptions}
@@ -218,7 +224,7 @@ export const TimePicker = ({
 						disabled={disabled}
 					/>
 					<Dropdown
-						size="sm"
+						size={size}
 						label={minuteLabel}
 						placeholder={minuteLabel}
 						options={minuteOptions}
