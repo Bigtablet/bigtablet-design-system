@@ -50,4 +50,12 @@ describe("DateCalendar edge month focus (Chromium)", () => {
 		expect(document.activeElement).not.toBe(document.body);
 		expect(container.contains(document.activeElement)).toBe(true);
 	});
+
+	// Safari · macOS Firefox 는 클릭해도 버튼에 포커스를 주지 않는다 - 끝이 아닌 넘김에서는 포커스를 옮기지 않는다
+	it("leaves focus alone when the pressed button stays enabled", async () => {
+		render(<DateCalendar defaultMonth="2026-05" />);
+		screen.getByRole("button", { name: "다음 달" }).click();
+		await expect.poll(() => document.body.textContent).toContain("6월");
+		expect(document.activeElement).toBe(document.body);
+	});
 });

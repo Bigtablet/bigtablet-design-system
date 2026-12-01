@@ -101,4 +101,39 @@ describe("Pagination edge focus (Chromium)", () => {
 			expect(document.activeElement).toHaveTextContent(landed);
 		},
 	);
+
+	// Safari · macOS Firefox 는 클릭해도 버튼에 포커스를 주지 않는다 - 끝이 아닌 넘김에서는 포커스를 옮기지 않는다
+	it("leaves focus alone when the pressed button stays enabled", async () => {
+		render(<Demo start={2} />);
+		screen.getByRole("button", { name: "다음 페이지" }).click();
+		await expect
+			.poll(() => screen.getByRole("button", { name: "3" }))
+			.toHaveAttribute("aria-current", "page");
+		expect(document.activeElement).toBe(document.body);
+	});
+
+	// 제어형 부모가 변경을 받지 않았다가 나중에 다른 길로 끝 쪽에 가도 포커스를 가져가지 않는다
+	it("does not reuse a press the parent ignored", async () => {
+		const Ignoring = () => {
+			const [current, setCurrent] = React.useState(4);
+			const [, rerender] = React.useState(0);
+			return (
+				<>
+					<Pagination page={current} totalPages={5} onPageChange={() => rerender((n) => n + 1)} />
+					<button type="button" onClick={() => setCurrent(5)}>
+						끝으로
+					</button>
+				</>
+			);
+		};
+		render(<Ignoring />);
+		const next = screen.getByRole("button", { name: "다음 페이지" });
+		next.focus();
+		await userEvent.keyboard("{Enter}");
+		const jump = screen.getByRole("button", { name: "끝으로" });
+		jump.focus();
+		await userEvent.keyboard("{Enter}");
+		expect(next).toBeDisabled();
+		expect(document.activeElement).toBe(jump);
+	});
 });

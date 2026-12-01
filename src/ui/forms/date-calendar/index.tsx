@@ -232,15 +232,22 @@ export const DateCalendar = ({
 
 	// 넘김 버튼으로 min · max 달에 닿으면 그 버튼이 disabled 가 되어 포커스가 body 로 빠졌다 -
 	// 그때는 그 달의 날짜 칸(방향키로 움직이는 칸)으로 옮긴다 (Pagination 과 같다, #1237)
-	const navPressedRef = React.useRef(false);
+	const navPressedRef = React.useRef<HTMLButtonElement | null>(null);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: 달이 바뀐 뒤 포커스를 확인하려는 트리거다
 	React.useEffect(() => {
-		if (!navPressedRef.current) return;
-		navPressedRef.current = false;
+		// 누른 버튼이 실제로 disabled 가 됐을 때만 옮긴다. Safari · macOS Firefox 는 클릭해도 버튼에 포커스를 주지 않아
+		// activeElement 만 보면 마우스로 누를 때마다 옮겨 버린다. 다른 곳에 포커스가 있으면 건드리지 않는다
+		const pressed = navPressedRef.current;
+		navPressedRef.current = null;
+		if (!pressed?.disabled) return;
 		const active = document.activeElement;
-		if (active && active !== document.body && !(active as HTMLButtonElement).disabled) return;
+		if (active && active !== document.body && active !== pressed) return;
 		gridRef.current?.querySelector<HTMLButtonElement>('button[tabindex="0"]')?.focus();
 	}, [view.year, view.month]);
+	// 제어형에서 부모가 변경을 받지 않으면 위 effect 가 안 돌아 ref 가 남는다 - 렌더마다 비워 나중의 무관한 변경이 포커스를 가져가지 않게
+	React.useEffect(() => {
+		navPressedRef.current = null;
+	});
 	const viewIdx = monthIndex(view.year, view.month);
 
 	const titleId = React.useId();
@@ -316,8 +323,8 @@ export const DateCalendar = ({
 					type="button"
 					className="date_calendar_nav"
 					aria-label={prevLabel}
-					onClick={() => {
-						navPressedRef.current = true;
+					onClick={(e) => {
+						navPressedRef.current = e.currentTarget;
 						focusDate(addMonths(focused, -1), false);
 					}}
 					disabled={viewIdx <= minIdx}
@@ -332,8 +339,8 @@ export const DateCalendar = ({
 					type="button"
 					className="date_calendar_nav"
 					aria-label={nextLabel}
-					onClick={() => {
-						navPressedRef.current = true;
+					onClick={(e) => {
+						navPressedRef.current = e.currentTarget;
 						focusDate(addMonths(focused, 1), false);
 					}}
 					disabled={viewIdx >= maxIdx}
