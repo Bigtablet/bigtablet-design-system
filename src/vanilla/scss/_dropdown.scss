@@ -59,11 +59,11 @@
     /* Variants - React `<Dropdown variant>` 와 1:1 대응.
        --outline 이 기본값(React `variant="outline"`), --filled 는 `variant="filled"` 다. */
     &--outline {
-      border: 1px solid var(--bt-color-border);
+      border: 1px solid var(--bt-color-border-input);
 
       // 열린 동안에는 hover 가 열림 테두리를 덮지 않게 (React `:hover:not(.is_open)` 과 같음)
       &:hover:not(.is-disabled):not(.is-open) {
-        border-color: var(--bt-color-border-light);
+        border-color: var(--bt-color-border-input-hover);
       }
 
       // React Dropdown 과 같이 열림은 테두리색으로만 - 3px 회색 링은 옮기지 않는다 (#936)

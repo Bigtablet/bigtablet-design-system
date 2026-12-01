@@ -36,7 +36,7 @@
     @include token.body_small;
     color: var(--bt-color-text-primary);
     background-color: var(--bt-color-background);
-    border: 1px solid var(--bt-color-border);
+    border: 1px solid var(--bt-color-border-input);
     border-radius: token.$radius_lg;
     cursor: pointer;
     transition: border-color var(--bt-transition-fast),
@@ -113,7 +113,7 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
     @include token.responsive_height(token.$tap_target_compact);
     padding: token.$spacing_4 token.$spacing_16;
     box-sizing: border-box;
-    border: token.$border_width_standard solid token.$color_border_default;
+    border: token.$border_width_standard solid token.$color_border_input;
     border-radius: token.$radius_lg;
     background: token.$color_bg_solid;
     font-family: token.$font_family_primary;
@@ -122,7 +122,7 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
     transition: border-color var(--bt-transition-base);
 
     &:hover:not(:disabled):not([aria-expanded="true"]) {
-      border-color: token.$color_border_hover;
+      border-color: token.$color_border_input_hover;
     }
 
     &:focus-visible {
@@ -482,7 +482,7 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       width: 100%;
       height: token.$tap_target_compact;
       padding: 0 calc(#{token.$spacing_8} * 2 + #{token.$icon_size_md}) 0 token.$spacing_12;
-      border-color: token.$color_border_default;
+      border-color: token.$color_border_input;
       border-radius: token.$radius_lg;
       background-color: token.$color_bg_solid;
       background-image: none; // 기본 select 의 삼각형 대신 감싼 칸의 chevron
@@ -492,7 +492,7 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       color: token.$color_text_heading;
 
       &:hover:not(:disabled) {
-        border-color: token.$color_border_hover;
+        border-color: token.$color_border_input_hover;
         background-color: token.$color_bg_solid;
       }
 

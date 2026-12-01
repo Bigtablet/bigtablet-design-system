@@ -238,6 +238,7 @@ React/SCSS 빌드 파이프라인 없이 `--bt-color-*` CSS 변수만 직접 참
 | `--bt-color-text-heading` / `--bt-color-text-body` / `--bt-color-text-caption` | 텍스트 (제목/본문/캡션) |
 | `--bt-color-bg-solid` / `--bt-color-bg-solid-dim` | 배경 |
 | `--bt-color-border-default` / `--bt-color-border-hover` | 테두리 |
+| `--bt-color-border-input` / `--bt-color-border-input-hover` | 입력칸 테두리 - 칸을 알아보는 경계라 배경 대비 3:1 이상 (카드 · 구분선은 `border-default`) |
 | `--bt-color-status-error` / `-success` / `-warning` / `-info` | 상태 컬러 |
 | `--bt-focus-ring` | 포커스 링 box-shadow |
 | `--bt-elevation-level1` ~ `-level5` | elevation shadow |

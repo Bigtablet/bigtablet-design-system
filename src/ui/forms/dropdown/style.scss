@@ -50,7 +50,7 @@
     position: relative;
     display: flex;          // control이 fieldset 전체 채우게
     align-items: stretch;   // control이 vertical 꽉 채워서 내부 align-items: center가 정확히 작동
-    border: token.$border_width_standard solid token.$color_border_default;
+    border: token.$border_width_standard solid token.$color_border_input;
     border-radius: token.$radius_lg;
     background-color: token.$color_bg_solid;
     box-sizing: border-box;
@@ -59,7 +59,7 @@
       background-color token.$transition_base;
 
     &:hover:not(.is_open):not(.is_disabled) {
-      border-color: token.$color_border_hover;
+      border-color: token.$color_border_input_hover;
     }
 
     &.is_open {
@@ -83,7 +83,7 @@
     background-color: token.$color_bg_solid_dim;
 
     &:hover:not(.is_open):not(.is_disabled) {
-      border-color: token.$color_border_hover;
+      border-color: token.$color_border_input_hover;
     }
 
     &.is_open {

@@ -35,6 +35,10 @@
 	// Border
 	--bt-color-border-default: #E5E5E5;
 	--bt-color-border-hover: #B3B3B3;
+	// 입력칸 테두리 - 칸을 알아보는 경계라 배경 대비 3:1 이상 (WCAG 1.4.11, #1235)
+	--bt-color-border-input: #777777;
+	// 입력칸 hover 테두리 - 기본보다 진하다
+	--bt-color-border-input-hover: #333333;
 	--bt-color-border-subtle: rgba(0, 0, 0, 0.08);
 	--bt-color-border-focus: #121212;
 	--bt-color-border-disabled: #F2F2F2;
@@ -158,6 +162,8 @@
 	--bt-color-state-focus-on-dark: rgba(26, 26, 26, 0.12);
 	--bt-color-border-default: #333333;
 	--bt-color-border-hover: #777777;
+	--bt-color-border-input: #777777;
+	--bt-color-border-input-hover: #B3B3B3;
 	--bt-color-border-subtle: rgba(255, 255, 255, 0.12);
 	--bt-color-border-focus: #FFFFFF;
 	--bt-color-border-disabled: #141414;

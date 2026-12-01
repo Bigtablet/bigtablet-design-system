@@ -107,6 +107,8 @@ The React entry's `style.css` emits only `--bt-color-*`, `--bt-elevation-*`, `--
 | `--bt-color-text-caption` | #6F6F6F | #808080 | Captions, helper text, placeholders |
 | `--bt-color-border-default` | #E5E5E5 | #333333 | Card borders, dividers |
 | `--bt-color-border-hover` | #B3B3B3 | #777777 | Hover state borders |
+| `--bt-color-border-input` | #777777 | #777777 | Input field borders (3:1+, WCAG 1.4.11) |
+| `--bt-color-border-input-hover` | #333333 | #B3B3B3 | Input field hover borders |
 | `--bt-color-brand-primary` | #121212 | #121212 (same) | Button "filled" bg (intentional, both themes) |
 | `--bt-color-brand-on-primary` | white | white (same) | Text on `brand-primary` |
 | `--bt-color-accent-default` | #121212 | #FFFFFF | Indicators that flip in dark (checked checkboxes, active progress) |
