@@ -94,3 +94,16 @@ describe("Switch in forced-colors mode (Chromium)", () => {
 		}
 	});
 });
+
+// lg 를 sm → md 와 같은 비율로 더했다 - 켜진 손잡이는 위 · 아래 · 오른쪽 여백이 같아야 한다 (#1227)
+describe("Switch lg size (Chromium)", () => {
+	it("draws a 56x32 track with an evenly inset thumb", () => {
+		const { container } = render(<Switch size="lg" defaultChecked aria-label="알림" />);
+		const track = (container.querySelector(".switch") as HTMLElement).getBoundingClientRect();
+		const thumb = (container.querySelector(".switch_thumb") as HTMLElement).getBoundingClientRect();
+		expect([track.width, track.height]).toEqual([56, 32]);
+		expect([thumb.width, thumb.height]).toEqual([28, 28]);
+		expect(Math.round(track.right - thumb.right)).toBe(Math.round(thumb.top - track.top));
+		expect(Math.round(thumb.bottom)).toBe(Math.round(track.bottom - (thumb.top - track.top)));
+	});
+});

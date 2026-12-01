@@ -20,6 +20,7 @@ export const iconButton: DocPage = {
 			title: "툴바",
 			desc: '여러 개를 묶을 때는 `role="toolbar"` 와 이름을 줍니다.',
 		},
+		{ id: "icon-button/sizes", title: "크기" },
 	],
 	props: "IconButtonProps",
 	notes: ["아이콘은 `aria-hidden` 으로 감싸지고, 이름은 `aria-label` 로만 전해집니다"],

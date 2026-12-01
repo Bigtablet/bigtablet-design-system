@@ -968,7 +968,7 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
 			"default": "\"md\"",
 			"doc": "크기"
@@ -2285,6 +2285,13 @@
 			"type": "boolean",
 			"required": false,
 			"doc": "에러 상태 여부"
+		},
+		{
+			"name": "size",
+			"type": "\"sm\" | \"md\" | \"lg\"",
+			"required": false,
+			"default": "\"md\"",
+			"doc": "크기. 상자 sm 20 · md 24 · lg 28px, 라벨 글자도 함께 바뀐다"
 		},
 		{
 			"name": "ref",
@@ -3878,7 +3885,7 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
 			"default": "\"md\"",
 			"doc": "크기"
@@ -3923,10 +3930,10 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
 			"default": "\"sm\"",
-			"doc": "토글 크기"
+			"doc": "토글 크기. 트랙 sm 40×24 · md 48×28 · lg 56×32"
 		},
 		{
 			"name": "disabled",
@@ -4563,10 +4570,10 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
 			"default": "\"sm\"",
-			"doc": "크기"
+			"doc": "크기. lg 는 아이콘도 한 단계 크다"
 		},
 		{
 			"name": "variant",
@@ -4629,7 +4636,7 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
 			"default": "\"md\"",
 			"doc": "아이콘 버튼 크기"

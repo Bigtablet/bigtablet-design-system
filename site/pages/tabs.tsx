@@ -19,6 +19,7 @@ export const tabs: DocPage = {
 			title: "SegmentedControl 과 함께",
 			desc: "밑줄 탭은 내용 패널을 바꾸고, 알약 모양 SegmentedControl 은 그 안의 값 하나를 고릅니다. 모양으로 역할이 구분됩니다.",
 		},
+		{ id: "tabs/sizes", title: "크기" },
 	],
 	props: ["TabsProps", "TabListProps", "TabProps", "TabPanelProps"],
 	notes: ["화면 제목 줄에 탭을 둘 때는 PageHeader `tabs` 를 씁니다"],
