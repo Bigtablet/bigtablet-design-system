@@ -568,3 +568,25 @@ describe("Combobox", () => {
 		expect(onValueChange).toHaveBeenCalledWith(null);
 	});
 });
+
+// value 를 주지 않으면 내부 상태로 동작한다 - 예전에는 고른 값이 칸에 남지 않았다 (#1225)
+describe("Combobox uncontrolled", () => {
+	beforeEach(() => vi.useFakeTimers({ shouldAdvanceTime: true }));
+	afterEach(() => vi.useRealTimers());
+
+	it("shows defaultValue and keeps what the user picks", async () => {
+		render(
+			<Combobox
+				aria-label="담당자"
+				defaultValue={OPTIONS[0]}
+				onSearch={async () => OPTIONS}
+				defaultOptions={OPTIONS}
+			/>,
+		);
+		const input = screen.getByRole("combobox") as HTMLInputElement;
+		expect(input.value).toBe("홍길동");
+		fireEvent.focus(input);
+		fireEvent.click(await screen.findByRole("option", { name: "김민준" }));
+		expect(input.value).toBe("김민준");
+	});
+});

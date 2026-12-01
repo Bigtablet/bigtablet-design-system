@@ -53,8 +53,10 @@ type DatePickerVariant = "dropdown" | "calendar";
 interface DatePickerBaseProps {
 	/** 데이트 피커 위에 표시할 라벨 텍스트 */
 	label?: string;
-	/** 제어형 날짜 값 ("YYYY-MM" 또는 "YYYY-MM-DD" 형식) */
+	/** 제어형 날짜 값 ("YYYY-MM" 또는 "YYYY-MM-DD" 형식). 주지 않으면 내부 상태로 동작한다 */
 	value?: string;
+	/** 비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다 */
+	defaultValue?: string;
 	/**
 	 * 고르는 방식 (기본값: "dropdown").
 	 * - `"dropdown"`: 연 · 월 · 일 드롭다운 3개. 생년월일처럼 먼 과거의 연도를 고를 때 맞다.
@@ -109,10 +111,9 @@ interface DatePickerBaseProps {
 	dayLabel?: string;
 }
 
-// DatePicker 는 controlled 전용(내부 value 상태 없음) → 값 콜백이 필수다.
 export type DatePickerProps = DatePickerBaseProps & {
 	/** 값이 바뀔 때 호출된다 - `YYYY-MM-DD` */
-	onValueChange: (value: string) => void;
+	onValueChange?: (value: string) => void;
 };
 
 /** 구현이 받는 props - `mode` 는 `MonthPicker` 만 쓰는 내부 값이라 공개 타입에 없다 */
@@ -135,26 +136,28 @@ const range = (start: number, end: number) =>
 export const DatePicker = (props: DatePickerProps) => <DateFields {...props} />;
 
 /** DatePicker · MonthPicker 의 공통 구현. `mode="year-month"` 면 연 · 월만 그린다 */
-export const DateFields = ({
-	label,
-	value,
-	onValueChange,
-	mode = "year-month-day",
-	variant = "dropdown",
-	placeholder: placeholderProp,
-	min: minProp,
-	max: maxProp,
-	isDateDisabled,
-	disabled,
-	required,
-	fullWidth = true,
-	size = "md",
-	clearable = false,
-	clearLabel: clearLabelProp,
-	yearLabel: yearLabelProp,
-	monthLabel: monthLabelProp,
-	dayLabel: dayLabelProp,
-}: DateFieldsProps) => {
+export const DateFields = (props: DateFieldsProps) => {
+	const {
+		label,
+		value: valueProp,
+		defaultValue = "",
+		onValueChange: onValueChangeProp,
+		mode = "year-month-day",
+		variant = "dropdown",
+		placeholder: placeholderProp,
+		min: minProp,
+		max: maxProp,
+		isDateDisabled,
+		disabled,
+		required,
+		fullWidth = true,
+		size = "md",
+		clearable = false,
+		clearLabel: clearLabelProp,
+		yearLabel: yearLabelProp,
+		monthLabel: monthLabelProp,
+		dayLabel: dayLabelProp,
+	} = props;
 	const t = useLocaleText();
 	const localeName = useLocaleName();
 	const yearLabel = yearLabelProp ?? t("datePicker.year");
@@ -166,6 +169,17 @@ export const DateFields = ({
 	// 안쪽 컨트롤마다 내려보낸다. Field 가 감싸면 Field 가 출처다.
 	const isRequired = field ? field.required || undefined : required || undefined;
 	const clearLabel = clearLabelProp ?? t("datePicker.clear");
+	// value 를 주지 않으면 내부 상태로 동작한다 (#1225)
+	const isControlled = "value" in props;
+	const [innerValue, setInnerValue] = React.useState(defaultValue);
+	const value = isControlled ? valueProp : innerValue;
+	const onValueChange = React.useCallback(
+		(next: string) => {
+			if (!isControlled) setInnerValue(next);
+			onValueChangeProp?.(next);
+		},
+		[isControlled, onValueChangeProp],
+	);
 	// 값이 없을 때 고르는 중인 연 · 월. 연만 골라도 월 · 일을 01 로 채워 값을 확정하면, 일을 안 고르고
 	// 넘어간 사용자의 값이 말없이 1월 1일로 저장된다 - 다 고를 때까지 여기 들고 있다가 그때 내보낸다.
 	const [draft, setDraft] = React.useState({ year: 0, month: 0 });
@@ -175,7 +189,11 @@ export const DateFields = ({
 	// 감싼 <form> 이 reset 되어도 버린다 - 값은 이미 "" 라 바뀐 게 없어 위 조건으로는 알 수 없고, 칸에만 연 · 월이 남아
 	// 폼 값과 어긋났다. 소비자 상태로 리셋하는 경우는 알 수 없다 - 그때는 `key` 를 바꿔 다시 마운트한다 (COMPONENTS 문서)
 	const rootRef = React.useRef<HTMLDivElement>(null);
-	useFormReset(rootRef, resetDraft);
+	// 비제어형이면 값도 초기값으로 돌린다 - 제어형은 소비자 상태가 출처라 건드리지 않는다
+	useFormReset(rootRef, () => {
+		resetDraft();
+		if (!isControlled) setInnerValue(defaultValue);
+	});
 	// 값이 있거나 고르는 중일 때만 - 비활성 칸은 지울 수 없다
 	const onClear =
 		clearable && (value || draft.year) && !disabled

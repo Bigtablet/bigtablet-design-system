@@ -6,14 +6,16 @@ export type MonthPickerProps = Omit<
 	DatePickerProps,
 	"variant" | "placeholder" | "dayLabel" | "isDateDisabled"
 > & {
-	/** 제어형 값 (`"YYYY-MM"`) */
+	/** 제어형 값 (`"YYYY-MM"`). 주지 않으면 내부 상태로 동작한다 */
 	value?: string;
+	/** 비제어형 초기 값 (`"YYYY-MM"`). 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다 */
+	defaultValue?: string;
 	/** 고를 수 있는 가장 이른 달 - `"YYYY-MM"` 또는 `"today"`(이번 달) */
 	min?: string;
 	/** 고를 수 있는 가장 늦은 달 - `"YYYY-MM"` 또는 `"today"`(이번 달) */
 	max?: string;
 	/** 값이 바뀔 때 호출된다 - `"YYYY-MM"` */
-	onValueChange: (value: string) => void;
+	onValueChange?: (value: string) => void;
 };
 
 /**

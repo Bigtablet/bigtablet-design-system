@@ -2354,7 +2354,13 @@
 			"name": "value",
 			"type": "ComboboxOption | null",
 			"required": false,
-			"doc": "선택된 값 (제어형)"
+			"doc": "선택된 값 (제어형). 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "ComboboxOption | null",
+			"required": false,
+			"doc": "비제어형 초기 선택"
 		},
 		{
 			"name": "onValueChange",
@@ -2564,7 +2570,13 @@
 			"name": "value",
 			"type": "string",
 			"required": false,
-			"doc": "제어형 날짜 값 (\"YYYY-MM\" 또는 \"YYYY-MM-DD\" 형식)"
+			"doc": "제어형 날짜 값 (\"YYYY-MM\" 또는 \"YYYY-MM-DD\" 형식). 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"required": false,
+			"doc": "비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "variant",
@@ -2657,7 +2669,7 @@
 		{
 			"name": "onValueChange",
 			"type": "(value: string) => void",
-			"required": true,
+			"required": false,
 			"doc": "값이 바뀔 때 호출된다: `YYYY-MM-DD`"
 		}
 	],
@@ -2680,12 +2692,18 @@
 			"name": "value",
 			"type": "DateRange",
 			"required": false,
-			"doc": "제어형 값"
+			"doc": "제어형 값. 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "DateRange",
+			"required": false,
+			"doc": "비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "onValueChange",
 			"type": "(value: DateRange) => void",
-			"required": true,
+			"required": false,
 			"doc": "범위 변경. 시작일이 종료일을 넘어서면 종료일이 비워진 값이 온다"
 		},
 		{
@@ -3579,6 +3597,12 @@
 	],
 	"MonthPickerProps": [
 		{
+			"name": "defaultValue",
+			"type": "string",
+			"required": false,
+			"doc": "비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다 비제어형 초기 값 (`\"YYYY-MM\"`). 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
+		},
+		{
 			"name": "label",
 			"type": "string",
 			"required": false,
@@ -3594,7 +3618,7 @@
 			"name": "value",
 			"type": "string",
 			"required": false,
-			"doc": "제어형 날짜 값 (\"YYYY-MM\" 또는 \"YYYY-MM-DD\" 형식) 제어형 값 (`\"YYYY-MM\"`)"
+			"doc": "제어형 날짜 값 (\"YYYY-MM\" 또는 \"YYYY-MM-DD\" 형식). 주지 않으면 내부 상태로 동작한다 제어형 값 (`\"YYYY-MM\"`). 주지 않으면 내부 상태로 동작한다"
 		},
 		{
 			"name": "max",
@@ -3655,7 +3679,7 @@
 		{
 			"name": "onValueChange",
 			"type": "(value: string) => void",
-			"required": true,
+			"required": false,
 			"doc": "값이 바뀔 때 호출된다: `YYYY-MM-DD` 값이 바뀔 때 호출된다: `\"YYYY-MM\"`"
 		}
 	],
@@ -3671,7 +3695,13 @@
 			"name": "value",
 			"type": "string",
 			"required": false,
-			"doc": "제어형 값"
+			"doc": "제어형 값. 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"required": false,
+			"doc": "비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "onValueChange",
@@ -4365,12 +4395,18 @@
 			"name": "value",
 			"type": "string",
 			"required": false,
-			"doc": "제어형 값 (`\"HH:mm\"`)"
+			"doc": "제어형 값 (`\"HH:mm\"`). 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"required": false,
+			"doc": "비제어형 초기 값 (`\"HH:mm\"`). 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "onValueChange",
 			"type": "(value: string) => void",
-			"required": true,
+			"required": false,
 			"doc": "선택 변경"
 		},
 		{

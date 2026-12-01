@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Field } from "../field";
 import { TimePicker } from "./index";
@@ -265,5 +265,40 @@ describe("TimePicker size", () => {
 	it.each(["sm", "md", "lg"] as const)("passes %s to both selects", (size) => {
 		const { container } = render(<TimePicker size={size} onValueChange={() => {}} />);
 		expect(container.querySelectorAll(`.dropdown_size_${size}`)).toHaveLength(2);
+	});
+});
+
+// value 를 주지 않으면 내부 상태로 동작한다. value={undefined} 는 지금처럼 "제어형 · 빈 값" 이다 (#1225)
+describe("TimePicker uncontrolled", () => {
+	it("starts from defaultValue and keeps what the user picks", () => {
+		render(<TimePicker defaultValue="09:00" minuteStep={30} />);
+		expect(minuteTrigger()).toHaveTextContent("00");
+		fireEvent.click(minuteTrigger());
+		fireEvent.click(screen.getByRole("option", { name: "30" }));
+		expect(minuteTrigger()).toHaveTextContent("30");
+	});
+
+	it("stays controlled when value is passed as undefined", () => {
+		const onValueChange = vi.fn();
+		render(<TimePicker value={undefined} onValueChange={onValueChange} minuteStep={30} />);
+		fireEvent.click(hourTrigger());
+		fireEvent.click(screen.getByRole("option", { name: "09" }));
+		fireEvent.click(minuteTrigger());
+		fireEvent.click(screen.getByRole("option", { name: "30" }));
+		expect(onValueChange).toHaveBeenCalledWith("09:30");
+		// 바깥이 값을 넣지 않았으니 칸은 비어 있다
+		expect(minuteTrigger()).not.toHaveTextContent("30");
+	});
+
+	it("returns to defaultValue when the form resets", async () => {
+		const { container } = render(
+			<form>
+				<TimePicker defaultValue="09:00" minuteStep={30} />
+			</form>,
+		);
+		fireEvent.click(minuteTrigger());
+		fireEvent.click(screen.getByRole("option", { name: "30" }));
+		(container.querySelector("form") as HTMLFormElement).reset();
+		await waitFor(() => expect(minuteTrigger()).toHaveTextContent("00"));
 	});
 });

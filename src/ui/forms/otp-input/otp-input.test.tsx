@@ -572,3 +572,14 @@ describe("OtpInput", () => {
 		expect(inputs().map((i) => i.value)).toEqual(["1", "2", "4", "5", "6", ""]);
 	});
 });
+
+// value 를 주지 않으면 내부 상태로 동작한다 - 예전에는 입력한 숫자가 칸에 남지 않았다 (#1225)
+describe("OtpInput uncontrolled", () => {
+	it("starts from defaultValue and keeps typed digits", () => {
+		render(<OtpInput length={4} defaultValue="12" />);
+		const boxes = screen.getAllByRole("textbox") as HTMLInputElement[];
+		expect(boxes.map((b) => b.value)).toEqual(["1", "2", "", ""]);
+		fireEvent.change(boxes[2]!, { target: { value: "3" } });
+		expect((screen.getAllByRole("textbox") as HTMLInputElement[])[2]!.value).toBe("3");
+	});
+});

@@ -242,3 +242,15 @@ describe("DateRangePicker size", () => {
 		expect(container.querySelectorAll(`.date_picker_size_${size}`)).toHaveLength(2);
 	});
 });
+
+// value 를 주지 않으면 내부 상태로 동작한다 (#1225)
+describe("DateRangePicker uncontrolled", () => {
+	it("starts from defaultValue and keeps what the user picks", () => {
+		render(<DateRangePicker defaultValue={{ start: "2026-01-02" }} />);
+		// 시작일이 있으니 종료일 연 칸이 열린다
+		expect(triggers()[3]).not.toBeDisabled();
+		expect(triggers()[2]).toHaveTextContent("02");
+		pick(2, "15");
+		expect(triggers()[2]).toHaveTextContent("15");
+	});
+});

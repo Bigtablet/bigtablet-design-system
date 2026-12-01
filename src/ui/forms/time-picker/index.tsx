@@ -13,10 +13,12 @@ import "./style.scss";
 export interface TimePickerProps {
 	/** 위에 표시할 라벨 */
 	label?: string;
-	/** 제어형 값 (`"HH:mm"`) */
+	/** 제어형 값 (`"HH:mm"`). 주지 않으면 내부 상태로 동작한다 */
 	value?: string;
+	/** 비제어형 초기 값 (`"HH:mm"`). 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다 */
+	defaultValue?: string;
 	/** 선택 변경 */
-	onValueChange: (value: string) => void;
+	onValueChange?: (value: string) => void;
 	/** 분 간격 (기본값: 5). 5·10·15·30 처럼 60 의 약수를 준다 */
 	minuteStep?: number;
 	/** 선택 가능한 가장 이른 시각 (`"HH:mm"`) */
@@ -80,23 +82,33 @@ const clock = (minutes: number) => `${pad(Math.floor(minutes / 60))}:${pad(minut
  * </Field>
  * ```
  */
-export const TimePicker = ({
-	label,
-	value,
-	onValueChange,
-	minuteStep = 5,
-	min: minProp,
-	max: maxProp,
-	disabled,
-	required,
-	fullWidth = true,
-	size = "md",
-	hourLabel: hourLabelProp,
-	minuteLabel: minuteLabelProp,
-	clearable = false,
-	clearLabel: clearLabelProp,
-}: TimePickerProps) => {
+export const TimePicker = (props: TimePickerProps) => {
+	const {
+		label,
+		value: valueProp,
+		defaultValue = "",
+		onValueChange: onValueChangeProp,
+		minuteStep = 5,
+		min: minProp,
+		max: maxProp,
+		disabled,
+		required,
+		fullWidth = true,
+		size = "md",
+		hourLabel: hourLabelProp,
+		minuteLabel: minuteLabelProp,
+		clearable = false,
+		clearLabel: clearLabelProp,
+	} = props;
 	const t = useLocaleText();
+	// value 를 주지 않으면 내부 상태로 동작한다 (#1225)
+	const isControlled = "value" in props;
+	const [innerValue, setInnerValue] = React.useState(defaultValue);
+	const value = isControlled ? valueProp : innerValue;
+	const onValueChange = (next: string) => {
+		if (!isControlled) setInnerValue(next);
+		onValueChangeProp?.(next);
+	};
 	const clearLabel = clearLabelProp ?? t("timePicker.clear");
 	const hourLabel = hourLabelProp ?? t("timePicker.hour");
 	const minuteLabel = minuteLabelProp ?? t("timePicker.minute");
@@ -123,7 +135,11 @@ export const TimePicker = ({
 	if (parsed !== null && draftHour !== null) setDraftHour(null);
 	// 감싼 <form> 이 reset 되면 고르던 시도 버린다 (DatePicker 와 같은 이유)
 	const rootRef = React.useRef<HTMLDivElement>(null);
-	useFormReset(rootRef, () => setDraftHour(null));
+	useFormReset(rootRef, () => {
+		setDraftHour(null);
+		// 비제어형이면 값도 초기값으로 - 제어형은 소비자 상태가 출처라 건드리지 않는다
+		if (!isControlled) setInnerValue(defaultValue);
+	});
 	const hour = parsed === null ? draftHour : Math.floor(parsed / 60);
 	const minute = parsed === null ? null : parsed % 60;
 

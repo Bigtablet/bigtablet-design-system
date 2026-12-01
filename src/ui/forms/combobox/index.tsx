@@ -25,8 +25,10 @@ export type ComboboxSize = "sm" | "md" | "lg";
 
 export interface ComboboxProps
 	extends Omit<SafeHTMLProps<React.HTMLAttributes<HTMLDivElement>>, "onChange" | "defaultValue"> {
-	/** 선택된 값 (제어형) */
+	/** 선택된 값 (제어형). 주지 않으면 내부 상태로 동작한다 */
 	value?: ComboboxOption | null;
+	/** 비제어형 초기 선택 */
+	defaultValue?: ComboboxOption | null;
 	/** 선택 변경 콜백. 열린 채 검색어가 비어 있을 때 Backspace · Delete 를 누르면 `null` 로 선택을 지운다 */
 	onValueChange?: (option: ComboboxOption | null) => void;
 	/**
@@ -79,24 +81,26 @@ export interface ComboboxProps
  * />
  * ```
  */
-export const Combobox = ({
-	value = null,
-	onValueChange,
-	onSearch,
-	defaultOptions = [],
-	debounceMs = 250,
-	placeholder: placeholderProp,
-	emptyMessage: emptyMessageProp,
-	idleMessage: idleMessageProp,
-	size = "md",
-	disabled = false,
-	fullWidth = false,
-	renderOption,
-	"aria-label": ariaLabel,
-	loadingLabel: loadingLabelProp,
-	className,
-	...props
-}: ComboboxProps) => {
+export const Combobox = (allProps: ComboboxProps) => {
+	const {
+		value: valueProp,
+		defaultValue = null,
+		onValueChange,
+		onSearch,
+		defaultOptions = [],
+		debounceMs = 250,
+		placeholder: placeholderProp,
+		emptyMessage: emptyMessageProp,
+		idleMessage: idleMessageProp,
+		size = "md",
+		disabled = false,
+		fullWidth = false,
+		renderOption,
+		"aria-label": ariaLabel,
+		loadingLabel: loadingLabelProp,
+		className,
+		...props
+	} = allProps;
 	const t = useLocaleText();
 	const placeholder = placeholderProp ?? t("combobox.placeholder");
 	const emptyMessage = emptyMessageProp ?? t("combobox.empty");
@@ -109,6 +113,18 @@ export const Combobox = ({
 	const { ariaProps, restProps } = splitAriaProps(props);
 	const labelledBy = field?.labelId ?? ariaProps["aria-labelledby"];
 	const listId = `${inputId}-listbox`;
+
+	// value 를 주지 않으면 내부 상태로 동작한다 - 예전에는 value 없이 쓰면 고른 값이 칸에 남지 않았다 (#1225)
+	const isControlled = "value" in allProps;
+	const [innerValue, setInnerValue] = useState<ComboboxOption | null>(defaultValue);
+	const value = isControlled ? valueProp : innerValue;
+	const setValue = useCallback(
+		(next: ComboboxOption | null) => {
+			if (!isControlled) setInnerValue(next);
+			onValueChange?.(next);
+		},
+		[isControlled, onValueChange],
+	);
 
 	const [query, setQuery] = useState("");
 	const [options, setOptions] = useState<ComboboxOption[]>(defaultOptions);
@@ -136,11 +152,11 @@ export const Combobox = ({
 
 	const commit = useCallback(
 		(option: ComboboxOption) => {
-			onValueChange?.(option);
+			setValue(option);
 			setQuery("");
 			closeRef.current();
 		},
-		[onValueChange],
+		[setValue],
 	);
 
 	const popup = useListboxPopup<ComboboxOption>({
@@ -278,7 +294,7 @@ export const Combobox = ({
 							query === "" &&
 							value
 						) {
-							onValueChange?.(null);
+							setValue(null);
 							return;
 						}
 						popup.onInputKeyDown(event);
