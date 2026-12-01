@@ -192,4 +192,20 @@ describe("SidebarItem title when collapsed", () => {
 		);
 		expect(screen.getByRole("button", { name: "주문" })).not.toHaveAttribute("title");
 	});
+
+	// NavBar 와 함께 쓰면 이름 없는 <nav> 가 둘이라 스크린리더 리전 목록에서 가를 수 없었다
+	it("names its navigation landmark", () => {
+		const { rerender } = render(
+			<Sidebar>
+				<SidebarItem>주문</SidebarItem>
+			</Sidebar>,
+		);
+		expect(screen.getByRole("navigation", { name: "사이드 메뉴" })).toBeInTheDocument();
+		rerender(
+			<Sidebar navLabel="관리 메뉴">
+				<SidebarItem>주문</SidebarItem>
+			</Sidebar>,
+		);
+		expect(screen.getByRole("navigation", { name: "관리 메뉴" })).toBeInTheDocument();
+	});
 });

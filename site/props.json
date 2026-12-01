@@ -697,6 +697,13 @@
 			"type": "boolean",
 			"required": false,
 			"doc": "sticky 고정 여부"
+		},
+		{
+			"name": "navLabel",
+			"type": "string",
+			"required": false,
+			"default": "\"상단 메뉴\"",
+			"doc": "링크 영역 `<nav>` 랜드마크 이름. Sidebar 와 함께 쓰면 스크린리더 리전 목록에서 둘을 가른다"
 		}
 	],
 	"NavLinkProps": [
@@ -819,6 +826,13 @@
 			"required": false,
 			"default": "\"사이드바 토글\"",
 			"doc": "토글 버튼 a11y label"
+		},
+		{
+			"name": "navLabel",
+			"type": "string",
+			"required": false,
+			"default": "\"사이드 메뉴\"",
+			"doc": "항목을 감싼 `<nav>` 랜드마크 이름. NavBar 와 함께 쓰면 스크린리더 리전 목록에서 둘을 가른다"
 		},
 		{
 			"name": "width",

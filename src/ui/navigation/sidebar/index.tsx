@@ -28,6 +28,8 @@ export interface SidebarProps
 	collapsible?: boolean;
 	/** 토글 버튼 a11y label (기본 "사이드바 토글") */
 	toggleLabel?: string;
+	/** 항목을 감싼 `<nav>` 랜드마크 이름 (기본 "사이드 메뉴"). NavBar 와 함께 쓰면 스크린리더 리전 목록에서 둘을 가른다 */
+	navLabel?: string;
 	/** 너비 (기본 240px) */
 	width?: number;
 	/** collapsed 너비 (기본 64px) */
@@ -64,6 +66,7 @@ export const Sidebar = ({
 	onCollapsedChange,
 	collapsible = true,
 	toggleLabel: toggleLabelProp,
+	navLabel,
 	width = 240,
 	collapsedWidth = 64,
 	mode = "auto",
@@ -113,7 +116,7 @@ export const Sidebar = ({
 					</div>
 				</div>
 			)}
-			<nav className="sidebar_nav">
+			<nav className="sidebar_nav" aria-label={navLabel ?? t("sidebar.label")}>
 				<SidebarCollapsedContext.Provider value={collapsed}>
 					{children}
 				</SidebarCollapsedContext.Provider>

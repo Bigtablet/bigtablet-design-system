@@ -94,11 +94,13 @@ export interface LocaleMessages {
 	"appShell.skipLink": string;
 	"bottomNav.label": string;
 	"breadcrumb.label": string;
+	"navBar.label": string;
 	"pagination.jumpInvalid": string; // {total}
 	"pagination.jumpLabel": string; // {page} {total}
 	"pagination.label": string;
 	"pagination.next": string;
 	"pagination.prev": string;
+	"sidebar.label": string;
 	"sidebar.toggle": string;
 	"stepper.current": string;
 	"stepper.done": string;
@@ -195,11 +197,13 @@ export const ko: LocaleMessages = {
 	"appShell.skipLink": "본문으로 건너뛰기",
 	"bottomNav.label": "주요 메뉴",
 	"breadcrumb.label": "현재 위치",
+	"navBar.label": "상단 메뉴",
 	"pagination.jumpInvalid": "1–{total} 사이 숫자를 적어 주세요",
 	"pagination.jumpLabel": "현재 {page}쪽 - 이동할 쪽 번호 (1–{total})",
 	"pagination.label": "페이지 이동",
 	"pagination.next": "다음 페이지",
 	"pagination.prev": "이전 페이지",
+	"sidebar.label": "사이드 메뉴",
 	"sidebar.toggle": "사이드바 토글",
 	"stepper.current": "현재 단계",
 	"stepper.done": "완료",
@@ -294,11 +298,13 @@ export const en: LocaleMessages = {
 	"appShell.skipLink": "Skip to main content",
 	"bottomNav.label": "Main menu",
 	"breadcrumb.label": "Breadcrumb",
+	"navBar.label": "Top menu",
 	"pagination.jumpInvalid": "Enter a page from 1 to {total}",
 	"pagination.jumpLabel": "Page {page} - go to page (1–{total})",
 	"pagination.label": "Pagination",
 	"pagination.next": "Next page",
 	"pagination.prev": "Previous page",
+	"sidebar.label": "Side menu",
 	"sidebar.toggle": "Toggle sidebar",
 	"stepper.current": "Current step",
 	"stepper.done": "Completed",

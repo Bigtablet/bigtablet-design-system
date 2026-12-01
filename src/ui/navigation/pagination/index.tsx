@@ -83,6 +83,30 @@ export const Pagination = ({
 	const prevDisabled = page <= 1;
 	const nextDisabled = page >= totalPages;
 
+	// 이전 · 다음으로 첫 · 끝 쪽에 닿으면 그 버튼이 disabled 가 되어 포커스가 body 로 빠졌다 -
+	// 키보드 사용자가 처음부터 다시 Tab 을 눌러야 했다. 그때는 현재 쪽 버튼으로 옮긴다 (Vanilla 와 같다, #1237)
+	const navRef = React.useRef<HTMLElement>(null);
+	const pressedEdgeRef = React.useRef<HTMLButtonElement | null>(null);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: page 가 바뀐 뒤 포커스를 확인하려는 트리거다
+	React.useEffect(() => {
+		// 누른 버튼이 실제로 disabled 가 됐을 때만 옮긴다. Safari · macOS Firefox 는 클릭해도 버튼에 포커스를 주지 않아
+		// activeElement 만 보면 마우스로 누를 때마다 옮겨 버린다. 다른 곳에 포커스가 있으면 건드리지 않는다
+		const pressed = pressedEdgeRef.current;
+		pressedEdgeRef.current = null;
+		if (!pressed?.disabled) return;
+		const active = document.activeElement;
+		if (active && active !== document.body && active !== pressed) return;
+		// 폭에 따라 한쪽만 보이는 칸이 있어 보이는 현재 쪽을 고른다
+		const current = [
+			...(navRef.current?.querySelectorAll<HTMLElement>('[aria-current="page"]') ?? []),
+		].find((el) => el.offsetParent !== null);
+		current?.focus();
+	}, [page]);
+	// 제어형에서 부모가 변경을 받지 않으면 위 effect 가 안 돌아 ref 가 남는다 - 렌더마다 비워 나중의 무관한 변경이 포커스를 가져가지 않게
+	React.useEffect(() => {
+		pressedEdgeRef.current = null;
+	});
+
 	const items = React.useMemo(() => paginationItems(page, totalPages), [page, totalPages]);
 
 	const resetJump = () => {
@@ -104,11 +128,14 @@ export const Pagination = ({
 	const jumpValue = jumpDraft ?? String(page);
 
 	return (
-		<nav className="pagination" aria-label={navLabel}>
+		<nav ref={navRef} className="pagination" aria-label={navLabel}>
 			<button
 				type="button"
 				className="pagination_item"
-				onClick={() => onPageChange(page - 1)}
+				onClick={(e) => {
+					pressedEdgeRef.current = e.currentTarget;
+					onPageChange(page - 1);
+				}}
 				disabled={prevDisabled}
 				aria-label={prevLabel}
 			>
@@ -203,7 +230,10 @@ export const Pagination = ({
 			<button
 				type="button"
 				className="pagination_item"
-				onClick={() => onPageChange(page + 1)}
+				onClick={(e) => {
+					pressedEdgeRef.current = e.currentTarget;
+					onPageChange(page + 1);
+				}}
 				disabled={nextDisabled}
 				aria-label={nextLabel}
 			>

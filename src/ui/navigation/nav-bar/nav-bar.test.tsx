@@ -165,4 +165,19 @@ describe("NavBar", () => {
 		);
 		expect(container.querySelector(".nav_bar_indicator")).not.toBeNull();
 	});
+
+	it("names its link landmark", () => {
+		const { rerender } = render(
+			<NavBar>
+				<NavLink href="/">홈</NavLink>
+			</NavBar>,
+		);
+		expect(screen.getByRole("navigation", { name: "상단 메뉴" })).toBeInTheDocument();
+		rerender(
+			<NavBar navLabel="사이트 메뉴">
+				<NavLink href="/">홈</NavLink>
+			</NavBar>,
+		);
+		expect(screen.getByRole("navigation", { name: "사이트 메뉴" })).toBeInTheDocument();
+	});
 });
