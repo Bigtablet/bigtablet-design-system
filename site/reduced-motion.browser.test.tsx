@@ -16,6 +16,11 @@ beforeAll(async () => {
 	removed = [...document.head.querySelectorAll("style")].find((s) =>
 		s.textContent?.includes("transition-duration: 0s !important"),
 	);
+	// 못 찾으면 transition 이 계속 0s 라 아래 검사가 조용히 무의미해진다 - 여기서 멈춘다
+	expect(
+		removed,
+		"browser-setup 의 transition 고정 스타일을 찾지 못했다 - 문구가 바뀌었는지 확인",
+	).toBeDefined();
 	removed?.remove();
 	await cdp().send("Emulation.setEmulatedMedia", {
 		features: [{ name: "prefers-reduced-motion", value: "reduce" }],
