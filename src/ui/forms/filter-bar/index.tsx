@@ -1,7 +1,7 @@
 "use client";
 
-import type * as React from "react";
-import { cn, type SafeHTMLProps } from "../../../utils";
+import * as React from "react";
+import { cn, firstTabbable, type SafeHTMLProps } from "../../../utils";
 import { Spinner } from "../../feedback/spinner";
 import { Button } from "../../general/button";
 import { useLocaleText } from "../../system/locale-provider";
@@ -85,6 +85,13 @@ export const FilterBar = ({
 	const submitBlocked = disabled || loading || !canSubmit;
 	const showSubmit = submitMode === "submit";
 	const showActions = Boolean(onReset) || showSubmit;
+	const fieldsRef = React.useRef<HTMLDivElement>(null);
+	// 초기화하면 버튼이 곧 비활성(canReset=false)이 된다 - 포커스가 그 버튼에 있으면 body 로 빠져
+	// 키보드 사용자가 처음부터 다시 Tab 을 눌러야 했다. 첫 필터 칸으로 옮긴다
+	const handleReset = () => {
+		onReset?.();
+		if (fieldsRef.current) firstTabbable(fieldsRef.current)?.focus();
+	};
 
 	return (
 		// biome-ignore lint/a11y/useSemanticElements: `<search>` 는 Safari 17 · Chrome 118 부터라 그 이전엔 랜드마크가 사라진다. form 에 role 을 두면 aria-label 과 form 속성이 한 요소에 모인다
@@ -109,11 +116,18 @@ export const FilterBar = ({
 				if (!submitBlocked) onSubmit?.();
 			}}
 		>
-			<div className="filter_bar_fields">{children}</div>
+			<div ref={fieldsRef} className="filter_bar_fields">
+				{children}
+			</div>
 			{showActions ? (
 				<div className="filter_bar_actions">
 					{onReset ? (
-						<Button type="button" variant="text" disabled={disabled || !canReset} onClick={onReset}>
+						<Button
+							type="button"
+							variant="text"
+							disabled={disabled || !canReset}
+							onClick={handleReset}
+						>
 							{resetLabel}
 						</Button>
 					) : null}

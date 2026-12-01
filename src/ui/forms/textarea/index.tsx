@@ -201,12 +201,15 @@ export const Textarea = ({
 		if (!isControlled) emit(applyTransform(defaultValue ?? ""));
 	});
 
+	// 미리 채운 값은 maxLength 를 지나 들어온다(브라우저는 입력만 막는다). 넘쳤다는 걸 숫자 색으로만
+	// 두면 저장 때 서버 오류로야 알게 된다 - 칸도 오류 상태로 둔다
+	const overLimit = maxLength !== undefined && innerValue.length > maxLength;
 	const rootClassName = cn(
 		"textarea",
 		size === "sm" && "textarea_size_sm",
 		size === "lg" && "textarea_size_lg",
 		fullWidth && "textarea_full_width",
-		error && "textarea_error",
+		(error || overLimit) && "textarea_error",
 		props.disabled && "textarea_disabled",
 		className,
 	);
@@ -256,7 +259,9 @@ export const Textarea = ({
 						style={{ resize: autoGrow ? "none" : resize }}
 						rows={autoGrow ? (minRows ?? rows) : rows}
 						maxLength={maxLength}
-						aria-invalid={field ? !!error || field.invalid : (props["aria-invalid"] ?? !!error)}
+						aria-invalid={
+							overLimit || (field ? !!error || field.invalid : (props["aria-invalid"] ?? !!error))
+						}
 						aria-describedby={describedBy}
 						// Field 밖에서는 소비자 값이 남는다 - `{...props}` 를 앞으로 옮긴 뒤로는 계산값이
 						// undefined 여도 뒤에서 덮으므로 각 속성이 직접 되돌려 줘야 한다.
@@ -301,7 +306,10 @@ export const Textarea = ({
 						<span />
 					)}
 					{counterText && (
-						<div className="textarea_counter" aria-hidden="true">
+						<div
+							className={cn("textarea_counter", overLimit && "textarea_counter_over")}
+							aria-hidden="true"
+						>
 							{counterText}
 						</div>
 					)}
