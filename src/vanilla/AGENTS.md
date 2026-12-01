@@ -420,6 +420,8 @@ All design tokens available as CSS variables:
   --bt-color-background: #ffffff;
   --bt-color-text-primary: #121212;
   --bt-color-border: #e5e5e5;
+  --bt-color-border-input: #777777;        /* 입력칸 테두리 - 배경 대비 3:1 이상 (TextField · Dropdown · DatePicker) */
+  --bt-color-border-input-hover: #333333;  /* 다크: border-input #777777 · hover #B3B3B3 */
   --bt-color-error: #b91c1c;
   --bt-color-success: #047857;
   --bt-color-info: #1d4ed8;
