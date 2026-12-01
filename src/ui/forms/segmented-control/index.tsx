@@ -5,7 +5,7 @@ import { cn, type SafeHTMLProps, splitAriaProps, useFormReset } from "../../../u
 import { useFieldControl } from "../field";
 import "./style.scss";
 
-export type SegmentedControlSize = "sm" | "md";
+export type SegmentedControlSize = "sm" | "md" | "lg";
 
 export interface SegmentedControlItem<T extends string = string> {
 	/** 이 칸의 값 */

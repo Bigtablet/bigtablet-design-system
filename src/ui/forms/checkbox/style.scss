@@ -25,11 +25,43 @@
     transition: background token.$transition_base;
   }
 
-  // ── Icon box (24x24 checkbox graphic) ──────────────────────────────────
+  // ── Size (#1227) ───────────────────────────────────────────────────────
+  // 상자 · 체크 글리프 · 대시를 한 비율로 키운다. md 는 예전 고정값(24 · 6×11 · 12)과 같다
+
+  &_size_sm {
+    --checkbox-box: #{token.$spacing_20};
+    --checkbox-check-w: 5px;  // 체크 글리프 형상 - 크기 단계가 아니라 토큰이 없다
+    --checkbox-check-h: 9px;
+    --checkbox-dash: #{token.$spacing_10};
+  }
+
+  &_size_md {
+    --checkbox-box: #{token.$spacing_24};
+    --checkbox-check-w: #{token.$spacing_6};
+    --checkbox-check-h: 11px;
+    --checkbox-dash: #{token.$spacing_12};
+  }
+
+  &_size_lg {
+    --checkbox-box: 28px;     // Radio lg 처럼 단계 사이 값 - 간격 토큰에 28 이 없다
+    --checkbox-check-w: 7px;
+    --checkbox-check-h: 13px;
+    --checkbox-dash: 14px;
+  }
+
+  &_size_sm &_label {
+    @include token.label_medium;
+  }
+
+  &_size_lg &_label {
+    @include token.body_medium;
+  }
+
+  // ── Icon box (checkbox graphic) ────────────────────────────────────────
 
   &_icon {
-    width: token.$spacing_24;
-    height: token.$spacing_24;
+    width: var(--checkbox-box, #{token.$spacing_24});
+    height: var(--checkbox-box, #{token.$spacing_24});
     box-sizing: border-box;
     border: token.$border_width_thick solid token.$color_text_heading;
     border-radius: token.$radius_xs;
@@ -97,8 +129,8 @@
     position: absolute;
     left: 50%;
     top: 45%;
-    width: token.$spacing_6;
-    height: 11px; // 체크 글리프 형상(6×11 의 L) - 크기 단계가 아니라 토큰이 없다
+    width: var(--checkbox-check-w, #{token.$spacing_6});
+    height: var(--checkbox-check-h, 11px); // 체크 글리프 형상(L) - 크기는 위 Size 에서
     // accent fill 의 반전색 - light=흰 체크 on 검정 / dark=검정 체크 on 흰
     border: token.$border_width_thick solid token.$color_accent_on_surface;
     border-top: 0;
@@ -113,7 +145,7 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: token.$spacing_12;
+    width: var(--checkbox-dash, #{token.$spacing_12});
     height: token.$spacing_2;
     background: token.$color_accent_on_surface;
     transform: translate(-50%, -50%);

@@ -130,6 +130,29 @@
     }
   }
 
+  // sm → md 와 같은 비율(트랙 +8 · 높이 +4 · 손잡이 +4)로 한 단계 위 (#1227)
+  &_size_lg {
+    width: 56px; // 스위치 전용 치수 - 간격 토큰과 맞는 값이 없다 (md 의 28px 과 같은 이유)
+    height: token.$spacing_32;
+
+    .switch_thumb {
+      left: 14px; // 32/2 - 2
+      width: token.$spacing_20;
+      height: token.$spacing_20;
+    }
+
+    &.switch_on .switch_thumb {
+      width: 28px;
+      height: 28px;
+      transform: translate(calc(24px - 50%), -50%); // 56 - 32
+    }
+
+    &:not(:disabled):active .switch_thumb {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
   // ── Disabled ───────────────────────────────────────────────────────────
 
   &_disabled {

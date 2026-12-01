@@ -13,6 +13,8 @@ export interface CheckboxProps
 	indeterminate?: boolean;
 	/** 에러 상태 여부 */
 	invalid?: boolean;
+	/** 크기 (기본값: "md"). 상자 sm 20 · md 24 · lg 28px, 라벨 글자도 함께 바뀐다 */
+	size?: "sm" | "md" | "lg";
 	/** 입력 요소 참조 */
 	ref?: React.Ref<HTMLInputElement>;
 }
@@ -27,6 +29,7 @@ export const Checkbox = ({
 	label,
 	indeterminate,
 	invalid: error,
+	size = "md",
 	className,
 	ref,
 	...props
@@ -59,6 +62,7 @@ export const Checkbox = ({
 
 	const rootClassName = cn(
 		"checkbox",
+		`checkbox_size_${size}`,
 		error && "checkbox_error",
 		props.disabled && "checkbox_disabled",
 		className,

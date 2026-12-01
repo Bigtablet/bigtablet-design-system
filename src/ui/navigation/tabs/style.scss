@@ -84,6 +84,12 @@
     min-height: token.$control_height_md;
   }
 
+  &_size_lg .tabs_tab {
+    @include token.body_medium_medium;
+    padding: token.$spacing_12 token.$spacing_16;
+    min-height: token.$control_height_lg; // #1227
+  }
+
   // ── Variant: line ────────────────────────────────────────────────────
   // tab 자체 border-bottom 없음 - sliding indicator가 처리
 

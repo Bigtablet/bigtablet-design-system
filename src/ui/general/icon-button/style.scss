@@ -48,6 +48,11 @@
     height: token.$control_height_lg;
   }
 
+  &_size_lg {
+    width: token.$control_height_xl; // #1227
+    height: token.$control_height_xl;
+  }
+
   // ── Variant: Standard ───────────────────────────────────────────────────
 
   &_variant_text {
@@ -176,6 +181,11 @@
   &_size_md &_icon {
     width: 24px;
     height: 24px;
+  }
+
+  &_size_lg &_icon {
+    width: 28px;
+    height: 28px;
   }
 }
 
