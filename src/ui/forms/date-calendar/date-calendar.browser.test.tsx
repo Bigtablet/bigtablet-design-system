@@ -1,7 +1,7 @@
 /// <reference types="@vitest/browser-playwright" />
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { cdp } from "vitest/browser";
+import { cdp, userEvent } from "vitest/browser";
 import { DateCalendar } from "./index";
 
 const emulateForcedColors = (value: "active" | "none") =>
@@ -32,5 +32,22 @@ describe("DateCalendar in forced-colors mode (Chromium, #1001)", () => {
 		expect(
 			getComputedStyle(document.querySelector(".date_calendar_day_today") as Element).outlineStyle,
 		).toBe("solid");
+	});
+});
+
+// 넘김 버튼으로 min · max 달에 닿으면 그 버튼이 disabled 가 된다 - 포커스가 body 로 빠지지 않고
+// 그 달의 날짜 칸으로 간다. Pagination 과 같은 문제 (#1237)
+describe("DateCalendar edge month focus (Chromium)", () => {
+	it.each([
+		["다음 달", { defaultMonth: "2026-11", max: "2026-12-20" }],
+		["이전 달", { defaultMonth: "2026-02", min: "2026-01-10" }],
+	] as const)("%s reaching the edge keeps focus inside the calendar", async (label, props) => {
+		const { container } = render(<DateCalendar {...props} />);
+		const nav = screen.getByRole("button", { name: label });
+		nav.focus();
+		await userEvent.keyboard("{Enter}");
+		expect(nav).toBeDisabled();
+		expect(document.activeElement).not.toBe(document.body);
+		expect(container.contains(document.activeElement)).toBe(true);
 	});
 });

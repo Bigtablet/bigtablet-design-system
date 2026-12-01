@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import * as React from "react";
 import { describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { Pagination as VanillaPagination } from "../../../vanilla/bigtablet.js";
@@ -75,4 +76,29 @@ describe("Pagination (Chromium)", () => {
 		expect(getComputedStyle(other).boxShadow).toMatch(/0px 0px 0px 4px/);
 		el.remove();
 	});
+});
+
+// 이전 · 다음으로 첫 · 끝 쪽에 닿으면 그 버튼이 disabled 가 된다 - 포커스가 body 로 빠지지 않고 현재 쪽으로 간다.
+// Vanilla 는 이미 그렇게 한다 (#1237)
+describe("Pagination edge focus (Chromium)", () => {
+	const Demo = ({ start }: { start: number }) => {
+		const [current, setCurrent] = React.useState(start);
+		return <Pagination page={current} totalPages={5} onPageChange={setCurrent} />;
+	};
+
+	it.each([
+		["다음 페이지", 4, "5"],
+		["이전 페이지", 2, "1"],
+	] as const)(
+		"%s reaching the edge moves focus to the current page",
+		async (label, start, landed) => {
+			render(<Demo start={start} />);
+			const edge = screen.getByRole("button", { name: label });
+			edge.focus();
+			await userEvent.keyboard("{Enter}");
+			expect(edge).toBeDisabled();
+			expect(document.activeElement).toHaveAttribute("aria-current", "page");
+			expect(document.activeElement).toHaveTextContent(landed);
+		},
+	);
 });

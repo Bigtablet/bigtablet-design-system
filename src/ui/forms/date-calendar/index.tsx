@@ -229,6 +229,18 @@ export const DateCalendar = ({
 	}
 
 	const view = { year: focused.year, month: focused.month };
+
+	// 넘김 버튼으로 min · max 달에 닿으면 그 버튼이 disabled 가 되어 포커스가 body 로 빠졌다 -
+	// 그때는 그 달의 날짜 칸(방향키로 움직이는 칸)으로 옮긴다 (Pagination 과 같다, #1237)
+	const navPressedRef = React.useRef(false);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: 달이 바뀐 뒤 포커스를 확인하려는 트리거다
+	React.useEffect(() => {
+		if (!navPressedRef.current) return;
+		navPressedRef.current = false;
+		const active = document.activeElement;
+		if (active && active !== document.body && !(active as HTMLButtonElement).disabled) return;
+		gridRef.current?.querySelector<HTMLButtonElement>('button[tabindex="0"]')?.focus();
+	}, [view.year, view.month]);
 	const viewIdx = monthIndex(view.year, view.month);
 
 	const titleId = React.useId();
@@ -304,7 +316,10 @@ export const DateCalendar = ({
 					type="button"
 					className="date_calendar_nav"
 					aria-label={prevLabel}
-					onClick={() => focusDate(addMonths(focused, -1), false)}
+					onClick={() => {
+						navPressedRef.current = true;
+						focusDate(addMonths(focused, -1), false);
+					}}
 					disabled={viewIdx <= minIdx}
 					data-focus-trap-skip-autofocus=""
 				>
@@ -317,7 +332,10 @@ export const DateCalendar = ({
 					type="button"
 					className="date_calendar_nav"
 					aria-label={nextLabel}
-					onClick={() => focusDate(addMonths(focused, 1), false)}
+					onClick={() => {
+						navPressedRef.current = true;
+						focusDate(addMonths(focused, 1), false);
+					}}
 					disabled={viewIdx >= maxIdx}
 					data-focus-trap-skip-autofocus=""
 				>
