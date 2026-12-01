@@ -190,6 +190,11 @@
 }
 
 // ── Reduced motion (WCAG 2.3.3) ──────────────────────────────────────────
+// 끄는 선택자는 켜는 선택자와 같은 특이도여야 한다 - `.checkbox_icon::after`(0,1,1) 만으로는 체크 ·
+// 대시를 거는 `:checked ~ … ::after`(0,4,1)를 이기지 못해 모션 줄이기에서도 튀어나왔다 (#1233)
 @media (prefers-reduced-motion: reduce) {
-  .checkbox_icon::after { animation: none; }
+  .checkbox_input:checked ~ .checkbox_state_layer .checkbox_icon::after,
+  .checkbox_input:indeterminate ~ .checkbox_state_layer .checkbox_icon::after {
+    animation: none;
+  }
 }

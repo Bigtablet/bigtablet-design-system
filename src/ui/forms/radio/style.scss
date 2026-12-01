@@ -176,6 +176,10 @@
 }
 
 // ── Reduced motion (WCAG 2.3.3) ──────────────────────────────────────────
+// 끄는 선택자를 켜는 선택자와 같은 특이도로 - `.radio_dot::after` 만으로는 `:checked ~ … ::after` 를
+// 이기지 못해 모션 줄이기에서도 점이 튀어나왔다 (#1233)
 @media (prefers-reduced-motion: reduce) {
-  .radio_dot::after { animation: none; }
+  .radio_input:checked ~ .radio_state_layer .radio_dot::after {
+    animation: none;
+  }
 }
