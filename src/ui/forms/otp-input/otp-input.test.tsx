@@ -601,3 +601,22 @@ describe("OtpInput uncontrolled", () => {
 		);
 	});
 });
+
+// 일부만 붙여넣으면 그 칸부터 채운다 - 처음부터 덮으면 맞게 쳐 둔 앞자리가 바뀌었다 (#1231)
+describe("OtpInput partial paste", () => {
+	it("fills from the pasted box when the paste is shorter than the code", () => {
+		const onChange = vi.fn();
+		render(<OtpInput length={6} value="123456" onValueChange={onChange} aria-label="OTP" />);
+		fireEvent.paste(screen.getAllByRole("textbox")[3]!, { clipboardData: { getData: () => "99" } });
+		expect(onChange).toHaveBeenLastCalledWith("123996");
+	});
+
+	it("still fills from the start when the whole code is pasted into any box", () => {
+		const onChange = vi.fn();
+		render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
+		fireEvent.paste(screen.getAllByRole("textbox")[3]!, {
+			clipboardData: { getData: () => "987654" },
+		});
+		expect(onChange).toHaveBeenLastCalledWith("987654");
+	});
+});

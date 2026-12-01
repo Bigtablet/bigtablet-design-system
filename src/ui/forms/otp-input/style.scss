@@ -7,6 +7,8 @@
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
+  // 좁은 칸(카드 · 모달 안 375px 화면)에서 6칸이 밖으로 넘쳤다 - 부모 폭을 넘지 않고 칸이 줄어든다 (#1231)
+  max-width: 100%;
 }
 
 // ── Boxes container ──────────────────────────────────────────────────────────
@@ -14,12 +16,17 @@
 .otp_input_boxes {
   display: flex;
   gap: token.$spacing_6;
+  max-width: 100%;
 }
 
 // ── Individual box ───────────────────────────────────────────────────────────
 
 .otp_input_box {
+  // 안쪽 폭 기본 48px, 자리가 모자라면 24px 까지 줄어든다 (content-box 라 칸 전체는 58 → 34px).
+  // 320px 폰의 모달(약 270px)에도 6칸이 들어간다
+  flex: 0 1 token.$spacing_48;
   width: token.$spacing_48;
+  min-width: token.$spacing_24;
   min-height: token.$control_height_xl;
   padding: token.$spacing_4;
 

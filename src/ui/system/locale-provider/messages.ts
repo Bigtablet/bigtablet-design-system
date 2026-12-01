@@ -81,6 +81,7 @@ export interface LocaleMessages {
 	"textField.clear": string;
 	"textField.passwordHide": string;
 	"textField.passwordShow": string;
+	"textarea.overLimit": string; // {max} {count}
 	"timePicker.clear": string;
 	"timePicker.hour": string;
 	"timePicker.minute": string;
@@ -182,6 +183,7 @@ export const ko: LocaleMessages = {
 	"textField.clear": "지우기",
 	"textField.passwordHide": "비밀번호 숨기기",
 	"textField.passwordShow": "비밀번호 표시",
+	"textarea.overLimit": "글자 수 한도 {max}자를 넘었습니다 (지금 {count}자)",
 	"timePicker.clear": "시각 지우기",
 	"timePicker.hour": "시",
 	"timePicker.minute": "분",
@@ -280,6 +282,7 @@ export const en: LocaleMessages = {
 	"textField.clear": "Clear",
 	"textField.passwordHide": "Hide password",
 	"textField.passwordShow": "Show password",
+	"textarea.overLimit": "Over the {max}-character limit ({count} now)",
 	"timePicker.clear": "Clear time",
 	"timePicker.hour": "Hour",
 	"timePicker.minute": "Minute",
