@@ -6,7 +6,7 @@ import "./style.scss";
 
 // `fills` 는 5.0.0 에서 지웠다 (#1047 · #1174) - 값을 고르는 박스 그룹은 SegmentedControl
 export type TabsVariant = "line";
-export type TabsSize = "sm" | "md";
+export type TabsSize = "sm" | "md" | "lg";
 
 interface TabsContextValue {
 	value: string;

@@ -186,3 +186,30 @@ function contrast(a: string, b: string) {
 	const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x) as [number, number];
 	return (hi + 0.05) / (lo + 0.05);
 }
+
+// lg 를 더하면서 칸 높이가 sm 32 · md 40 · lg 48 로 한 단계씩 커져야 한다 - 데스크톱 폭 기준 (#1227)
+describe("SegmentedControl size (Chromium)", () => {
+	beforeEach(async () => {
+		await page.viewport(1280, 800);
+	});
+
+	it.each([
+		["sm", 32],
+		["md", 40],
+		["lg", 48],
+	] as const)("%s item is %ipx tall", (size, height) => {
+		const { container } = render(
+			<SegmentedControl
+				size={size}
+				aria-label="기간"
+				items={[
+					{ value: "d", label: "일" },
+					{ value: "w", label: "주" },
+				]}
+				defaultValue="d"
+			/>,
+		);
+		const item = container.querySelector(".segmented_control_item") as HTMLElement;
+		expect(item.getBoundingClientRect().height).toBe(height);
+	});
+});

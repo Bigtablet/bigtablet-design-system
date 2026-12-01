@@ -15,6 +15,7 @@ export const switchPage: DocPage = {
 	examples: [
 		{ id: "switch/basic", title: "기본" },
 		{ id: "switch/states", title: "비활성" },
+		{ id: "switch/sizes", title: "크기" },
 	],
 	props: "SwitchProps",
 	notes: [

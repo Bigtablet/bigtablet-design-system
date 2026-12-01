@@ -5,7 +5,7 @@ import { cn, type SafeHTMLProps } from "../../../utils";
 import "./style.scss";
 
 export type IconButtonVariant = "text" | "filled" | "tonal" | "outline";
-export type IconButtonSize = "sm" | "md";
+export type IconButtonSize = "sm" | "md" | "lg";
 
 /** 접근성 이름을 제외한 IconButton 공통 props */
 interface IconButtonBaseProps
@@ -58,7 +58,7 @@ export type IconButtonProps = IconButtonWithAriaLabel | IconButtonWithAriaLabell
 
 /**
  * 아이콘만 표시하는 버튼을 렌더링한다.
- * 4가지 variant(text/filled/tonal/outline)와 2가지 size(sm/md)를 지원한다.
+ * 4가지 variant(text/filled/tonal/outline)와 3가지 size(sm/md/lg)를 지원한다.
  * 아이콘은 `aria-hidden` 이므로 `aria-label` 또는 `aria-labelledby` 가 타입 레벨에서 필수다.
  * @param props 아이콘 버튼 속성
  * @returns 렌더링된 아이콘 버튼 요소

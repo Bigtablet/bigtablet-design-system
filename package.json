@@ -142,8 +142,8 @@
 		{
 			"path": "dist/esm/index.js",
 			"import": "*",
-			"limit": "66 kB",
-			"message": "Raised 60 kB -> 66 kB on 2026-11-16 for sentence wrapping in message slots (#1005): develop measured 59.81 kB (0.19 kB under 60 kB after components added since 2026-10-23), the sentence splitter adds 0.23 kB -> 60.04 kB. Set with ~10% headroom so a 6 kB jump still fails. Lowered 70 kB -> 60 kB on 2026-10-23: removing @react-spring/web (the only runtime dependency, ~18 kB brotli) brought the measurement to 53.37 kB, so 70 kB could no longer catch a regression of that size. The current limit leaves 6.63 kB. Re-measure before raising again."
+			"limit": "72 kB",
+			"message": "Raised 66 kB -> 72 kB on 2026-12-01 for the size scale (#1227) on top of defaultValue (#1226): develop plus this branch measured 66.12 kB (0.12 kB over 66 kB) - Checkbox size, lg for Switch · SegmentedControl · Tabs · IconButton · CopyButton and uncontrolled state in six inputs. Set with ~9% headroom so a 6 kB jump still fails. Raised 60 kB -> 66 kB on 2026-11-16 for sentence wrapping in message slots (#1005): develop measured 59.81 kB (0.19 kB under 60 kB after components added since 2026-10-23), the sentence splitter adds 0.23 kB -> 60.04 kB. Set with ~10% headroom so a 6 kB jump still fails. Lowered 70 kB -> 60 kB on 2026-10-23: removing @react-spring/web (the only runtime dependency, ~18 kB brotli) brought the measurement to 53.37 kB, so 70 kB could no longer catch a regression of that size. The current limit leaves 6.63 kB. Re-measure before raising again."
 		},
 		{
 			"path": "dist/vanilla/bigtablet.min.js",

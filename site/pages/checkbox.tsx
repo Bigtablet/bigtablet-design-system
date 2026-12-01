@@ -18,6 +18,7 @@ export const checkbox: DocPage = {
 			title: "상태",
 			desc: "`indeterminate` 는 하위 항목이 일부만 선택됐을 때 씁니다.",
 		},
+		{ id: "checkbox/sizes", title: "크기" },
 	],
 	props: "CheckboxProps",
 	playground: { base: { label: "이용약관에 동의합니다" }, omit: ["checked", "defaultChecked"] },

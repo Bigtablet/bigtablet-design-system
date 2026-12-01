@@ -19,6 +19,7 @@ export const copyButton: DocPage = {
 			title: "여러 개",
 			desc: '모두 "복사" 로 들리지 않게 `aria-label` 에 무엇을 복사하는지 담습니다.',
 		},
+		{ id: "copy-button/sizes", title: "크기" },
 	],
 	props: "CopyButtonProps",
 	playground: {
