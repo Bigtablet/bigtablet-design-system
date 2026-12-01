@@ -28,14 +28,14 @@
     // 가로 여백도 Dropdown · TextField 와 같다 - 위아래로 쌓으면 글자 시작이 한 줄로 선다 (#1223)
     padding: token.$spacing_4 token.$spacing_16;
     background: token.$color_bg_solid;
-    border: token.$border_width_standard solid token.$color_border_default;
+    border: token.$border_width_standard solid token.$color_border_input;
     border-radius: token.$radius_lg;
     transition:
       border-color token.$transition_base,
       background-color token.$transition_base;
 
     &:hover {
-      border-color: token.$color_border_hover;
+      border-color: token.$color_border_input_hover;
     }
 
     // 포커스 표현은 컨테이너 테두리로 - TextField·Dropdown 과 같은 언어.

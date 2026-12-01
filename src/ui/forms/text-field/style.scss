@@ -31,7 +31,7 @@
     display: flex;
     flex-direction: column;
     @include token.responsive_height(token.$tap_target_compact); // md: 40 → 48 (mobile)
-    border: token.$border_width_standard solid token.$color_border_default;
+    border: token.$border_width_standard solid token.$color_border_input;
     border-radius: token.$radius_lg;
     background-color: token.$color_bg_solid;
     box-sizing: border-box;
@@ -41,7 +41,7 @@
       background-color token.$transition_base;
 
     &:hover {
-      border-color: token.$color_border_hover;
+      border-color: token.$color_border_input_hover;
     }
   }
 
@@ -213,7 +213,7 @@
     background-color: token.$color_bg_solid_dim;
 
     &:hover {
-      border-color: token.$color_border_hover;
+      border-color: token.$color_border_input_hover;
     }
   }
 

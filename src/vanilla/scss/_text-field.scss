@@ -53,11 +53,11 @@
     /* Variants - React `<TextField variant>` 와 1:1 대응.
        --outline 이 기본값(React `variant="outline"`), --filled 는 `variant="filled"` 다. */
     &--outline {
-      border: 1px solid var(--bt-color-border);
+      border: 1px solid var(--bt-color-border-input);
 
       // 포커스 중에는 hover 가 테두리를 덮지 않게 - 특이도가 더 높아 포커스 테두리를 지웠다
       &:hover:not(:disabled):not(:focus-visible) {
-        border-color: var(--bt-color-border-light);
+        border-color: var(--bt-color-border-input-hover);
       }
 
       // React TextField 와 같이 테두리색으로만 - 텍스트 입력은 마우스로 눌러도 :focus-visible 이라
