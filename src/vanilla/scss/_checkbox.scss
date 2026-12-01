@@ -7,7 +7,10 @@
   @include token.wrap_keep_all;
   display: inline-flex;
   align-items: center;
-  gap: var(--bt-spacing-sm);
+  // React 와 같은 배치 - 누르는 칸 48px, 상자에서 라벨까지 12px. React 는 바깥 여백 4 + state layer 8 로
+  // 같은 값을 만든다 (Vanilla 에는 state layer 가 없어 여백으로 둔다, #1229)
+  gap: token.$spacing_12;
+  padding: token.$spacing_12;
   cursor: pointer;
   user-select: none;
   position: relative;
