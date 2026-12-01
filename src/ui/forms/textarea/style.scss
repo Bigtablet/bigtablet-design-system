@@ -148,6 +148,10 @@
     font-variant-numeric: tabular-nums;
   }
 
+  &_sr_only {
+    @include token.visually_hidden;
+  }
+
   // 한도를 넘은 미리 채운 값 (#1231)
   &_counter_over {
     color: token.$color_status_error_on_surface;

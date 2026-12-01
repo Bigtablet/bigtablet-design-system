@@ -86,11 +86,13 @@ export const FilterBar = ({
 	const showSubmit = submitMode === "submit";
 	const showActions = Boolean(onReset) || showSubmit;
 	const fieldsRef = React.useRef<HTMLDivElement>(null);
-	// 초기화하면 버튼이 곧 비활성(canReset=false)이 된다 - 포커스가 그 버튼에 있으면 body 로 빠져
-	// 키보드 사용자가 처음부터 다시 Tab 을 눌러야 했다. 첫 필터 칸으로 옮긴다
-	const handleReset = () => {
+	// 초기화하면 버튼이 곧 비활성(canReset=false)이 된다 - 키보드로 누르면 포커스가 그 버튼에서
+	// body 로 빠져 처음부터 다시 Tab 을 눌러야 했다. 키보드로 눌렀을 때만 첫 필터 칸으로 옮긴다:
+	// 마우스 · 터치로 누른 경우까지 칸에 포커스를 주면 모바일에서 가상 키보드가 갑자기 올라온다.
+	// 키보드(Enter · Space)로 생긴 click 은 detail 이 0 이다
+	const handleReset = (e: React.MouseEvent<HTMLButtonElement>) => {
 		onReset?.();
-		if (fieldsRef.current) firstTabbable(fieldsRef.current)?.focus();
+		if (e.detail === 0 && fieldsRef.current) firstTabbable(fieldsRef.current)?.focus();
 	};
 
 	return (

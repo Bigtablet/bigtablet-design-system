@@ -78,6 +78,7 @@ export interface LocaleMessages {
 	"tagInput.duplicate": string; // {names}
 	"tagInput.placeholder": string;
 	"tagInput.removed": string; // {name}
+	"textarea.overLimit": string; // {max} {count}
 	"textField.clear": string;
 	"textField.passwordHide": string;
 	"textField.passwordShow": string;
@@ -179,6 +180,7 @@ export const ko: LocaleMessages = {
 	"tagInput.duplicate": "{names} 이미 있음",
 	"tagInput.placeholder": "입력 후 Enter",
 	"tagInput.removed": "{name} 제거됨",
+	"textarea.overLimit": "글자 수 한도 {max}자를 넘었습니다 (지금 {count}자)",
 	"textField.clear": "지우기",
 	"textField.passwordHide": "비밀번호 숨기기",
 	"textField.passwordShow": "비밀번호 표시",
@@ -277,6 +279,7 @@ export const en: LocaleMessages = {
 	"tagInput.duplicate": "{names} already added",
 	"tagInput.placeholder": "Type and press Enter",
 	"tagInput.removed": "{name} removed",
+	"textarea.overLimit": "Over the {max}-character limit ({count} now)",
 	"textField.clear": "Clear",
 	"textField.passwordHide": "Hide password",
 	"textField.passwordShow": "Show password",
