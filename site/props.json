@@ -1612,7 +1612,7 @@
 			"name": "alignment",
 			"type": "\"top\" | \"middle\"",
 			"required": false,
-			"doc": "요소 정렬. 미지정 시 자동: OneLine(label 만) → middle, multi-line → top"
+			"doc": "요소 정렬. 미지정 시 자동: 글 줄이 둘 이하면 middle, 셋 이상(overline · supportingText · metadata 중 둘 이상)이면 top. 보조 문구가 길어 감기면 top 을 직접 준다"
 		},
 		{
 			"name": "disabled",
