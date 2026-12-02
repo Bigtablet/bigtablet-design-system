@@ -186,10 +186,15 @@
       &:hover {
         border-color: token.$color_bg_disabled;
       }
+    }
 
-      > * {
-        opacity: token.$opacity_38;
-      }
+    // 글자는 color_text_disabled 한 번만 (TextField 와 같음) - 툴바만 흐린다
+    .textarea_toolbar {
+      opacity: token.$opacity_38;
+    }
+
+    .textarea_input::placeholder {
+      color: token.$color_text_disabled;
     }
 
     .textarea_label {

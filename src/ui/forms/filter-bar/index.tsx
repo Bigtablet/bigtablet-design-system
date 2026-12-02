@@ -95,14 +95,26 @@ export const FilterBar = ({
 	const handleReset = (e: React.MouseEvent<HTMLButtonElement>) => {
 		// 매번 덮어쓴다 - 커밋 없이 끝난 키보드 누름이 다음 마우스 누름의 비활성화로 이어지지 않게
 		pressedResetRef.current = e.detail === 0 ? e.currentTarget : null;
+		// 다음 포인터 누름(빈 곳 클릭 포함)이면 기록을 잊는다 - 무시된 초기화가 나중의 무관한 비활성화로 이어지지 않게
+		const pressed = pressedResetRef.current;
+		if (pressed) {
+			document.addEventListener(
+				"pointerdown",
+				() => {
+					if (pressedResetRef.current === pressed) pressedResetRef.current = null;
+				},
+				{ once: true, capture: true },
+			);
+		}
 		onReset?.();
 	};
-	// 커밋마다 돈다 - 누른 직후의 커밋에서만 보고 비운다. 부모가 초기화를 무시해 다시 그리지 않았으면
-	// 다음 커밋에서 버튼이 살아 있어 아무것도 하지 않는다
+	// 커밋마다 보되, 누른 버튼이 실제로 비활성이 된 커밋에서만 쓰고 비운다. 첫 커밋에 비우면 먼저 로딩 상태를
+	// 그리고 나중에 초기화하는 부모에서 기록이 사라졌다. 남은 기록은 포커스를 빼앗지 못한다 - 포커스가 body 나
+	// 누른 버튼에 있을 때만 옮기고, 다음 클릭이 기록을 덮어쓴다
 	React.useEffect(() => {
 		const pressed = pressedResetRef.current;
-		pressedResetRef.current = null;
 		if (!pressed?.disabled || !fieldsRef.current) return;
+		pressedResetRef.current = null;
 		const active = document.activeElement;
 		if (active && active !== document.body && active !== pressed) return;
 		firstTabbable(fieldsRef.current)?.focus();
