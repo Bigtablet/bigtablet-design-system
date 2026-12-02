@@ -76,3 +76,24 @@ describe("Toast placement (Chromium, #998)", () => {
 		expect(region.getBoundingClientRect().bottom - 20).toBe(400 - 16);
 	});
 });
+
+// 닫기 버튼은 20px 로 보이지만 누르는 칸은 32px - WCAG 2.5.8(24px). 좁은 화면에서도 같다
+describe("Toast close target size (Chromium)", () => {
+	for (const width of [1280, 375]) {
+		it(`takes a press 12px off the icon centre at ${width}px wide`, async () => {
+			await page.viewport(width, 800);
+			await toastRect();
+			const close = document.querySelector(".toast_close") as HTMLElement;
+			const r = close.getBoundingClientRect();
+			expect(r.width).toBe(20);
+			const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
+			for (const [dx, dy] of [
+				[12, 0],
+				[0, 12],
+				[0, -12],
+			] as const) {
+				expect(document.elementFromPoint(x + dx, y + dy)).toBe(close);
+			}
+		});
+	}
+});

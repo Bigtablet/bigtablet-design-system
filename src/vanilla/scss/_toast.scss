@@ -165,6 +165,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
     width: 20px;
     height: 20px;
     margin-top: 1px;
@@ -188,10 +189,11 @@
       box-shadow: token.$focus_ring;
     }
 
-    @include token.compact {
-      width: 18px;
-      height: 18px;
-      margin-top: 0;
+    // 보이는 칸은 20px 그대로, 누르는 칸만 32px(tap_target_dense)로 넓힌다 - React Toast 와 같다
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc((20px - #{token.$tap_target_dense}) / 2);
     }
   }
 
