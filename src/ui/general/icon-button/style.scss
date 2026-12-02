@@ -3,6 +3,8 @@
 .icon_button {
   position: relative;
   display: inline-flex;
+  // 크기가 정해진 정사각형이다 - 긴 글과 한 flex 줄에 있으면 13px 까지 눌려 아이콘이 잘렸다
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border: none;
