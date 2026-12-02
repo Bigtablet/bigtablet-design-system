@@ -3156,8 +3156,9 @@ import { User, MoreVertical } from 'lucide-react';
   onClick={() => console.log('clicked')}
 />
 
-// 정렬
-<ListItem label="중앙 정렬" alignment="middle" leadingElement={<User />} />
+// 정렬 - 주지 않으면 글 줄이 둘 이하면 가운데, 셋 이상이면 위 (끝 요소 · 이동 화살표도 같은 줄 정렬)
+// 보조 문구가 길어 여러 줄로 감기면 alignment="top" 을 직접 준다
+<ListItem label="위 정렬" supportingText="긴 설명 …" alignment="top" leadingElement={<User />} />
 
 // rich content - 텍스트 슬롯에 노드 인라인 (string·ReactNode 모두 허용)
 <ListItem

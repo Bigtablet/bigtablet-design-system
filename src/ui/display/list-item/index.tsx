@@ -20,7 +20,7 @@ export interface ListItemProps
 	leadingElement?: React.ReactNode;
 	/** 오른쪽에 표시할 요소 (아이콘 버튼, 체크박스 등) */
 	trailingElement?: React.ReactNode;
-	/** 요소 정렬. 미지정 시 자동: OneLine(label 만) → middle, multi-line → top */
+	/** 요소 정렬. 미지정 시 자동: 글 줄이 둘 이하면 middle, 셋 이상(overline · supportingText · metadata 중 둘 이상)이면 top. 보조 문구가 길어 감기면 top 을 직접 준다 */
 	alignment?: "top" | "middle";
 	/** 비활성화 상태 */
 	disabled?: boolean;
@@ -50,9 +50,10 @@ export const ListItem = ({
 	className,
 	...props
 }: ListItemProps) => {
-	// OneLine (label 만) 은 시각 중앙 정렬이 자연스러움. 명시 alignment 가 있으면 그것 우선.
-	const isOneLine = !overline && !supportingText && !metadata;
-	const effectiveAlignment = alignment ?? (isOneLine ? "middle" : "top");
+	// 한 줄 · 두 줄은 가운데, 세 줄 이상은 위 (Material 3 목록과 같음). 두 줄을 위로 붙이면 설정 목록에서
+	// Switch 는 위, 이동 화살표는 가운데로 줄마다 끝 요소 높이가 갈렸다. 명시 alignment 가 있으면 그것 우선.
+	const lines = 1 + [overline, supportingText, metadata].filter(Boolean).length;
+	const effectiveAlignment = alignment ?? (lines <= 2 ? "middle" : "top");
 
 	const rootClassName = cn(
 		"list_item",
