@@ -42,7 +42,9 @@
         height: 12px;
         border-radius: 50%;
         background: token.$color_bg_solid;
-        border: token.$border_width_standard solid token.$color_border_default;
+        // 남은 단계 점은 몇 단계가 남았는지 알려 주는 그래픽이라 배경 대비 3:1 이 필요하다 (WCAG 1.4.11).
+        // border_default 는 1.26:1 이라 흰 배경에서 거의 안 보였다 - 입력칸 테두리와 같은 색을 쓴다
+        border: token.$border_width_standard solid token.$color_border_input;
         flex-shrink: 0;
         box-sizing: border-box;
         transition:
