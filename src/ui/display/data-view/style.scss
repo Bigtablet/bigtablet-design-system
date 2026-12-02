@@ -8,6 +8,13 @@
   flex-direction: column;
   gap: token.$spacing_12;
   width: 100%;
+  border-radius: token.$radius_md;
+
+  // 다시 시도 뒤 목록 안에 누를 것이 없으면 이 상자가 포커스를 받는다 - 브라우저 기본 대신 DS 링
+  &:focus-visible {
+    outline: 2px solid transparent; // 고대비 모드용
+    box-shadow: token.$focus_ring;
+  }
 
   // ── Toolbar (검색 + 필터) ────────────────────────────────────────────────
 
@@ -23,6 +30,10 @@
     // 검색창이 남는 폭을 먹되 너무 길어지지 않게. 필터가 없으면 이 상한이 폭을 정한다.
     flex: 1 1 200px;
     max-width: 320px;
+  }
+
+  &_sr_only {
+    @include token.visually_hidden;
   }
 
   &_filters {
