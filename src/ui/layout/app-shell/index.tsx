@@ -76,6 +76,8 @@ export const AppShell = ({
 					// 브라우저 기본 이동에 맡기지 않고 직접 옮긴다 - 해시 라우팅 앱에서는 `#id` 가 경로를 바꾸고,
 					// 링크 기본 동작을 막는 앱(문서 사이트 예제 등)에서는 아무 일도 안 일어났다
 					onClick={(e) => {
+						// 수정자 키 클릭(새 탭 등)은 브라우저 기본 동작에 맡긴다
+						if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 						const main = document.getElementById(mainId);
 						if (!main) return;
 						e.preventDefault();

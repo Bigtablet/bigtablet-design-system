@@ -81,4 +81,16 @@ describe("AppShell skip link", () => {
 			document.removeEventListener("click", block, true);
 		}
 	});
+
+	it("leaves modifier clicks to the browser", () => {
+		render(
+			<AppShell sidebar={<nav aria-label="메뉴" />}>
+				<p>본문</p>
+			</AppShell>,
+		);
+		const link = screen.getByRole("link", { name: "본문으로 건너뛰기" });
+		// fireEvent 는 처리되지 않은 이벤트면 true 를 돌려준다 - 기본 동작이 막히지 않았다
+		expect(fireEvent.click(link, { ctrlKey: true })).toBe(true);
+		expect(document.activeElement).not.toBe(screen.getByRole("main"));
+	});
 });
