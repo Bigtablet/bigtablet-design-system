@@ -13,11 +13,13 @@ export interface LocaleMessages {
 	"copyButton.copied": string;
 	"copyButton.copy": string;
 	"copyButton.failed": string;
+	"dataView.clearSearch": string;
 	"dataView.clearSelection": string;
 	"dataView.empty": string;
 	"dataView.errorTitle": string;
 	"dataView.retry": string;
 	"dataView.search": string;
+	"dataView.searchEmpty": string; // {query}
 	"dataView.selectionSummary": string; // {count}
 	"table.empty": string;
 	"table.rowClickHint": string;
@@ -118,11 +120,13 @@ export const ko: LocaleMessages = {
 	"copyButton.copied": "복사됨",
 	"copyButton.copy": "복사",
 	"copyButton.failed": "복사하지 못했습니다",
+	"dataView.clearSearch": "검색어 지우기",
 	"dataView.clearSelection": "선택 해제",
 	"dataView.empty": "데이터가 없습니다",
 	"dataView.errorTitle": "불러오지 못했습니다",
 	"dataView.retry": "다시 시도",
 	"dataView.search": "검색",
+	"dataView.searchEmpty": "'{query}' 검색 결과가 없습니다",
 	"dataView.selectionSummary": "{count}개 선택됨",
 	"table.empty": "데이터가 없습니다",
 	"table.rowClickHint": "클릭 가능한 행",
@@ -218,11 +222,13 @@ export const en: LocaleMessages = {
 	"copyButton.copied": "Copied",
 	"copyButton.copy": "Copy",
 	"copyButton.failed": "Couldn't copy",
+	"dataView.clearSearch": "Clear search",
 	"dataView.clearSelection": "Clear selection",
 	"dataView.empty": "No data",
 	"dataView.errorTitle": "Could not load",
 	"dataView.retry": "Try again",
 	"dataView.search": "Search",
+	"dataView.searchEmpty": "No results for '{query}'",
 	"dataView.selectionSummary": "{count} selected",
 	"table.empty": "No data",
 	"table.rowClickHint": "Clickable row",

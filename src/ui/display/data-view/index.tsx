@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import type * as React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { iconSize } from "../../../styles/icon";
-import { cn, type SafeHTMLProps } from "../../../utils";
+import { cn, firstTabbable, type SafeHTMLProps } from "../../../utils";
 import { EmptyState } from "../../feedback/empty-state";
 import { ErrorState } from "../../feedback/error-state";
 import { TextField } from "../../forms/text-field";
@@ -227,14 +227,42 @@ export const DataView = <T extends object>({
 	// 로딩 중에는 Table 이 스켈레톤을 그리므로 빈 상태로 넘기지 않는다. 셋을 동시에 보면
 	// 화면이 "없음 -> 스켈레톤 -> 데이터" 로 두 번 깜빡인다.
 	const showEmpty = !query.isLoading && !query.error && rows.length === 0;
+	// 검색어로 0건이면 "데이터 없음" 과 구분한다 - 무엇으로 찾았는지 보여 주고 바로 지울 수 있게
+	const searchTerm = searchValue?.trim() ?? "";
+	const searchEmpty = showEmpty && searchTerm !== "";
+	const searchRef = useRef<HTMLInputElement>(null);
+	// "다시 시도" 는 오류가 풀리면 사라진다 - 키보드로 눌렀으면 포커스가 body 로 빠지므로 목록 안 첫
+	// 칸(없으면 목록 자체)으로 옮긴다. 마우스 · 터치는 그대로 둔다 - 검색칸에 포커스를 주면 모바일에서
+	// 가상 키보드가 올라온다 (FilterBar 초기화와 같은 판단)
+	const rootRef = useRef<HTMLDivElement>(null);
+	const retryPressedRef = useRef(false);
+	const hasError = Boolean(query.error);
+	useEffect(() => {
+		if (hasError || !retryPressedRef.current) return;
+		retryPressedRef.current = false;
+		const root = rootRef.current;
+		const active = document.activeElement;
+		if (!root || (active && active !== document.body)) return;
+		(firstTabbable(root) ?? root).focus();
+	}, [hasError]);
+	const clearSearch = () => {
+		toolbar?.onSearchChange?.("");
+		// 누른 "검색어 지우기" 는 결과가 돌아오면 사라진다 - 포커스를 검색칸으로 옮겨 자리를 지킨다
+		searchRef.current?.focus();
+	};
+	const emptyTitle = searchEmpty
+		? t("dataView.searchEmpty", { query: searchTerm })
+		: t("dataView.empty");
 
 	return (
-		<div className={cn("data_view", className)} {...props}>
+		// tabIndex -1 - 다시 시도 뒤 목록 안에 누를 것이 없을 때 포커스를 받을 자리 (Tab 순서에는 안 든다)
+		<div ref={rootRef} tabIndex={-1} className={cn("data_view", className)} {...props}>
 			{toolbar && (
 				<div className="data_view_toolbar">
 					{toolbar.search && (
 						<div className="data_view_search">
 							<TextField
+								ref={searchRef}
 								fullWidth
 								size="sm"
 								type="search"
@@ -247,6 +275,13 @@ export const DataView = <T extends object>({
 						</div>
 					)}
 					{toolbar.filters && <div className="data_view_filters">{toolbar.filters}</div>}
+					{toolbar.search && (
+						// 처음부터 있는 status - 검색 결과가 0건이 되면 글을 넣어 읽힌다. 입력 중인
+						// 스크린리더 사용자는 아래에 빈 상태가 그려진 걸 볼 수 없다
+						<span className="data_view_sr_only" role="status">
+							{searchEmpty ? emptyTitle : ""}
+						</span>
+					)}
 				</div>
 			)}
 
@@ -257,7 +292,14 @@ export const DataView = <T extends object>({
 					title={errorTitle}
 					action={
 						query.refetch ? (
-							<Button size="sm" variant="outline" onClick={query.refetch}>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={(e) => {
+									retryPressedRef.current = e.detail === 0;
+									query.refetch?.();
+								}}
+							>
 								{retryLabel}
 							</Button>
 						) : undefined
@@ -290,7 +332,18 @@ export const DataView = <T extends object>({
 			)}
 
 			{query.error ? null : showEmpty ? (
-				(empty ?? <EmptyState title={t("dataView.empty")} />)
+				(empty ?? (
+					<EmptyState
+						title={emptyTitle}
+						action={
+							searchEmpty && toolbar?.onSearchChange ? (
+								<Button size="sm" variant="text" onClick={clearSearch}>
+									{t("dataView.clearSearch")}
+								</Button>
+							) : undefined
+						}
+					/>
+				))
 			) : selectable ? (
 				// 판별 union 이라 조건부 스프레드로는 좁혀지지 않는다 - 분기를 명시한다.
 				<Table
