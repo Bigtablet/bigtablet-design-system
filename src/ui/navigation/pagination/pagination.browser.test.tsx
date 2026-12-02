@@ -178,4 +178,27 @@ describe("Pagination edge focus (Chromium)", () => {
 		expect(next).toBeDisabled();
 		expect(document.activeElement?.tagName).not.toBe("INPUT");
 	});
+
+	// 부모가 무시한 누름 뒤 빈 곳을 클릭해 포커스가 body 로 가면, 나중의 외부 쪽 변경이 포커스를 가져가지 않는다
+	it("forgets an ignored press after the next pointer press", async () => {
+		const Ignoring = () => {
+			const [current, setCurrent] = React.useState(4);
+			return (
+				<>
+					<Pagination page={current} totalPages={5} onPageChange={() => {}} />
+					<button type="button" tabIndex={-1} onClick={() => setCurrent(5)}>
+						밖에서 이동
+					</button>
+				</>
+			);
+		};
+		render(<Ignoring />);
+		const next = screen.getByRole("button", { name: "다음 페이지" }) as HTMLButtonElement;
+		next.focus();
+		await userEvent.keyboard("{Enter}");
+		await userEvent.click(document.body);
+		screen.getByRole("button", { name: "밖에서 이동" }).click();
+		await expect.poll(() => next.disabled).toBe(true);
+		expect(document.activeElement?.getAttribute("aria-current")).not.toBe("page");
+	});
 });

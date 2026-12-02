@@ -95,6 +95,17 @@ export const FilterBar = ({
 	const handleReset = (e: React.MouseEvent<HTMLButtonElement>) => {
 		// 매번 덮어쓴다 - 커밋 없이 끝난 키보드 누름이 다음 마우스 누름의 비활성화로 이어지지 않게
 		pressedResetRef.current = e.detail === 0 ? e.currentTarget : null;
+		// 다음 포인터 누름(빈 곳 클릭 포함)이면 기록을 잊는다 - 무시된 초기화가 나중의 무관한 비활성화로 이어지지 않게
+		const pressed = pressedResetRef.current;
+		if (pressed) {
+			document.addEventListener(
+				"pointerdown",
+				() => {
+					if (pressedResetRef.current === pressed) pressedResetRef.current = null;
+				},
+				{ once: true, capture: true },
+			);
+		}
 		onReset?.();
 	};
 	// 커밋마다 보되, 누른 버튼이 실제로 비활성이 된 커밋에서만 쓰고 비운다. 첫 커밋에 비우면 먼저 로딩 상태를

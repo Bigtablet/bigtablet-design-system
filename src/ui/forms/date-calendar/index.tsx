@@ -233,6 +233,18 @@ export const DateCalendar = ({
 	// 넘김 버튼으로 min · max 달에 닿으면 그 버튼이 disabled 가 되어 포커스가 body 로 빠졌다 -
 	// 그때는 그 달의 날짜 칸(방향키로 움직이는 칸)으로 옮긴다 (Pagination 과 같다, #1237)
 	const navPressedRef = React.useRef<HTMLButtonElement | null>(null);
+	// 다음 포인터 누름(빈 곳 클릭 포함)이면 기록을 잊는다 - 부모가 달을 안 바꾼 기록이 나중의 무관한 변경에서
+	// 포커스를 가져가지 않게 (Pagination 과 같다)
+	const rememberNav = (button: HTMLButtonElement) => {
+		navPressedRef.current = button;
+		document.addEventListener(
+			"pointerdown",
+			() => {
+				if (navPressedRef.current === button) navPressedRef.current = null;
+			},
+			{ once: true, capture: true },
+		);
+	};
 	// biome-ignore lint/correctness/useExhaustiveDependencies: 달이 바뀐 뒤 포커스를 확인하려는 트리거다
 	React.useEffect(() => {
 		// 누른 버튼이 실제로 disabled 가 됐을 때만 옮긴다. Safari · macOS Firefox 는 클릭해도 버튼에 포커스를 주지 않아
@@ -323,7 +335,7 @@ export const DateCalendar = ({
 					className="date_calendar_nav"
 					aria-label={prevLabel}
 					onClick={(e) => {
-						navPressedRef.current = e.currentTarget;
+						rememberNav(e.currentTarget);
 						focusDate(addMonths(focused, -1), false);
 					}}
 					disabled={viewIdx <= minIdx}
@@ -339,7 +351,7 @@ export const DateCalendar = ({
 					className="date_calendar_nav"
 					aria-label={nextLabel}
 					onClick={(e) => {
-						navPressedRef.current = e.currentTarget;
+						rememberNav(e.currentTarget);
 						focusDate(addMonths(focused, 1), false);
 					}}
 					disabled={viewIdx >= maxIdx}

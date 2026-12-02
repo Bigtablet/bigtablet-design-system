@@ -89,6 +89,18 @@ export const Pagination = ({
 	// 키보드(Enter · Space, click detail 0)로 누른 것만 기록한다. 쪽 입력칸(showPageJump)이 현재 쪽이면
 	// 터치로 누를 때도 포커스를 옮겨 모바일 가상 키보드가 올라왔다 (FilterBar 초기화와 같은 판단)
 	const pressedEdgeRef = React.useRef<HTMLButtonElement | null>(null);
+	// 다음 포인터 누름(빈 곳 클릭 포함)이면 기록을 잊는다 - 부모가 쪽을 안 바꾼 기록이 나중의 무관한 변경에서
+	// 포커스를 가져가지 않게
+	const rememberEdge = (button: HTMLButtonElement) => {
+		pressedEdgeRef.current = button;
+		document.addEventListener(
+			"pointerdown",
+			() => {
+				if (pressedEdgeRef.current === button) pressedEdgeRef.current = null;
+			},
+			{ once: true, capture: true },
+		);
+	};
 	// biome-ignore lint/correctness/useExhaustiveDependencies: page 가 바뀐 뒤 포커스를 확인하려는 트리거다
 	React.useEffect(() => {
 		// 누른 버튼이 실제로 disabled 가 됐을 때만 옮긴다. Safari · macOS Firefox 는 클릭해도 버튼에 포커스를 주지 않아
@@ -134,7 +146,8 @@ export const Pagination = ({
 				type="button"
 				className="pagination_item"
 				onClick={(e) => {
-					pressedEdgeRef.current = e.detail === 0 ? e.currentTarget : null;
+					if (e.detail === 0) rememberEdge(e.currentTarget);
+					else pressedEdgeRef.current = null;
 					onPageChange(page - 1);
 				}}
 				disabled={prevDisabled}
@@ -232,7 +245,8 @@ export const Pagination = ({
 				type="button"
 				className="pagination_item"
 				onClick={(e) => {
-					pressedEdgeRef.current = e.detail === 0 ? e.currentTarget : null;
+					if (e.detail === 0) rememberEdge(e.currentTarget);
+					else pressedEdgeRef.current = null;
 					onPageChange(page + 1);
 				}}
 				disabled={nextDisabled}
