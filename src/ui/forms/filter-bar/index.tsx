@@ -93,7 +93,8 @@ export const FilterBar = ({
 	// 키보드(Enter · Space)로 생긴 click 은 detail 이 0 이다. Pagination 과 같은 패턴 (#1237)
 	const pressedResetRef = React.useRef<HTMLButtonElement | null>(null);
 	const handleReset = (e: React.MouseEvent<HTMLButtonElement>) => {
-		if (e.detail === 0) pressedResetRef.current = e.currentTarget;
+		// 매번 덮어쓴다 - 커밋 없이 끝난 키보드 누름이 다음 마우스 누름의 비활성화로 이어지지 않게
+		pressedResetRef.current = e.detail === 0 ? e.currentTarget : null;
 		onReset?.();
 	};
 	// 커밋마다 돈다 - 누른 직후의 커밋에서만 보고 비운다. 부모가 초기화를 무시해 다시 그리지 않았으면

@@ -221,4 +221,33 @@ describe("FilterBar reset focus", () => {
 		expect(reset).toBeEnabled();
 		expect(document.activeElement).toBe(reset);
 	});
+
+	it("forgets a keyboard press the parent ignored - a later pointer reset keeps focus put", () => {
+		const Demo = () => {
+			const [q, setQ] = React.useState("홍길동");
+			// 첫 누름은 상태를 안 바꿔 다시 그리지 않는다 (커밋 없음)
+			const presses = React.useRef(0);
+			return (
+				<FilterBar
+					aria-label="필터"
+					onSubmit={() => {}}
+					onReset={() => {
+						presses.current += 1;
+						if (presses.current > 1) setQ("");
+					}}
+					canReset={q !== ""}
+				>
+					<TextField aria-label="검색어" value={q} onValueChange={setQ} />
+				</FilterBar>
+			);
+		};
+		render(<Demo />);
+		const reset = screen.getByRole("button", { name: "초기화" });
+		reset.focus();
+		fireEvent.click(reset, { detail: 0 });
+		expect(reset).toBeEnabled();
+		fireEvent.click(reset, { detail: 1 });
+		expect(reset).toBeDisabled();
+		expect(document.activeElement).not.toBe(screen.getByRole("textbox", { name: "검색어" }));
+	});
 });

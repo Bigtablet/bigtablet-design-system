@@ -110,4 +110,15 @@ describe("Sidebar 메뉴 이름 (React navLabel)", () => {
 		Sidebar(b);
 		expect(b.querySelector("nav")?.getAttribute("aria-label")).toBe("설정 메뉴");
 	});
+
+	it("교체된 예전 인스턴스를 다시 destroy 해도 새 인스턴스의 이름 · 토글은 남는다", () => {
+		document.body.innerHTML =
+			'<aside class="bt-sidebar"><nav class="bt-sidebar__nav"><a href="/">홈</a></nav></aside>';
+		const el = document.querySelector(".bt-sidebar") as HTMLElement;
+		const first = Sidebar(el);
+		Sidebar(el);
+		first?.destroy();
+		expect(el.querySelector("nav")?.getAttribute("aria-label")).toBe("사이드 메뉴");
+		expect(el.querySelectorAll(".bt-sidebar__toggle")).toHaveLength(1);
+	});
 });

@@ -622,5 +622,10 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       forced-color-adjust: none;
       background-color: ButtonText;
     }
+
+    // 비활성 칸은 opacity 대신 글자색으로 흐린다 - 고대비에서는 아이콘도 비활성 시스템 색으로 맞춘다
+    .bt-date-picker__trigger:disabled .bt-date-picker__trigger-icon {
+      background-color: GrayText;
+    }
   }
 }

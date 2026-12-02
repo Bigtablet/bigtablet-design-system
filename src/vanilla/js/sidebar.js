@@ -103,6 +103,8 @@ export function Sidebar(element, options = {}) {
 		expand: () => setCollapsed(false),
 		toggle: () => setCollapsed(!collapsed),
 		destroy: () => {
+			// 이미 교체된(또는 풀린) 인스턴스는 아무것도 하지 않는다 - 새 인스턴스가 단 이름 · 토글을 지우지 않게
+			if (root._btSidebar !== api) return;
 			cleanups.forEach((cleanup) => {
 				cleanup();
 			});
@@ -112,7 +114,7 @@ export function Sidebar(element, options = {}) {
 			// 다시 만들면(Sidebar(el)) 그 상태를 이어받는다. 펼치려면 destroy 전에 expand()
 			if (config.width) root.style.removeProperty("--bt-sidebar-width");
 			if (config.collapsedWidth) root.style.removeProperty("--bt-sidebar-collapsed-width");
-			if (root._btSidebar === api) delete root._btSidebar;
+			delete root._btSidebar;
 		},
 	};
 	root._btSidebar = api;

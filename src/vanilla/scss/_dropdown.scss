@@ -69,7 +69,8 @@
       border: 1px solid var(--bt-color-border-input);
 
       // 열린 동안에는 hover 가 열림 테두리를 덮지 않게 (React `:hover:not(.is_open)` 과 같음)
-      &:hover:not(.is-disabled):not(.is-open) {
+      // native disabled 도 뺀다 - 이 선택자가 비활성 테두리보다 특이도가 높아 덮는다
+      &:hover:not(:disabled):not(.is-disabled):not(.is-open) {
         border-color: var(--bt-color-border-input-hover);
       }
 
