@@ -7,7 +7,7 @@ export default function Example() {
 			src="images/cropper-sample.svg"
 			circular
 			label="프로필 사진 자르기"
-			hint="끌어서 위치를, 슬라이더로 크기를 맞춥니다"
+			hint="끌거나 방향키로 위치를, 슬라이더로 크기를 맞춥니다"
 		/>
 	);
 }

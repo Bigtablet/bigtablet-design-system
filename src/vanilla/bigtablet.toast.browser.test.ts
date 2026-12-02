@@ -169,4 +169,24 @@ describe("Vanilla Toast (Chromium, #910)", () => {
 		await userEvent.unhover(el);
 		await expect.poll(() => el.isConnected, { timeout: 3000 }).toBe(false);
 	});
+
+	// 닫기는 20px 로 보이지만 누르는 칸은 32px - React Toast 와 같다 (WCAG 2.5.8)
+	it.each([1280, 375])(
+		"takes a press 12px off the close icon centre at %ipx wide",
+		async (width) => {
+			await page.viewport(width, 800);
+			Toast("저장했습니다", "success");
+			const close = document.querySelector(".bt-toast__close") as HTMLElement;
+			const r = rect(close);
+			expect(r.width).toBe(20);
+			const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
+			for (const [dx, dy] of [
+				[12, 0],
+				[0, 12],
+				[0, -12],
+			] as const) {
+				expect(document.elementFromPoint(x + dx, y + dy)).toBe(close);
+			}
+		},
+	);
 });

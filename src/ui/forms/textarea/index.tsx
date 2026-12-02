@@ -4,6 +4,7 @@ import type * as React from "react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { renderSentences } from "../../../text";
 import { cn, type SafeHTMLProps, useFormReset, useSafeLayoutEffect } from "../../../utils";
+import { useLocaleText } from "../../system/locale-provider";
 import { useFieldControl } from "../field";
 import type { ImeStrategy, TextFieldSize } from "../text-field";
 import "./style.scss";
@@ -105,6 +106,7 @@ export const Textarea = ({
 	...props
 }: TextareaProps) => {
 	const generatedId = useId();
+	const t = useLocaleText();
 	// Field 안에서는 Field 가 id·설명 연결·에러를 소유한다. 밖에서는 undefined 라 기존 동작 그대로.
 	const field = useFieldControl();
 	// Field 안에서는 Field 의 id 가 이긴다 - TextField 와 같은 계약.
@@ -201,12 +203,17 @@ export const Textarea = ({
 		if (!isControlled) emit(applyTransform(defaultValue ?? ""));
 	});
 
+	// 미리 채운 값은 maxLength 를 지나 들어온다(브라우저는 입력만 막는다). 넘쳤다는 걸 숫자 색으로만
+	// 두면 저장 때 서버 오류로야 알게 된다 - 칸도 오류 상태로 둔다
+	const overLimit = maxLength !== undefined && innerValue.length > maxLength;
+	// 글자 수는 화면 전용(aria-hidden)이라 낭독기에는 "오류" 만 들렸다 - 이유를 따로 읽힌다
+	const overLimitId = `${generatedId}-over`;
 	const rootClassName = cn(
 		"textarea",
 		size === "sm" && "textarea_size_sm",
 		size === "lg" && "textarea_size_lg",
 		fullWidth && "textarea_full_width",
-		error && "textarea_error",
+		(error || overLimit) && "textarea_error",
 		props.disabled && "textarea_disabled",
 		className,
 	);
@@ -256,8 +263,13 @@ export const Textarea = ({
 						style={{ resize: autoGrow ? "none" : resize }}
 						rows={autoGrow ? (minRows ?? rows) : rows}
 						maxLength={maxLength}
-						aria-invalid={field ? !!error || field.invalid : (props["aria-invalid"] ?? !!error)}
-						aria-describedby={describedBy}
+						aria-invalid={
+							overLimit || (field ? !!error || field.invalid : (props["aria-invalid"] ?? !!error))
+						}
+						aria-describedby={
+							[describedBy, overLimit ? overLimitId : undefined].filter(Boolean).join(" ") ||
+							undefined
+						}
 						// Field 밖에서는 소비자 값이 남는다 - `{...props}` 를 앞으로 옮긴 뒤로는 계산값이
 						// undefined 여도 뒤에서 덮으므로 각 속성이 직접 되돌려 줘야 한다.
 						aria-required={field ? field.required || undefined : props["aria-required"]}
@@ -301,11 +313,19 @@ export const Textarea = ({
 						<span />
 					)}
 					{counterText && (
-						<div className="textarea_counter" aria-hidden="true">
+						<div
+							className={cn("textarea_counter", overLimit && "textarea_counter_over")}
+							aria-hidden="true"
+						>
 							{counterText}
 						</div>
 					)}
 				</div>
+			)}
+			{overLimit && maxLength !== undefined && (
+				<span id={overLimitId} className="textarea_sr_only">
+					{t("textarea.overLimit", { max: maxLength, count: innerValue.length })}
+				</span>
 			)}
 		</div>
 	);

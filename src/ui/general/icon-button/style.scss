@@ -3,6 +3,8 @@
 .icon_button {
   position: relative;
   display: inline-flex;
+  // 크기가 정해진 정사각형이다 - 긴 글과 한 flex 줄에 있으면 13px 까지 눌려 아이콘이 잘렸다
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border: none;
@@ -46,6 +48,11 @@
   &_size_md {
     width: token.$control_height_lg;
     height: token.$control_height_lg;
+  }
+
+  &_size_lg {
+    width: token.$control_height_xl; // #1227
+    height: token.$control_height_xl;
   }
 
   // ── Variant: Standard ───────────────────────────────────────────────────
@@ -169,13 +176,18 @@
   }
 
   &_size_sm &_icon {
-    width: 20px;
-    height: 20px;
+    width: token.$spacing_20;
+    height: token.$spacing_20;
   }
 
   &_size_md &_icon {
-    width: 24px;
-    height: 24px;
+    width: token.$spacing_24;
+    height: token.$spacing_24;
+  }
+
+  &_size_lg &_icon {
+    width: 28px; // Checkbox · Radio lg 와 같은 단계 - 간격 · 아이콘 토큰에 28 이 없다
+    height: 28px;
   }
 }
 

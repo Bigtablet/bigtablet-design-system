@@ -21,7 +21,8 @@ function DeleteButton() {
 			>
 				삭제
 			</Button>
-			<span>{result}</span>
+			{/* 결과는 확인 창이 닫힌 뒤 바뀐다 - status 로 두어야 스크린리더가 읽는다 */}
+			<span role="status">{result}</span>
 		</div>
 	);
 }

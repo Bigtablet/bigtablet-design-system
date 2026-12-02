@@ -7,6 +7,7 @@ import { iconSize } from "../../../styles/icon";
 import { cn, revealInline, type SafeHTMLProps, useSafeLayoutEffect } from "../../../utils";
 import type { PolymorphicProps } from "../../../utils/polymorphic";
 import { useTopInset } from "../../../utils/use-top-inset";
+import { useLocaleText } from "../../system/locale-provider";
 import "./style.scss";
 
 export type NavBarVariant = "default" | "transparent" | "accent";
@@ -56,6 +57,8 @@ export interface NavBarProps extends SafeHTMLProps<React.HTMLAttributes<HTMLElem
 	layout?: NavBarLayout;
 	/** sticky 고정 여부 */
 	sticky?: boolean;
+	/** 링크 영역 `<nav>` 랜드마크 이름 (기본 "상단 메뉴"). Sidebar 와 함께 쓰면 스크린리더 리전 목록에서 둘을 가른다 */
+	navLabel?: string;
 }
 
 /**
@@ -90,10 +93,12 @@ export const NavBar = ({
 	variant = "default",
 	layout = "contained",
 	sticky = false,
+	navLabel,
 	className,
 	children,
 	...props
 }: NavBarProps) => {
+	const t = useLocaleText();
 	const showDivider = divider && !!profile && (!!actions || !!locale || !!searchSlot);
 
 	// active underline indicator - children NavLink의 active 위치/너비를 측정해서 sliding bar로 표시
@@ -188,7 +193,7 @@ export const NavBar = ({
 			<div ref={innerRef} className="nav_bar_inner">
 				{brand && <div className="nav_bar_brand">{brand}</div>}
 				{children && (
-					<nav ref={linksRef} className="nav_bar_links">
+					<nav ref={linksRef} className="nav_bar_links" aria-label={navLabel ?? t("navBar.label")}>
 						{children}
 						{indicator && (
 							<span

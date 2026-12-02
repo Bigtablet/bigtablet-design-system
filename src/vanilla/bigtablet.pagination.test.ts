@@ -270,6 +270,22 @@ describe("Pagination - showPageJump (#905)", () => {
 		return { el, api, input, key, go };
 	};
 
+	// 끝쪽에서 다음이 비활성이 되면 현재 쪽으로 포커스를 되돌리는데, 그게 입력칸이면 터치 · 마우스에서는
+	// 가상 키보드가 올라온다 - 키보드로 누를 때만 입력칸으로 옮긴다
+	it.each([
+		["keyboard", 0, true],
+		["pointer", 1, false],
+	] as const)(
+		"a %s press on the last next button focuses the jump input: %s",
+		(_how, detail, expected) => {
+			const { el, input } = make({ page: 9, totalPages: 10, showPageJump: true });
+			const next = el.querySelector('[data-action="next"]') as HTMLButtonElement;
+			next.focus();
+			next.dispatchEvent(new MouseEvent("click", { bubbles: true, detail }));
+			expect(document.activeElement === input()).toBe(expected);
+		},
+	);
+
 	it("is off by default - the current page stays a button", () => {
 		const { el, input } = make({ page: 1, totalPages: 10 });
 		expect(input()).toBeNull();

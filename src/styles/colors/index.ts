@@ -118,6 +118,10 @@ export const colors = {
 		/** Border */
 		default: "#E5E5E5",
 		hover: "#B3B3B3",
+		/** 입력칸 테두리 - 칸을 알아보는 경계라 배경 대비 3:1 이상 (WCAG 1.4.11, #1235) */
+		input: "#777777",
+		/** 입력칸 hover 테두리 - 기본보다 진하다 */
+		inputHover: "#333333",
 		subtle: "rgba(0, 0, 0, 0.08)",
 		focus: "#121212",
 		disabled: "#F2F2F2",

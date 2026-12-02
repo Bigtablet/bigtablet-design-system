@@ -31,8 +31,8 @@ export interface CopyButtonProps
 	failedLabel?: string;
 	/** 아이콘만 (IconButton) */
 	iconOnly?: boolean;
-	/** 크기 (기본값: "sm") */
-	size?: "sm" | "md";
+	/** 크기 (기본값: "sm"). lg 는 아이콘도 한 단계 크다 */
+	size?: "sm" | "md" | "lg";
 	/** 문구 버튼의 variant (기본값: "outline") */
 	variant?: ButtonVariant;
 	/** 복사됨 표시를 유지하는 시간(ms) (기본값: 2000) */
@@ -85,12 +85,13 @@ export const CopyButton = ({
 
 	const failed = status === "error";
 	// 글자만 바뀌면 눌렸는지 놓치기 쉽다 - 아이콘 · 색으로도 보인다 (#1158). 색만으로 전하지 않게 아이콘도 바꾼다
+	const glyph = size === "lg" ? iconSize.md : iconSize.sm;
 	const icon = copied ? (
-		<Check size={iconSize.sm} />
+		<Check size={glyph} />
 	) : failed ? (
-		<XCircle size={iconSize.sm} />
+		<XCircle size={glyph} />
 	) : (
-		<Copy size={iconSize.sm} />
+		<Copy size={glyph} />
 	);
 	const message = copied ? copiedLabel : failed ? failedLabel : "";
 	const stateClassName = cn(

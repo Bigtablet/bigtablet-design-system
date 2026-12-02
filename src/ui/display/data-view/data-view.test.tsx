@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 import type { TableColumn } from "../table";
 import { DataView } from "./index";
@@ -305,7 +306,8 @@ describe("DataView", () => {
 		const { rerender } = render(<View q="" />);
 		fireEvent.click(screen.getAllByRole("checkbox")[1]!);
 		rerender(<View q="박" />);
-		expect(screen.queryByRole("status")).not.toBeInTheDocument();
+		// 검색 상태 공지(status)는 늘 있다 - 선택 줄만 사라졌는지 본다
+		expect(screen.queryByText(/개 선택됨/)).not.toBeInTheDocument();
 	});
 
 	it("keeps the toolbar on error so the query can be changed", () => {
@@ -336,5 +338,92 @@ describe("DataView", () => {
 		rerender(<View data={USERS} page={2} />);
 		rerender(<View data={[{ id: "9", name: "이서연" }]} page={2} />);
 		expect(screen.getByRole("status")).toHaveTextContent("1개 선택됨");
+	});
+});
+
+// 검색어로 0건이면 "데이터 없음" 과 구분하고, 지우기 · 공지를 준다
+describe("DataView search with no results", () => {
+	const Demo = () => {
+		const [q, setQ] = React.useState("zz");
+		return (
+			<DataView
+				query={{ data: q ? [] : [{ id: "1", name: "홍길동" }] }}
+				columns={COLUMNS}
+				rowKey={rowKey}
+				toolbar={{ search: true, searchValue: q, onSearchChange: setQ }}
+			/>
+		);
+	};
+
+	it("names the query, announces it, and clears it back to the search box", () => {
+		render(<Demo />);
+		// 화면의 빈 상태 제목 + 스크린리더용 status 둘
+		expect(screen.getAllByText("'zz' 검색 결과가 없습니다")).toHaveLength(2);
+		expect(screen.getByRole("status")).toHaveTextContent("'zz' 검색 결과가 없습니다");
+		fireEvent.click(screen.getByRole("button", { name: "검색어 지우기" }));
+		expect(screen.getByRole("searchbox")).toHaveValue("");
+		expect(document.activeElement).toBe(screen.getByRole("searchbox"));
+		expect(screen.getByRole("status")).toHaveTextContent("");
+		expect(screen.getByRole("table")).toBeInTheDocument();
+	});
+
+	it("keeps the plain empty message without a search term", () => {
+		render(
+			<DataView
+				query={{ data: [] }}
+				columns={COLUMNS}
+				rowKey={rowKey}
+				toolbar={{ search: true, searchValue: "" }}
+			/>,
+		);
+		expect(screen.getByText("데이터가 없습니다")).toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: "검색어 지우기" })).not.toBeInTheDocument();
+	});
+});
+
+// "다시 시도" 는 오류가 풀리면 사라진다 - 키보드로 눌렀으면 포커스를 목록 안으로 옮긴다
+describe("DataView retry focus", () => {
+	const Demo = ({ search }: { search?: boolean }) => {
+		const [failed, setFailed] = React.useState(true);
+		return (
+			<DataView
+				query={{
+					data: failed ? undefined : USERS,
+					error: failed ? new Error("x") : undefined,
+					refetch: () => setFailed(false),
+				}}
+				columns={COLUMNS}
+				rowKey={rowKey}
+				toolbar={search ? { search: true, searchValue: "", onSearchChange: () => {} } : undefined}
+			/>
+		);
+	};
+
+	it("moves keyboard focus to the first field after a keyboard retry", () => {
+		render(<Demo search />);
+		const retry = screen.getByRole("button", { name: "다시 시도" });
+		retry.focus();
+		fireEvent.click(retry, { detail: 0 });
+		expect(screen.getByRole("table")).toBeInTheDocument();
+		expect(document.activeElement).toBe(screen.getByRole("searchbox"));
+	});
+
+	it("falls back to the list itself when nothing inside can take focus", () => {
+		const { container } = render(<Demo />);
+		expect(container.querySelector(".data_view")?.hasAttribute("tabindex")).toBe(false);
+		const retry = screen.getByRole("button", { name: "다시 시도" });
+		retry.focus();
+		fireEvent.click(retry, { detail: 0 });
+		const root = container.querySelector(".data_view") as HTMLElement;
+		expect(document.activeElement).toBe(root);
+		// 이때만 tabIndex 를 받고, 포커스가 떠나면 걷는다 - 평소에는 클릭으로 포커스를 받지 않는다
+		root.blur();
+		expect(root.hasAttribute("tabindex")).toBe(false);
+	});
+
+	it("leaves focus alone on a pointer retry", () => {
+		render(<Demo search />);
+		fireEvent.click(screen.getByRole("button", { name: "다시 시도" }), { detail: 1 });
+		expect(document.activeElement).not.toBe(screen.getByRole("searchbox"));
 	});
 });

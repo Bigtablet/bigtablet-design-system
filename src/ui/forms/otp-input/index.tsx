@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { renderSentences } from "../../../text";
-import { cn } from "../../../utils";
+import { cn, useFormReset } from "../../../utils";
 import { useLocaleText } from "../../system/locale-provider";
 import { useFieldControl } from "../field";
 import "./style.scss";
@@ -10,8 +10,10 @@ import "./style.scss";
 export interface OtpInputProps {
 	/** OTP 자릿수 (기본값: 6) */
 	length?: 4 | 6;
-	/** 제어형 값 */
+	/** 제어형 값. 주지 않으면 내부 상태로 동작한다 */
 	value?: string;
+	/** 비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다 */
+	defaultValue?: string;
 	/** 값 변경 콜백 (canonical) */
 	onValueChange?: (value: string) => void;
 	/** 에러 상태 */
@@ -34,18 +36,29 @@ export interface OtpInputProps {
  * @param props OTP 입력 속성
  * @returns 렌더링된 OTP 입력 요소
  */
-export const OtpInput = ({
-	length = 6,
-	value = "",
-	onValueChange,
-	invalid: error = false,
-	disabled = false,
-	supportingText,
-	autoFocus = false,
-	"aria-label": ariaLabelProp,
-	className,
-}: OtpInputProps) => {
+export const OtpInput = (props: OtpInputProps) => {
+	const {
+		length = 6,
+		value: valueProp,
+		defaultValue = "",
+		onValueChange,
+		invalid: error = false,
+		disabled = false,
+		supportingText,
+		autoFocus = false,
+		"aria-label": ariaLabelProp,
+		className,
+	} = props;
 	const t = useLocaleText();
+	// value 를 주지 않으면 내부 상태로 동작한다 - 예전에는 value 없이 쓰면 입력한 숫자가 칸에 남지 않았다 (#1225).
+	// value={undefined} 는 지금처럼 "제어형 · 빈 값" 이다
+	const isControlled = "value" in props;
+	const [innerValue, setInnerValue] = React.useState(defaultValue);
+	const value = (isControlled ? valueProp : innerValue) ?? "";
+	const rootRef = React.useRef<HTMLDivElement>(null);
+	useFormReset(rootRef, () => {
+		if (!isControlled) setInnerValue(defaultValue);
+	});
 	const ariaLabel = ariaLabelProp ?? t("otpInput.label");
 	const inputsRef = React.useRef<(HTMLInputElement | null)[]>([]);
 	// typing 직후 next box로 이동할 때 onFocus의 redirect 로직 잠시 비활성
@@ -91,6 +104,7 @@ export const OtpInput = ({
 	const updateValue = (newDigits: string[]) => {
 		const emitted = newDigits.join("");
 		setDraft({ digits: newDigits, emitted });
+		if (!isControlled) setInnerValue(emitted);
 		onValueChange?.(emitted);
 	};
 
@@ -179,17 +193,20 @@ export const OtpInput = ({
 		}
 	};
 
-	const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+	const handlePaste = (index: number, e: React.ClipboardEvent<HTMLInputElement>) => {
 		e.preventDefault();
 		const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, length);
 		if (!pasted) return;
 
+		// 코드 전체는 어느 칸에 붙여넣어도 처음부터 채운다. 일부만 붙여넣으면 그 칸부터 채운다 -
+		// 처음부터 덮으면 맞게 쳐 둔 앞자리가 바뀌었다 (4번째 칸에 "99" → 1 · 2번째가 99)
+		const start = pasted.length >= length ? 0 : index;
+		const fits = pasted.slice(0, length - start);
 		const newDigits = [...digits];
-		newDigits.splice(0, pasted.length, ...pasted);
+		newDigits.splice(start, fits.length, ...fits);
 		updateValue(newDigits);
 
-		const nextIndex = Math.min(pasted.length, length - 1);
-		focusInput(nextIndex);
+		focusInput(Math.min(start + fits.length, length - 1));
 	};
 
 	const rootClassName = cn("otp_input", className);
@@ -200,6 +217,7 @@ export const OtpInput = ({
 	return (
 		// biome-ignore lint/a11y/useSemanticElements: <fieldset> would force border/legend styles; role=group is the WAI-ARIA equivalent for OTP grouping
 		<div
+			ref={rootRef}
 			className={rootClassName}
 			role="group"
 			// Field 가 감싸면 그 라벨이 그룹 이름이 된다. 밖에서는 aria-label.
@@ -225,7 +243,7 @@ export const OtpInput = ({
 						onChange={(e) => handleChange(i, e)}
 						onFocus={() => handleFocus(i)}
 						onKeyDown={(e) => handleKeyDown(i, e)}
-						onPaste={handlePaste}
+						onPaste={(e) => handlePaste(i, e)}
 						disabled={disabled}
 						aria-label={t("otpInput.digit", { index: i + 1 })}
 						// invalid/supportingText 를 AT 에 전달 (시각 전용이던 문제 수정)

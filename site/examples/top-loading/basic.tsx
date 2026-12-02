@@ -25,7 +25,8 @@ export default function Example() {
 			<Button variant="outline" onClick={load}>
 				2초 동안 불러오기
 			</Button>
-			<Button variant="outline" onClick={() => setProgress(0)} disabled={progress !== undefined}>
+			{/* disabled 대신 isLoading - 누른 버튼이 비활성이 되면 키보드 포커스가 페이지 처음으로 빠진다 */}
+			<Button variant="outline" onClick={() => setProgress(0)} isLoading={progress !== undefined}>
 				진행률로 올리기
 			</Button>
 			{/* 줄은 화면 맨 위에 그려진다 - 예제 칸 안에서도 진행 중인지 보이게 */}

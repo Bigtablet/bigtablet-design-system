@@ -247,7 +247,7 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
   <span class="bt-checkbox__label">선택됨</span>
 </label>
 
-<!-- Sizes -->
+<!-- Sizes - React Checkbox · Radio 와 같다: 상자 20 · 24 · 28px, 라벨 13 · 14 · 16px, 누르는 칸 48px -->
 <label class="bt-checkbox bt-checkbox--sm">...</label>
 <label class="bt-checkbox">...</label>  <!-- 기본 md -->
 <label class="bt-checkbox bt-checkbox--lg">...</label>
@@ -283,7 +283,7 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
   <span class="bt-radio__label">옵션 3</span>
 </label>
 
-<!-- Sizes -->
+<!-- Sizes - Checkbox 와 같다: 원 20 · 24 · 28px (가운데 점은 절반), 라벨 13 · 14 · 16px, 누르는 칸 48px -->
 <label class="bt-radio bt-radio--sm">...</label>
 <label class="bt-radio">...</label>  <!-- 기본 md -->
 <label class="bt-radio bt-radio--lg">...</label>
@@ -306,8 +306,9 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
 </button>
 
 <!-- Sizes (React Switch `size` 와 동일) -->
-<button type="button" class="bt-switch bt-switch--sm" data-bt-switch aria-label="...">...</button>  <!-- 기본값 -->
-<button type="button" class="bt-switch bt-switch--md" data-bt-switch aria-label="...">...</button>
+<button type="button" class="bt-switch bt-switch--sm" data-bt-switch aria-label="...">...</button>
+<button type="button" class="bt-switch bt-switch--md" data-bt-switch aria-label="...">...</button>  <!-- 기본값 (클래스 없어도 같다) -->
+<button type="button" class="bt-switch bt-switch--lg" data-bt-switch aria-label="...">...</button>
 
 <!-- 비활성화 - React Switch 와 동일하게 native disabled 속성을 쓴다 -->
 <button type="button" class="bt-switch" data-bt-switch disabled aria-label="자동 저장">
@@ -1351,7 +1352,7 @@ React `AppShell` · `Sidebar` 와 같은 모양의 관리자 화면 틀이다. �
   <a class="bt-skip-link" href="#main">본문으로 건너뛰기</a>
   <aside class="bt-sidebar">
     <div class="bt-sidebar__brand"><img src="/logo.svg" alt="Bigtablet" height="24"></div>
-    <nav class="bt-sidebar__nav" aria-label="메뉴">
+    <nav class="bt-sidebar__nav" aria-label="사이드 메뉴">  <!-- CSS 만 쓰면 이름을 직접 준다. Sidebar() 로 초기화하면 비어 있을 때 "사이드 메뉴" 를 채운다 -->
       <div class="bt-sidebar__section">
         <div class="bt-sidebar__section-label">관리</div>
         <a class="bt-sidebar__item" href="/" aria-current="page">
@@ -1413,6 +1414,7 @@ React `AppShell` · `Sidebar` 와 같은 모양의 관리자 화면 틀이다. �
 | `defaultCollapsed` (`data-collapsed` · `bt-sidebar--collapsed`) | `defaultCollapsed` | `false` | 처음 접힘 |
 | `width` · `collapsedWidth` (`data-width` · `data-collapsed-width`) | 같은 이름 | 240 · 64 | 너비(px) |
 | `toggleLabel` (`data-toggle-label`) | `toggleLabel` | 로케일 `sidebar.toggle` | 토글 이름 |
+| `navLabel` (`data-nav-label`) | `navLabel` | 로케일 `sidebar.label` | `.bt-sidebar__nav` 이름 - 마크업에 `aria-label` · `aria-labelledby` 가 있으면 그대로 |
 | `storageKey` (`data-storage-key`) | - | - | 접힘을 `localStorage` 에 기억 (쪽을 옮겨도 유지) |
 | `onCollapsedChange` | `onCollapsedChange` | - | `(collapsed)` |
 

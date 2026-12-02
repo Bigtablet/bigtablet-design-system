@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "../../../utils";
+import { cn, useFormReset } from "../../../utils";
 import { useLocaleText } from "../../system/locale-provider";
 import { DatePicker } from "../date-picker";
+import type { DropdownSize } from "../dropdown";
 import { FieldControlBoundary, useFieldControl } from "../field";
 import "./style.scss";
 
@@ -15,10 +16,12 @@ export interface DateRange {
 }
 
 export interface DateRangePickerProps {
-	/** 제어형 값 */
+	/** 제어형 값. 주지 않으면 내부 상태로 동작한다 */
 	value?: DateRange;
+	/** 비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다 */
+	defaultValue?: DateRange;
 	/** 범위 변경. 시작일이 종료일을 넘어서면 종료일이 비워진 값이 온다 */
-	onValueChange: (value: DateRange) => void;
+	onValueChange?: (value: DateRange) => void;
 	/** 시작일 select 묶음의 라벨 */
 	startLabel?: string;
 	/** 종료일 select 묶음의 라벨 */
@@ -38,6 +41,11 @@ export interface DateRangePickerProps {
 	required?: boolean;
 	/** 전체 너비 차지 (기본값: true) */
 	fullWidth?: boolean;
+	/**
+	 * 칸 크기 (기본값: "md"). 안쪽 DatePicker 둘에 그대로 넘긴다 - sm · md 40px, lg 48px
+	 * (좁은 화면은 한 단계 위).
+	 */
+	size?: DropdownSize;
 	/**
 	 * 날짜마다 지우기(×) 버튼 (#965). 시작일을 지우면 종료일도 함께 비운다 - 시작 없는 종료는 고를 수 없다
 	 */
@@ -61,20 +69,38 @@ export interface DateRangePickerProps {
  * </Field>
  * ```
  */
-export const DateRangePicker = ({
-	value,
-	onValueChange,
-	startLabel: startLabelProp,
-	endLabel: endLabelProp,
-	min,
-	max,
-	isDateDisabled,
-	disabled,
-	required,
-	fullWidth = true,
-	clearable = false,
-}: DateRangePickerProps) => {
+export const DateRangePicker = (props: DateRangePickerProps) => {
+	const {
+		value: valueProp,
+		defaultValue,
+		onValueChange: onValueChangeProp,
+		startLabel: startLabelProp,
+		endLabel: endLabelProp,
+		min,
+		max,
+		isDateDisabled,
+		disabled,
+		required,
+		fullWidth = true,
+		size = "md",
+		clearable = false,
+	} = props;
 	const t = useLocaleText();
+	// value 를 주지 않으면 내부 상태로 동작한다 (#1225)
+	const isControlled = "value" in props;
+	const [innerValue, setInnerValue] = React.useState<DateRange | undefined>(defaultValue);
+	const value = isControlled ? valueProp : innerValue;
+	const onValueChange = (next: DateRange) => {
+		if (!isControlled) setInnerValue(next);
+		onValueChangeProp?.(next);
+	};
+	// 안쪽 DatePicker 둘은 이 값으로 제어되므로 form reset 은 여기서 받는다. 제어형은 소비자 상태가 출처다
+	const rootRef = React.useRef<HTMLDivElement>(null);
+	useFormReset(rootRef, () => {
+		if (isControlled) return;
+		setInnerValue(defaultValue);
+		setClearedEnd(null);
+	});
 	const startLabel = startLabelProp ?? t("dateRange.start");
 	const endLabel = endLabelProp ?? t("dateRange.end");
 
@@ -110,11 +136,12 @@ export const DateRangePicker = ({
 		onValueChange({ start, end: next || undefined });
 	};
 
-	// 안쪽 DatePicker 둘이 같은 상한 · 막는 날을 받는다
-	const shared = { max, isDateDisabled };
+	// 안쪽 DatePicker 둘이 같은 상한 · 막는 날 · 크기를 받는다
+	const shared = { max, isDateDisabled, size };
 
 	return (
 		<div
+			ref={rootRef}
 			className={cn("date_range_picker", {
 				date_range_picker_full_width: fullWidth,
 				date_range_picker_disabled: disabled,

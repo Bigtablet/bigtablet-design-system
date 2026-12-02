@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Field } from "../field";
 import { DateRangePicker } from "./index";
@@ -232,5 +232,36 @@ describe("DateRangePicker", () => {
 			/>,
 		);
 		expect(screen.getByRole("status")).toHaveTextContent("");
+	});
+});
+
+// 같은 폼의 다른 입력과 높이를 맞추려면 크기를 받아야 한다 (#1223)
+describe("DateRangePicker size", () => {
+	it.each(["sm", "md", "lg"] as const)("passes %s to both date pickers", (size) => {
+		const { container } = render(<DateRangePicker size={size} onValueChange={() => {}} />);
+		expect(container.querySelectorAll(`.date_picker_size_${size}`)).toHaveLength(2);
+	});
+});
+
+// value 를 주지 않으면 내부 상태로 동작한다 (#1225)
+describe("DateRangePicker uncontrolled", () => {
+	it("starts from defaultValue and keeps what the user picks", () => {
+		render(<DateRangePicker defaultValue={{ start: "2026-01-02" }} />);
+		// 시작일이 있으니 종료일 연 칸이 열린다
+		expect(triggers()[3]).not.toBeDisabled();
+		expect(triggers()[2]).toHaveTextContent("02");
+		pick(2, "15");
+		expect(triggers()[2]).toHaveTextContent("15");
+	});
+
+	it("returns to defaultValue when the form resets", async () => {
+		const { container } = render(
+			<form>
+				<DateRangePicker defaultValue={{ start: "2026-01-02" }} />
+			</form>,
+		);
+		pick(2, "15");
+		(container.querySelector("form") as HTMLFormElement).reset();
+		await waitFor(() => expect(triggers()[2]).toHaveTextContent("02"));
 	});
 });

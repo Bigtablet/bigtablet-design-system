@@ -697,6 +697,13 @@
 			"type": "boolean",
 			"required": false,
 			"doc": "sticky 고정 여부"
+		},
+		{
+			"name": "navLabel",
+			"type": "string",
+			"required": false,
+			"default": "\"상단 메뉴\"",
+			"doc": "링크 영역 `<nav>` 랜드마크 이름. Sidebar 와 함께 쓰면 스크린리더 리전 목록에서 둘을 가른다"
 		}
 	],
 	"NavLinkProps": [
@@ -819,6 +826,13 @@
 			"required": false,
 			"default": "\"사이드바 토글\"",
 			"doc": "토글 버튼 a11y label"
+		},
+		{
+			"name": "navLabel",
+			"type": "string",
+			"required": false,
+			"default": "\"사이드 메뉴\"",
+			"doc": "항목을 감싼 `<nav>` 랜드마크 이름. NavBar 와 함께 쓰면 스크린리더 리전 목록에서 둘을 가른다"
 		},
 		{
 			"name": "width",
@@ -968,7 +982,7 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
 			"default": "\"md\"",
 			"doc": "크기"
@@ -1598,7 +1612,7 @@
 			"name": "alignment",
 			"type": "\"top\" | \"middle\"",
 			"required": false,
-			"doc": "요소 정렬. 미지정 시 자동: OneLine(label 만) → middle, multi-line → top"
+			"doc": "요소 정렬. 미지정 시 자동: 글 줄이 둘 이하면 middle, 셋 이상(overline · supportingText · metadata 중 둘 이상)이면 top. 보조 문구가 길어 감기면 top 을 직접 준다"
 		},
 		{
 			"name": "disabled",
@@ -2287,6 +2301,13 @@
 			"doc": "에러 상태 여부"
 		},
 		{
+			"name": "size",
+			"type": "\"sm\" | \"md\" | \"lg\"",
+			"required": false,
+			"default": "\"md\"",
+			"doc": "크기. 상자 sm 20 · md 24 · lg 28px, 라벨 글자도 함께 바뀐다"
+		},
+		{
 			"name": "ref",
 			"type": "Ref<HTMLInputElement>",
 			"required": false,
@@ -2354,7 +2375,13 @@
 			"name": "value",
 			"type": "ComboboxOption | null",
 			"required": false,
-			"doc": "선택된 값 (제어형)"
+			"doc": "선택된 값 (제어형). 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "ComboboxOption | null",
+			"required": false,
+			"doc": "비제어형 초기 선택. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "onValueChange",
@@ -2564,7 +2591,13 @@
 			"name": "value",
 			"type": "string",
 			"required": false,
-			"doc": "제어형 날짜 값 (\"YYYY-MM\" 또는 \"YYYY-MM-DD\" 형식)"
+			"doc": "제어형 날짜 값 (\"YYYY-MM\" 또는 \"YYYY-MM-DD\" 형식). 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"required": false,
+			"doc": "비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "variant",
@@ -2657,7 +2690,7 @@
 		{
 			"name": "onValueChange",
 			"type": "(value: string) => void",
-			"required": true,
+			"required": false,
 			"doc": "값이 바뀔 때 호출된다: `YYYY-MM-DD`"
 		}
 	],
@@ -2680,12 +2713,18 @@
 			"name": "value",
 			"type": "DateRange",
 			"required": false,
-			"doc": "제어형 값"
+			"doc": "제어형 값. 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "DateRange",
+			"required": false,
+			"doc": "비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "onValueChange",
 			"type": "(value: DateRange) => void",
-			"required": true,
+			"required": false,
 			"doc": "범위 변경. 시작일이 종료일을 넘어서면 종료일이 비워진 값이 온다"
 		},
 		{
@@ -2736,6 +2775,13 @@
 			"required": false,
 			"default": "true",
 			"doc": "전체 너비 차지"
+		},
+		{
+			"name": "size",
+			"type": "\"sm\" | \"md\" | \"lg\"",
+			"required": false,
+			"default": "\"md\"",
+			"doc": "칸 크기. 안쪽 DatePicker 둘에 그대로 넘긴다: sm · md 40px, lg 48px (좁은 화면은 한 단계 위)."
 		},
 		{
 			"name": "clearable",
@@ -3543,7 +3589,7 @@
 			"name": "hint",
 			"type": "string",
 			"required": false,
-			"doc": "뷰포트 아래 조작 안내 문구. 기본 \"드래그하거나 가운데로 올 곳을 탭(또는 방향키)해 위치를, 휠·슬라이더로 배율을 맞추세요.\""
+			"doc": "뷰포트 아래 조작 안내 문구: 화면 낭독기도 이걸 읽는다. 바꿀 때 방향키 조작도 적는다(키보드 사용자는 끌 수 없다). 기본 \"드래그하거나 가운데로 올 곳을 탭(또는 방향키)해 위치를, 휠·슬라이더로 배율을 맞추세요.\""
 		},
 		{
 			"name": "zoomOutLabel",
@@ -3582,12 +3628,6 @@
 			"type": "boolean",
 			"required": false,
 			"doc": "비활성화 여부"
-		},
-		{
-			"name": "value",
-			"type": "string",
-			"required": false,
-			"doc": "제어형 날짜 값 (\"YYYY-MM\" 또는 \"YYYY-MM-DD\" 형식) 제어형 값 (`\"YYYY-MM\"`)"
 		},
 		{
 			"name": "max",
@@ -3646,10 +3686,22 @@
 			"doc": "월 select의 라벨/플레이스홀더"
 		},
 		{
+			"name": "value",
+			"type": "string",
+			"required": false,
+			"doc": "제어형 값 (`\"YYYY-MM\"`). 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"required": false,
+			"doc": "비제어형 초기 값 (`\"YYYY-MM\"`). 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
+		},
+		{
 			"name": "onValueChange",
 			"type": "(value: string) => void",
-			"required": true,
-			"doc": "값이 바뀔 때 호출된다: `YYYY-MM-DD` 값이 바뀔 때 호출된다: `\"YYYY-MM\"`"
+			"required": false,
+			"doc": "값이 바뀔 때 호출된다: `\"YYYY-MM\"`"
 		}
 	],
 	"OtpInputProps": [
@@ -3664,7 +3716,13 @@
 			"name": "value",
 			"type": "string",
 			"required": false,
-			"doc": "제어형 값"
+			"doc": "제어형 값. 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"required": false,
+			"doc": "비제어형 초기 값. 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "onValueChange",
@@ -3871,7 +3929,7 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
 			"default": "\"md\"",
 			"doc": "크기"
@@ -3916,10 +3974,10 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
-			"default": "\"sm\"",
-			"doc": "토글 크기"
+			"default": "\"md\"",
+			"doc": "토글 크기. 트랙 sm 40×24 · md 48×28 · lg 56×32: 예전 기본값은 \"sm\": #1229"
 		},
 		{
 			"name": "disabled",
@@ -4358,12 +4416,18 @@
 			"name": "value",
 			"type": "string",
 			"required": false,
-			"doc": "제어형 값 (`\"HH:mm\"`)"
+			"doc": "제어형 값 (`\"HH:mm\"`). 주지 않으면 내부 상태로 동작한다"
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"required": false,
+			"doc": "비제어형 초기 값 (`\"HH:mm\"`). 감싼 `<form>` 이 reset 되면 이 값으로 돌아간다"
 		},
 		{
 			"name": "onValueChange",
 			"type": "(value: string) => void",
-			"required": true,
+			"required": false,
 			"doc": "선택 변경"
 		},
 		{
@@ -4403,6 +4467,13 @@
 			"required": false,
 			"default": "true",
 			"doc": "전체 너비 차지"
+		},
+		{
+			"name": "size",
+			"type": "\"sm\" | \"md\" | \"lg\"",
+			"required": false,
+			"default": "\"md\"",
+			"doc": "칸 크기. DatePicker · Dropdown 과 같은 높이 단계라 한 줄에 두면 맞는다\n\nsm · md 40px, lg 48px (좁은 화면은 한 단계 위)."
 		},
 		{
 			"name": "hourLabel",
@@ -4549,10 +4620,10 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
 			"default": "\"sm\"",
-			"doc": "크기"
+			"doc": "크기. lg 는 아이콘도 한 단계 크다"
 		},
 		{
 			"name": "variant",
@@ -4615,7 +4686,7 @@
 		},
 		{
 			"name": "size",
-			"type": "\"sm\" | \"md\"",
+			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
 			"default": "\"md\"",
 			"doc": "아이콘 버튼 크기"

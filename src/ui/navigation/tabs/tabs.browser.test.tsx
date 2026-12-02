@@ -39,3 +39,23 @@ describe("Tabs in forced-colors mode (Chromium)", () => {
 		}
 	});
 });
+
+// lg 를 더하면서 탭 높이가 sm 32 · md 40 · lg 48 로 한 단계씩 커져야 한다 (#1227)
+describe("Tabs size (Chromium)", () => {
+	it.each([
+		["sm", 32],
+		["md", 40],
+		["lg", 48],
+	] as const)("%s tab is %ipx tall", (size, height) => {
+		const { container } = render(
+			<Tabs size={size} defaultValue="a">
+				<TabList aria-label="상품">
+					<Tab value="a">정보</Tab>
+					<Tab value="b">후기</Tab>
+				</TabList>
+			</Tabs>,
+		);
+		const tab = container.querySelector(".tabs_tab") as HTMLElement;
+		expect(tab.getBoundingClientRect().height).toBe(height);
+	});
+});

@@ -113,6 +113,12 @@
     @include token.responsive_height(token.$tap_target_compact); // 40 → 48
     padding: 0 token.$spacing_16;
   }
+
+  &_size_lg &_item {
+    @include token.body_medium_medium;
+    @include token.responsive_height(token.$tap_target_comfortable); // 48 → 56 (#1227)
+    padding: 0 token.$spacing_20;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

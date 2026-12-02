@@ -1049,3 +1049,37 @@ describe("DatePicker min · max · isDateDisabled (#1167)", () => {
 		expect(onValueChange).toHaveBeenCalledWith("2026-04-07");
 	});
 });
+
+// value 를 주지 않으면 내부 상태로 동작한다. value={undefined} 는 지금처럼 "제어형 · 빈 값" 이다 (#1225)
+describe("DatePicker uncontrolled", () => {
+	const triggers = () => screen.getAllByRole("combobox");
+
+	it("starts from defaultValue and keeps what the user picks", () => {
+		render(<DatePicker defaultValue="2026-01-02" />);
+		expect(triggers().map((t) => t.textContent)).toEqual(
+			expect.arrayContaining([expect.stringContaining("2026")]),
+		);
+		fireEvent.click(triggers()[2]!);
+		fireEvent.click(screen.getByRole("option", { name: "15" }));
+		expect(triggers()[2]).toHaveTextContent("15");
+	});
+
+	it("stays controlled when value is passed as undefined", () => {
+		const onValueChange = vi.fn();
+		render(<DatePicker value={undefined} onValueChange={onValueChange} variant="calendar" />);
+		expect(screen.queryByText(/2026-/)).toBeNull();
+		expect(onValueChange).not.toHaveBeenCalled();
+	});
+
+	it("returns to defaultValue when the form resets", async () => {
+		const { container } = render(
+			<form>
+				<DatePicker defaultValue="2026-01-02" />
+			</form>,
+		);
+		fireEvent.click(triggers()[2]!);
+		fireEvent.click(screen.getByRole("option", { name: "15" }));
+		(container.querySelector("form") as HTMLFormElement).reset();
+		await waitFor(() => expect(triggers()[2]).toHaveTextContent("02"));
+	});
+});

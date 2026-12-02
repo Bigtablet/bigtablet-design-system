@@ -4,6 +4,27 @@
 
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
+## [5.4.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.4.0) - 2026-12-02
+- `Combobox` · `DatePicker` · `MonthPicker` · `TimePicker` · `DateRangePicker` · `OtpInput` 에 `defaultValue` 를 추가했습니다 - `value` prop 을 빼면 비제어형으로 동작하고, 감싼 `<form>` 이 reset 되면 `defaultValue` 로 돌아갑니다. 이 여섯은 `value` 키가 **있으면** 제어형입니다(`value={undefined}` 는 제어형 · 빈 값). 날짜 · 시각 컴포넌트의 `onValueChange` 는 선택 prop 이 됐습니다
+- 크기 단계를 맞췄습니다 - `Checkbox` 에 `size`(sm · md · lg), `Switch` · `SegmentedControl` · `Tabs` · `IconButton` · `CopyButton` 에 `lg`, `TimePicker` · `DateRangePicker` 에 `size` 를 추가했습니다
+- `Sidebar` · `NavBar` 에 `navLabel` 을 추가했습니다 - 메뉴 영역 이름이 기본 "사이드 메뉴" · "상단 메뉴" 로 붙습니다. Vanilla `Sidebar()` 도 `navLabel` · `data-nav-label` 로 같습니다
+- 입력칸 테두리 토큰 `color_border_input` · `color_border_input_hover`(CSS 변수 `--bt-color-border-input` · `--bt-color-border-input-hover`)를 추가했습니다
+- (렌더 변경) 입력칸 테두리가 배경 대비 3:1 이상으로 진해졌습니다 - TextField · Textarea · Dropdown 계열 · Combobox · TagInput · OtpInput, Vanilla TextField · Dropdown · DatePicker
+- (렌더 변경) 비활성 입력칸이 `variant` 와 무관하게 한 모양입니다 - 흐린 배경 + 옅은 테두리 + 한 번만 흐린 글자. TextField · Textarea 는 글자를 두 번 흐려 값이 거의 안 보이던 것이 읽히게 됐고, filled 비활성에는 옅은 테두리가 생깁니다. Dropdown 계열 · DatePicker 달력형 · Vanilla 도 같습니다
+- (렌더 변경) `Switch` 기본 크기가 sm 에서 md 가 됐습니다. 예전 크기는 `size="sm"` · Vanilla `.bt-switch--sm`
+- (렌더 변경) `Radio` 원이 md 24px(sm 20 · lg 28)이 되고 배치가 `Checkbox` 와 같아졌습니다. Vanilla `.bt-checkbox` · `.bt-radio` 도 React 와 같은 크기 · 여백입니다
+- (렌더 변경) `Combobox` · `TagInput` 높이 · 여백 · 글자가 같은 `size` 의 Dropdown · TextField 와 같아졌습니다
+- (렌더 변경) `ListItem` 자동 정렬 - 글 줄이 둘 이하면 가운데, 셋 이상이면 위입니다. 이동 화살표도 줄 정렬을 따릅니다
+- (렌더 변경) `LinearProgress` 남은 단계 점 테두리가 진해졌습니다 (배경 대비 1.26:1 → 3:1 이상)
+- (렌더 변경) `Toast` 닫기 버튼의 누르는 칸이 32px 입니다 (보이는 크기 20px 그대로). React · Vanilla
+- (렌더 변경) 긴 글과 한 줄에 둔 `Button` 이 낱말 중간에서 접히지 않고, `IconButton` 이 줄어들지 않습니다
+- `DataView` 검색 결과가 0건이면 "데이터 없음" 대신 검색어와 "검색어 지우기" 를 보이고 스크린리더에 알립니다. 검색칸이 있으면 숨은 `role="status"` 가 늘 있어, 테스트에서 `getByRole("status")` 로 선택 개수를 찾았다면 둘이 잡힐 수 있습니다
+- 키보드 포커스가 사라지던 곳을 고쳤습니다 - Pagination · DateCalendar 가장자리, FilterBar 초기화, DataView 다시 시도. 부모가 로딩 상태를 먼저 그리고 나중에 바꿔도 유지됩니다
+- `AppShell` "본문으로 건너뛰기" 가 해시 라우팅 앱 · 링크 기본 동작을 막는 앱에서도 동작합니다
+- `OtpInput` 에 코드 일부를 붙여넣으면 그 칸부터 채우고, 좁은 화면에서 칸이 줄어듭니다. `Textarea` 미리 채운 값이 `maxLength` 를 넘으면 오류로 보입니다
+- Pagination `showPageJump` 에서 끝쪽 이전 · 다음을 터치해도 가상 키보드가 올라오지 않습니다 (React · Vanilla)
+- 모션 줄이기에서 `Checkbox` · `Radio` 체크 해제 애니메이션이 남던 것을 고쳤습니다
+
 ## [5.3.1](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.3.1) - 2026-11-30
 - (렌더 변경) 선택하지 않은 `Radio` 의 원 테두리가 1px 연회색에서 `Checkbox` 와 같은 2px 진한 색(`$color_text_heading`)이 됐습니다. 배경 대비가 1.26:1(다크 1.57:1)로 누를 수 있는 원인지 보이지 않았습니다 - 이제 18.7:1(다크 19.8:1)로 WCAG 1.4.11 을 넘깁니다. Vanilla `.bt-radio` · `.bt-checkbox` 도 같습니다
 - (렌더 변경) Windows 고대비(`forced-colors`)에서 선택된 `Radio` 의 가운데 점이 사라지던 것을 시스템 선택색(`Highlight`)으로 그립니다. React · Vanilla 모두

@@ -255,3 +255,27 @@ describe("Textarea #986", () => {
 		expect(onEnd).toHaveBeenCalledTimes(1);
 	});
 });
+
+// 미리 채운 값은 maxLength 를 지나 들어온다 - 칸 · 글자 수를 오류 상태로 둔다 (#1231)
+describe("Textarea over maxLength", () => {
+	it("marks a prefilled value longer than maxLength as invalid", () => {
+		const { container } = render(
+			<Textarea aria-label="메모" defaultValue={"가".repeat(12)} maxLength={10} showCounter />,
+		);
+		expect(screen.getByRole("textbox")).toHaveAttribute("aria-invalid", "true");
+		expect(container.querySelector(".textarea_counter_over")).toHaveTextContent("12/10");
+		expect(container.querySelector(".textarea_error")).not.toBeNull();
+		// 글자 수는 aria-hidden 이라 이유를 설명으로 따로 읽힌다
+		expect(screen.getByRole("textbox")).toHaveAccessibleDescription(
+			"글자 수 한도 10자를 넘었습니다 (지금 12자)",
+		);
+	});
+
+	it("stays valid within the limit", () => {
+		const { container } = render(
+			<Textarea aria-label="메모" defaultValue="가나" maxLength={10} showCounter />,
+		);
+		expect(screen.getByRole("textbox")).toHaveAttribute("aria-invalid", "false");
+		expect(container.querySelector(".textarea_counter_over")).toBeNull();
+	});
+});

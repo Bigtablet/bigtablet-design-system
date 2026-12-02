@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import * as React from "react";
 import { describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { Pagination as VanillaPagination } from "../../../vanilla/bigtablet.js";
@@ -74,5 +75,130 @@ describe("Pagination (Chromium)", () => {
 		expect(getComputedStyle(other).backgroundColor).toBe(transparent);
 		expect(getComputedStyle(other).boxShadow).toMatch(/0px 0px 0px 4px/);
 		el.remove();
+	});
+});
+
+// 이전 · 다음으로 첫 · 끝 쪽에 닿으면 그 버튼이 disabled 가 된다 - 포커스가 body 로 빠지지 않고 현재 쪽으로 간다.
+// Vanilla 는 이미 그렇게 한다 (#1237)
+describe("Pagination edge focus (Chromium)", () => {
+	const Demo = ({ start }: { start: number }) => {
+		const [current, setCurrent] = React.useState(start);
+		return <Pagination page={current} totalPages={5} onPageChange={setCurrent} />;
+	};
+
+	it.each([
+		["다음 페이지", 4, "5"],
+		["이전 페이지", 2, "1"],
+	] as const)(
+		"%s reaching the edge moves focus to the current page",
+		async (label, start, landed) => {
+			render(<Demo start={start} />);
+			const edge = screen.getByRole("button", { name: label });
+			edge.focus();
+			await userEvent.keyboard("{Enter}");
+			expect(edge).toBeDisabled();
+			expect(document.activeElement).toHaveAttribute("aria-current", "page");
+			expect(document.activeElement).toHaveTextContent(landed);
+		},
+	);
+
+	// Safari · macOS Firefox 는 클릭해도 버튼에 포커스를 주지 않는다 - 끝이 아닌 넘김에서는 포커스를 옮기지 않는다
+	it("leaves focus alone when the pressed button stays enabled", async () => {
+		render(<Demo start={2} />);
+		screen.getByRole("button", { name: "다음 페이지" }).click();
+		await expect
+			.poll(() => screen.getByRole("button", { name: "3" }))
+			.toHaveAttribute("aria-current", "page");
+		expect(document.activeElement).toBe(document.body);
+	});
+
+	// 제어형 부모가 변경을 받지 않았다가 나중에 다른 길로 끝 쪽에 가도 포커스를 가져가지 않는다
+	it("does not reuse a press the parent ignored", async () => {
+		const Ignoring = () => {
+			const [current, setCurrent] = React.useState(4);
+			const [, rerender] = React.useState(0);
+			return (
+				<>
+					<Pagination page={current} totalPages={5} onPageChange={() => rerender((n) => n + 1)} />
+					<button type="button" onClick={() => setCurrent(5)}>
+						끝으로
+					</button>
+				</>
+			);
+		};
+		render(<Ignoring />);
+		const next = screen.getByRole("button", { name: "다음 페이지" });
+		next.focus();
+		await userEvent.keyboard("{Enter}");
+		const jump = screen.getByRole("button", { name: "끝으로" });
+		jump.focus();
+		await userEvent.keyboard("{Enter}");
+		expect(next).toBeDisabled();
+		expect(document.activeElement).toBe(jump);
+	});
+
+	// 서버에서 받아 온 뒤 쪽을 바꾸는 부모 - 먼저 로딩 상태로 한 번 다시 그리고, 나중에 쪽을 바꾼다
+	it("still moves focus when the parent renders a loading state before changing page", async () => {
+		const Async = () => {
+			const [current, setCurrent] = React.useState(4);
+			const [loading, setLoading] = React.useState(false);
+			return (
+				<div aria-busy={loading || undefined}>
+					<Pagination
+						page={current}
+						totalPages={5}
+						onPageChange={(next) => {
+							setLoading(true);
+							setTimeout(() => {
+								setCurrent(next);
+								setLoading(false);
+							}, 50);
+						}}
+					/>
+				</div>
+			);
+		};
+		render(<Async />);
+		const next = screen.getByRole("button", { name: "다음 페이지" }) as HTMLButtonElement;
+		next.focus();
+		await userEvent.keyboard("{Enter}");
+		await expect.poll(() => next.disabled).toBe(true);
+		await expect.poll(() => document.activeElement?.getAttribute("aria-current")).toBe("page");
+	});
+
+	// 쪽 입력칸이 현재 쪽이면 터치로 누를 때 포커스를 옮기면 가상 키보드가 올라온다 - 키보드로 누를 때만 옮긴다
+	it("does not focus the page-jump input after a pointer press", async () => {
+		const Jump = () => {
+			const [current, setCurrent] = React.useState(4);
+			return <Pagination page={current} totalPages={5} onPageChange={setCurrent} showPageJump />;
+		};
+		render(<Jump />);
+		const next = screen.getByRole("button", { name: "다음 페이지" });
+		await userEvent.click(next);
+		expect(next).toBeDisabled();
+		expect(document.activeElement?.tagName).not.toBe("INPUT");
+	});
+
+	// 부모가 무시한 누름 뒤 빈 곳을 클릭해 포커스가 body 로 가면, 나중의 외부 쪽 변경이 포커스를 가져가지 않는다
+	it("forgets an ignored press after the next pointer press", async () => {
+		const Ignoring = () => {
+			const [current, setCurrent] = React.useState(4);
+			return (
+				<>
+					<Pagination page={current} totalPages={5} onPageChange={() => {}} />
+					<button type="button" tabIndex={-1} onClick={() => setCurrent(5)}>
+						밖에서 이동
+					</button>
+				</>
+			);
+		};
+		render(<Ignoring />);
+		const next = screen.getByRole("button", { name: "다음 페이지" }) as HTMLButtonElement;
+		next.focus();
+		await userEvent.keyboard("{Enter}");
+		await userEvent.click(document.body);
+		screen.getByRole("button", { name: "밖에서 이동" }).click();
+		await expect.poll(() => next.disabled).toBe(true);
+		expect(document.activeElement?.getAttribute("aria-current")).not.toBe("page");
 	});
 });

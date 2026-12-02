@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import "../button/style.scss";
+import "../icon-button/style.scss";
 import { CopyButton } from "./index";
 
 const setWriteText = (writeText: () => Promise<void>) =>
@@ -44,5 +45,20 @@ describe("CopyButton states (Chromium, #1158)", () => {
 			fireEvent.click(button);
 		});
 		expect(button.getBoundingClientRect().width).toBe(before);
+	});
+});
+
+// lg 는 IconButton lg(56px)로 넘기고 아이콘도 한 단계(18px) 크다 (#1227)
+describe("CopyButton lg (Chromium)", () => {
+	it("renders a 56px icon button with an 18px glyph", () => {
+		const { container } = render(
+			<CopyButton size="lg" text="a8f3" iconOnly aria-label="코드 복사" />,
+		);
+		const button = (container.querySelector(".icon_button") as HTMLElement).getBoundingClientRect();
+		const glyph = (
+			container.querySelector(".icon_button svg") as SVGElement
+		).getBoundingClientRect();
+		expect([button.width, button.height]).toEqual([56, 56]);
+		expect([glyph.width, glyph.height]).toEqual([18, 18]);
 	});
 });

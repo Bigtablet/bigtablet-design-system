@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Field } from "../field";
@@ -570,5 +570,53 @@ describe("OtpInput", () => {
 		rerender(<OtpInput length={6} value="" onValueChange={() => {}} aria-label="OTP" />);
 		rerender(<OtpInput length={6} value="12456" onValueChange={() => {}} aria-label="OTP" />);
 		expect(inputs().map((i) => i.value)).toEqual(["1", "2", "4", "5", "6", ""]);
+	});
+});
+
+// value 를 주지 않으면 내부 상태로 동작한다 - 예전에는 입력한 숫자가 칸에 남지 않았다 (#1225)
+describe("OtpInput uncontrolled", () => {
+	it("starts from defaultValue and keeps typed digits", () => {
+		render(<OtpInput length={4} defaultValue="12" />);
+		const boxes = screen.getAllByRole("textbox") as HTMLInputElement[];
+		expect(boxes.map((b) => b.value)).toEqual(["1", "2", "", ""]);
+		fireEvent.change(boxes[2]!, { target: { value: "3" } });
+		expect((screen.getAllByRole("textbox") as HTMLInputElement[])[2]!.value).toBe("3");
+	});
+
+	it("returns to defaultValue when the form resets", async () => {
+		const { container } = render(
+			<form>
+				<OtpInput length={4} defaultValue="12" />
+			</form>,
+		);
+		fireEvent.change(screen.getAllByRole("textbox")[2]!, { target: { value: "3" } });
+		(container.querySelector("form") as HTMLFormElement).reset();
+		await waitFor(() =>
+			expect((screen.getAllByRole("textbox") as HTMLInputElement[]).map((b) => b.value)).toEqual([
+				"1",
+				"2",
+				"",
+				"",
+			]),
+		);
+	});
+});
+
+// 일부만 붙여넣으면 그 칸부터 채운다 - 처음부터 덮으면 맞게 쳐 둔 앞자리가 바뀌었다 (#1231)
+describe("OtpInput partial paste", () => {
+	it("fills from the pasted box when the paste is shorter than the code", () => {
+		const onChange = vi.fn();
+		render(<OtpInput length={6} value="123456" onValueChange={onChange} aria-label="OTP" />);
+		fireEvent.paste(screen.getAllByRole("textbox")[3]!, { clipboardData: { getData: () => "99" } });
+		expect(onChange).toHaveBeenLastCalledWith("123996");
+	});
+
+	it("still fills from the start when the whole code is pasted into any box", () => {
+		const onChange = vi.fn();
+		render(<OtpInput length={6} value="" onValueChange={onChange} aria-label="OTP" />);
+		fireEvent.paste(screen.getAllByRole("textbox")[3]!, {
+			clipboardData: { getData: () => "987654" },
+		});
+		expect(onChange).toHaveBeenLastCalledWith("987654");
 	});
 });

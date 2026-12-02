@@ -126,6 +126,10 @@ Modal · Button · TextField · Table · Dropdown 은 이 문서 각 섹션의 "
 
 Alert · Badge · Toast 는 4.1.0 에서 의미 색 prop 이 `variant` → `tone` 으로 바뀌었습니다. 렌더되는 클래스명(`.badge_variant_*`, `.alert_variant_*`)은 그대로입니다.
 
+**제어형 판정** — Combobox · DatePicker · MonthPicker · DateRangePicker · TimePicker · OtpInput 은 `value` prop 이 **있으면** 제어형입니다. `value={undefined}` 도 "제어형 · 빈 값" 이라, 비제어로 쓰려면 prop 을 아예 빼고 `defaultValue` 를 줍니다. TextField · Textarea · Dropdown · TagInput 은 `value` 가 `undefined` 가 아닐 때만 제어형입니다.
+
+**비활성 입력칸** — TextField · Textarea · Dropdown 계열 · Combobox · TagInput 은 `variant`(outline · filled)와 무관하게 비활성이 한 모양입니다. 흐린 배경(`bg_solid_dim`) + 옅은 테두리(`bg_disabled`) + 한 번만 흐린 글자(`text_disabled`). filled 도 비활성에서는 옅은 테두리가 생겨 테두리 없는 활성 filled 칸과 구분됩니다. Vanilla `.bt-text-field__input` · `.bt-dropdown__control` 도 같습니다.
+
 **문구 줄바꿈** — Toast `message`, Alert `message`, Modal `description`, InlineAlert · MediaCard `children`, EmptyState · ErrorState · PageHeader `description`, Hero `subtitle`, TextField · Textarea · FileInput · OtpInput `supportingText` 는 (문자열일 때) 두 문장 이상이면 문장마다 `.sentences_item`(`inline-block`)으로 묶어 줄이 문장 사이에서 먼저 끊깁니다. 마침표 · 물음표 · 느낌표로 끝나는 어절에서 나누고, 숫자 바로 뒤 마침표(`2026. 5. 21.`)는 날짜라 넘깁니다. 한 문장짜리는 마크업이 그대로이고, 문장 사이 공백이 남아 낭독 내용도 같습니다. 글을 담는 컴포넌트는 루트에 `wrap_keep_all` 이 걸려 어절 중간에서 끊기지 않습니다. 두 문장 이상이면 문장 안에서 `~의` 꾸밈말 · 관형사(이 · 그 · 모든 · 첫 …)와 다음 어절(최대 3어절)을 `.sentences_phrase` 로 묶어 "이 아래의 / 컴포넌트에서" 처럼 꾸밈 관계 사이에서 줄이 갈리지 않습니다.
 
 앱이 직접 그리는 문단도 같은 규칙으로 나누려면 `Sentences` 를 씁니다. 규칙을 앱에 따로 두면 한쪽만 고쳐 화면마다 줄바꿈이 갈립니다. 띄어쓰기 없는 언어(ja · zh)는 나누지 않고 원문 그대로 둡니다.
@@ -1219,9 +1223,10 @@ import { Switch } from '@bigtablet/design-system';
 const [isOn, setIsOn] = useState(false);
 <Switch aria-label="알림 받기" checked={isOn} onCheckedChange={setIsOn} />
 
-// Sizes
+// Sizes - 기본은 md (예전 기본값은 sm, #1229)
 <Switch aria-label="알림 받기" size="sm" />
 <Switch aria-label="알림 받기" size="md" />
+<Switch aria-label="알림 받기" size="lg" />
 ```
 
 #### 히트 영역은 트랙보다 넓습니다
@@ -1523,7 +1528,7 @@ const [code, setCode] = useState('');
 />
 ```
 
-> **제어형 전용**: `value` + `onValueChange` 를 항상 함께 넘겨야 합니다 (비제어 모드 없음). 전체 코드를 한 번에 붙여넣거나 SMS 자동완성으로 받으면 각 자리에 자동 분배됩니다.
+> **제어형 · 비제어형 둘 다**: `value` 를 주면 제어형, 빼면 `defaultValue` 에서 시작하는 비제어형입니다. `value={undefined}` 는 "제어형 · 빈 값" 으로 읽습니다. 전체 코드를 한 번에 붙여넣거나 SMS 자동완성으로 받으면 각 자리에 자동 분배됩니다.
 
 ---
 
@@ -1952,7 +1957,7 @@ const [tab, setTab] = useState("overview");
 #### DOM 구조 (SCSS override 시 참고)
 
 ```
-.tabs (+ tabs_variant_line, tabs_size_sm | tabs_size_md)
+.tabs (+ tabs_variant_line, tabs_size_sm | tabs_size_md | tabs_size_lg)
 ├── .tabs_list (+ tabs_list_line)
 │   ├── span.tabs_indicator (+ tabs_indicator_line)  ← aria-hidden, 활성 tab 으로 슬라이드
 │   └── button.tabs_tab (+ tabs_tab_active)
@@ -3153,8 +3158,9 @@ import { User, MoreVertical } from 'lucide-react';
   onClick={() => console.log('clicked')}
 />
 
-// 정렬
-<ListItem label="중앙 정렬" alignment="middle" leadingElement={<User />} />
+// 정렬 - 주지 않으면 글 줄이 둘 이하면 가운데, 셋 이상이면 위 (끝 요소 · 이동 화살표도 같은 줄 정렬)
+// 보조 문구가 길어 여러 줄로 감기면 alignment="top" 을 직접 준다
+<ListItem label="위 정렬" supportingText="긴 설명 …" alignment="top" leadingElement={<User />} />
 
 // rich content - 텍스트 슬롯에 노드 인라인 (string·ReactNode 모두 허용)
 <ListItem
@@ -4182,10 +4188,11 @@ import { DataView, Dropdown } from '@bigtablet/design-system';
 />
 ```
 
-동작 규칙 세 가지:
+동작 규칙:
 
 - **로딩 중에는 빈 상태를 띄우지 않습니다.** `Table` 이 스켈레톤을 그리므로, 빈 배열 + 로딩을 empty 로 처리하면 "없음 → 스켈레톤 → 데이터" 로 두 번 깜빡입니다
-- **`refetch` 가 없으면 재시도 버튼도 없습니다.** 누를 수 없는 버튼을 띄우지 않습니다
+- **검색어로 0건이면 "데이터 없음" 과 구분합니다.** 기본 빈 상태가 `'검색어' 검색 결과가 없습니다` 와 "검색어 지우기" 버튼(`onSearchChange("")` 후 검색칸으로 포커스)을 보이고, 같은 문구를 숨은 `role="status"` 로 읽어 줍니다. `empty` 를 주면 그것이 우선합니다
+- **`refetch` 가 없으면 재시도 버튼도 없습니다.** 누를 수 없는 버튼을 띄우지 않습니다. 키보드로 다시 시도해 오류가 풀리면 포커스를 목록 안 첫 칸(없으면 목록 상자)으로 옮깁니다 - 버튼이 사라지며 포커스가 페이지 처음으로 빠지지 않게
 - **선택 개수는 `role="status"` 로 알립니다.** 액션 줄이 시각적으로만 나타나면 키보드 사용자는 무엇이 가능해졌는지 모릅니다
 
 > **선택 체크박스 라벨은 기본값이 순번입니다.** `"13번째 행 선택"` 이라 스크린리더 사용자는 어떤

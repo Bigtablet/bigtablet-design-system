@@ -229,6 +229,36 @@ export const DateCalendar = ({
 	}
 
 	const view = { year: focused.year, month: focused.month };
+
+	// 넘김 버튼으로 min · max 달에 닿으면 그 버튼이 disabled 가 되어 포커스가 body 로 빠졌다 -
+	// 그때는 그 달의 날짜 칸(방향키로 움직이는 칸)으로 옮긴다 (Pagination 과 같다, #1237)
+	const navPressedRef = React.useRef<HTMLButtonElement | null>(null);
+	// 다음 포인터 누름(빈 곳 클릭 포함)이면 기록을 잊는다 - 부모가 달을 안 바꾼 기록이 나중의 무관한 변경에서
+	// 포커스를 가져가지 않게 (Pagination 과 같다)
+	const rememberNav = (button: HTMLButtonElement) => {
+		navPressedRef.current = button;
+		document.addEventListener(
+			"pointerdown",
+			() => {
+				if (navPressedRef.current === button) navPressedRef.current = null;
+			},
+			{ once: true, capture: true },
+		);
+	};
+	// biome-ignore lint/correctness/useExhaustiveDependencies: 달이 바뀐 뒤 포커스를 확인하려는 트리거다
+	React.useEffect(() => {
+		// 누른 버튼이 실제로 disabled 가 됐을 때만 옮긴다. Safari · macOS Firefox 는 클릭해도 버튼에 포커스를 주지 않아
+		// activeElement 만 보면 마우스로 누를 때마다 옮겨 버린다. 다른 곳에 포커스가 있으면 건드리지 않는다
+		const pressed = navPressedRef.current;
+		navPressedRef.current = null;
+		if (!pressed?.disabled) return;
+		const active = document.activeElement;
+		if (active && active !== document.body && active !== pressed) return;
+		gridRef.current?.querySelector<HTMLButtonElement>('button[tabindex="0"]')?.focus();
+	}, [view.year, view.month]);
+	// 누른 기록은 달이 바뀔 때만 쓰고 비운다. 렌더마다 비우면 먼저 로딩 상태를 그리고 나중에 달을 바꾸는
+	// 부모(서버에서 받아 온 뒤 이동)에서 기록이 사라져 포커스가 빠졌다. 남은 기록은 포커스를 빼앗지 못한다 -
+	// 포커스가 body 나 누른 버튼에 있을 때만 옮기고, 그 버튼이 비활성이 되면 어차피 포커스가 빠진다
 	const viewIdx = monthIndex(view.year, view.month);
 
 	const titleId = React.useId();
@@ -304,7 +334,10 @@ export const DateCalendar = ({
 					type="button"
 					className="date_calendar_nav"
 					aria-label={prevLabel}
-					onClick={() => focusDate(addMonths(focused, -1), false)}
+					onClick={(e) => {
+						rememberNav(e.currentTarget);
+						focusDate(addMonths(focused, -1), false);
+					}}
 					disabled={viewIdx <= minIdx}
 					data-focus-trap-skip-autofocus=""
 				>
@@ -317,7 +350,10 @@ export const DateCalendar = ({
 					type="button"
 					className="date_calendar_nav"
 					aria-label={nextLabel}
-					onClick={() => focusDate(addMonths(focused, 1), false)}
+					onClick={(e) => {
+						rememberNav(e.currentTarget);
+						focusDate(addMonths(focused, 1), false);
+					}}
 					disabled={viewIdx >= maxIdx}
 					data-focus-trap-skip-autofocus=""
 				>

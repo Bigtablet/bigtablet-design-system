@@ -50,7 +50,7 @@
     position: relative;
     display: flex;          // control이 fieldset 전체 채우게
     align-items: stretch;   // control이 vertical 꽉 채워서 내부 align-items: center가 정확히 작동
-    border: token.$border_width_standard solid token.$color_border_default;
+    border: token.$border_width_standard solid token.$color_border_input;
     border-radius: token.$radius_lg;
     background-color: token.$color_bg_solid;
     box-sizing: border-box;
@@ -59,7 +59,7 @@
       background-color token.$transition_base;
 
     &:hover:not(.is_open):not(.is_disabled) {
-      border-color: token.$color_border_hover;
+      border-color: token.$color_border_input_hover;
     }
 
     &.is_open {
@@ -83,7 +83,7 @@
     background-color: token.$color_bg_solid_dim;
 
     &:hover:not(.is_open):not(.is_disabled) {
-      border-color: token.$color_border_hover;
+      border-color: token.$color_border_input_hover;
     }
 
     &.is_open {
@@ -91,10 +91,10 @@
       background-color: token.$color_bg_solid;
     }
 
-    // filled 는 테두리가 없는 게 정체성이라 disabled 에서도 되살리지 않는다.
-    // 비활성 신호는 dim 배경 + control 의 opacity 로 준다.
+    // 비활성은 variant 와 무관하게 한 모양 - 옅은 테두리를 받아 테두리 없는 활성 filled 칸과 구분된다.
+    // 이 블록이 위 base `.is_disabled` 와 특이도가 같고 뒤에 있어 다시 적는다
     &.is_disabled {
-      border-color: transparent;
+      border-color: token.$color_bg_disabled;
     }
   }
 
@@ -134,12 +134,21 @@
       box-shadow: token.$focus_ring;
     }
 
+    // 비활성 글자는 TextField · Combobox 와 같은 토큰으로 칠한다 - opacity 로 흐리면 caption 색이
+    // 한 번 더 옅어져 같은 폼의 다른 비활성 입력보다 밝게 보였다 (#1223). 안쪽 placeholder ·
+    // 아이콘은 각자 색이 있어 아래에서 이 색을 따라가게 한다.
     &:disabled,
     &.is_disabled {
       cursor: not-allowed;
-      opacity: token.$opacity_38;
-      color: token.$color_text_caption;
+      color: token.$color_text_disabled;
     }
+  }
+
+  &_control:disabled &_placeholder,
+  &_control:disabled &_icon,
+  &_control.is_disabled &_placeholder,
+  &_control.is_disabled &_icon {
+    color: inherit;
   }
 
   // ── Value / Placeholder ───────────────────────────────────────────────────────

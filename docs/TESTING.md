@@ -421,15 +421,15 @@ it("calls callback with correct arguments", () => {
 
 ### 현재 커버리지 현황
 
-`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2046 passed · 1 skipped.
+`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2088 passed · 1 skipped.
 
 > 아래 표와 CI 리포트는 모두 `unit` 프로젝트 기준입니다.
 
 | 전체 | Stmts | Branch | Funcs | Lines |
 |------|-------|--------|-------|-------|
-| **All files** | **92.09%** | **90.41%** | **93.3%** | **94.02%** |
+| **All files** | **91.95%** | **90%** | **93.14%** | **93.92%** |
 
-아래는 **100% 미만**인 것만 나열한 것입니다 (43개는 전 지표 100% 라 빠져 있습니다).
+아래는 **100% 미만**인 것만 나열한 것입니다 (38개는 전 지표 100% 라 빠져 있습니다).
 
 | 파일 | Stmts | Branch | Funcs | Lines |
 |------|-------|--------|-------|-------|
@@ -443,9 +443,9 @@ it("calls callback with correct arguments", () => {
 | ui/display/accordion | 100% | 94.74% | 100% | 100% |
 | ui/display/avatar | 100% | 82.76% | 100% | 100% |
 | ui/display/chip | 96.43% | 98.08% | 85.71% | 100% |
-| ui/display/data-view | 100% | 98.51% | 100% | 100% |
+| ui/display/data-view | 98.61% | 97.83% | 100% | 100% |
 | ui/display/hero | 92.86% | 88.89% | 100% | 100% |
-| ui/display/list-item | 100% | 94.12% | 100% | 100% |
+| ui/display/list-item | 100% | 93.55% | 100% | 100% |
 | ui/display/media-card | 93.75% | 88.24% | 100% | 100% |
 | ui/display/prose | 75.68% | 53.33% | 100% | 78.79% |
 | ui/display/table | 98.32% | 96.86% | 96.97% | 99.01% |
@@ -453,24 +453,29 @@ it("calls callback with correct arguments", () => {
 | ui/feedback/linear-progress | 100% | 75% | 100% | 100% |
 | ui/feedback/toast | 97.89% | 92.31% | 100% | 100% |
 | ui/feedback/top-loading | 100% | 95% | 100% | 100% |
-| ui/forms/checkbox | 95.83% | 91.67% | 100% | 100% |
-| ui/forms/combobox | 100% | 99.1% | 95% | 100% |
-| ui/forms/date-calendar | 99.41% | 98.67% | 100% | 100% |
-| ui/forms/date-picker | 95.96% | 92.96% | 100% | 100% |
+| ui/forms/checkbox | 95.83% | 92% | 100% | 100% |
+| ui/forms/combobox | 100% | 98.29% | 95.45% | 100% |
+| ui/forms/date-calendar | 96.24% | 93.71% | 97.73% | 97.5% |
+| ui/forms/date-picker | 96.17% | 93.13% | 100% | 100% |
+| ui/forms/date-range-picker | 97.44% | 97.83% | 100% | 100% |
 | ui/forms/dropdown | 98.91% | 93.63% | 100% | 98.75% |
 | ui/forms/file-input | 90.91% | 90.36% | 100% | 93.41% |
+| ui/forms/filter-bar | 90.91% | 94.23% | 80% | 96.43% |
 | ui/forms/form | 100% | 92% | 100% | 100% |
 | ui/forms/image-cropper | 83.13% | 82.24% | 78.12% | 84.62% |
+| ui/forms/otp-input | 100% | 97.96% | 100% | 100% |
 | ui/forms/segmented-control | 97.22% | 94.34% | 100% | 100% |
 | ui/forms/tag-input | 97.03% | 94% | 94.12% | 98.85% |
-| ui/forms/text-field | 94.03% | 93.4% | 100% | 96.72% |
-| ui/forms/textarea | 80% | 70.64% | 85.71% | 81.94% |
-| ui/forms/time-picker | 93.75% | 94.62% | 94.44% | 100% |
+| ui/forms/text-field | 95.52% | 94.34% | 100% | 96.72% |
+| ui/forms/textarea | 80.72% | 73.98% | 85.71% | 82.67% |
+| ui/forms/time-picker | 95.56% | 94.06% | 100% | 100% |
+| ui/general/copy-button | 100% | 96.67% | 100% | 100% |
+| ui/layout/app-shell | 92.86% | 94.74% | 100% | 100% |
 | ui/navigation/bottom-nav | 95.83% | 91.67% | 100% | 95.83% |
 | ui/navigation/menu | 98.92% | 96.92% | 100% | 100% |
-| ui/navigation/nav-bar | 81.3% | 69.05% | 80% | 86.36% |
-| ui/navigation/pagination | 100% | 98.72% | 100% | 100% |
-| ui/navigation/sidebar | 86.84% | 90.91% | 80% | 89.19% |
+| ui/navigation/nav-bar | 81.45% | 69.77% | 80% | 86.49% |
+| ui/navigation/pagination | 92.97% | 86.02% | 92.31% | 93.52% |
+| ui/navigation/sidebar | 86.84% | 91.18% | 80% | 89.19% |
 | ui/navigation/stepper | 86.67% | 86.84% | 87.5% | 96.15% |
 | ui/navigation/tabs | 96.83% | 89.23% | 100% | 99.07% |
 | ui/overlay/modal | 76.92% | 82.83% | 73.91% | 80.95% |

@@ -38,8 +38,13 @@ describe("ListItem", () => {
 		expect(container.firstChild).toHaveClass("list_item_align_middle");
 	});
 
-	it("auto-aligns multi-line (with supportingText) to top", () => {
+	it("auto-aligns two lines to middle so trailing controls line up across rows", () => {
 		const { container } = render(<ListItem label="Label" supportingText="Sup" />);
+		expect(container.firstChild).toHaveClass("list_item_align_middle");
+	});
+
+	it("auto-aligns three or more lines to top", () => {
+		const { container } = render(<ListItem label="Label" supportingText="Sup" metadata="Meta" />);
 		expect(container.firstChild).toHaveClass("list_item_align_top");
 	});
 
@@ -146,8 +151,10 @@ describe("ListItem", () => {
 		expect(screen.getByTestId("meta")).toBeInTheDocument();
 	});
 
-	it("ReactNode overline still triggers multi-line (top) auto-alignment", () => {
-		const { container } = render(<ListItem label="Label" overline={<span>OV</span>} />);
+	it("counts a ReactNode overline as a line - with supporting text it is three lines (top)", () => {
+		const { container } = render(
+			<ListItem label="Label" overline={<span>OV</span>} supportingText="Sup" />,
+		);
 		expect(container.firstChild).toHaveClass("list_item_align_top");
 	});
 

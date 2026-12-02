@@ -1,7 +1,7 @@
 "use client";
 
-import type * as React from "react";
-import { cn, type SafeHTMLProps } from "../../../utils";
+import * as React from "react";
+import { cn, firstTabbable, type SafeHTMLProps } from "../../../utils";
 import { Spinner } from "../../feedback/spinner";
 import { Button } from "../../general/button";
 import { useLocaleText } from "../../system/locale-provider";
@@ -85,6 +85,40 @@ export const FilterBar = ({
 	const submitBlocked = disabled || loading || !canSubmit;
 	const showSubmit = submitMode === "submit";
 	const showActions = Boolean(onReset) || showSubmit;
+	const fieldsRef = React.useRef<HTMLDivElement>(null);
+	// 초기화하면 버튼이 곧 비활성(canReset=false)이 된다 - 키보드로 누르면 포커스가 그 버튼에서
+	// body 로 빠져 처음부터 다시 Tab 을 눌러야 했다. 키보드로 눌렀고 그 버튼이 실제로 비활성이 됐을 때만
+	// 첫 필터 칸으로 옮긴다: 버튼이 살아 있으면(canReset 기본 true) 포커스는 그 자리가 맞고,
+	// 마우스 · 터치로 누른 경우까지 칸에 포커스를 주면 모바일에서 가상 키보드가 갑자기 올라온다.
+	// 키보드(Enter · Space)로 생긴 click 은 detail 이 0 이다. Pagination 과 같은 패턴 (#1237)
+	const pressedResetRef = React.useRef<HTMLButtonElement | null>(null);
+	const handleReset = (e: React.MouseEvent<HTMLButtonElement>) => {
+		// 매번 덮어쓴다 - 커밋 없이 끝난 키보드 누름이 다음 마우스 누름의 비활성화로 이어지지 않게
+		pressedResetRef.current = e.detail === 0 ? e.currentTarget : null;
+		// 다음 포인터 누름(빈 곳 클릭 포함)이면 기록을 잊는다 - 무시된 초기화가 나중의 무관한 비활성화로 이어지지 않게
+		const pressed = pressedResetRef.current;
+		if (pressed) {
+			document.addEventListener(
+				"pointerdown",
+				() => {
+					if (pressedResetRef.current === pressed) pressedResetRef.current = null;
+				},
+				{ once: true, capture: true },
+			);
+		}
+		onReset?.();
+	};
+	// 커밋마다 보되, 누른 버튼이 실제로 비활성이 된 커밋에서만 쓰고 비운다. 첫 커밋에 비우면 먼저 로딩 상태를
+	// 그리고 나중에 초기화하는 부모에서 기록이 사라졌다. 남은 기록은 포커스를 빼앗지 못한다 - 포커스가 body 나
+	// 누른 버튼에 있을 때만 옮기고, 다음 클릭이 기록을 덮어쓴다
+	React.useEffect(() => {
+		const pressed = pressedResetRef.current;
+		if (!pressed?.disabled || !fieldsRef.current) return;
+		pressedResetRef.current = null;
+		const active = document.activeElement;
+		if (active && active !== document.body && active !== pressed) return;
+		firstTabbable(fieldsRef.current)?.focus();
+	});
 
 	return (
 		// biome-ignore lint/a11y/useSemanticElements: `<search>` 는 Safari 17 · Chrome 118 부터라 그 이전엔 랜드마크가 사라진다. form 에 role 을 두면 aria-label 과 form 속성이 한 요소에 모인다
@@ -109,11 +143,18 @@ export const FilterBar = ({
 				if (!submitBlocked) onSubmit?.();
 			}}
 		>
-			<div className="filter_bar_fields">{children}</div>
+			<div ref={fieldsRef} className="filter_bar_fields">
+				{children}
+			</div>
 			{showActions ? (
 				<div className="filter_bar_actions">
 					{onReset ? (
-						<Button type="button" variant="text" disabled={disabled || !canReset} onClick={onReset}>
+						<Button
+							type="button"
+							variant="text"
+							disabled={disabled || !canReset}
+							onClick={handleReset}
+						>
 							{resetLabel}
 						</Button>
 					) : null}

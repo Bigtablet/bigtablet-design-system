@@ -42,6 +42,8 @@ export function Pagination(element, options = {}) {
 		...options,
 	};
 	const hintId = `bt-pagination-hint-${++hintSeq}`;
+	// 이전 · 다음을 포인터로 눌렀는지 - 끝쪽 포커스 되돌림에서 쪽 입력칸을 건너뛸지 정한다
+	let navByPointer = false;
 
 	// 범위 보정 - data-page 가 total 을 넘거나 음수여도 활성 쪽·이전/다음 링크가 범위 안에 있게
 	// 숫자가 아니면(NaN · undefined) 1 로 - Math.max(1, NaN) 은 NaN 이라 보정이 그대로 번진다
@@ -129,8 +131,10 @@ export function Pagination(element, options = {}) {
 			const target = focusAction
 				? container.querySelector(`[data-action="${focusAction}"]`)
 				: current;
-			// 끝쪽에서 비활성이 된 이전·다음이면 현재 쪽으로
-			(target && !target.disabled ? target : current)?.focus();
+			// 끝쪽에서 비활성이 된 이전·다음이면 현재 쪽으로. 현재 쪽이 입력칸(showPageJump)인데 터치 · 마우스로
+			// 눌렀으면 옮기지 않는다 - 모바일 가상 키보드가 올라온다 (React Pagination 과 같은 판단)
+			const fallback = navByPointer && current?.tagName === "INPUT" ? null : current;
+			(target && !target.disabled ? target : fallback)?.focus();
 		}
 
 		if (config.showPageJump) {
@@ -171,10 +175,16 @@ export function Pagination(element, options = {}) {
 		const nextBtn = container.querySelector('[data-action="next"]');
 
 		if (prevBtn) {
-			prevBtn.addEventListener("click", () => setPage(config.page - 1));
+			prevBtn.addEventListener("click", (e) => {
+				navByPointer = e.detail !== 0;
+				setPage(config.page - 1);
+			});
 		}
 		if (nextBtn) {
-			nextBtn.addEventListener("click", () => setPage(config.page + 1));
+			nextBtn.addEventListener("click", (e) => {
+				navByPointer = e.detail !== 0;
+				setPage(config.page + 1);
+			});
 		}
 	}
 

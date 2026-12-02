@@ -13,11 +13,13 @@ export interface LocaleMessages {
 	"copyButton.copied": string;
 	"copyButton.copy": string;
 	"copyButton.failed": string;
+	"dataView.clearSearch": string;
 	"dataView.clearSelection": string;
 	"dataView.empty": string;
 	"dataView.errorTitle": string;
 	"dataView.retry": string;
 	"dataView.search": string;
+	"dataView.searchEmpty": string; // {query}
 	"dataView.selectionSummary": string; // {count}
 	"table.empty": string;
 	"table.rowClickHint": string;
@@ -81,6 +83,7 @@ export interface LocaleMessages {
 	"textField.clear": string;
 	"textField.passwordHide": string;
 	"textField.passwordShow": string;
+	"textarea.overLimit": string; // {max} {count}
 	"timePicker.clear": string;
 	"timePicker.hour": string;
 	"timePicker.minute": string;
@@ -93,11 +96,13 @@ export interface LocaleMessages {
 	"appShell.skipLink": string;
 	"bottomNav.label": string;
 	"breadcrumb.label": string;
+	"navBar.label": string;
 	"pagination.jumpInvalid": string; // {total}
 	"pagination.jumpLabel": string; // {page} {total}
 	"pagination.label": string;
 	"pagination.next": string;
 	"pagination.prev": string;
+	"sidebar.label": string;
 	"sidebar.toggle": string;
 	"stepper.current": string;
 	"stepper.done": string;
@@ -115,11 +120,13 @@ export const ko: LocaleMessages = {
 	"copyButton.copied": "복사됨",
 	"copyButton.copy": "복사",
 	"copyButton.failed": "복사하지 못했습니다",
+	"dataView.clearSearch": "검색어 지우기",
 	"dataView.clearSelection": "선택 해제",
 	"dataView.empty": "데이터가 없습니다",
 	"dataView.errorTitle": "불러오지 못했습니다",
 	"dataView.retry": "다시 시도",
 	"dataView.search": "검색",
+	"dataView.searchEmpty": "'{query}' 검색 결과가 없습니다",
 	"dataView.selectionSummary": "{count}개 선택됨",
 	"table.empty": "데이터가 없습니다",
 	"table.rowClickHint": "클릭 가능한 행",
@@ -182,6 +189,7 @@ export const ko: LocaleMessages = {
 	"textField.clear": "지우기",
 	"textField.passwordHide": "비밀번호 숨기기",
 	"textField.passwordShow": "비밀번호 표시",
+	"textarea.overLimit": "글자 수 한도 {max}자를 넘었습니다 (지금 {count}자)",
 	"timePicker.clear": "시각 지우기",
 	"timePicker.hour": "시",
 	"timePicker.minute": "분",
@@ -193,11 +201,13 @@ export const ko: LocaleMessages = {
 	"appShell.skipLink": "본문으로 건너뛰기",
 	"bottomNav.label": "주요 메뉴",
 	"breadcrumb.label": "현재 위치",
+	"navBar.label": "상단 메뉴",
 	"pagination.jumpInvalid": "1–{total} 사이 숫자를 적어 주세요",
 	"pagination.jumpLabel": "현재 {page}쪽 - 이동할 쪽 번호 (1–{total})",
 	"pagination.label": "페이지 이동",
 	"pagination.next": "다음 페이지",
 	"pagination.prev": "이전 페이지",
+	"sidebar.label": "사이드 메뉴",
 	"sidebar.toggle": "사이드바 토글",
 	"stepper.current": "현재 단계",
 	"stepper.done": "완료",
@@ -212,11 +222,13 @@ export const en: LocaleMessages = {
 	"copyButton.copied": "Copied",
 	"copyButton.copy": "Copy",
 	"copyButton.failed": "Couldn't copy",
+	"dataView.clearSearch": "Clear search",
 	"dataView.clearSelection": "Clear selection",
 	"dataView.empty": "No data",
 	"dataView.errorTitle": "Could not load",
 	"dataView.retry": "Try again",
 	"dataView.search": "Search",
+	"dataView.searchEmpty": "No results for '{query}'",
 	"dataView.selectionSummary": "{count} selected",
 	"table.empty": "No data",
 	"table.rowClickHint": "Clickable row",
@@ -280,6 +292,7 @@ export const en: LocaleMessages = {
 	"textField.clear": "Clear",
 	"textField.passwordHide": "Hide password",
 	"textField.passwordShow": "Show password",
+	"textarea.overLimit": "Over the {max}-character limit ({count} now)",
 	"timePicker.clear": "Clear time",
 	"timePicker.hour": "Hour",
 	"timePicker.minute": "Minute",
@@ -291,11 +304,13 @@ export const en: LocaleMessages = {
 	"appShell.skipLink": "Skip to main content",
 	"bottomNav.label": "Main menu",
 	"breadcrumb.label": "Breadcrumb",
+	"navBar.label": "Top menu",
 	"pagination.jumpInvalid": "Enter a page from 1 to {total}",
 	"pagination.jumpLabel": "Page {page} - go to page (1–{total})",
 	"pagination.label": "Pagination",
 	"pagination.next": "Next page",
 	"pagination.prev": "Previous page",
+	"sidebar.label": "Side menu",
 	"sidebar.toggle": "Toggle sidebar",
 	"stepper.current": "Current step",
 	"stepper.done": "Completed",

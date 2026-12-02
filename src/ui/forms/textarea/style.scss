@@ -29,7 +29,7 @@
   // ── Container ──────────────────────────────────────────────────────────
 
   &_container {
-    border: token.$border_width_standard solid token.$color_border_default;
+    border: token.$border_width_standard solid token.$color_border_input;
     border-radius: token.$radius_lg;
     background-color: token.$color_bg_solid;
     box-sizing: border-box;
@@ -39,7 +39,7 @@
       background-color token.$transition_base;
 
     &:hover {
-      border-color: token.$color_border_hover;
+      border-color: token.$color_border_input_hover;
     }
 
     &:focus-within {
@@ -148,6 +148,15 @@
     font-variant-numeric: tabular-nums;
   }
 
+  &_sr_only {
+    @include token.visually_hidden;
+  }
+
+  // 한도를 넘은 미리 채운 값 (#1231)
+  &_counter_over {
+    color: token.$color_status_error_on_surface;
+  }
+
   // ── Error state ────────────────────────────────────────────────────────
 
   &_error {
@@ -177,10 +186,15 @@
       &:hover {
         border-color: token.$color_bg_disabled;
       }
+    }
 
-      > * {
-        opacity: token.$opacity_38;
-      }
+    // 글자는 color_text_disabled 한 번만 (TextField 와 같음) - 툴바만 흐린다
+    .textarea_toolbar {
+      opacity: token.$opacity_38;
+    }
+
+    .textarea_input::placeholder {
+      color: token.$color_text_disabled;
     }
 
     .textarea_label {

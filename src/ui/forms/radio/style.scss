@@ -5,7 +5,9 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: token.$spacing_8;
+  // Checkbox 와 같은 배치 - 바깥 여백 4 로 누르는 칸 48px, 원과 라벨 사이 12px(state layer 8 + 4) (#1229)
+  gap: token.$spacing_4;
+  padding: token.$spacing_4;
   cursor: pointer;
   user-select: none;
 
@@ -27,8 +29,8 @@
   // ── Dot (radio graphic) ────────────────────────────────────────────────
 
   &_dot {
-    width: token.$font_size_16;
-    height: token.$font_size_16;
+    width: token.$spacing_24; // 크기 클래스가 늘 붙지만 기본은 md 와 같게
+    height: token.$spacing_24;
     box-sizing: border-box;
 
     // 선택 전 링도 Checkbox 와 같은 굵기 · 색 - border_default(1px)는 배경 대비 1.26:1 로
@@ -45,34 +47,36 @@
   }
 
   &_label {
-    @include token.body_medium;
+    @include token.body_small;
     color: token.$color_text_heading;
   }
 
   // ── Sizes ──────────────────────────────────────────────────────────────
+  // Checkbox 와 같은 단계 - 원 sm 20 · md 24 · lg 28, 라벨 13 · 14 · 16 (#1229).
+  // 한 폼에 Checkbox · Radio 가 섞여도 크기와 글자가 맞는다
 
   &_size_sm {
     .radio_dot {
-      width: 1rem;
-      height: 1rem;
+      width: token.$spacing_20;
+      height: token.$spacing_20;
     }
 
     .radio_label {
-      @include token.label_small;
+      @include token.label_medium;
     }
   }
 
   &_size_md {
     .radio_dot {
-      width: 1.125rem;
-      height: 1.125rem;
+      width: token.$spacing_24;
+      height: token.$spacing_24;
     }
   }
 
   &_size_lg {
     .radio_dot {
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 28px; // Checkbox lg 와 같다 - 간격 토큰에 28 이 없다
+      height: 28px;
     }
 
     .radio_label {
@@ -123,30 +127,30 @@
     // background 는 bg_solid 그대로 - 가운데 비워서 ring 강조
   }
 
-  // default/sm: inner dot - ring 과 동일 색
+  // default/sm: inner dot - ring 과 동일 색. 점은 원의 절반 - 20 → 10 (안쪽 16 · 여백 3)
   &_input:checked ~ .radio_state_layer .radio_dot::after {
     content: "";
     position: absolute;
     left: 50%;
     top: 50%;
-    width: token.$spacing_8;
-    height: token.$spacing_8;
+    width: token.$spacing_10;
+    height: token.$spacing_10;
     transform: translate(-50%, -50%);
     background: token.$color_accent_default;
     border-radius: token.$radius_full;
     animation: radio_dot_in token.$transition_spring;
   }
 
-  // md: 18px 외부 → 16px 내부 → 내부 점 10px → 마진 3px (정수)
+  // md: 24px 외부 → 20px 내부 → 내부 점 12px → 여백 4px (정수)
   &_size_md &_input:checked ~ .radio_state_layer .radio_dot::after {
-    width: token.$spacing_10;
-    height: token.$spacing_10;
+    width: token.$spacing_12;
+    height: token.$spacing_12;
   }
 
-  // lg: 20px 외부 → 18px 내부 → 내부 점 10px → 마진 4px (정수)
+  // lg: 28px 외부 → 24px 내부 → 내부 점 14px → 여백 5px (정수)
   &_size_lg &_input:checked ~ .radio_state_layer .radio_dot::after {
-    width: token.$spacing_10;
-    height: token.$spacing_10;
+    width: 14px; // 원의 절반 - 간격 토큰에 14 가 없다
+    height: 14px;
   }
 }
 
@@ -172,6 +176,10 @@
 }
 
 // ── Reduced motion (WCAG 2.3.3) ──────────────────────────────────────────
+// 끄는 선택자를 켜는 선택자와 같은 특이도로 - `.radio_dot::after` 만으로는 `:checked ~ … ::after` 를
+// 이기지 못해 모션 줄이기에서도 점이 튀어나왔다 (#1233)
 @media (prefers-reduced-motion: reduce) {
-  .radio_dot::after { animation: none; }
+  .radio_input:checked ~ .radio_state_layer .radio_dot::after {
+    animation: none;
+  }
 }
