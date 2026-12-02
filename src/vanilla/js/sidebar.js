@@ -30,6 +30,8 @@ export function Sidebar(element, options = {}) {
 		width: pick("width", ds.width, Number.parseFloat),
 		collapsedWidth: pick("collapsedWidth", ds.collapsedWidth, Number.parseFloat),
 		toggleLabel: pick("toggleLabel", ds.toggleLabel) ?? t("sidebar.toggle"),
+		// React Sidebar navLabel - <nav> 에 이름이 없을 때만 단다 (Pagination 과 같음)
+		navLabel: pick("navLabel", ds.navLabel) ?? t("sidebar.label"),
 		// 접힘 상태를 localStorage 에 기억한다 (Vanilla 전용 - 서버 렌더 화면은 쪽을 옮길 때마다 새로 그린다)
 		storageKey: pick("storageKey", ds.storageKey),
 		onCollapsedChange: options.onCollapsedChange ?? null,
@@ -52,6 +54,12 @@ export function Sidebar(element, options = {}) {
 			if (config.storageKey) localStorage.setItem(config.storageKey, String(collapsed));
 		} catch {}
 	};
+
+	// 메뉴 랜드마크 이름 - 앱 헤더의 nav 와 구분되게. 마크업에 이미 있으면 그대로 둔다
+	const nav = root.querySelector(".bt-sidebar__nav");
+	const labeledNav =
+		nav && !nav.hasAttribute("aria-label") && !nav.hasAttribute("aria-labelledby") ? nav : null;
+	labeledNav?.setAttribute("aria-label", config.navLabel);
 
 	let collapsed = read() ?? config.defaultCollapsed;
 	let toggle = null;
@@ -99,6 +107,7 @@ export function Sidebar(element, options = {}) {
 				cleanup();
 			});
 			toggle?.remove();
+			labeledNav?.removeAttribute("aria-label");
 			// 이 함수가 넣은 인라인 너비만 걷는다. 접힘 클래스는 남긴다 - Switch 처럼 상태는 DOM 에 있어
 			// 다시 만들면(Sidebar(el)) 그 상태를 이어받는다. 펼치려면 destroy 전에 expand()
 			if (config.width) root.style.removeProperty("--bt-sidebar-width");

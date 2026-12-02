@@ -208,4 +208,17 @@ describe("FilterBar reset focus", () => {
 		fireEvent.click(screen.getByRole("button", { name: "초기화" }), { detail: 1 });
 		expect(document.activeElement).not.toBe(screen.getByRole("textbox", { name: "검색어" }));
 	});
+
+	it("leaves focus on reset when the button stays enabled", () => {
+		render(
+			<FilterBar aria-label="필터" onSubmit={() => {}} onReset={() => {}}>
+				<TextField aria-label="검색어" />
+			</FilterBar>,
+		);
+		const reset = screen.getByRole("button", { name: "초기화" });
+		reset.focus();
+		fireEvent.click(reset, { detail: 0 });
+		expect(reset).toBeEnabled();
+		expect(document.activeElement).toBe(reset);
+	});
 });

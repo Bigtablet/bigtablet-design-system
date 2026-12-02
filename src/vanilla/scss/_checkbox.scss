@@ -20,10 +20,11 @@
   }
 
   // 크기는 React Checkbox 와 같다 - 상자 sm 20 · md 24 · lg 28, 글리프 · 대시 · 라벨이 같은 비율 (#1229)
-  --bt-checkbox-box: 24px;
-  --bt-checkbox-check-w: 6px;
+  // React 와 같이 토큰이 있는 값은 간격 토큰으로. 글리프 형상(check-h · 홀수 폭)과 lg 28 · 14 는 토큰이 없다
+  --bt-checkbox-box: #{token.$spacing_24};
+  --bt-checkbox-check-w: #{token.$spacing_6};
   --bt-checkbox-check-h: 11px;
-  --bt-checkbox-dash: 12px;
+  --bt-checkbox-dash: #{token.$spacing_12};
 
   &__box {
     width: var(--bt-checkbox-box);
@@ -48,10 +49,10 @@
 
   /* Sizes - React Checkbox size 와 같다 (md 는 기본 - 클래스 없음) */
   &--sm {
-    --bt-checkbox-box: 20px;
+    --bt-checkbox-box: #{token.$spacing_20};
     --bt-checkbox-check-w: 5px;
     --bt-checkbox-check-h: 9px;
-    --bt-checkbox-dash: 10px;
+    --bt-checkbox-dash: #{token.$spacing_10};
 
     .bt-checkbox__label {
       @include token.label_medium;

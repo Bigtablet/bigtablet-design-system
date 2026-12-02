@@ -84,3 +84,30 @@ describe("Sidebar data-width 단위 (#976)", () => {
 		expect(el.style.transitionDuration).toBe("1s");
 	});
 });
+
+describe("Sidebar 메뉴 이름 (React navLabel)", () => {
+	it("이름이 없는 nav 에 기본 이름을 달고, destroy 하면 걷는다", () => {
+		document.body.innerHTML =
+			'<aside class="bt-sidebar"><nav class="bt-sidebar__nav"><a href="/">홈</a></nav></aside>';
+		const el = document.querySelector(".bt-sidebar") as HTMLElement;
+		const nav = el.querySelector("nav") as HTMLElement;
+		const api = Sidebar(el);
+		expect(nav.getAttribute("aria-label")).toBe("사이드 메뉴");
+		api?.destroy();
+		expect(nav.hasAttribute("aria-label")).toBe(false);
+	});
+
+	it("마크업에 준 이름은 건드리지 않고, navLabel 옵션 · data-nav-label 을 받는다", () => {
+		document.body.innerHTML =
+			'<aside class="bt-sidebar"><nav class="bt-sidebar__nav" aria-label="관리 메뉴"></nav></aside>' +
+			'<aside class="bt-sidebar" data-nav-label="설정 메뉴"><nav class="bt-sidebar__nav"></nav></aside>';
+		const [a, b] = [...document.querySelectorAll<HTMLElement>(".bt-sidebar")] as [
+			HTMLElement,
+			HTMLElement,
+		];
+		Sidebar(a, { navLabel: "무시" })?.destroy();
+		expect(a.querySelector("nav")?.getAttribute("aria-label")).toBe("관리 메뉴");
+		Sidebar(b);
+		expect(b.querySelector("nav")?.getAttribute("aria-label")).toBe("설정 메뉴");
+	});
+});
