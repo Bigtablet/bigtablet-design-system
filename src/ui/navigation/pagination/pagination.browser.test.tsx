@@ -136,4 +136,46 @@ describe("Pagination edge focus (Chromium)", () => {
 		expect(next).toBeDisabled();
 		expect(document.activeElement).toBe(jump);
 	});
+
+	// 서버에서 받아 온 뒤 쪽을 바꾸는 부모 - 먼저 로딩 상태로 한 번 다시 그리고, 나중에 쪽을 바꾼다
+	it("still moves focus when the parent renders a loading state before changing page", async () => {
+		const Async = () => {
+			const [current, setCurrent] = React.useState(4);
+			const [loading, setLoading] = React.useState(false);
+			return (
+				<div aria-busy={loading || undefined}>
+					<Pagination
+						page={current}
+						totalPages={5}
+						onPageChange={(next) => {
+							setLoading(true);
+							setTimeout(() => {
+								setCurrent(next);
+								setLoading(false);
+							}, 50);
+						}}
+					/>
+				</div>
+			);
+		};
+		render(<Async />);
+		const next = screen.getByRole("button", { name: "다음 페이지" }) as HTMLButtonElement;
+		next.focus();
+		await userEvent.keyboard("{Enter}");
+		await expect.poll(() => next.disabled).toBe(true);
+		await expect.poll(() => document.activeElement?.getAttribute("aria-current")).toBe("page");
+	});
+
+	// 쪽 입력칸이 현재 쪽이면 터치로 누를 때 포커스를 옮기면 가상 키보드가 올라온다 - 키보드로 누를 때만 옮긴다
+	it("does not focus the page-jump input after a pointer press", async () => {
+		const Jump = () => {
+			const [current, setCurrent] = React.useState(4);
+			return <Pagination page={current} totalPages={5} onPageChange={setCurrent} showPageJump />;
+		};
+		render(<Jump />);
+		const next = screen.getByRole("button", { name: "다음 페이지" });
+		await userEvent.click(next);
+		expect(next).toBeDisabled();
+		expect(document.activeElement?.tagName).not.toBe("INPUT");
+	});
 });

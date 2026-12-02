@@ -244,10 +244,9 @@ export const DateCalendar = ({
 		if (active && active !== document.body && active !== pressed) return;
 		gridRef.current?.querySelector<HTMLButtonElement>('button[tabindex="0"]')?.focus();
 	}, [view.year, view.month]);
-	// 제어형에서 부모가 변경을 받지 않으면 위 effect 가 안 돌아 ref 가 남는다 - 렌더마다 비워 나중의 무관한 변경이 포커스를 가져가지 않게
-	React.useEffect(() => {
-		navPressedRef.current = null;
-	});
+	// 누른 기록은 달이 바뀔 때만 쓰고 비운다. 렌더마다 비우면 먼저 로딩 상태를 그리고 나중에 달을 바꾸는
+	// 부모(서버에서 받아 온 뒤 이동)에서 기록이 사라져 포커스가 빠졌다. 남은 기록은 포커스를 빼앗지 못한다 -
+	// 포커스가 body 나 누른 버튼에 있을 때만 옮기고, 그 버튼이 비활성이 되면 어차피 포커스가 빠진다
 	const viewIdx = monthIndex(view.year, view.month);
 
 	const titleId = React.useId();

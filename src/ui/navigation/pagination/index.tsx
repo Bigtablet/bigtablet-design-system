@@ -86,6 +86,8 @@ export const Pagination = ({
 	// 이전 · 다음으로 첫 · 끝 쪽에 닿으면 그 버튼이 disabled 가 되어 포커스가 body 로 빠졌다 -
 	// 키보드 사용자가 처음부터 다시 Tab 을 눌러야 했다. 그때는 현재 쪽 버튼으로 옮긴다 (Vanilla 와 같다, #1237)
 	const navRef = React.useRef<HTMLElement>(null);
+	// 키보드(Enter · Space, click detail 0)로 누른 것만 기록한다. 쪽 입력칸(showPageJump)이 현재 쪽이면
+	// 터치로 누를 때도 포커스를 옮겨 모바일 가상 키보드가 올라왔다 (FilterBar 초기화와 같은 판단)
 	const pressedEdgeRef = React.useRef<HTMLButtonElement | null>(null);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: page 가 바뀐 뒤 포커스를 확인하려는 트리거다
 	React.useEffect(() => {
@@ -102,10 +104,9 @@ export const Pagination = ({
 		].find((el) => el.offsetParent !== null);
 		current?.focus();
 	}, [page]);
-	// 제어형에서 부모가 변경을 받지 않으면 위 effect 가 안 돌아 ref 가 남는다 - 렌더마다 비워 나중의 무관한 변경이 포커스를 가져가지 않게
-	React.useEffect(() => {
-		pressedEdgeRef.current = null;
-	});
+	// 누른 기록은 쪽이 바뀔 때만 쓰고 비운다. 렌더마다 비우면 먼저 로딩 상태를 그리고 나중에 쪽을 바꾸는
+	// 부모(서버에서 받아 온 뒤 이동)에서 기록이 사라져 포커스가 빠졌다. 남은 기록은 포커스를 빼앗지 못한다 -
+	// 포커스가 body 나 누른 버튼에 있을 때만 옮기고, 그 버튼이 비활성이 되면 어차피 포커스가 빠진다
 
 	const items = React.useMemo(() => paginationItems(page, totalPages), [page, totalPages]);
 
@@ -133,7 +134,7 @@ export const Pagination = ({
 				type="button"
 				className="pagination_item"
 				onClick={(e) => {
-					pressedEdgeRef.current = e.currentTarget;
+					pressedEdgeRef.current = e.detail === 0 ? e.currentTarget : null;
 					onPageChange(page - 1);
 				}}
 				disabled={prevDisabled}
@@ -231,7 +232,7 @@ export const Pagination = ({
 				type="button"
 				className="pagination_item"
 				onClick={(e) => {
-					pressedEdgeRef.current = e.currentTarget;
+					pressedEdgeRef.current = e.detail === 0 ? e.currentTarget : null;
 					onPageChange(page + 1);
 				}}
 				disabled={nextDisabled}

@@ -250,4 +250,35 @@ describe("FilterBar reset focus", () => {
 		expect(reset).toBeDisabled();
 		expect(document.activeElement).not.toBe(screen.getByRole("textbox", { name: "검색어" }));
 	});
+
+	it("moves focus after a parent that shows loading before resetting", async () => {
+		const Demo = () => {
+			const [q, setQ] = React.useState("홍길동");
+			const [loading, setLoading] = React.useState(false);
+			return (
+				<FilterBar
+					aria-label="필터"
+					onSubmit={() => {}}
+					isLoading={loading}
+					onReset={() => {
+						setLoading(true);
+						setTimeout(() => {
+							setQ("");
+							setLoading(false);
+						}, 10);
+					}}
+					canReset={q !== ""}
+				>
+					<TextField aria-label="검색어" value={q} onValueChange={setQ} />
+				</FilterBar>
+			);
+		};
+		render(<Demo />);
+		const reset = screen.getByRole("button", { name: "초기화" });
+		reset.focus();
+		fireEvent.click(reset, { detail: 0 });
+		await vi.waitFor(() =>
+			expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "검색어" })),
+		);
+	});
 });

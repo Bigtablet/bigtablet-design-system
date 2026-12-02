@@ -1,5 +1,6 @@
 /// <reference types="@vitest/browser-playwright" />
 import { render, screen } from "@testing-library/react";
+import * as React from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { cdp, userEvent } from "vitest/browser";
 import { DateCalendar } from "./index";
@@ -57,5 +58,32 @@ describe("DateCalendar edge month focus (Chromium)", () => {
 		screen.getByRole("button", { name: "다음 달" }).click();
 		await expect.poll(() => document.body.textContent).toContain("6월");
 		expect(document.activeElement).toBe(document.body);
+	});
+
+	// 달을 바꾸기 전에 로딩 상태로 한 번 다시 그리는 부모 (공휴일을 받아 온 뒤 이동)
+	it("still moves focus when the parent re-renders before changing month", async () => {
+		const Async = () => {
+			const [month, setMonth] = React.useState("2026-11");
+			const [, setLoading] = React.useState(false);
+			return (
+				<DateCalendar
+					month={month}
+					max="2026-12-20"
+					onMonthChange={(next) => {
+						setLoading(true);
+						setTimeout(() => {
+							setMonth(next);
+							setLoading(false);
+						}, 50);
+					}}
+				/>
+			);
+		};
+		const { container } = render(<Async />);
+		const nav = screen.getByRole("button", { name: "다음 달" }) as HTMLButtonElement;
+		nav.focus();
+		await userEvent.keyboard("{Enter}");
+		await expect.poll(() => nav.disabled).toBe(true);
+		await expect.poll(() => container.contains(document.activeElement)).toBe(true);
 	});
 });

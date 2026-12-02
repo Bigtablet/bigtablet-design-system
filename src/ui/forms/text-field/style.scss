@@ -222,16 +222,6 @@
     background-color: token.$color_bg_solid;
   }
 
-  // filled 는 테두리가 없는 게 정체성이라 disabled 에서도 되살리지 않는다 (Dropdown 의
-  // `_variant_filled &_fieldset.is_disabled` 와 동일한 판단). 비활성 신호는 dim 배경 +
-  // input 의 색으로 준다.
-  //
-  // 루트 클래스 2개를 겹쳐 (0,3,0) 으로 만들어, 뒤에 오는 disabled 블록(0,2,0)을 선언
-  // 순서와 무관하게 이긴다. 두 번째 `&` 는 compound 중간에 못 오므로 `#{&}` 로 보간한다.
-  &_disabled#{&}_variant_filled &_container {
-    border-color: transparent;
-  }
-
   // ── Error state ────────────────────────────────────────────────────────
 
   &_error {
@@ -280,6 +270,9 @@
 
   // ── Disabled state ─────────────────────────────────────────────────────
 
+  // 비활성은 variant 와 무관하게 한 모양이다 - 흐린 배경 + 옅은 테두리 + 한 번만 흐린 글자.
+  // filled 도 옅은 테두리를 받아 테두리 없는 활성 filled 칸과 구분된다 (Dropdown · Vanilla 와 같음).
+  // 글자는 color_text_disabled 한 번만 - 예전처럼 자식에 opacity 를 겹치면 값이 거의 안 보였다
   &_disabled {
     .text_field_container {
       border-color: token.$color_bg_disabled;
@@ -288,10 +281,14 @@
       &:hover {
         border-color: token.$color_bg_disabled;
       }
+    }
 
-      > * {
-        opacity: token.$opacity_38;
-      }
+    .text_field_icon {
+      opacity: token.$opacity_38;
+    }
+
+    .text_field_input::placeholder {
+      color: token.$color_text_disabled;
     }
 
     .text_field_label {
