@@ -92,7 +92,7 @@
     }
 
     // filled 는 테두리가 없는 게 정체성이라 disabled 에서도 되살리지 않는다.
-    // 비활성 신호는 dim 배경 + control 의 opacity 로 준다.
+    // 비활성 신호는 dim 배경 + control 의 disabled 글자색으로 준다.
     &.is_disabled {
       border-color: transparent;
     }

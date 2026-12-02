@@ -24,8 +24,9 @@
   }
 
   // 크기는 React Radio 와 같다 - 원 sm 20 · md 24 · lg 28, 점은 원의 절반 (#1229)
-  --bt-radio-dot: 24px;
-  --bt-radio-inner: 12px;
+  // React 와 같이 토큰이 있는 값은 간격 토큰으로. lg 28 · 14 는 간격 토큰에 없다
+  --bt-radio-dot: #{token.$spacing_24};
+  --bt-radio-inner: #{token.$spacing_12};
 
   &__dot {
     width: var(--bt-radio-dot);
@@ -50,8 +51,8 @@
 
   /* Sizes - React Radio size 와 같다 (md 는 기본 - 클래스 없음) */
   &--sm {
-    --bt-radio-dot: 20px;
-    --bt-radio-inner: 10px;
+    --bt-radio-dot: #{token.$spacing_20};
+    --bt-radio-inner: #{token.$spacing_10};
 
     .bt-radio__label {
       @include token.label_medium;

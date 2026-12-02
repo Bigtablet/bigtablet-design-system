@@ -87,13 +87,26 @@ export const FilterBar = ({
 	const showActions = Boolean(onReset) || showSubmit;
 	const fieldsRef = React.useRef<HTMLDivElement>(null);
 	// 초기화하면 버튼이 곧 비활성(canReset=false)이 된다 - 키보드로 누르면 포커스가 그 버튼에서
-	// body 로 빠져 처음부터 다시 Tab 을 눌러야 했다. 키보드로 눌렀을 때만 첫 필터 칸으로 옮긴다:
+	// body 로 빠져 처음부터 다시 Tab 을 눌러야 했다. 키보드로 눌렀고 그 버튼이 실제로 비활성이 됐을 때만
+	// 첫 필터 칸으로 옮긴다: 버튼이 살아 있으면(canReset 기본 true) 포커스는 그 자리가 맞고,
 	// 마우스 · 터치로 누른 경우까지 칸에 포커스를 주면 모바일에서 가상 키보드가 갑자기 올라온다.
-	// 키보드(Enter · Space)로 생긴 click 은 detail 이 0 이다
+	// 키보드(Enter · Space)로 생긴 click 은 detail 이 0 이다. Pagination 과 같은 패턴 (#1237)
+	const pressedResetRef = React.useRef<HTMLButtonElement | null>(null);
 	const handleReset = (e: React.MouseEvent<HTMLButtonElement>) => {
+		// 매번 덮어쓴다 - 커밋 없이 끝난 키보드 누름이 다음 마우스 누름의 비활성화로 이어지지 않게
+		pressedResetRef.current = e.detail === 0 ? e.currentTarget : null;
 		onReset?.();
-		if (e.detail === 0 && fieldsRef.current) firstTabbable(fieldsRef.current)?.focus();
 	};
+	// 커밋마다 돈다 - 누른 직후의 커밋에서만 보고 비운다. 부모가 초기화를 무시해 다시 그리지 않았으면
+	// 다음 커밋에서 버튼이 살아 있어 아무것도 하지 않는다
+	React.useEffect(() => {
+		const pressed = pressedResetRef.current;
+		pressedResetRef.current = null;
+		if (!pressed?.disabled || !fieldsRef.current) return;
+		const active = document.activeElement;
+		if (active && active !== document.body && active !== pressed) return;
+		firstTabbable(fieldsRef.current)?.focus();
+	});
 
 	return (
 		// biome-ignore lint/a11y/useSemanticElements: `<search>` 는 Safari 17 · Chrome 118 부터라 그 이전엔 랜드마크가 사라진다. form 에 role 을 두면 aria-label 과 form 속성이 한 요소에 모인다

@@ -174,17 +174,17 @@
   }
 
   &_size_sm &_icon {
-    width: 20px;
-    height: 20px;
+    width: token.$spacing_20;
+    height: token.$spacing_20;
   }
 
   &_size_md &_icon {
-    width: 24px;
-    height: 24px;
+    width: token.$spacing_24;
+    height: token.$spacing_24;
   }
 
   &_size_lg &_icon {
-    width: 28px;
+    width: 28px; // Checkbox · Radio lg 와 같은 단계 - 간격 · 아이콘 토큰에 28 이 없다
     height: 28px;
   }
 }
