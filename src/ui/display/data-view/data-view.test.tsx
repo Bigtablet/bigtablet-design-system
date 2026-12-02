@@ -410,10 +410,15 @@ describe("DataView retry focus", () => {
 
 	it("falls back to the list itself when nothing inside can take focus", () => {
 		const { container } = render(<Demo />);
+		expect(container.querySelector(".data_view")?.hasAttribute("tabindex")).toBe(false);
 		const retry = screen.getByRole("button", { name: "다시 시도" });
 		retry.focus();
 		fireEvent.click(retry, { detail: 0 });
-		expect(document.activeElement).toBe(container.querySelector(".data_view"));
+		const root = container.querySelector(".data_view") as HTMLElement;
+		expect(document.activeElement).toBe(root);
+		// 이때만 tabIndex 를 받고, 포커스가 떠나면 걷는다 - 평소에는 클릭으로 포커스를 받지 않는다
+		root.blur();
+		expect(root.hasAttribute("tabindex")).toBe(false);
 	});
 
 	it("leaves focus alone on a pointer retry", () => {

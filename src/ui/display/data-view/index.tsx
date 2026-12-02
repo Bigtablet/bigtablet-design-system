@@ -243,7 +243,16 @@ export const DataView = <T extends object>({
 		const root = rootRef.current;
 		const active = document.activeElement;
 		if (!root || (active && active !== document.body)) return;
-		(firstTabbable(root) ?? root).focus();
+		const target = firstTabbable(root);
+		if (target) {
+			target.focus();
+			return;
+		}
+		// 누를 것이 없으면 목록 상자가 받는다 - tabIndex 는 이때만 주고 포커스가 떠나면 걷는다.
+		// 늘 달아 두면 빈 곳을 클릭할 때마다 상자가 포커스를 받아 다음 Tab 의 출발점이 바뀐다
+		root.tabIndex = -1;
+		root.addEventListener("blur", () => root.removeAttribute("tabindex"), { once: true });
+		root.focus();
 	}, [hasError]);
 	const clearSearch = () => {
 		toolbar?.onSearchChange?.("");
@@ -255,8 +264,7 @@ export const DataView = <T extends object>({
 		: t("dataView.empty");
 
 	return (
-		// tabIndex -1 - 다시 시도 뒤 목록 안에 누를 것이 없을 때 포커스를 받을 자리 (Tab 순서에는 안 든다)
-		<div ref={rootRef} tabIndex={-1} className={cn("data_view", className)} {...props}>
+		<div ref={rootRef} className={cn("data_view", className)} {...props}>
 			{toolbar && (
 				<div className="data_view_toolbar">
 					{toolbar.search && (
