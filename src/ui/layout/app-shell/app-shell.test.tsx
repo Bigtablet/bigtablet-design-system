@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AppShell } from "./index";
 
@@ -60,5 +60,25 @@ describe("AppShell", () => {
 		const root = container.firstElementChild;
 		expect(root).toHaveClass("app_shell", "custom");
 		expect(root).toHaveAttribute("data-testid", "shell");
+	});
+});
+
+// 해시 라우팅 앱 · 링크 기본 동작을 막는 앱에서도 건너뛰기가 돼야 한다 - 브라우저 이동에 맡기지 않는다
+describe("AppShell skip link", () => {
+	it("moves focus to main even when link navigation is blocked", () => {
+		const block = (e: MouseEvent) => e.preventDefault();
+		document.addEventListener("click", block, true);
+		try {
+			render(
+				<AppShell sidebar={<nav aria-label="메뉴" />}>
+					<button type="button">본문 버튼</button>
+				</AppShell>,
+			);
+			fireEvent.click(screen.getByRole("link", { name: "본문으로 건너뛰기" }));
+			expect(document.activeElement).toBe(screen.getByRole("main"));
+			expect(window.location.hash).toBe("");
+		} finally {
+			document.removeEventListener("click", block, true);
+		}
 	});
 });

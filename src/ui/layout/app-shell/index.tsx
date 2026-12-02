@@ -70,7 +70,18 @@ export const AppShell = ({
 			{...props}
 		>
 			{hasChrome && (
-				<a className="app_shell_skip_link" href={`#${mainId}`}>
+				<a
+					className="app_shell_skip_link"
+					href={`#${mainId}`}
+					// 브라우저 기본 이동에 맡기지 않고 직접 옮긴다 - 해시 라우팅 앱에서는 `#id` 가 경로를 바꾸고,
+					// 링크 기본 동작을 막는 앱(문서 사이트 예제 등)에서는 아무 일도 안 일어났다
+					onClick={(e) => {
+						const main = document.getElementById(mainId);
+						if (!main) return;
+						e.preventDefault();
+						main.focus();
+					}}
+				>
 					{skipLinkLabel ?? t("appShell.skipLink")}
 				</a>
 			)}

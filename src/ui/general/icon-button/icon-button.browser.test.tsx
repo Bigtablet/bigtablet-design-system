@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { IconButton } from "./index";
 import "./style.scss";
@@ -17,5 +17,19 @@ describe("IconButton size (Chromium)", () => {
 		).getBoundingClientRect();
 		expect([button.width, button.height]).toEqual([box, box]);
 		expect([icon.width, icon.height]).toEqual([slot, slot]);
+	});
+});
+
+// 정사각형 크기가 정해진 버튼이다 - 긴 글과 한 flex 줄에 있어도 줄어들지 않는다
+describe("IconButton in a crowded flex row (Chromium)", () => {
+	it("keeps its square size", () => {
+		render(
+			<div style={{ display: "flex", width: 200, gap: 8 }}>
+				<span>https://bigtablet.com/invite/a8f3-very-long</span>
+				<IconButton size="sm" icon={<span>i</span>} aria-label="복사" />
+			</div>,
+		);
+		const r = screen.getByRole("button", { name: "복사" }).getBoundingClientRect();
+		expect(r.width).toBe(r.height);
 	});
 });

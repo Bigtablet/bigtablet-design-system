@@ -253,6 +253,9 @@
     position: relative;
     white-space: normal;
     @include token.wrap_keep_all;
+    // anywhere 는 최소 폭 계산에서 글자마다 끊을 자리를 줘, 좁은 flex 줄에서 "복/사" 처럼 한 글자씩 접혔다.
+    // break-word 는 넘칠 때만 끊고 최소 폭은 낱말 단위라 버튼이 낱말보다 좁아지지 않는다
+    overflow-wrap: break-word;
     text-align: center;
   }
 

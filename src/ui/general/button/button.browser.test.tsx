@@ -78,3 +78,21 @@ describe("Button as a link (Chromium)", () => {
 		},
 	);
 });
+
+// 긴 글과 한 flex 줄에 있으면 버튼이 낱말보다 좁게 눌려 "복/사" 처럼 한 글자씩 접혔다
+describe("Button in a crowded flex row (Chromium)", () => {
+	it("keeps each word whole instead of folding it a letter per line", () => {
+		render(
+			<div style={{ display: "flex", width: 200, gap: 8 }}>
+				<span>https://bigtablet.com/invite/a8f3-very-long</span>
+				<Button size="sm" variant="outline">
+					복사
+				</Button>
+			</div>,
+		);
+		const button = screen.getByRole("button", { name: "복사" });
+		const label = button.querySelector(".button_label") as HTMLElement;
+		const lineHeight = Number.parseFloat(getComputedStyle(label).lineHeight);
+		expect(label.getBoundingClientRect().height).toBeLessThanOrEqual(lineHeight + 1);
+	});
+});
