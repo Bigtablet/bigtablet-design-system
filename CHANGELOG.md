@@ -4,6 +4,13 @@
 
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
+## [5.5.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.5.0) - 2026-12-03
+- `Field` 에 `success` 를 추가했습니다 - 라벨의 필수 표시(*)가 체크로 바뀌고 라벨 · 도움말이 성공 색이 되며, 안의 `TextField` 테두리도 성공 색이 됩니다. 도움말 문구는 그대로라 통과해도 줄 높이가 변하지 않습니다. `error` 가 함께 있으면 에러가 이깁니다
+- `Field` 에 `reserveMessageLine` 을 추가했습니다 - 도움말도 에러도 없을 때 문구 한 줄 자리를 비워 두어, 입력 중에 에러나 안내가 붙어도 아래 칸이 밀리지 않습니다. 비운 자리는 보조기기가 읽지 않습니다. 두 줄 이상인 문구는 그만큼 늘어나니 한 줄 문구를 쓰는 칸에 켭니다
+- (렌더 변경) `Field` 에 `error` 를 주면 이제 모든 값 입력의 칸이 에러 색이 됩니다 - 지금까지는 `TextField` 만 테두리가 바뀌고 나머지는 `aria-invalid` 만 받아 문구만 빨갛고 칸은 평소 모양이었습니다. 대상: `Dropdown` · `Combobox` · `TagInput` · `Textarea` · `FileInput` · `OtpInput` · `Checkbox` · `Radio` · `RadioGroup` · `SegmentedControl` · `DatePicker` · `TimePicker` · `DateRangePicker`. 비활성 칸은 비활성 모양을 유지하고, `SegmentedControl` 은 크기가 변하지 않도록 트랙 안쪽 선으로 그립니다
+- (렌더 변경) `Sidebar`(React · Vanilla) 가 화면 높이에 붙어 있습니다 - 예전에는 AppShell 없이 쓰면 긴 페이지에서 본문 길이만큼 늘어나거나 문서와 같이 올라가 아래가 비었습니다. 메뉴가 넘치면 메뉴 영역 안에서 스크롤됩니다. AppShell 의 사이드바 칸도 같은 `100dvh` 로 맞췄습니다
+- (렌더 변경) 달력형 `DatePicker` 의 에러 테두리가 마우스를 올리면 사라지던 것을 고쳤고, 색을 `TextField` 와 같은 에러 색으로 맞췄습니다
+
 ## [5.4.1](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.4.1) - 2026-12-03
 - (렌더 변경) 제목 없이 연 `Modal` 에서 본문이 닫기 버튼 아래에서 시작합니다 - 스크롤바 윗부분과 맨 위 입력 칸 모서리가 X 밑으로 들어가던 것을 고쳤습니다. 설명만 있으면 제목처럼 X 옆을 비킵니다
 
