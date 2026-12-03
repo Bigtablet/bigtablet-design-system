@@ -86,6 +86,7 @@ describe("Modal layout (Chromium)", () => {
 		const range = document.createRange();
 		range.selectNodeContents(document.querySelector(".modal_description") as HTMLElement);
 		const firstLine = range.getClientRects()[0];
+		if (!firstLine) throw new Error("설명 글자 상자가 없다");
 		expect(firstLine.right).toBeLessThanOrEqual(close.left);
 	});
 
