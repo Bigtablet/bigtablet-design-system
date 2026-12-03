@@ -183,3 +183,19 @@
     animation: none;
   }
 }
+
+// ── Error state ────────────────────────────────────────────────────────
+// 단독 Radio 는 자기 input, `RadioGroup` 안이면 그룹(`role="radiogroup"`)의 `aria-invalid` 를 따른다.
+// 선택된 것까지 빨강으로 칠한다 - `Checkbox` 의 에러와 같다.
+.radio_input[aria-invalid="true"]:not(:disabled) ~ .radio_state_layer .radio_dot,
+[aria-invalid="true"] .radio_input:not(:disabled) ~ .radio_state_layer .radio_dot {
+  border-color: token.$color_status_error;
+}
+
+// 고대비에서는 위 `Highlight` 를 지킨다 - 이 규칙이 특이도로 이겨 시스템 선택색을 빨강으로 덮었다.
+@media (forced-colors: none) {
+  .radio_input[aria-invalid="true"]:not(:disabled):checked ~ .radio_state_layer .radio_dot::after,
+  [aria-invalid="true"] .radio_input:not(:disabled):checked ~ .radio_state_layer .radio_dot::after {
+    background: token.$color_status_error;
+  }
+}

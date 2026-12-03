@@ -61,6 +61,20 @@
     color: token.$color_status_error_on_surface;
   }
 
+  // 필수 표시와 같은 자리 · 같은 간격 - 통과해도 라벨 길이가 거의 그대로라 줄이 늘지 않는다.
+  &_success_mark {
+    display: inline-flex;
+    margin-left: token.$spacing_2;
+    vertical-align: -1px;
+    color: token.$color_status_success_on_surface;
+
+    // 크기는 아이콘 토큰으로 - lucide `size` prop 은 숫자를 박게 된다
+    svg {
+      width: token.$icon_size_xs;
+      height: token.$icon_size_xs;
+    }
+  }
+
   // ── Help / error ─────────────────────────────────────────────────────────
   // 같은 자리에 번갈아 놓이므로 타이포와 패딩이 같아야 한다. 다르면 에러가 뜰 때
   // 아래 필드가 밀린다.
@@ -89,6 +103,16 @@
   &_error {
     .field_label {
       color: token.$color_status_error_on_surface;
+    }
+  }
+
+  // ── Success state ────────────────────────────────────────────────────────
+  // 에러와 같은 자리에 색만 바꾼다 - `TextField` 의 `success` 가 라벨 · 도움말을 칠하는 것과 같다.
+
+  &_success {
+    .field_label,
+    .field_help {
+      color: token.$color_status_success_on_surface;
     }
   }
 }

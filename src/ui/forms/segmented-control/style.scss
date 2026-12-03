@@ -26,6 +26,12 @@
     width: 100%;
   }
 
+  // 필수인데 기본값 없이 제출하면 `Field` 가 `aria-invalid` 를 내린다. 트랙엔 테두리가 없어 안쪽 그림자 선으로
+  // 그린다 - border 를 더하면 칸이 1px 씩 커진다. 칸은 트랙 padding(2px) 안에 있어 선을 가리지 않는다.
+  &[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 token.$border_width_standard token.$color_status_error;
+  }
+
   &_item {
     position: relative;
     display: inline-flex;

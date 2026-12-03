@@ -213,7 +213,7 @@ export const Textarea = ({
 		size === "sm" && "textarea_size_sm",
 		size === "lg" && "textarea_size_lg",
 		fullWidth && "textarea_full_width",
-		(error || overLimit) && "textarea_error",
+		(error || overLimit || field?.invalid) && "textarea_error",
 		props.disabled && "textarea_disabled",
 		className,
 	);

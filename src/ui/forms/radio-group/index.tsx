@@ -122,7 +122,7 @@ export const RadioGroup = ({
 				className={cn(
 					"radio_group",
 					`radio_group_orientation_${orientation}`,
-					error && "radio_group_error",
+					(error || field?.invalid) && "radio_group_error",
 					className,
 				)}
 				{...restProps}
