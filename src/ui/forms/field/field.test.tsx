@@ -70,6 +70,38 @@ describe("Field", () => {
 		expect(screen.getByRole("textbox")).toHaveAttribute("aria-required", "true");
 	});
 
+	it("turns the required mark into a check and passes success to the input", () => {
+		// 별표 옆에 체크를 더 붙이면 두 기호가 겹쳐 읽혔다 - 통과하면 별표 자리를 체크가 대신한다.
+		const { container } = render(
+			<Field name="pw" label="비밀번호" required success supportingText="8자 이상">
+				<TextField />
+			</Field>,
+		);
+
+		expect(container.querySelector(".field_required")).toBeNull();
+		expect(container.querySelector(".field_success_mark")).toHaveAttribute("aria-hidden", "true");
+		expect(container.querySelector(".field")).toHaveClass("field_success");
+		// 도움말 문구는 그대로 둔다 - 바꾸면 줄 수가 달라져 아래 칸이 뛴다.
+		expect(screen.getByText("8자 이상")).toBeInTheDocument();
+		expect(container.querySelector(".text_field")).toHaveClass("text_field_success");
+		// 통과해도 필수라는 사실은 보조기기에 남는다.
+		expect(screen.getByRole("textbox")).toHaveAttribute("aria-required", "true");
+	});
+
+	it("lets the error win over success", () => {
+		// 둘 다 켜진 순간 실패를 성공처럼 보이면 잘못된 값을 그대로 제출하게 된다.
+		const { container } = render(
+			<Field name="pw" label="비밀번호" required success error="형식이 맞지 않습니다">
+				<TextField />
+			</Field>,
+		);
+
+		expect(container.querySelector(".field_success_mark")).toBeNull();
+		expect(container.querySelector(".field_required")).not.toBeNull();
+		expect(container.querySelector(".field")).not.toHaveClass("field_success");
+		expect(container.querySelector(".text_field")).not.toHaveClass("text_field_success");
+	});
+
 	it("names a group input through aria-labelledby, not htmlFor", () => {
 		// role="group" 컨테이너는 <label htmlFor> 로 이름이 붙지 않는다. DatePicker·OtpInput·
 		// RadioGroup 이 그 형태라, Field 는 labelId 도 함께 내려준다.

@@ -232,7 +232,7 @@ export const TextField = ({
 	// invalid 가 success 를 이긴다 - 둘 다 켜진 건 대개 검증 상태 전환 중인 순간이고,
 	// 그때 실패를 성공처럼 보여주면 사용자가 잘못된 값을 그대로 제출하게 된다.
 	const isError = !!error || !!field?.invalid;
-	const isSuccess = !!success && !isError;
+	const isSuccess = (!!success || !!field?.success) && !isError;
 
 	const rootClassName = cn(
 		"text_field",
