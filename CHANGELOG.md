@@ -4,6 +4,9 @@
 
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
+## [5.4.1](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.4.1) - 2026-12-03
+- (렌더 변경) 제목 없이 연 `Modal` 에서 본문이 닫기 버튼 아래에서 시작합니다 - 스크롤바 윗부분과 맨 위 입력 칸 모서리가 X 밑으로 들어가던 것을 고쳤습니다. 설명만 있으면 제목처럼 X 옆을 비킵니다
+
 ## [5.4.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.4.0) - 2026-12-02
 - `Combobox` · `DatePicker` · `MonthPicker` · `TimePicker` · `DateRangePicker` · `OtpInput` 에 `defaultValue` 를 추가했습니다 - `value` prop 을 빼면 비제어형으로 동작하고, 감싼 `<form>` 이 reset 되면 `defaultValue` 로 돌아갑니다. 이 여섯은 `value` 키가 **있으면** 제어형입니다(`value={undefined}` 는 제어형 · 빈 값). 날짜 · 시각 컴포넌트의 `onValueChange` 는 선택 prop 이 됐습니다
 - 크기 단계를 맞췄습니다 - `Checkbox` 에 `size`(sm · md · lg), `Switch` · `SegmentedControl` · `Tabs` · `IconButton` · `CopyButton` 에 `lg`, `TimePicker` · `DateRangePicker` 에 `size` 를 추가했습니다
