@@ -93,6 +93,11 @@
     color: token.$color_text_caption;
   }
 
+  // 문구 한 줄과 같은 높이 - 도움말 · 에러의 line-height 와 맞춰야 자리를 바꿔도 칸이 움직이지 않는다
+  &_reserved {
+    min-height: token.$line_height_16;
+  }
+
   &_message {
     // surface 위 직접 텍스트 - light/dark 자동 swap
     color: token.$color_status_error_on_surface;

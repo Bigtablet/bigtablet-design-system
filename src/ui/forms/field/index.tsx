@@ -97,6 +97,11 @@ export interface FieldProps
 	 * 도움말 문구는 바꾸지 않는다 - 통과했다고 문구를 짧은 것으로 바꾸면 줄 수가 달라져 아래 칸이 뛴다.
 	 */
 	success?: boolean;
+	/**
+	 * 도움말도 에러도 없을 때 문구 한 줄 자리를 비워 둔다. 입력하다 에러가 붙거나 일치 안내가 뜰 때 아래 칸이
+	 * 밀리지 않는다. 두 줄 이상인 문구가 뜨면 그만큼은 늘어난다 - 한 줄 문구를 쓰는 칸에 켠다.
+	 */
+	reserveMessageLine?: boolean;
 	/** 입력 하나 (`<TextField />`, `<Dropdown />` 등) */
 	children: React.ReactNode;
 }
@@ -125,6 +130,7 @@ export const Field = ({
 	supportingText: help,
 	error: errorProp,
 	success = false,
+	reserveMessageLine = false,
 	children,
 	className,
 	...props
@@ -201,6 +207,10 @@ export const Field = ({
 			    있다 (#986). 알림에는 어느 필드인지 붙인다 - 포커스가 제출 버튼에 있으면 문구만으로는 알 수 없다.
 			    필드 이름은 바깥(알림)에만 두고 문구 요소(errorId)는 그대로라, 입력의 aria-describedby 로 읽힐
 			    때는 라벨이 두 번 나오지 않는다 */}
+			{/* 빈 자리라 읽을 것이 없다 - 보조기기에서 뺀다 */}
+			{reserveMessageLine && !showHelp && !error && (
+				<div className="field_reserved" aria-hidden="true" />
+			)}
 			{error && (
 				<div role={announce ? "alert" : undefined}>
 					{announce && label && <span className="field_message_label">{label}: </span>}

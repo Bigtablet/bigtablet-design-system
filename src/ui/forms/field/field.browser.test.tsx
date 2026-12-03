@@ -160,3 +160,39 @@ describe("Field error on every value input (Chromium)", () => {
 		},
 	);
 });
+
+// 에러나 안내가 붙을 때 아래 칸이 밀리지 않게 한 줄을 비워 둔다 - 앱이 화면마다 공백 한 글자를 넣어 맞추던 자리다.
+describe("Field reserveMessageLine (Chromium)", () => {
+	const heightOf = (node: React.ReactNode) => {
+		const { container, unmount } = render(<div style={{ width: 320 }}>{node}</div>);
+		const h = (container.querySelector(".field") as HTMLElement).getBoundingClientRect().height;
+		unmount();
+		return h;
+	};
+
+	it("keeps the field the same height with nothing, help, or a one-line error", () => {
+		const empty = heightOf(
+			<Field name="a" label="이메일" reserveMessageLine>
+				<TextField fullWidth />
+			</Field>,
+		);
+		const help = heightOf(
+			<Field name="a" label="이메일" reserveMessageLine supportingText="도움말">
+				<TextField fullWidth />
+			</Field>,
+		);
+		const error = heightOf(
+			<Field name="a" label="이메일" reserveMessageLine error="형식이 맞지 않습니다">
+				<TextField fullWidth />
+			</Field>,
+		);
+		const bare = heightOf(
+			<Field name="a" label="이메일">
+				<TextField fullWidth />
+			</Field>,
+		);
+		expect(help).toBe(empty);
+		expect(error).toBe(empty);
+		expect(empty).toBeGreaterThan(bare);
+	});
+});
