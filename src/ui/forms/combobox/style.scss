@@ -196,8 +196,8 @@
 
 // ── Error state ────────────────────────────────────────────────────────
 // 테두리는 감싸는 칸에, `aria-invalid` 는 안쪽 입력에 있다 - `Field` 에러를 칸 테두리로 옮긴다.
-// 포커스 중에도 빨강을 유지한다(TextField 와 같다).
-.combobox_control:has(.combobox_input[aria-invalid="true"]) {
+// 포커스 중에도 빨강을 유지한다(TextField 와 같다). 비활성 칸은 비활성 테두리가 이긴다.
+.combobox:not(.combobox_disabled) .combobox_control:has(.combobox_input[aria-invalid="true"]) {
   &,
   &:hover,
   &:focus-within {

@@ -139,4 +139,24 @@ describe("Field error on every value input (Chromium)", () => {
 		expect(getComputedStyle(track).boxShadow).toContain(expected);
 		expect(track.getBoundingClientRect().height).toBe(before.height);
 	});
+
+	it.each([
+		["Combobox", <Combobox key="cb" onSearch={async () => []} disabled />, ".combobox_control"],
+		["TagInput", <TagInput key="ti" disabled />, ".tag_input_control"],
+		["FileInput", <FileInput key="f" disabled />, ".file_input_label"],
+		["Radio", <Radio key="r" value="a" disabled />, ".radio_dot"],
+	] as [string, React.ReactNode, string][])(
+		"keeps a disabled %s in its disabled look",
+		(_, control, selector) => {
+			// 비활성 칸은 고칠 수 없다 - 에러 색을 칠하면 고치라는 신호를 줄 수 없는 칸에 준다.
+			const expected = errorColor();
+			const { container } = render(
+				<Field name="x" label="값" error="다시 확인해 주세요">
+					{control}
+				</Field>,
+			);
+			const el = container.querySelector<HTMLElement>(selector) as HTMLElement;
+			expect(getComputedStyle(el).borderTopColor).not.toBe(expected);
+		},
+	);
 });
