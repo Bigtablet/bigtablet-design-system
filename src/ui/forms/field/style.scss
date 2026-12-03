@@ -67,6 +67,12 @@
     margin-left: token.$spacing_2;
     vertical-align: -1px;
     color: token.$color_status_success_on_surface;
+
+    // 크기는 아이콘 토큰으로 - lucide `size` prop 은 숫자를 박게 된다
+    svg {
+      width: token.$icon_size_xs;
+      height: token.$icon_size_xs;
+    }
   }
 
   // ── Help / error ─────────────────────────────────────────────────────────

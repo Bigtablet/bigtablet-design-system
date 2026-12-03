@@ -27,8 +27,11 @@ export interface FieldControl {
 	invalid: boolean;
 	/** 필수 여부 - 입력은 `aria-required` 에 반영한다 */
 	required: boolean;
-	/** 검증 통과 상태 - 성공 모양을 가진 입력(`TextField`)은 테두리에 반영한다. 에러가 있으면 false */
-	success: boolean;
+	/**
+	 * 검증 통과 상태 - 성공 모양을 가진 입력(`TextField`)은 테두리에 반영한다. 에러가 있으면 false.
+	 * 선택 멤버다 - `FieldControl` 은 공개 타입이라, 직접 만들어 넘기던 코드가 타입 오류를 내지 않게 한다.
+	 */
+	success?: boolean;
 }
 
 const FieldContext = createContext<FieldControl | undefined>(undefined);
@@ -161,7 +164,7 @@ export const Field = ({
 			    색만으로는 통과를 알 수 없는 사용자가 있어(WCAG 1.4.1) 모양으로도 알린다. 별표와 같이 장식이다 */}
 			{isSuccess ? (
 				<span className="field_success_mark" aria-hidden="true">
-					<Check size={12} strokeWidth={3} />
+					<Check strokeWidth={3} />
 				</span>
 			) : (
 				required && (

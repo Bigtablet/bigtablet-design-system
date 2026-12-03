@@ -3203,8 +3203,8 @@
 		{
 			"name": "success",
 			"type": "boolean",
-			"required": true,
-			"doc": "검증 통과 상태: 성공 모양을 가진 입력(`TextField`)은 테두리에 반영한다. 에러가 있으면 false"
+			"required": false,
+			"doc": "검증 통과 상태: 성공 모양을 가진 입력(`TextField`)은 테두리에 반영한다. 에러가 있으면 false. 선택 멤버다: `FieldControl` 은 공개 타입이라, 직접 만들어 넘기던 코드가 타입 오류를 내지 않게 한다."
 		}
 	],
 	"FieldProps": [
