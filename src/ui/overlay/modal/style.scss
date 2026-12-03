@@ -126,6 +126,20 @@ $panel_top_dvh: clamp(#{token.$spacing_32}, 15dvh, #{token.$spacing_128});
     @include token.heading_large_responsive;
   }
 
+  // ── 제목 없는 모달 ─────────────────────────────────────────────────────
+  // 제목이 close 자리를 비켜 주는데(위 padding-right), 제목이 없으면 바로 다음 슬롯이 close 와 같은 높이에서
+  // 시작했다. 본문은 스크롤 영역이라 스크롤바 윗부분과 맨 위 입력 칸 모서리가 X 밑으로 들어갔고(notiiv 고객
+  // 상세: X 152~184, 본문 160~), 설명은 글자가 X 밑으로 흘렀다. 본문은 X 아래로 내리고, 설명은 제목처럼 옆을
+  // 비킨다. 내리는 양도 $close_clearance 다 - close 아랫변 - 패널 패딩 = 두 폭 모두 24px.
+
+  &_close + &_body {
+    margin-top: $close_clearance;
+  }
+
+  &_close + &_description {
+    padding-right: $close_clearance;
+  }
+
   // ── Description (title 아래 paragraph) ─────────────────────────────────
 
   &_description {

@@ -60,6 +60,36 @@ describe("Modal layout (Chromium)", () => {
 		expect(after.top).toBe(before.top);
 	});
 
+	// 제목 없이 close 만 있으면 본문이 close 와 같은 높이에서 시작해, 스크롤바 윗부분과 맨 위 입력 칸 모서리가
+	// X 밑으로 들어갔다 (notiiv 고객 상세: X 152~184, 본문 160~). 두 폭 모두 본문은 X 아래에서 시작한다
+	it.each([
+		[375, 667],
+		[800, 600],
+	])("starts a title-less body below the close button at %ipx", async (width, height) => {
+		await page.viewport(width, height);
+		render(
+			<Modal open onClose={() => {}} aria-label="상세">
+				<div style={{ height: 2000 }}>본문</div>
+			</Modal>,
+		);
+		await screen.findByRole("dialog");
+		const close = screen.getByRole("button", { name: /닫기|close/i }).getBoundingClientRect();
+		const body = (document.querySelector(".modal_body") as HTMLElement).getBoundingClientRect();
+		expect(body.top).toBeGreaterThanOrEqual(close.bottom);
+	});
+
+	// 설명은 X 와 같은 줄에 남되 제목처럼 옆을 비킨다 - 글자 상자 오른끝이 X 왼끝을 넘지 않는다
+	it("keeps a title-less description clear of the close button", async () => {
+		render(<Modal open onClose={() => {}} aria-label="상세" description={"긴 설명 ".repeat(40)} />);
+		await screen.findByRole("dialog");
+		const close = screen.getByRole("button", { name: /닫기|close/i }).getBoundingClientRect();
+		const range = document.createRange();
+		range.selectNodeContents(document.querySelector(".modal_description") as HTMLElement);
+		const firstLine = range.getClientRects()[0];
+		if (!firstLine) throw new Error("설명 글자 상자가 없다");
+		expect(firstLine.right).toBeLessThanOrEqual(close.left);
+	});
+
 	it("caps a long panel below the top offset and scrolls its body", async () => {
 		await page.viewport(800, 600);
 		render(
