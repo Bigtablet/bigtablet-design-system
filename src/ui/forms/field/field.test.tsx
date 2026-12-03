@@ -102,6 +102,32 @@ describe("Field", () => {
 		expect(container.querySelector(".text_field")).not.toHaveClass("text_field_success");
 	});
 
+	it("reserves the message line without giving assistive tech anything to read", () => {
+		const { container } = render(
+			<Field name="email" label="이메일" reserveMessageLine>
+				<TextField />
+			</Field>,
+		);
+		expect(container.querySelector(".field_reserved")).toHaveAttribute("aria-hidden", "true");
+		// 비운 자리는 설명이 아니다 - 입력이 가리키면 빈 설명을 읽는다
+		expect(screen.getByRole("textbox")).not.toHaveAttribute("aria-describedby");
+	});
+
+	it("drops the reserved line once help or an error takes the spot", () => {
+		const { container, rerender } = render(
+			<Field name="email" label="이메일" reserveMessageLine supportingText="로그인 ID">
+				<TextField />
+			</Field>,
+		);
+		expect(container.querySelector(".field_reserved")).toBeNull();
+		rerender(
+			<Field name="email" label="이메일" reserveMessageLine error="형식이 맞지 않습니다">
+				<TextField />
+			</Field>,
+		);
+		expect(container.querySelector(".field_reserved")).toBeNull();
+	});
+
 	it("names a group input through aria-labelledby, not htmlFor", () => {
 		// role="group" 컨테이너는 <label htmlFor> 로 이름이 붙지 않는다. DatePicker·OtpInput·
 		// RadioGroup 이 그 형태라, Field 는 labelId 도 함께 내려준다.

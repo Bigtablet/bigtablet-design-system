@@ -227,3 +227,40 @@ describe("React SidebarItem in forced-colors mode (Chromium)", () => {
 		}
 	});
 });
+
+// AppShell 없이 flex 행에 바로 놓아도 화면 높이에 붙어 있어야 한다. 예전 `min-height: 100vh` 는 본문 길이만큼
+// 늘어나거나 문서와 같이 올라가 아래가 비어, 앱(notiiv owner · admin)이 같은 sticky 덮어쓰기를 들고 있었다.
+describe("Sidebar stays on screen outside AppShell (Chromium)", () => {
+	beforeEach(async () => {
+		await page.viewport(1024, 768);
+	});
+
+	const expectPinned = async (sidebar: HTMLElement) => {
+		expect(sidebar.getBoundingClientRect().height).toBe(window.innerHeight);
+		window.scrollTo(0, 1200);
+		await expect.poll(() => window.scrollY).toBe(1200);
+		expect(sidebar.getBoundingClientRect().top).toBe(0);
+		window.scrollTo(0, 0);
+	};
+
+	it("pins the React Sidebar to the viewport next to a long page", async () => {
+		const { container } = render(
+			<div style={{ display: "flex" }}>
+				<ReactSidebar header={<strong>Bigtablet</strong>}>
+					<SidebarItem>대시보드</SidebarItem>
+				</ReactSidebar>
+				<main style={{ height: 3000 }}>본문</main>
+			</div>,
+		);
+		await expectPinned(container.querySelector(".sidebar") as HTMLElement);
+	});
+
+	it("pins the Vanilla Sidebar the same way", async () => {
+		const { container } = render(<span />);
+		container.insertAdjacentHTML(
+			"beforeend",
+			'<div style="display: flex"><aside class="bt-sidebar"><div class="bt-sidebar__brand">BT</div><nav class="bt-sidebar__nav"></nav></aside><main style="height: 3000px">본문</main></div>',
+		);
+		await expectPinned(container.querySelector("aside") as HTMLElement);
+	});
+});
