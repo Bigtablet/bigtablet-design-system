@@ -410,3 +410,15 @@
   // fieldset 은 border-color + background-color 를 트랜지션한다 (filled variant 의 열림 전환 포함).
   .dropdown_fieldset { transition: none; }
 }
+
+// ── Error state ────────────────────────────────────────────────────────
+// 기준은 `aria-invalid` 하나다 - `Field` 가 컨트롤에 내려 준다. 복합 컨트롤(`DatePicker` 년월일 · `TimePicker`)
+// 은 경계(`FieldControlBoundary`) 때문에 안쪽 Dropdown 이 Field 를 못 받고 바깥 `role="group"` 에만
+// 붙으므로 조상의 값도 본다. 예전엔 aria 만 붙고 테두리는 그대로라 에러 문구만 빨갛고 칸은 멀쩡해 보였다.
+// hover · 열림에도 빨강을 유지한다(TextField 와 같다). 비활성은 비활성 모양이 이긴다.
+.dropdown_fieldset:has(.dropdown_control[aria-invalid="true"]):not(.is_disabled),
+.dropdown_fieldset:has(.dropdown_control[aria-invalid="true"]):not(.is_disabled):hover,
+[aria-invalid="true"] .dropdown_fieldset:not(.is_disabled),
+[aria-invalid="true"] .dropdown_fieldset:not(.is_disabled):hover {
+  border-color: token.$color_status_error;
+}

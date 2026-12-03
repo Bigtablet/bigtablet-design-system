@@ -233,3 +233,9 @@
   .file_input_file_remove { transition: none; }
   .file_input_preview_remove:hover { transform: none; }
 }
+
+// ── Error state ────────────────────────────────────────────────────────
+// 네이티브 input 은 숨기고 바로 뒤 라벨이 상자를 그린다 - `Field` 에러를 그 라벨 테두리로 옮긴다.
+.file_input_control[aria-invalid="true"]:not(:disabled) + .file_input_label {
+  border-color: token.$color_status_error;
+}

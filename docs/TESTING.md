@@ -421,13 +421,13 @@ it("calls callback with correct arguments", () => {
 
 ### 현재 커버리지 현황
 
-`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2088 passed · 1 skipped.
+`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2092 passed · 1 skipped.
 
 > 아래 표와 CI 리포트는 모두 `unit` 프로젝트 기준입니다.
 
 | 전체 | Stmts | Branch | Funcs | Lines |
 |------|-------|--------|-------|-------|
-| **All files** | **91.95%** | **90%** | **93.14%** | **93.92%** |
+| **All files** | **91.95%** | **90.04%** | **93.14%** | **93.92%** |
 
 아래는 **100% 미만**인 것만 나열한 것입니다 (38개는 전 지표 100% 라 빠져 있습니다).
 
@@ -453,7 +453,7 @@ it("calls callback with correct arguments", () => {
 | ui/feedback/linear-progress | 100% | 75% | 100% | 100% |
 | ui/feedback/toast | 97.89% | 92.31% | 100% | 100% |
 | ui/feedback/top-loading | 100% | 95% | 100% | 100% |
-| ui/forms/checkbox | 95.83% | 92% | 100% | 100% |
+| ui/forms/checkbox | 95.83% | 92.31% | 100% | 100% |
 | ui/forms/combobox | 100% | 98.29% | 95.45% | 100% |
 | ui/forms/date-calendar | 96.24% | 93.71% | 97.73% | 97.5% |
 | ui/forms/date-picker | 96.17% | 93.13% | 100% | 100% |
@@ -463,11 +463,11 @@ it("calls callback with correct arguments", () => {
 | ui/forms/filter-bar | 90.91% | 94.23% | 80% | 96.43% |
 | ui/forms/form | 100% | 92% | 100% | 100% |
 | ui/forms/image-cropper | 83.13% | 82.24% | 78.12% | 84.62% |
-| ui/forms/otp-input | 100% | 97.96% | 100% | 100% |
+| ui/forms/otp-input | 100% | 97.98% | 100% | 100% |
 | ui/forms/segmented-control | 97.22% | 94.34% | 100% | 100% |
 | ui/forms/tag-input | 97.03% | 94% | 94.12% | 98.85% |
-| ui/forms/text-field | 95.52% | 94.34% | 100% | 96.72% |
-| ui/forms/textarea | 80.72% | 73.98% | 85.71% | 82.67% |
+| ui/forms/text-field | 95.52% | 94.39% | 100% | 96.72% |
+| ui/forms/textarea | 80.72% | 74.19% | 85.71% | 82.67% |
 | ui/forms/time-picker | 95.56% | 94.06% | 100% | 100% |
 | ui/general/copy-button | 100% | 96.67% | 100% | 100% |
 | ui/layout/app-shell | 92.86% | 94.74% | 100% | 100% |

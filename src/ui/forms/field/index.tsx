@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import type * as React from "react";
 import { createContext, useContext, useId } from "react";
 import { cn, type SafeHTMLProps } from "../../../utils";
@@ -26,6 +27,11 @@ export interface FieldControl {
 	invalid: boolean;
 	/** 필수 여부 - 입력은 `aria-required` 에 반영한다 */
 	required: boolean;
+	/**
+	 * 검증 통과 상태 - 성공 모양을 가진 입력(`TextField`)은 테두리에 반영한다. 에러가 있으면 false.
+	 * 선택 멤버다 - `FieldControl` 은 공개 타입이라, 직접 만들어 넘기던 코드가 타입 오류를 내지 않게 한다.
+	 */
+	success?: boolean;
 }
 
 const FieldContext = createContext<FieldControl | undefined>(undefined);
@@ -84,6 +90,18 @@ export interface FieldProps
 	 * 문자열이 아니어도 되지만 스크린리더가 읽으므로 텍스트를 권장한다.
 	 */
 	error?: React.ReactNode;
+	/**
+	 * 검증 통과 상태. 라벨의 필수 표시(*)가 체크로 바뀌고 라벨 · 도움말이 성공 색이 되며,
+	 * 성공 모양을 가진 자식 입력(`TextField`)에도 전달된다. 에러가 있으면 무시된다.
+	 *
+	 * 도움말 문구는 바꾸지 않는다 - 통과했다고 문구를 짧은 것으로 바꾸면 줄 수가 달라져 아래 칸이 뛴다.
+	 */
+	success?: boolean;
+	/**
+	 * 도움말도 에러도 없을 때 문구 한 줄 자리를 비워 둔다. 입력하다 에러가 붙거나 일치 안내가 뜰 때 아래 칸이
+	 * 밀리지 않는다. 두 줄 이상인 문구가 뜨면 그만큼은 늘어난다 - 한 줄 문구를 쓰는 칸에 켠다.
+	 */
+	reserveMessageLine?: boolean;
 	/** 입력 하나 (`<TextField />`, `<Dropdown />` 등) */
 	children: React.ReactNode;
 }
@@ -111,6 +129,8 @@ export const Field = ({
 	required = false,
 	supportingText: help,
 	error: errorProp,
+	success = false,
+	reserveMessageLine = false,
 	children,
 	className,
 	...props
@@ -130,6 +150,9 @@ export const Field = ({
 	// 에러가 있으면 도움말 대신 에러를 보여준다. 둘을 동시에 띄우면 어느 쪽을 고쳐야 하는지
 	// 흐려지고, 세로 간격이 필드마다 달라진다.
 	const showHelp = !error && !!help;
+	// 에러가 성공을 이긴다 - 둘 다 켜진 건 대개 검증 상태가 바뀌는 순간이고, 실패를 성공처럼 보이면
+	// 잘못된 값을 그대로 제출하게 된다(`TextField` 의 `invalid` · `success` 와 같은 규칙).
+	const isSuccess = success && !error;
 
 	const control: FieldControl = {
 		inputId,
@@ -137,21 +160,33 @@ export const Field = ({
 		describedBy: [errorId, showHelp ? helpId : undefined].filter(Boolean).join(" ") || undefined,
 		invalid: !!error,
 		required,
+		success: isSuccess,
 	};
 
 	const labelElement = label ? (
 		<label id={labelId} htmlFor={inputId} className="field_label">
 			{label}
-			{required && (
-				<span className="field_required" aria-hidden="true">
-					*
+			{/* 통과하면 필수 표시 자리를 체크가 대신한다 - 별표 옆에 체크를 더 붙이면 두 기호가 겹쳐 읽힌다.
+			    색만으로는 통과를 알 수 없는 사용자가 있어(WCAG 1.4.1) 모양으로도 알린다. 별표와 같이 장식이다 */}
+			{isSuccess ? (
+				<span className="field_success_mark" aria-hidden="true">
+					<Check strokeWidth={3} />
 				</span>
+			) : (
+				required && (
+					<span className="field_required" aria-hidden="true">
+						*
+					</span>
+				)
 			)}
 		</label>
 	) : null;
 
 	return (
-		<div className={cn("field", !!error && "field_error", className)} {...props}>
+		<div
+			className={cn("field", !!error && "field_error", isSuccess && "field_success", className)}
+			{...props}
+		>
 			{labelAction ? (
 				<div className="field_label_row">
 					{labelElement}
@@ -167,6 +202,10 @@ export const Field = ({
 				<div id={helpId} className="field_help">
 					{help}
 				</div>
+			)}
+			{/* 빈 자리라 읽을 것이 없다 - 보조기기에서 뺀다 */}
+			{reserveMessageLine && !showHelp && !error && (
+				<div className="field_reserved" aria-hidden="true" />
 			)}
 			{/* 제출 뒤 붙은 에러가 낭독되도록 role="alert" - 새로 삽입되는 노드라 aria-live 는 놓치는 보조기술이
 			    있다 (#986). 알림에는 어느 필드인지 붙인다 - 포커스가 제출 버튼에 있으면 문구만으로는 알 수 없다.

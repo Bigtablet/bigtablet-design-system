@@ -258,7 +258,7 @@ export const OtpInput = (props: OtpInputProps) => {
 						}
 						className={cn(
 							"otp_input_box",
-							error && "otp_input_box_error",
+							(error || field?.invalid) && "otp_input_box_error",
 							disabled && "otp_input_box_disabled",
 						)}
 					/>

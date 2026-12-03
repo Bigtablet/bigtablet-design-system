@@ -105,10 +105,6 @@
     border-color: token.$color_accent_default;
   }
 
-  &[aria-invalid="true"] {
-    border-color: token.$color_status_error_on_surface;
-  }
-
   // 비활성은 Dropdown · TextField 와 같은 겉모습 - 흐린 배경 + 옅은 테두리 + disabled 글자.
   // 상자 전체를 opacity 로 흐리면 테두리까지 사라져 옆 입력과 다르게 보였다 (#1223)
   &:disabled {
@@ -199,5 +195,16 @@
 @media (prefers-reduced-motion: reduce) {
   .date_picker_trigger {
     transition: none;
+  }
+}
+
+// ── Error state ────────────────────────────────────────────────────────
+// 달력형 트리거는 자기 `aria-invalid` 가 있지만 hover 규칙에 졌고, `DateRangePicker` 안쪽 트리거는 경계 때문에
+// 값이 바깥 `role="group"` 에만 있다 - 둘 다 여기서 잡는다(규칙은 Dropdown 과 같다).
+.date_picker_trigger[aria-invalid="true"]:not(:disabled),
+[aria-invalid="true"] .date_picker_trigger:not(:disabled) {
+  &,
+  &:hover {
+    border-color: token.$color_status_error;
   }
 }

@@ -60,16 +60,16 @@ export const Checkbox = ({
 		});
 	};
 
+	// Field 가 감싸면 id·설명·에러 상태를 그쪽에서 받는다. 밖에서는 undefined.
+	const field = useFieldControl();
+
 	const rootClassName = cn(
 		"checkbox",
 		`checkbox_size_${size}`,
-		error && "checkbox_error",
+		(error || field?.invalid) && "checkbox_error",
 		props.disabled && "checkbox_disabled",
 		className,
 	);
-
-	// Field 가 감싸면 id·설명·에러 상태를 그쪽에서 받는다. 밖에서는 undefined.
-	const field = useFieldControl();
 
 	return (
 		<label className={rootClassName}>
