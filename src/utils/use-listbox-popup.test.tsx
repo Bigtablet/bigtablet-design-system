@@ -435,6 +435,17 @@ describe("useListboxPopup", () => {
 		spy.mockRestore();
 	});
 
+	it("keeps the last hover when the pointer passes another item and returns before a render", () => {
+		render(<Probe items={[{ value: "a" }, { value: "b" }]} />);
+		fireEvent.click(screen.getByRole("button", { name: "trigger" }));
+		// 열면 a 가 활성이다. 한 번의 커밋 안에서 b 를 지나 a 로 돌아온다 - 포인터 아래의 a 가 남아야 한다.
+		act(() => {
+			fireEvent.mouseEnter(screen.getByRole("option", { name: "b" }));
+			fireEvent.mouseEnter(screen.getByRole("option", { name: "a" }));
+		});
+		expect(activeValue()).toBe("a");
+	});
+
 	it("scrolls to the active item on the next open even if the mouse last pointed at it", () => {
 		const calls: string[] = [];
 		const spy = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (

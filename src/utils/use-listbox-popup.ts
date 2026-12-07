@@ -423,8 +423,10 @@ export function useListboxPopup<T extends ListboxItem>({
 	}, [isOpen, anchored.ready, anchored.anchorHidden, returnFocusOnClose]);
 
 	const hoverActive = useCallback((index: number) => {
-		if (index === activeIndexRef.current) return;
-		hoveredIndexRef.current = index;
+		// 커밋된 값으로 돌아오는 요청도 버리지 않는다 - 커밋 전에 b→a 로 지나가면 앞서 예약된 b 를
+		// 덮어야 포인터 아래의 a 가 활성으로 남는다(#1263 리뷰). 다만 값이 바뀌지 않으면 스크롤
+		// effect 가 돌지 않아 표시가 남으므로, 그때는 억제 표시를 지운다.
+		hoveredIndexRef.current = index === activeIndexRef.current ? -1 : index;
 		setActiveIndex(index);
 	}, []);
 
