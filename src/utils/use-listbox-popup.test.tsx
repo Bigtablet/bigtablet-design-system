@@ -409,6 +409,29 @@ describe("useListboxPopup", () => {
 
 		fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowDown" });
 		expect(calls).toEqual(["c"]);
+		// 방향키로 재호버한 항목에 돌아와도 스크롤한다 - 재호버가 남긴 값이 여기서 삼키던 경로다.
+		fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowUp" });
+		expect(calls).toEqual(["c", "b"]);
+		spy.mockRestore();
+	});
+
+	it("hovering the item already active on open does not swallow a later keyboard return to it", () => {
+		const calls: string[] = [];
+		const spy = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (
+			this: Element,
+		) {
+			calls.push(this.textContent ?? "");
+		});
+
+		render(<Probe items={[{ value: "a" }, { value: "b" }]} />);
+		fireEvent.click(screen.getByRole("button", { name: "trigger" }));
+		// 열면 a 가 이미 활성이다 - 그 a 를 가리킨다.
+		fireEvent.mouseEnter(screen.getByRole("option", { name: "a" }));
+		fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowDown" });
+		calls.length = 0;
+
+		fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowUp" });
+		expect(calls).toEqual(["a"]);
 		spy.mockRestore();
 	});
 

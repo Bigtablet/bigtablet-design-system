@@ -128,11 +128,16 @@ export function useListboxPopup<T extends ListboxItem>({
 	/** Home/End 가 "열면서 이 자리로" 라고 지정한 인덱스. 열림 효과가 한 번 쓰고 비운다. */
 	const pendingActiveRef = useRef<number | null>(null);
 	/**
-	 * 마우스가 마지막으로 가리킨 인덱스. 따라 스크롤 효과가 이 값과 같은 활성 항목은 건너뛰고 비운다.
-	 * 플래그가 아니라 인덱스인 이유: 이미 활성인 항목을 다시 가리키면 상태가 안 바뀌어 효과가 돌지
-	 * 않는데, 플래그면 그 값이 남아 **다음 방향키 이동의 스크롤까지** 삼킨다.
+	 * 마우스가 가리켜 **바꾼** 활성 인덱스. 따라 스크롤 효과가 이 값과 같은 활성 항목을 한 번 건너뛰고 비운다.
+	 * 이미 활성인 항목을 다시 가리키면 남기지 않는다 - 상태가 그대로라 효과가 돌지 않아 비울 기회가 없고,
+	 * 남은 값이 나중에 방향키로 그 항목에 돌아올 때의 스크롤을 삼킨다.
 	 */
 	const hoveredIndexRef = useRef(-1);
+	/** 커밋된 활성 인덱스. `hoverActive` 가 "값이 실제로 바뀌는지" 를 판정할 때 읽는다. */
+	const activeIndexRef = useRef(activeIndex);
+	useEffect(() => {
+		activeIndexRef.current = activeIndex;
+	}, [activeIndex]);
 
 	const wrapperRef = useRef<HTMLDivElement>(null);
 	const triggerRef = useRef<HTMLButtonElement>(null);
@@ -418,6 +423,7 @@ export function useListboxPopup<T extends ListboxItem>({
 	}, [isOpen, anchored.ready, anchored.anchorHidden, returnFocusOnClose]);
 
 	const hoverActive = useCallback((index: number) => {
+		if (index === activeIndexRef.current) return;
 		hoveredIndexRef.current = index;
 		setActiveIndex(index);
 	}, []);
