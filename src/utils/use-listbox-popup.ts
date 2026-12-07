@@ -67,6 +67,12 @@ export interface UseListboxPopupResult {
 	};
 	activeIndex: number;
 	setActiveIndex: React.Dispatch<React.SetStateAction<number>>;
+	/**
+	 * 마우스가 가리킨 항목을 활성으로 둔다. `setActiveIndex` 와 달리 따라 스크롤하지 않는다 -
+	 * 커서는 이미 그 옵션 위에 있다. 반쯤 잘린 옵션을 가리키면 목록이 커서 밑에서 움직여,
+	 * 사용자는 "호버했더니 스크롤이 튄다" 고 느꼈다(#1262). 옵션의 `onMouseEnter` 에 쓴다.
+	 */
+	hoverActive: (index: number) => void;
 	/** 바깥 클릭 감지 기준. 트리거와 패널을 함께 감싸는 요소에 붙인다 */
 	wrapperRef: React.RefObject<HTMLDivElement | null>;
 	/**
@@ -121,6 +127,12 @@ export function useListboxPopup<T extends ListboxItem>({
 	const typeaheadRef = useRef({ text: "", at: 0 });
 	/** Home/End 가 "열면서 이 자리로" 라고 지정한 인덱스. 열림 효과가 한 번 쓰고 비운다. */
 	const pendingActiveRef = useRef<number | null>(null);
+	/**
+	 * 마우스가 마지막으로 가리킨 인덱스. 따라 스크롤 효과가 이 값과 같은 활성 항목은 건너뛰고 비운다.
+	 * 플래그가 아니라 인덱스인 이유: 이미 활성인 항목을 다시 가리키면 상태가 안 바뀌어 효과가 돌지
+	 * 않는데, 플래그면 그 값이 남아 **다음 방향키 이동의 스크롤까지** 삼킨다.
+	 */
+	const hoveredIndexRef = useRef(-1);
 
 	const wrapperRef = useRef<HTMLDivElement>(null);
 	const triggerRef = useRef<HTMLButtonElement>(null);
@@ -358,7 +370,17 @@ export function useListboxPopup<T extends ListboxItem>({
 	// 활성 표시가 보이지 않는 채로 움직였다.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: items 는 본문에서 읽지 않는 재실행 트리거다 - 아래 주석
 	useEffect(() => {
-		if (!isOpen || activeIndex < 0) return;
+		if (!isOpen) {
+			// 다음에 열 때 선택 항목으로 스크롤하는 것까지 막지 않도록 지난 호버를 잊는다.
+			hoveredIndexRef.current = -1;
+			return;
+		}
+		if (activeIndex < 0) return;
+		if (hoveredIndexRef.current === activeIndex) {
+			// 비워 둔다 - 같은 인덱스에 검색 결과가 바뀌어 들어오면(items 변경) 그때는 스크롤해야 한다.
+			hoveredIndexRef.current = -1;
+			return;
+		}
 		const list = listRef.current;
 		if (!list) return;
 		const option = list.querySelectorAll<HTMLElement>('[role="option"]')[activeIndex];
@@ -395,6 +417,11 @@ export function useListboxPopup<T extends ListboxItem>({
 		if (focusInPanel && returnFocusOnClose) triggerRef.current?.focus({ preventScroll: true });
 	}, [isOpen, anchored.ready, anchored.anchorHidden, returnFocusOnClose]);
 
+	const hoverActive = useCallback((index: number) => {
+		hoveredIndexRef.current = index;
+		setActiveIndex(index);
+	}, []);
+
 	return {
 		isOpen,
 		setIsOpen,
@@ -409,6 +436,7 @@ export function useListboxPopup<T extends ListboxItem>({
 		},
 		activeIndex,
 		setActiveIndex,
+		hoverActive,
 		wrapperRef,
 		triggerRef,
 		listRef,
