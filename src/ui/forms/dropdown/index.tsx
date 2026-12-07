@@ -228,7 +228,7 @@ export const Dropdown = (props: DropdownProps) => {
 		setIsOpen,
 		dropUp,
 		activeIndex,
-		setActiveIndex,
+		hoverActive,
 		wrapperRef,
 		triggerRef: controlRef,
 		listRef,
@@ -451,7 +451,7 @@ export const Dropdown = (props: DropdownProps) => {
 														is_active: active,
 														is_disabled: opt.disabled,
 													})}
-													onMouseEnter={() => !opt.disabled && setActiveIndex(i)}
+													onMouseEnter={() => !opt.disabled && hoverActive(i)}
 													onClick={() => selectOption(opt)}
 												>
 													{multiple && (

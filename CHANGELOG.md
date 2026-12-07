@@ -4,6 +4,9 @@
 
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
+## [5.5.1](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.5.1) - 2026-12-07
+- (렌더 변경) `Dropdown` · `Combobox`(React · Vanilla) 목록이 마우스로 가리킨 옵션을 따라 스크롤하지 않습니다 - 반쯤 잘린 옵션에 마우스를 올리면 목록이 커서 밑에서 움직이던 것을 고쳤습니다. 방향키로 옮길 때는 지금처럼 활성 옵션이 보이도록 스크롤합니다
+
 ## [5.5.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.5.0) - 2026-12-03
 - `Field` 에 `success` 를 추가했습니다 - 라벨의 필수 표시(*)가 체크로 바뀌고 라벨 · 도움말이 성공 색이 되며, 안의 `TextField` 테두리도 성공 색이 됩니다. 도움말 문구는 그대로라 통과해도 줄 높이가 변하지 않습니다. `error` 가 함께 있으면 에러가 이깁니다
 - `Field` 에 `reserveMessageLine` 을 추가했습니다 - 도움말도 에러도 없을 때 문구 한 줄 자리를 비워 두어, 입력 중에 에러나 안내가 붙어도 아래 칸이 밀리지 않습니다. 비운 자리는 보조기기가 읽지 않습니다. 두 줄 이상인 문구는 그만큼 늘어나니 한 줄 문구를 쓰는 칸에 켭니다

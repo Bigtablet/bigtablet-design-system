@@ -421,13 +421,13 @@ it("calls callback with correct arguments", () => {
 
 ### 현재 커버리지 현황
 
-`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2092 passed · 1 skipped.
+`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2098 passed · 1 skipped.
 
 > 아래 표와 CI 리포트는 모두 `unit` 프로젝트 기준입니다.
 
 | 전체 | Stmts | Branch | Funcs | Lines |
 |------|-------|--------|-------|-------|
-| **All files** | **91.95%** | **90.04%** | **93.14%** | **93.92%** |
+| **All files** | **91.97%** | **90.05%** | **93.16%** | **93.94%** |
 
 아래는 **100% 미만**인 것만 나열한 것입니다 (38개는 전 지표 100% 라 빠져 있습니다).
 
@@ -490,7 +490,7 @@ it("calls callback with correct arguments", () => {
 | utils/use-clipboard.ts | 98.68% | 83.33% | 100% | 98.63% |
 | utils/use-focus-trap.ts | 100% | 98.04% | 100% | 100% |
 | utils/use-form-reset.ts | 100% | 87.5% | 100% | 100% |
-| utils/use-listbox-popup.ts | 99.44% | 98.33% | 100% | 99.32% |
+| utils/use-listbox-popup.ts | 99.47% | 98.39% | 100% | 99.37% |
 | utils/use-reduced-motion.ts | 95.24% | 100% | 85.71% | 94.74% |
 | utils/use-safe-layout-effect.ts | 100% | 50% | 100% | 100% |
 
