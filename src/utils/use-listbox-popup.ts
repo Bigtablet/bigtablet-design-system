@@ -67,6 +67,12 @@ export interface UseListboxPopupResult {
 	};
 	activeIndex: number;
 	setActiveIndex: React.Dispatch<React.SetStateAction<number>>;
+	/**
+	 * 마우스가 가리킨 항목을 활성으로 둔다. `setActiveIndex` 와 달리 따라 스크롤하지 않는다 -
+	 * 커서는 이미 그 옵션 위에 있다. 반쯤 잘린 옵션을 가리키면 목록이 커서 밑에서 움직여,
+	 * 사용자는 "호버했더니 스크롤이 튄다" 고 느꼈다(#1262). 옵션의 `onMouseEnter` 에 쓴다.
+	 */
+	hoverActive: (index: number) => void;
 	/** 바깥 클릭 감지 기준. 트리거와 패널을 함께 감싸는 요소에 붙인다 */
 	wrapperRef: React.RefObject<HTMLDivElement | null>;
 	/**
@@ -121,6 +127,17 @@ export function useListboxPopup<T extends ListboxItem>({
 	const typeaheadRef = useRef({ text: "", at: 0 });
 	/** Home/End 가 "열면서 이 자리로" 라고 지정한 인덱스. 열림 효과가 한 번 쓰고 비운다. */
 	const pendingActiveRef = useRef<number | null>(null);
+	/**
+	 * 마우스가 가리켜 **바꾼** 활성 인덱스. 따라 스크롤 효과가 이 값과 같은 활성 항목을 한 번 건너뛰고 비운다.
+	 * 이미 활성인 항목을 다시 가리키면 남기지 않는다 - 상태가 그대로라 효과가 돌지 않아 비울 기회가 없고,
+	 * 남은 값이 나중에 방향키로 그 항목에 돌아올 때의 스크롤을 삼킨다.
+	 */
+	const hoveredIndexRef = useRef(-1);
+	/** 커밋된 활성 인덱스. `hoverActive` 가 "값이 실제로 바뀌는지" 를 판정할 때 읽는다. */
+	const activeIndexRef = useRef(activeIndex);
+	useEffect(() => {
+		activeIndexRef.current = activeIndex;
+	}, [activeIndex]);
 
 	const wrapperRef = useRef<HTMLDivElement>(null);
 	const triggerRef = useRef<HTMLButtonElement>(null);
@@ -358,7 +375,17 @@ export function useListboxPopup<T extends ListboxItem>({
 	// 활성 표시가 보이지 않는 채로 움직였다.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: items 는 본문에서 읽지 않는 재실행 트리거다 - 아래 주석
 	useEffect(() => {
-		if (!isOpen || activeIndex < 0) return;
+		if (!isOpen) {
+			// 다음에 열 때 선택 항목으로 스크롤하는 것까지 막지 않도록 지난 호버를 잊는다.
+			hoveredIndexRef.current = -1;
+			return;
+		}
+		if (activeIndex < 0) return;
+		if (hoveredIndexRef.current === activeIndex) {
+			// 비워 둔다 - 같은 인덱스에 검색 결과가 바뀌어 들어오면(items 변경) 그때는 스크롤해야 한다.
+			hoveredIndexRef.current = -1;
+			return;
+		}
 		const list = listRef.current;
 		if (!list) return;
 		const option = list.querySelectorAll<HTMLElement>('[role="option"]')[activeIndex];
@@ -395,6 +422,14 @@ export function useListboxPopup<T extends ListboxItem>({
 		if (focusInPanel && returnFocusOnClose) triggerRef.current?.focus({ preventScroll: true });
 	}, [isOpen, anchored.ready, anchored.anchorHidden, returnFocusOnClose]);
 
+	const hoverActive = useCallback((index: number) => {
+		// 커밋된 값으로 돌아오는 요청도 버리지 않는다 - 커밋 전에 b→a 로 지나가면 앞서 예약된 b 를
+		// 덮어야 포인터 아래의 a 가 활성으로 남는다(#1263 리뷰). 다만 값이 바뀌지 않으면 스크롤
+		// effect 가 돌지 않아 표시가 남으므로, 그때는 억제 표시를 지운다.
+		hoveredIndexRef.current = index === activeIndexRef.current ? -1 : index;
+		setActiveIndex(index);
+	}, []);
+
 	return {
 		isOpen,
 		setIsOpen,
@@ -409,6 +444,7 @@ export function useListboxPopup<T extends ListboxItem>({
 		},
 		activeIndex,
 		setActiveIndex,
+		hoverActive,
 		wrapperRef,
 		triggerRef,
 		listRef,

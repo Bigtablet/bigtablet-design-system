@@ -326,6 +326,27 @@ describe("Dropdown - 패널 배치 · 바깥 클릭", () => {
 
 		vi.restoreAllMocks();
 	});
+
+	it("마우스로 가리킨 옵션은 따라 스크롤하지 않는다 (#1262)", () => {
+		// 커서가 이미 그 옵션 위에 있다. 반쯤 잘린 옵션을 가리키면 목록이 커서 밑에서 튀었다.
+		const scrolled: string[] = [];
+		vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (this: Element) {
+			scrolled.push(this.textContent?.trim() ?? "");
+		});
+
+		const wrap = dropdownMarkup();
+		Dropdown(wrap);
+		const control = wrap.querySelector(".bt-dropdown__control") as HTMLButtonElement;
+		control.click();
+		scrolled.length = 0;
+		const [, grape] = Array.from(document.querySelectorAll<HTMLElement>(".bt-dropdown__option"));
+		grape?.dispatchEvent(new MouseEvent("mouseenter"));
+
+		expect(document.querySelector(".bt-dropdown__option.is-active")?.textContent).toBe("포도");
+		expect(scrolled).toEqual([]);
+
+		vi.restoreAllMocks();
+	});
 });
 
 describe("Dropdown - 키보드", () => {

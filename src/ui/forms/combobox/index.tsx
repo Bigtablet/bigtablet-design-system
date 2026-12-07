@@ -167,7 +167,7 @@ export const Combobox = (allProps: ComboboxProps) => {
 		// chevron 버튼(tabIndex=-1)에 붙어 있어, 켜면 Escape 가 포커스를 그 숨은 버튼으로 던진다.
 		returnFocusOnClose: false,
 	});
-	const { isOpen, setIsOpen, close, activeIndex, setActiveIndex } = popup;
+	const { isOpen, setIsOpen, close, activeIndex, hoverActive } = popup;
 	closeRef.current = close;
 
 	// 고르지 않고 닫으면 검색어를 버린다. 남기면 닫힌 동안은 value.label 이 가려 주다가 다시
@@ -373,7 +373,7 @@ export const Combobox = (allProps: ComboboxProps) => {
 											is_active: index === activeIndex,
 											is_disabled: option.disabled,
 										})}
-										onMouseEnter={() => !option.disabled && setActiveIndex(index)}
+										onMouseEnter={() => !option.disabled && hoverActive(index)}
 										onClick={() => !option.disabled && commit(option)}
 									>
 										{renderOption ? renderOption(option) : option.label}

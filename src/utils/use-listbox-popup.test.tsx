@@ -61,6 +61,7 @@ const Probe = ({
 								role="option"
 								aria-selected={i === popup.activeIndex}
 								data-active={i === popup.activeIndex ? "true" : "false"}
+								onMouseEnter={() => popup.hoverActive(i)}
 							>
 								{item.value}
 							</div>
@@ -361,6 +362,108 @@ describe("useListboxPopup", () => {
 
 		// 마지막 호출이 지금 활성인 항목이어야 한다 (b 는 disabled 라 건너뛰고 c)
 		expect(calls.at(-1)).toEqual({ text: "c", arg: { block: "nearest" } });
+		spy.mockRestore();
+	});
+
+	/*
+	 * 호버는 따라 스크롤하지 않는다(#1262). 커서가 이미 그 옵션 위에 있는데 반쯤 잘린 옵션을 가리키면
+	 * 목록이 커서 밑에서 움직였다(실측 scrollTop 224 → 204). 키보드 이동의 스크롤은 그대로여야 한다.
+	 */
+	it("does not scroll to an item the mouse points at, but still follows the keyboard", () => {
+		const calls: string[] = [];
+		const spy = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (
+			this: Element,
+		) {
+			calls.push(this.textContent ?? "");
+		});
+		const items = [{ value: "a" }, { value: "b" }, { value: "c" }];
+
+		render(<Probe items={items} />);
+		fireEvent.click(screen.getByRole("button", { name: "trigger" }));
+		calls.length = 0;
+
+		fireEvent.mouseEnter(screen.getByRole("option", { name: "c" }));
+		expect(activeValue()).toBe("c");
+		expect(calls).toEqual([]);
+
+		// 호버 다음의 방향키는 다시 스크롤한다 - 호버 표시가 남아 다음 스크롤을 삼키면 안 된다.
+		fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowUp" });
+		expect(calls).toEqual(["b"]);
+		spy.mockRestore();
+	});
+
+	it("re-hovering the active item does not swallow the next keyboard scroll", () => {
+		const calls: string[] = [];
+		const spy = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (
+			this: Element,
+		) {
+			calls.push(this.textContent ?? "");
+		});
+		const items = [{ value: "a" }, { value: "b" }, { value: "c" }];
+
+		render(<Probe items={items} />);
+		fireEvent.click(screen.getByRole("button", { name: "trigger" }));
+		fireEvent.mouseEnter(screen.getByRole("option", { name: "b" }));
+		fireEvent.mouseEnter(screen.getByRole("option", { name: "b" }));
+		calls.length = 0;
+
+		fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowDown" });
+		expect(calls).toEqual(["c"]);
+		// 방향키로 재호버한 항목에 돌아와도 스크롤한다 - 재호버가 남긴 값이 여기서 삼키던 경로다.
+		fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowUp" });
+		expect(calls).toEqual(["c", "b"]);
+		spy.mockRestore();
+	});
+
+	it("hovering the item already active on open does not swallow a later keyboard return to it", () => {
+		const calls: string[] = [];
+		const spy = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (
+			this: Element,
+		) {
+			calls.push(this.textContent ?? "");
+		});
+
+		render(<Probe items={[{ value: "a" }, { value: "b" }]} />);
+		fireEvent.click(screen.getByRole("button", { name: "trigger" }));
+		// 열면 a 가 이미 활성이다 - 그 a 를 가리킨다.
+		fireEvent.mouseEnter(screen.getByRole("option", { name: "a" }));
+		fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowDown" });
+		calls.length = 0;
+
+		fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowUp" });
+		expect(calls).toEqual(["a"]);
+		spy.mockRestore();
+	});
+
+	it("keeps the last hover when the pointer passes another item and returns before a render", () => {
+		render(<Probe items={[{ value: "a" }, { value: "b" }]} />);
+		fireEvent.click(screen.getByRole("button", { name: "trigger" }));
+		// 열면 a 가 활성이다. 한 번의 커밋 안에서 b 를 지나 a 로 돌아온다 - 포인터 아래의 a 가 남아야 한다.
+		act(() => {
+			fireEvent.mouseEnter(screen.getByRole("option", { name: "b" }));
+			fireEvent.mouseEnter(screen.getByRole("option", { name: "a" }));
+		});
+		expect(activeValue()).toBe("a");
+	});
+
+	it("scrolls to the active item on the next open even if the mouse last pointed at it", () => {
+		const calls: string[] = [];
+		const spy = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (
+			this: Element,
+		) {
+			calls.push(this.textContent ?? "");
+		});
+
+		render(<Probe items={[{ value: "a" }, { value: "b" }]} />);
+		const trigger = screen.getByRole("button", { name: "trigger" });
+		fireEvent.click(trigger);
+		// 열면 a 가 활성이다. 그 a 를 가리킨 채로 닫는다.
+		fireEvent.mouseEnter(screen.getByRole("option", { name: "a" }));
+		fireEvent.mouseDown(document.body);
+		calls.length = 0;
+
+		fireEvent.click(trigger);
+		expect(calls.at(-1)).toBe("a");
 		spy.mockRestore();
 	});
 
