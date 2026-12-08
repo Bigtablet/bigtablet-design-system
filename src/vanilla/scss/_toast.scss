@@ -179,9 +179,11 @@
       color token.$transition_fast,
       background-color token.$transition_fast;
 
-    &:hover {
-      color: token.$color_text_heading;
-      background-color: token.$color_bg_solid_dim;
+    @include token.hoverable {
+      &:hover {
+        color: token.$color_text_heading;
+        background-color: token.$color_bg_solid_dim;
+      }
     }
 
     &:focus-visible {
@@ -214,9 +216,11 @@
       color token.$transition_fast,
       background-color token.$transition_fast;
 
-    &:hover {
-      color: token.$color_accent_strong;
-      background-color: token.$color_bg_solid_dim;
+    @include token.hoverable {
+      &:hover {
+        color: token.$color_accent_strong;
+        background-color: token.$color_bg_solid_dim;
+      }
     }
 
     &:focus-visible {
@@ -244,16 +248,24 @@
 // WCAG 2.2.1 - 포인터를 올리거나 키보드 포커스가 안에 있으면 자동 닫힘 타이머(막대)를 멈춘다.
 // :focus-within 이 아니라 :has(:focus-visible) 인 이유는 React style.scss 주석 참고 - 마우스로 닫은 뒤
 // 포커스를 넘겨받은 이웃 토스트가 영영 멈추지 않게.
-.bt-toast:hover .bt-toast__progress,
 .bt-toast:has(:focus-visible) .bt-toast__progress {
   animation-play-state: paused;
+}
+@include token.hoverable {
+  .bt-toast:hover .bt-toast__progress {
+    animation-play-state: paused;
+  }
 }
 
 // :has() 를 모르는 브라우저는 위 규칙 전체를 버려 hover 정지까지 사라진다 - 예전 규칙으로 받친다.
 @supports not selector(:has(*)) {
-  .bt-toast:hover .bt-toast__progress,
   .bt-toast:focus-within .bt-toast__progress {
     animation-play-state: paused;
+  }
+  @include token.hoverable {
+    .bt-toast:hover .bt-toast__progress {
+      animation-play-state: paused;
+    }
   }
 }
 

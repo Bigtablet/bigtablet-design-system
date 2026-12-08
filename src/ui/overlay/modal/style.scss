@@ -99,9 +99,11 @@ $panel_top_dvh: clamp(#{token.$spacing_32}, 15dvh, #{token.$spacing_128});
       background token.$transition_fast,
       color token.$transition_fast;
 
-    &:hover {
-      background: token.$color_state_hover_on_light;
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_state_hover_on_light;
+        color: token.$color_text_heading;
+      }
     }
 
     &:focus-visible {

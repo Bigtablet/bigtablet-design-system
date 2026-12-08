@@ -9,8 +9,10 @@
   display: inline-flex;
   align-items: center;
 
-  &:hover .bt-file-input__label {
-    border-color: var(--bt-color-border-light);
+  @include token.hoverable {
+    &:hover .bt-file-input__label {
+      border-color: var(--bt-color-border-light);
+    }
   }
 
   &__control {
@@ -50,8 +52,10 @@
       cursor: not-allowed;
     }
 
-    &:hover .bt-file-input__label {
-      border-color: var(--bt-color-border);
+    @include token.hoverable {
+      &:hover .bt-file-input__label {
+        border-color: var(--bt-color-border);
+      }
     }
   }
 }

@@ -98,9 +98,11 @@ $_chevron_right: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
     cursor: pointer;
     transition: background var(--bt-transition-fast), color var(--bt-transition-fast);
 
-    &:hover:not(.is-active):not([aria-current="page"]):not([aria-disabled="true"]) {
-      background: token.$color_state_hover_on_light;
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover:not(.is-active):not([aria-current="page"]):not([aria-disabled="true"]) {
+        background: token.$color_state_hover_on_light;
+        color: token.$color_text_heading;
+      }
     }
 
     &:focus-visible {
@@ -174,10 +176,12 @@ $_chevron_right: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       mask: $_chevron_left center / contain no-repeat;
     }
 
-    &:hover {
-      border-color: var(--bt-color-accent);
-      background: var(--bt-color-accent);
-      color: token.$color_accent_on_surface;
+    @include token.hoverable {
+      &:hover {
+        border-color: var(--bt-color-accent);
+        background: var(--bt-color-accent);
+        color: token.$color_accent_on_surface;
+      }
     }
 
     &:focus-visible {

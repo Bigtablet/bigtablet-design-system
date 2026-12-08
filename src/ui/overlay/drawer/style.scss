@@ -98,9 +98,11 @@ $close_clearance: calc(#{$close_inset} + #{token.$tap_target_dense});
       background token.$transition_fast,
       color token.$transition_fast;
 
-    &:hover {
-      background: token.$color_state_hover_on_light;
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_state_hover_on_light;
+        color: token.$color_text_heading;
+      }
     }
 
     &:focus-visible {

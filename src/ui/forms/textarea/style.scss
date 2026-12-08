@@ -38,8 +38,10 @@
       border-color token.$transition_base,
       background-color token.$transition_base;
 
-    &:hover {
-      border-color: token.$color_border_input_hover;
+    @include token.hoverable {
+      &:hover {
+        border-color: token.$color_border_input_hover;
+      }
     }
 
     &:focus-within {
@@ -166,9 +168,14 @@
       border-color: token.$color_status_error;
     }
 
-    .textarea_container:hover,
     .textarea_container:focus-within {
       border-color: token.$color_status_error;
+    }
+
+    @include token.hoverable {
+      .textarea_container:hover {
+        border-color: token.$color_status_error;
+      }
     }
 
     .textarea_label,
@@ -185,8 +192,10 @@
       border-color: token.$color_bg_disabled;
       background-color: token.$color_bg_solid_dim;
 
-      &:hover {
-        border-color: token.$color_bg_disabled;
+      @include token.hoverable {
+        &:hover {
+          border-color: token.$color_bg_disabled;
+        }
       }
     }
 

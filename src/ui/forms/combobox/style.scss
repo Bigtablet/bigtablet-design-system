@@ -34,8 +34,10 @@
       border-color token.$transition_base,
       background-color token.$transition_base;
 
-    &:hover {
-      border-color: token.$color_border_input_hover;
+    @include token.hoverable {
+      &:hover {
+        border-color: token.$color_border_input_hover;
+      }
     }
 
     // 포커스 표현은 컨테이너 테두리로 - TextField·Dropdown 과 같은 언어.
@@ -146,8 +148,10 @@
   &_option {
     @include option_row;
 
-    &:hover {
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     // 키보드 활성 - 마우스 hover 와 구분되는 상태색 (Dropdown 과 동일)
@@ -200,8 +204,12 @@
 // 포커스 중에도 빨강을 유지한다(TextField 와 같다). 비활성 칸은 비활성 테두리가 이긴다.
 .combobox:not(.combobox_disabled) .combobox_control:has(.combobox_input[aria-invalid="true"]) {
   &,
-  &:hover,
   &:focus-within {
     border-color: token.$color_status_error;
+  }
+  @include token.hoverable {
+    &:hover {
+      border-color: token.$color_status_error;
+    }
   }
 }

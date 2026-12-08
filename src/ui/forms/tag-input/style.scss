@@ -35,8 +35,10 @@ $flash_ring: 0 0 0 token.$border_width_thick token.$color_border_focus;
       border-color token.$transition_base,
       background-color token.$transition_base;
 
-    &:hover {
-      border-color: token.$color_border_input_hover;
+    @include token.hoverable {
+      &:hover {
+        border-color: token.$color_border_input_hover;
+      }
     }
 
     // 포커스 표현은 컨테이너 테두리로 - TextField·Combobox 와 같은 언어.
@@ -150,8 +152,12 @@ $flash_ring: 0 0 0 token.$border_width_thick token.$color_border_focus;
 // 포커스 중에도 빨강을 유지한다(TextField 와 같다). 비활성 칸은 비활성 테두리가 이긴다.
 .tag_input:not(.tag_input_disabled) .tag_input_control:has(.tag_input_field[aria-invalid="true"]) {
   &,
-  &:hover,
   &:focus-within {
     border-color: token.$color_status_error;
+  }
+  @include token.hoverable {
+    &:hover {
+      border-color: token.$color_status_error;
+    }
   }
 }

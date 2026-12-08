@@ -85,9 +85,11 @@ $panel_top_dvh: clamp(#{token.$spacing_32}, 15dvh, #{token.$spacing_128}); // dv
     transition: background var(--bt-transition-fast),
                 color var(--bt-transition-fast);
 
-    &:hover {
-      background: var(--bt-color-hover);
-      color: var(--bt-color-text-primary);
+    @include token.hoverable {
+      &:hover {
+        background: var(--bt-color-hover);
+        color: var(--bt-color-text-primary);
+      }
     }
 
     &:focus-visible {

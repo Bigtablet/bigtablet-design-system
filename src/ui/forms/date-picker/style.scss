@@ -92,8 +92,10 @@
   cursor: pointer;
   transition: border-color token.$transition_base;
 
-  &:hover:not(:disabled) {
-    border-color: token.$color_border_input_hover;
+  @include token.hoverable {
+    &:hover:not(:disabled) {
+      border-color: token.$color_border_input_hover;
+    }
   }
 
   &:focus-visible {
@@ -203,8 +205,12 @@
 // 값이 바깥 `role="group"` 에만 있다 - 둘 다 여기서 잡는다(규칙은 Dropdown 과 같다).
 .date_picker_trigger[aria-invalid="true"]:not(:disabled),
 [aria-invalid="true"] .date_picker_trigger:not(:disabled) {
-  &,
-  &:hover {
+  & {
     border-color: token.$color_status_error;
+  }
+  @include token.hoverable {
+    &:hover {
+      border-color: token.$color_status_error;
+    }
   }
 }

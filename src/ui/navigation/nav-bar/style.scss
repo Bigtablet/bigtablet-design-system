@@ -164,8 +164,10 @@
       @include token.label_medium_medium;
       transition: background token.$duration_fast token.$easing_enter;
 
-      &:hover {
-        background: token.$color_state_hover_on_light;
+      @include token.hoverable {
+        &:hover {
+          background: token.$color_state_hover_on_light;
+        }
       }
 
       &:focus-visible {
@@ -217,8 +219,10 @@
       @include token.body_small;
       transition: background token.$duration_fast token.$easing_enter;
 
-      &:hover {
-        background: token.$color_state_hover_on_light;
+      @include token.hoverable {
+        &:hover {
+          background: token.$color_state_hover_on_light;
+        }
       }
 
       &_active {
@@ -241,8 +245,10 @@
     // underline은 부모 NavBar의 indicator가 처리 - link 자체에 border-bottom 없음
     transition: color token.$duration_fast token.$easing_enter;
 
-    &:hover:not(.nav_bar_link_active) {
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover:not(.nav_bar_link_active) {
+        color: token.$color_text_heading;
+      }
     }
 
     &:focus-visible {
@@ -285,8 +291,10 @@
     .nav_bar_link {
       color: token.$color_text_on_dark_muted;
 
-      &:hover:not(.nav_bar_link_active) {
-        color: token.$color_brand_on_primary;
+      @include token.hoverable {
+        &:hover:not(.nav_bar_link_active) {
+          color: token.$color_brand_on_primary;
+        }
       }
 
       &_active {
@@ -304,7 +312,9 @@
       border-color: token.$color_border_on_dark;
       color: token.$color_brand_on_primary;
 
-      &:hover:not(:disabled)::before  { background: token.$color_state_hover_on_dark; }
+      @include token.hoverable {
+        &:hover:not(:disabled)::before  { background: token.$color_state_hover_on_dark; }
+      }
       &:focus-visible:not(:disabled)::before { background: token.$color_state_focus_on_dark; }
       &:active:not(:disabled)::before { background: token.$color_state_pressed_on_dark; }
     }
@@ -312,7 +322,9 @@
     .button_variant_text {
       color: token.$color_text_on_dark_strong;
 
-      &:hover:not(:disabled)::before  { background: token.$color_state_hover_on_dark; }
+      @include token.hoverable {
+        &:hover:not(:disabled)::before  { background: token.$color_state_hover_on_dark; }
+      }
       &:focus-visible:not(:disabled)::before { background: token.$color_state_focus_on_dark; }
       &:active:not(:disabled)::before { background: token.$color_state_pressed_on_dark; }
     }
@@ -324,8 +336,10 @@
     .nav_bar_link {
       color: token.$color_text_on_dark_muted;
 
-      &:hover:not(.nav_bar_link_active) {
-        color: token.$color_brand_on_primary;
+      @include token.hoverable {
+        &:hover:not(.nav_bar_link_active) {
+          color: token.$color_brand_on_primary;
+        }
       }
 
       &_active {

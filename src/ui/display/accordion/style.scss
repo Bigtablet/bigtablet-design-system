@@ -31,8 +31,10 @@
     text-align: start;
     transition: background token.$duration_fast token.$easing_enter;
 
-    &:hover:not(:disabled) {
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover:not(:disabled) {
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     // 트리거가 accordion(overflow: hidden) 폭을 꽉 채워 바깥 링은 좌우가 잘린다 - 안쪽에 그린다.

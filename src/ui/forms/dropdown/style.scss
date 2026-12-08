@@ -58,8 +58,10 @@
       border-color token.$transition_base,
       background-color token.$transition_base;
 
-    &:hover:not(.is_open):not(.is_disabled) {
-      border-color: token.$color_border_input_hover;
+    @include token.hoverable {
+      &:hover:not(.is_open):not(.is_disabled) {
+        border-color: token.$color_border_input_hover;
+      }
     }
 
     &.is_open {
@@ -82,8 +84,10 @@
     border-color: transparent;
     background-color: token.$color_bg_solid_dim;
 
-    &:hover:not(.is_open):not(.is_disabled) {
-      border-color: token.$color_border_input_hover;
+    @include token.hoverable {
+      &:hover:not(.is_open):not(.is_disabled) {
+        border-color: token.$color_border_input_hover;
+      }
     }
 
     &.is_open {
@@ -318,8 +322,10 @@
       padding: token.$spacing_8 token.$spacing_16;
     }
 
-    &:hover {
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     &.is_active {
@@ -333,9 +339,13 @@
     }
 
     // selected + hover/active: 살짝 진하게
-    &.is_selected:hover,
     &.is_selected.is_active {
       background: token.$color_accent_muted;
+    }
+    @include token.hoverable {
+      &.is_selected:hover {
+        background: token.$color_accent_muted;
+      }
     }
 
     &.is_disabled {
@@ -418,8 +428,12 @@
 // 붙으므로 조상의 값도 본다. 예전엔 aria 만 붙고 테두리는 그대로라 에러 문구만 빨갛고 칸은 멀쩡해 보였다.
 // hover · 열림에도 빨강을 유지한다(TextField 와 같다). 비활성은 비활성 모양이 이긴다.
 .dropdown_fieldset:has(.dropdown_control[aria-invalid="true"]):not(.is_disabled),
-.dropdown_fieldset:has(.dropdown_control[aria-invalid="true"]):not(.is_disabled):hover,
-[aria-invalid="true"] .dropdown_fieldset:not(.is_disabled),
-[aria-invalid="true"] .dropdown_fieldset:not(.is_disabled):hover {
+[aria-invalid="true"] .dropdown_fieldset:not(.is_disabled) {
   border-color: token.$color_status_error;
+}
+@include token.hoverable {
+  .dropdown_fieldset:has(.dropdown_control[aria-invalid="true"]):not(.is_disabled):hover,
+[aria-invalid="true"] .dropdown_fieldset:not(.is_disabled):hover {
+    border-color: token.$color_status_error;
+  }
 }
