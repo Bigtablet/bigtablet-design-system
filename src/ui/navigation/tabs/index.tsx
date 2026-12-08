@@ -169,6 +169,8 @@ export const TabList = ({
 	const listRef = React.useRef<HTMLDivElement>(null);
 	const [indicator, setIndicator] = React.useState<{ left: number; width: number } | null>(null);
 	const [hasMounted, setHasMounted] = React.useState(false);
+	// 탭이 줄보다 넓을 때만 가로 스크롤로 바꾼다 - 넘치지 않는 탭의 모양(밑줄 · 높이)은 그대로 둔다
+	const [scrollable, setScrollable] = React.useState(false);
 
 	// active tab 위치 추적 - sliding indicator (underline)
 	useSafeLayoutEffect(() => {
@@ -177,8 +179,21 @@ export const TabList = ({
 
 		const update = () => {
 			const active = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+			const overflows = list.scrollWidth > list.clientWidth + 1;
+			setScrollable(overflows);
 			if (active) {
 				setIndicator({ left: active.offsetLeft, width: active.offsetWidth });
+				// 선택된 탭이 칸 밖이면 보이게 민다 - scrollIntoView 는 페이지까지 세로로 움직인다
+				if (overflows) {
+					// 칸 안쪽 여백(포커스 링 자리)까지 보이게
+					const pad = Number.parseFloat(getComputedStyle(list).paddingLeft) || 0;
+					const start = active.offsetLeft - pad;
+					const end = active.offsetLeft + active.offsetWidth + pad;
+					if (start < list.scrollLeft) list.scrollLeft = start;
+					else if (end > list.scrollLeft + list.clientWidth) {
+						list.scrollLeft = Math.ceil(end - list.clientWidth);
+					}
+				}
 			} else {
 				setIndicator(null);
 			}
@@ -218,7 +233,12 @@ export const TabList = ({
 			ref={listRef}
 			role="tablist"
 			aria-label={ariaLabel}
-			className={cn("tabs_list", `tabs_list_${variant}`, className)}
+			className={cn(
+				"tabs_list",
+				`tabs_list_${variant}`,
+				scrollable && "tabs_list_scroll",
+				className,
+			)}
 			{...props}
 		>
 			{indicator && (

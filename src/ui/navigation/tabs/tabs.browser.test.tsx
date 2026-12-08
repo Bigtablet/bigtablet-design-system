@@ -1,7 +1,7 @@
 /// <reference types="@vitest/browser-playwright" />
 import { render } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import { cdp } from "vitest/browser";
+import { afterAll, describe, expect, it } from "vitest";
+import { cdp, page } from "vitest/browser";
 import { Tab, TabList, Tabs, type TabsProps } from "./index";
 import "./style.scss";
 
@@ -57,5 +57,52 @@ describe("Tabs size (Chromium)", () => {
 		);
 		const tab = container.querySelector(".tabs_tab") as HTMLElement;
 		expect(tab.getBoundingClientRect().height).toBe(height);
+	});
+});
+
+// 탭이 줄보다 넓으면 탭 줄만 가로로 스크롤된다 - 페이지가 옆으로 밀리지 않는다 (#1289)
+describe("Tabs that overflow a phone-width viewport (Chromium, #1289)", () => {
+	afterAll(() => page.viewport(1280, 800));
+
+	const LABELS = ["전체", "진행 중", "예정", "완료", "취소됨", "보관함", "임시 저장", "공유받음"];
+	const many = (selected: string) => (
+		<Tabs defaultValue={selected}>
+			<TabList aria-label="상태">
+				{LABELS.map((label) => (
+					<Tab key={label} value={label}>
+						{label}
+					</Tab>
+				))}
+			</TabList>
+		</Tabs>
+	);
+	const list = () => document.querySelector(".tabs_list") as HTMLElement;
+
+	it("scrolls inside the tab row instead of widening the page", async () => {
+		await page.viewport(375, 700);
+		render(many("전체"));
+		await expect.poll(() => list().classList.contains("tabs_list_scroll")).toBe(true);
+		expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(375);
+		expect(list().scrollWidth).toBeGreaterThan(list().clientWidth);
+		// 포커스 링 자리 - 첫 탭이 칸 왼쪽 끝에 붙지 않는다
+		const first = document.querySelector('[role="tab"]') as HTMLElement;
+		expect(first.getBoundingClientRect().left - list().getBoundingClientRect().left).toBe(4);
+	});
+
+	it("brings an off-screen selected tab into view", async () => {
+		await page.viewport(375, 700);
+		render(many("공유받음"));
+		const tab = () => document.querySelector('[role="tab"][aria-selected="true"]') as HTMLElement;
+		await expect
+			.poll(() => tab().getBoundingClientRect().right)
+			.toBeLessThanOrEqual(list().getBoundingClientRect().right);
+	});
+
+	it("leaves tabs that fit untouched", async () => {
+		await page.viewport(1280, 800);
+		render(many("전체"));
+		await expect.poll(() => document.querySelector(".tabs_indicator")).not.toBeNull();
+		expect(list().classList.contains("tabs_list_scroll")).toBe(false);
+		expect(getComputedStyle(list()).overflowX).toBe("visible");
 	});
 });
