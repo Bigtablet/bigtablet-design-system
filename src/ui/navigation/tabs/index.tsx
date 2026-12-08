@@ -169,6 +169,11 @@ export const TabList = ({
 	const listRef = React.useRef<HTMLDivElement>(null);
 	const [indicator, setIndicator] = React.useState<{ left: number; width: number } | null>(null);
 	const [hasMounted, setHasMounted] = React.useState(false);
+	// 탭이 줄보다 넓을 때만 가로 스크롤로 바꾼다 - 넘치지 않는 탭의 모양(밑줄 · 높이)은 그대로 둔다
+	const [scrollable, setScrollable] = React.useState(false);
+	// 마지막으로 칸 안에 들인 탭 - 선택이 바뀔 때만 민다. resize · 라벨 변경 때마다 밀면 손으로 밀어 둔
+	// 위치가 선택 탭으로 되돌아간다
+	const revealedRef = React.useRef<HTMLElement | null>(null);
 
 	// active tab 위치 추적 - sliding indicator (underline)
 	useSafeLayoutEffect(() => {
@@ -177,8 +182,24 @@ export const TabList = ({
 
 		const update = () => {
 			const active = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+			const overflows = list.scrollWidth > list.clientWidth + 1;
+			setScrollable(overflows);
 			if (active) {
 				setIndicator({ left: active.offsetLeft, width: active.offsetWidth });
+				// 선택된 탭이 칸 밖이면 보이게 민다 - scrollIntoView 는 페이지까지 세로로 움직인다.
+				// 스크롤 클래스가 실제로 붙은 뒤에만 (붙기 전엔 overflow 가 visible 이라 scrollLeft 가 무시된다).
+				// ponytail: 모션 없이 즉시 옮기고 LTR 만 계산한다 - RTL 에서는 scrollLeft 가 음수라 다시 계산해야 한다
+				if (list.classList.contains("tabs_list_scroll") && revealedRef.current !== active) {
+					revealedRef.current = active;
+					// 칸 안쪽 여백(포커스 링 자리)까지 보이게
+					const pad = Number.parseFloat(getComputedStyle(list).paddingLeft) || 0;
+					const start = active.offsetLeft - pad;
+					const end = active.offsetLeft + active.offsetWidth + pad;
+					if (start < list.scrollLeft) list.scrollLeft = start;
+					else if (end > list.scrollLeft + list.clientWidth) {
+						list.scrollLeft = Math.ceil(end - list.clientWidth);
+					}
+				}
 			} else {
 				setIndicator(null);
 			}
@@ -211,14 +232,20 @@ export const TabList = ({
 			ro?.disconnect();
 			window.removeEventListener("resize", handleResize);
 		};
-	}, [variant]);
+		// scrollable 이 바뀌면 다시 잰다 - 스크롤 클래스의 padding 이 붙은 뒤의 자리로 인디케이터를 맞춘다
+	}, [variant, scrollable]);
 
 	return (
 		<div
 			ref={listRef}
 			role="tablist"
 			aria-label={ariaLabel}
-			className={cn("tabs_list", `tabs_list_${variant}`, className)}
+			className={cn(
+				"tabs_list",
+				`tabs_list_${variant}`,
+				scrollable && "tabs_list_scroll",
+				className,
+			)}
 			{...props}
 		>
 			{indicator && (
