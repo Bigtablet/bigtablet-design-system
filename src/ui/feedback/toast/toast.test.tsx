@@ -1252,6 +1252,7 @@ describe.each([
 		["left", "safe-area-inset-left"],
 		["right", "safe-area-inset-right"],
 		["max-height", "safe-area-inset-bottom"],
+		["max-width", "safe-area-inset-left"],
 	])("%s 는 %s 를 본다", (prop, inset) => {
 		expect(d[prop]?.length).toBeGreaterThan(0);
 		for (const value of d[prop] ?? []) if (value !== "auto") expect(value).toContain(inset);

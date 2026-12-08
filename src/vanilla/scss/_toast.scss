@@ -36,7 +36,8 @@ $_right: calc(max(#{token.$spacing_16}, env(safe-area-inset-right, 0px)) + var(-
   gap: token.$spacing_8;
   pointer-events: none;
   width: 360px;
-  max-width: calc(100vw - #{token.$spacing_32});
+  // 좌우 거리와 같은 값을 뺀다 - 가로 모드 노치 쪽 안전 영역을 넓은 토스트가 침범하지 않게
+  max-width: calc(100vw - #{$_left} - #{$_right});
   // 뷰포트보다 길어지면 목록 안에서 스크롤한다 (#1000) - 아래쪽 배치는 위로 자라 맨 위의 최신 토스트가
   // 화면 밖으로 밀렸다. 위아래 여백 · BottomNav 를 뺀 높이. dvh 미지원 브라우저는 앞의 vh 를 쓴다.
   max-height: calc(100vh - #{$_top} - #{$_bottom});
