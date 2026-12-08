@@ -96,6 +96,7 @@
     @include token.label_small;
     color: token.$color_text_heading;
     font-weight: token.$font_weight_medium;
+    @include token.input_no_zoom;
 
     transition: border-color token.$transition_fast,
     box-shadow token.$transition_fast;

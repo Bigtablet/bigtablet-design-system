@@ -34,6 +34,7 @@
     padding: 0 calc(#{token.$spacing_16} + #{token.$spacing_12}) 0 token.$spacing_16;
     font-family: var(--bt-font-family);
     @include token.body_small;
+    @include token.input_no_zoom;
     color: var(--bt-color-text-primary);
     background-color: var(--bt-color-background);
     border: 1px solid var(--bt-color-border-input);
@@ -497,6 +498,7 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       background-image: none; // 기본 select 의 삼각형 대신 감싼 칸의 chevron
       font-size: inherit;
       @include token.body_small;
+      @include token.input_no_zoom;
       @include token.tabular_nums;
       color: token.$color_text_heading;
 

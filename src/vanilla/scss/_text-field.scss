@@ -91,6 +91,7 @@
       @include token.responsive_height(token.$tap_target_compact);
       padding: token.$spacing_4 token.$spacing_16;
       @include token.body_small;
+      @include token.input_no_zoom;
     }
 
     &--lg {

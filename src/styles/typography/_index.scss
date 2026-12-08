@@ -101,3 +101,12 @@
     @include label_small_medium;
   }
 }
+
+// 입력 요소(input · textarea · select)의 글자. iOS Safari 는 글자가 16px 보다 작은 입력에 포커스가 가면
+// 페이지를 확대하고 옆으로 민다 - 모바일 폭(compact)에서만 16px 로 올린다. 데스크톱 값은 그대로.
+// 크기 variant 가 글자를 다시 정하는 선택자(우선순위가 더 높다)에도 따로 넣어야 한다.
+@mixin input_no_zoom {
+  @include breakpoint.compact {
+    font-size: $font_size_16;
+  }
+}

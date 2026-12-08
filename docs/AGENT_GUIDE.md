@@ -578,6 +578,7 @@ When asked to generate UI:
 7. **For interactive content**, ensure: `aria-label`/`aria-labelledby`, keyboard support (Enter/Space for buttons, Arrow keys for menus), and `:focus-visible` styling.
 8. **For images**, set `alt` (empty `""` if purely decorative).
 9. **Korean / English text**: both supported. Use `@include token.wrap_keep_all;` (`word-break: keep-all` + `overflow-wrap: anywhere`) if you set custom long-text styles in Korean contexts.
+10. **For your own `<input>` / `<textarea>` / `<select>`**, add `@include token.input_no_zoom;` to the rule that sets its font size (and to any size variant that sets it again). iOS Safari zooms the page when a field under 16px gets focus; the mixin raises it to 16px on compact widths only. DS fields already do this.
 
 ---
 
