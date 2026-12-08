@@ -112,9 +112,8 @@ describe("Drawer bottom sheet height (Chromium, #1285)", () => {
 				<p>한 줄</p>
 			</Drawer>,
 		);
-		await waitFor(() => expect(panelRect().height).toBeGreaterThan(0));
+		await waitFor(() => expect(Math.round(panelRect().bottom)).toBe(700));
 		expect(panelRect().height).toBeLessThan(360);
-		expect(Math.round(panelRect().bottom)).toBe(700);
 	});
 
 	it("stops 48px below the top and scrolls the body when content is long", async () => {
