@@ -28,7 +28,9 @@
     position: fixed;
     top: 0; right: 0; bottom: 0; left: 0;
     /* 잠금이 회수한 폭만큼 상쇄한다 - React 의 `.alert_overlay` 와 같은 처리다(#635). */
-    padding-right: var(--bt-scrollbar-width, 0px);
+    /* 바깥 여백 - 좁은 화면 · 긴 패널 (React 와 같음) */
+    padding: token.$spacing_16;
+    padding-right: calc(#{token.$spacing_16} + var(--bt-scrollbar-width, 0px));
     background: var(--bt-color-overlay);
     display: none;
     align-items: center;
@@ -53,8 +55,12 @@
   &__modal {
     background: var(--bt-color-background);
     border-radius: var(--bt-radius-lg);
-    min-width: 320px;
+    min-width: min(320px, 100%);
     max-width: 480px;
+    /* 오버레이보다 길면 메시지만 스크롤 (React 와 같음) */
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
     box-shadow: var(--bt-elevation-4);
     animation: bt-alert-slide-up var(--bt-transition-slow);
     overflow: hidden;
@@ -65,6 +71,7 @@
     font-weight: var(--bt-font-weight-semibold);
     line-height: var(--bt-line-height-normal);
     color: var(--bt-color-info-text);
+    flex-shrink: 0;
     padding: var(--bt-spacing-md) var(--bt-spacing-xl) var(--bt-spacing-xs);
   }
 
@@ -73,9 +80,13 @@
     color: var(--bt-color-text-secondary);
     padding: var(--bt-spacing-xl);
     line-height: 1.75;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   &__actions {
+    flex-shrink: 0;
     display: flex;
     gap: var(--bt-spacing-sm);
     align-items: center;
