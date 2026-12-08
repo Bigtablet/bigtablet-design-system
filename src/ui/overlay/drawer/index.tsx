@@ -34,7 +34,7 @@ export interface DrawerProps
 	onClose?: () => void;
 	/** 슬라이드 방향 */
 	placement?: DrawerPlacement;
-	/** 패널 크기 - left/right 는 너비, bottom 은 높이 (기본값: 360). number ⇒ px */
+	/** 패널 크기 - left/right 는 너비, bottom 은 높이 (기본값: 360 · bottom 은 "auto" 로 내용만큼). number ⇒ px */
 	size?: number | string;
 	/** 드로어 제목 (헤더 h2, heading_small_bold) */
 	title?: React.ReactNode;
@@ -95,7 +95,7 @@ export const Drawer = ({
 	open,
 	onClose,
 	placement = "right",
-	size = 360,
+	size = placement === "bottom" ? "auto" : 360,
 	title,
 	footer,
 	closeOnOverlay = true,

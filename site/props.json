@@ -4817,7 +4817,7 @@
 			"name": "size",
 			"type": "number | string",
 			"required": false,
-			"default": "360",
+			"default": "360 · bottom 은 \"auto\" 로 내용만큼",
 			"doc": "패널 크기: left/right 는 너비, bottom 은 높이. number ⇒ px"
 		},
 		{
