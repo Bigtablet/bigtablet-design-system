@@ -54,6 +54,7 @@
     outline: none;
     color: token.$color_text_heading;
     @include token.body_small; // Dropdown 값 글자와 같다 - lg 는 아래 Size 에서
+    @include token.input_no_zoom;
 
     &::placeholder {
       color: token.$color_text_caption;

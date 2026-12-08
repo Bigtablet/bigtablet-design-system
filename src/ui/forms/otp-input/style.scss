@@ -38,6 +38,7 @@
   font-size: token.$font_size_14;
   font-weight: token.$font_weight_regular;
   line-height: token.$line_height_20;
+  @include token.input_no_zoom;
   color: token.$color_text_heading;
   text-align: center;
 

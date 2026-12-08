@@ -271,6 +271,7 @@
     color: token.$color_text_heading;
     border-radius: token.$radius_sm;
     @include token.body_small;
+    @include token.input_no_zoom;
 
     &::placeholder {
       color: token.$color_text_caption; // #420 - placeholder 통일(다크 구분)

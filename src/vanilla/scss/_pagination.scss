@@ -99,6 +99,7 @@
     font-family: var(--bt-font-family);
     font-size: var(--bt-font-size-sm);
     font-weight: var(--bt-font-weight-medium);
+    @include token.input_no_zoom;
     color: var(--bt-color-text-primary);
     text-align: center;
     cursor: text;

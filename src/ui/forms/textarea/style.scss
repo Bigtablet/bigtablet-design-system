@@ -83,6 +83,7 @@
     line-height: token.$line_height_20;
     color: token.$color_text_heading;
     resize: vertical;
+    @include token.input_no_zoom;
 
     &::placeholder {
       color: token.$color_text_caption; // #420 - placeholder 통일(다크에서 입력값과 구분)
@@ -104,6 +105,7 @@
   &_size_sm &_input {
     font-size: token.$font_size_14;
     line-height: token.$line_height_20;
+    @include token.input_no_zoom;
   }
 
   &_size_lg &_input_wrap,

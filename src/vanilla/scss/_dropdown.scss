@@ -212,6 +212,7 @@
     font-family: var(--bt-font-family);
     font-size: var(--bt-font-size-sm);
     line-height: var(--bt-line-height-normal);
+    @include token.input_no_zoom;
 
     &::placeholder {
       color: var(--bt-color-text-tertiary);
