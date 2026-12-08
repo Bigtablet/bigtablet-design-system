@@ -98,6 +98,30 @@ describe("Tabs that overflow a phone-width viewport (Chromium, #1289)", () => {
 			.toBeLessThanOrEqual(list().getBoundingClientRect().right);
 	});
 
+	// 스크롤 클래스의 padding 이 붙은 뒤의 자리로 인디케이터가 따라와야 한다
+	it("keeps the indicator under the selected tab once the row scrolls", async () => {
+		await page.viewport(375, 700);
+		render(many("예정"));
+		const tab = () => document.querySelector('[role="tab"][aria-selected="true"]') as HTMLElement;
+		const bar = () => document.querySelector(".tabs_indicator") as HTMLElement;
+		await expect.poll(() => list().classList.contains("tabs_list_scroll")).toBe(true);
+		await expect
+			.poll(() => Math.round(bar().getBoundingClientRect().left))
+			.toBe(Math.round(tab().getBoundingClientRect().left));
+	});
+
+	// 손으로 밀어 둔 위치는 라벨이 바뀌어도 선택 탭으로 되돌아가지 않는다
+	it("does not snap back to the selected tab when a label changes", async () => {
+		await page.viewport(375, 700);
+		render(many("전체"));
+		await expect.poll(() => list().classList.contains("tabs_list_scroll")).toBe(true);
+		list().scrollLeft = 120;
+		const label = document.querySelectorAll('[role="tab"]')[1] as HTMLElement;
+		label.textContent = "진행 중 (12)";
+		await new Promise((r) => setTimeout(r, 100));
+		expect(list().scrollLeft).toBe(120);
+	});
+
 	it("leaves tabs that fit untouched", async () => {
 		await page.viewport(1280, 800);
 		render(many("전체"));
