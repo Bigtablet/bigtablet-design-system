@@ -86,10 +86,18 @@
   &_message {
     @include token.body_medium;
     color: token.$color_text_body;
-    padding: 0 token.$spacing_20 token.$spacing_20;
+    // 좌우는 margin - 패널이 overflow: hidden 이라 padding 이면 포커스 링 좌우가 패널 가장자리에서 잘린다
+    margin: 0 token.$spacing_20;
+    padding-bottom: token.$spacing_20;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+
+    // 넘칠 때 tabIndex=0 으로 포커스를 받는다 (WCAG 2.4.7)
+    &:focus-visible {
+      outline: none;
+      box-shadow: token.$focus_ring;
+    }
   }
 
   &_actions {

@@ -77,11 +77,19 @@
   &__message {
     font-size: var(--bt-font-size-base);
     color: var(--bt-color-text-secondary);
-    padding: var(--bt-spacing-xl);
+    /* 좌우는 margin - 패널이 overflow: hidden 이라 padding 이면 포커스 링 좌우가 잘린다 (React 와 같음) */
+    margin: 0 var(--bt-spacing-xl);
+    padding: var(--bt-spacing-xl) 0;
     line-height: 1.75;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+
+    /* 넘칠 때 tabindex=0 으로 포커스를 받는다 */
+    &:focus-visible {
+      outline: none;
+      box-shadow: token.$focus_ring;
+    }
   }
 
   &__actions {

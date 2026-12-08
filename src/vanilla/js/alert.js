@@ -88,6 +88,12 @@ export function Alert(options = {}) {
 	document.body.appendChild(overlay);
 	lockScroll();
 
+	// 메시지가 넘쳐 스크롤될 때만 Tab 으로 닿게 한다 (React Alert 와 같음). 초기 포커스는 아래에서 버튼으로 보낸다
+	const scrollingMessage = overlay.querySelector(".bt-alert__message");
+	if (scrollingMessage && scrollingMessage.scrollHeight > scrollingMessage.clientHeight + 1) {
+		scrollingMessage.tabIndex = 0;
+	}
+
 	let isOpen = true;
 	// Escape 는 공유 스택에 - Modal 위에 떠 있으면 이 Alert 만 닫힌다.
 	const popEscape = pushEscape(dismiss);

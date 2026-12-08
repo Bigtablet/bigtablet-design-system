@@ -13,6 +13,7 @@ import {
 	useFocusTrap,
 	useOverlayEscape,
 	usePresence,
+	useSafeLayoutEffect,
 } from "../../../utils";
 import { Button, type ButtonVariant } from "../../general/button";
 import { useLocaleText } from "../../system/locale-provider";
@@ -282,6 +283,20 @@ const AlertModal: React.FC<AlertModalProps> = ({
 
 	useFocusTrap(panelRef, isOpen);
 
+	// 메시지가 패널 높이를 넘어 스크롤될 때만 Tab 으로 닿게 한다 - 안에 컨트롤이 없으면 키보드로는 잘린 뒷부분을
+	// 볼 수 없다(axe scrollable-region-focusable). 늘 포커스를 받게 하면 짧은 메시지에도 빈 Tab 정지가 하나 생긴다.
+	const messageRef = React.useRef<HTMLDivElement>(null);
+	const [messageScrolls, setMessageScrolls] = useState(false);
+	useSafeLayoutEffect(() => {
+		const el = messageRef.current;
+		if (!el) return;
+		const update = () => setMessageScrolls(el.scrollHeight > el.clientHeight + 1);
+		update();
+		const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+		ro?.observe(el);
+		return () => ro?.disconnect();
+	}, [shouldRender, message]);
+
 	// Escape 닫기 - 공유 오버레이 스택에 등록해 최상단일 때만 닫는다 (overlay-stack.ts 참고).
 	// dismiss = onCancel ?? onClose 로 라우팅해 취소 정리 로직이 우회되지 않게 한다 (APG alertdialog).
 	// Modal 위에 confirm Alert 를 띄우는 조합에서도 Alert(최상단)만 닫히고 Modal 은 유지된다.
@@ -363,7 +378,14 @@ const AlertModal: React.FC<AlertModalProps> = ({
 				)}
 
 				{message && (
-					<div className="alert_message" id={messageId}>
+					<div
+						ref={messageRef}
+						className="alert_message"
+						id={messageId}
+						// 첫 포커스는 버튼에 둔다 - 메시지는 Tab 으로 옮겨 갈 때만
+						tabIndex={messageScrolls ? 0 : undefined}
+						data-focus-trap-skip-autofocus={messageScrolls ? "" : undefined}
+					>
 						{renderSentences(message)}
 					</div>
 				)}

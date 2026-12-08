@@ -27,9 +27,12 @@ const openAlert = async (message: string) => {
 describe("Alert layout (Chromium)", () => {
 	it("keeps the panel inside a 300px screen with room on both sides", async () => {
 		await page.viewport(300, 600);
-		const panel = (await openAlert("짧은 메시지")).getBoundingClientRect();
+		const dialog = await openAlert("짧은 메시지");
+		const panel = dialog.getBoundingClientRect();
 		expect(panel.left).toBeGreaterThanOrEqual(16);
 		expect(panel.right).toBeLessThanOrEqual(300 - 16);
+		// 넘치지 않으면 빈 Tab 정지를 만들지 않는다
+		expect(dialog.querySelector(".alert_message")?.hasAttribute("tabindex")).toBe(false);
 	});
 
 	it("scrolls only the message when it is taller than the screen, keeping the buttons visible", async () => {
@@ -44,5 +47,8 @@ describe("Alert layout (Chromium)", () => {
 
 		const message = dialog.querySelector(".alert_message") as HTMLElement;
 		expect(message.scrollHeight).toBeGreaterThan(message.clientHeight);
+		// 키보드로 스크롤할 수 있게 Tab 으로 닿되, 첫 포커스는 버튼에 남는다
+		expect(message.tabIndex).toBe(0);
+		expect(document.activeElement?.tagName).toBe("BUTTON");
 	});
 });
