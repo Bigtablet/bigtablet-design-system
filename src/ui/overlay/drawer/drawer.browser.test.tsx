@@ -73,3 +73,29 @@ describe("Drawer layout (Chromium)", () => {
 		expect(Math.abs(panel.height - 240)).toBeLessThan(1);
 	});
 });
+
+describe("Drawer padded (Chromium, #1279)", () => {
+	it("pads the body by default and drops the padding with padded={false}", async () => {
+		const { rerender } = render(
+			<Drawer open onClose={() => {}} title="메뉴">
+				본문
+			</Drawer>,
+		);
+		const body = () => document.querySelector(".drawer_body") as HTMLElement;
+		await waitFor(() => expect(body()).toBeTruthy());
+		expect(getComputedStyle(body()).paddingTop).not.toBe("0px");
+
+		rerender(
+			<Drawer open onClose={() => {}} title="메뉴" padded={false}>
+				본문
+			</Drawer>,
+		);
+		const s = getComputedStyle(body());
+		expect([s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft]).toEqual([
+			"0px",
+			"0px",
+			"0px",
+			"0px",
+		]);
+	});
+});

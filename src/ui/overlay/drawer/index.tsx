@@ -53,6 +53,11 @@ export interface DrawerProps
 
 	/** 우상단 X 닫기 아이콘 표시 여부 (기본값: true) */
 	showCloseIcon?: boolean;
+	/**
+	 * 본문 여백 (기본값: true). 머리 줄 · 메뉴를 가장자리까지 직접 그리는 드로어에서 false -
+	 * 여백은 안에 넣은 요소가 각자 갖는다
+	 */
+	padded?: boolean;
 	/** X 닫기 버튼 접근성 레이블 */
 	closeLabel?: string;
 	/**
@@ -96,6 +101,7 @@ export const Drawer = ({
 	closeOnOverlay = true,
 	dismissible,
 	showCloseIcon = true,
+	padded = true,
 	closeLabel: closeLabelProp,
 	"aria-label": ariaLabel,
 	initialFocusRef,
@@ -264,7 +270,7 @@ export const Drawer = ({
 						// 첫 입력이 있는데 빈 wrapper 에 포커스가 놓이면 열자마자 어디에 있는지 알 수 없다.
 						<div
 							ref={bodyRef}
-							className="drawer_body"
+							className={cn("drawer_body", !padded && "drawer_body_flush")}
 							// biome-ignore lint/a11y/noNoninteractiveTabindex: 위 주석 - 스크롤 컨테이너는 키보드로 닿아야 한다
 							tabIndex={0}
 							data-focus-trap-skip-autofocus=""
