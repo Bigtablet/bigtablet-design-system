@@ -91,16 +91,22 @@ notiiv 에 적용하다가 `token` 을 쓰는 모든 스타일시트에 keyframe
 하나 더 필요해졌다. 머지 전이면 develop 커밋 하나로 끝난다.
 
 DS 저장소 루트에서 **한 번의 셸로 이어서** 실행한다 - `P` · `W` 는 셸 변수라 명령을 나눠 돌리면 정리 때 비어 있다.
+마지막 줄의 종료 코드가 검사 결과다(정리가 성공해도 검사 실패를 0 으로 덮지 않는다).
 
 ```bash
-# DS - 3번 PR 의 head(develop)와 같은지 먼저 맞춘다
+# DS - 3번 PR 의 head 와 같은 커밋인지, 커밋 안 한 파일이 없는지 먼저 본다. 미커밋 · 미추적 파일이 있으면
+# `pnpm build` 가 그것까지 묶어, 검사한 패키지와 태그에서 다시 빌드할 패키지가 달라진다
 DS="$PWD"
-git fetch -q && git checkout develop && git merge -q --ff-only origin/develop
-P="$(mktemp -d)" && pnpm build && pnpm pack --pack-destination "$P"   # $P/bigtablet-design-system-X.Y.Z.tgz
+git fetch -q && git checkout develop && git merge -q --ff-only origin/develop &&
+[ -z "$(git status --porcelain)" ] &&
+CHECKED="$(git rev-parse HEAD)" && [ "$CHECKED" = "$(gh pr view <N> --json headRefOid --jq .headRefOid)" ] &&
+P="$(mktemp -d)" && pnpm build && pnpm pack --pack-destination "$P" &&   # $P/bigtablet-design-system-X.Y.Z.tgz
+echo "검사할 커밋: $CHECKED" &&
 
-# notiiv - 작업 중인 체크아웃을 건드리지 않게 임시 워크트리에서. 검사는 서브셸에 묶어 실패해도 정리까지 간다
-cd ../bigtablet-notiiv-monorepo-web && git fetch -q
-W="$(mktemp -d)/notiiv" && git worktree add -q --detach "$W" origin/develop
+# notiiv - 작업 중인 체크아웃을 건드리지 않게 임시 워크트리에서. fetch 가 실패하면 예전 origin/develop 으로
+# 검사하게 되므로 거기서 멈춘다
+cd ../bigtablet-notiiv-monorepo-web && git fetch -q &&
+W="$(mktemp -d)/notiiv" && git worktree add -q --detach "$W" origin/develop &&
 (
   cd "$W" &&
   # `-i.bak` 은 GNU · BSD sed 둘 다 받는다(`-i ''` 는 macOS 전용 - Linux 에서는 치환 없이 지나간다)
@@ -109,12 +115,17 @@ W="$(mktemp -d)/notiiv" && git worktree add -q --detach "$W" origin/develop
   [ "$(grep -c '"@bigtablet/design-system": "file:' pnpm-workspace.yaml)" -eq 2 ] &&
   pnpm install --no-frozen-lockfile &&
   pnpm -s lint:all && pnpm test && pnpm build
-); echo "사전 적용 exit=$?"
+)
+rc=$?
 
 # 정리 - 성공 · 실패와 무관하게. 워크트리의 변경은 버린다(커밋 · 푸시하지 않는다). 다음 단계는 DS 저장소에서
-git worktree remove --force "$W"; rm -rf "$P"; cd "$DS"
+[ -n "$W" ] && git -C "$DS/../bigtablet-notiiv-monorepo-web" worktree remove --force "$W"
+[ -n "$P" ] && rm -rf "$P"
+cd "$DS"; echo "사전 적용 exit=$rc"; [ "$rc" -eq 0 ]
 ```
 
+- **`$CHECKED` 를 적어 두고 5번 머지에 그대로 넣는다.** 검사 뒤 develop 에 커밋이 더 올라오면 머지가 거부되고,
+  그때는 이 단계를 다시 돈다 - 검사하지 않은 커밋이 배포되는 것을 막는다
 - 2026-12-08 5.7.0 으로 한 번 돌렸을 때 lint 9초 · 테스트 7초 · 빌드 42초. turbo 캐시는 DS 를 쓰는 패키지
   (앱 4개 · `ui` · `layouts`)만 무효화해서 다시 돌고, 나머지는 캐시로 끝난다 - 정상이다
 - tsc 는 앱 `build`(next build)가 함께 돈다. DS 가 이름을 바꾸거나 지운 것은 여기서 걸린다
@@ -129,7 +140,7 @@ approve 는 기다리지 않는다. 사용자가 릴리즈를 지시했으면 CI
 릴리즈 자체는 사용자가 지시했을 때만 시작한다.
 
 ```bash
-gh pr merge <N> --merge --match-head-commit "$(gh pr view <N> --json headRefOid --jq .headRefOid)"
+gh pr merge <N> --merge --match-head-commit <4번의 $CHECKED>   # head 가 그 뒤에 바뀌었으면 GitHub 가 거부한다 - 4번부터 다시
 ```
 
 - squash · rebase 금지. GitHub UI 로 머지하면 버튼이 "Create a merge commit" 인지 본다 (rebase merging 은 설정상 켜져 있다)
