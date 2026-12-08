@@ -47,12 +47,13 @@
     border-bottom: token.$border_width_standard solid token.$color_border_default;
   }
 
+  // 머리줄은 이름표라 행 내용보다 작고 흐리게 - React `Table` 과 같다 (#1275)
   th {
     padding: token.$spacing_12 token.$spacing_16;
     text-align: start;
-    color: token.$color_text_heading;
+    color: token.$color_text_caption;
     white-space: nowrap;
-    @include token.label_large_medium;
+    @include token.label_small_medium;
   }
 
   tbody tr {
@@ -98,7 +99,7 @@
     }
 
     th {
-      @include token.label_medium_medium;
+      @include token.label_small_medium;
     }
   }
 
@@ -109,7 +110,7 @@
     }
 
     th {
-      @include token.body_large_medium;
+      @include token.label_medium_medium;
     }
 
     td {
