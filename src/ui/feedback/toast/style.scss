@@ -17,16 +17,23 @@
   to   { width: 0; }
 }
 
+// 기기 안전 영역(홈 인디케이터 · 노치)을 피하는 가장자리 거리 (#1297). `viewport-fit=cover` 가 아니면 env() 는 0 이다.
+// 아래는 max - BottomNav 가 있으면 --bt-bottom-inset 이 이미 안전 영역을 품고 있어 더하면 두 번 들어간다
+$_bottom: calc(#{token.$spacing_16} + max(var(--bt-bottom-inset, 0px), env(safe-area-inset-bottom, 0px)));
+$_top: max(#{token.$spacing_16}, env(safe-area-inset-top, 0px));
+$_left: max(#{token.$spacing_16}, env(safe-area-inset-left, 0px));
+$_right: calc(max(#{token.$spacing_16}, env(safe-area-inset-right, 0px)) + var(--bt-scrollbar-width, 0px));
+
 // ── Container ────────────────────────────────────────────────────────────────
 
 .toast_container {
   position: fixed;
   // 기본은 오른쪽 아래 - 위는 머리 오른쪽 주 동작 버튼을 가린다 (#1073, Vanilla 와 같은 구조).
   // BottomNav 같은 하단 고정 UI 는 --bt-bottom-inset 만큼 밀어 올린다
-  bottom: calc(#{token.$spacing_16} + var(--bt-bottom-inset, 0px));
+  bottom: $_bottom;
   // 오버레이 잠금이 거터를 회수하면 ICB 가 넓어져 오른쪽 고정 요소가 그만큼 튄다(#635).
   // 회수된 폭을 더해 제자리에 남긴다 - 잠금 밖에서는 `0px` 이다.
-  right: calc(#{token.$spacing_16} + var(--bt-scrollbar-width, 0px));
+  right: $_right;
   z-index: token.$z_notification;
   display: flex;
   flex-direction: column;
@@ -36,8 +43,8 @@
   max-width: calc(100vw - #{token.$spacing_32});
   // 뷰포트보다 길어지면 목록 안에서 스크롤한다 (#1000) - 아래쪽 배치는 위로 자라 맨 위의 최신 토스트가
   // 화면 밖으로 밀렸다. 위아래 여백 · BottomNav 를 뺀 높이. dvh 미지원 브라우저는 앞의 vh 를 쓴다.
-  max-height: calc(100vh - #{token.$spacing_32} - var(--bt-bottom-inset, 0px));
-  max-height: calc(100dvh - #{token.$spacing_32} - var(--bt-bottom-inset, 0px));
+  max-height: calc(100vh - #{$_top} - #{$_bottom});
+  max-height: calc(100dvh - #{$_top} - #{$_bottom});
   overflow-y: auto;
   overscroll-behavior: contain;
   // 막대는 숨긴다 - 상자가 pointer-events: none 이라 잡을 수 없고, 폭(클래식 막대 15px)만큼 토스트가 좁아진다.
@@ -55,9 +62,9 @@
   scroll-padding: token.$spacing_20;
 
   @include breakpoint.compact {
-    left: token.$spacing_16;
+    left: $_left;
     // 좁은 화면에서도 같은 보정 - 이 블록이 위 `right` 를 덮는다.
-    right: calc(#{token.$spacing_16} + var(--bt-scrollbar-width, 0px));
+    right: $_right;
     width: auto;
   }
 }
@@ -67,7 +74,7 @@
   // 최신은 늘 모서리 쪽이다 - Provider 가 끝에 붙이고(아래 배치는 맨 아래), 위 배치는 뒤집어 맨 위로 보낸다.
   // 한도를 넘으면 모서리 반대쪽 끝이 빠져 남은 토스트가 움직이지 않는다 (#1154)
   .toast_container[data-placement="top-right"] {
-    top: token.$spacing_16;
+    top: $_top;
     bottom: auto;
     flex-direction: column-reverse;
   }

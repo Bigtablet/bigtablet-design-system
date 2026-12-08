@@ -1,5 +1,6 @@
 import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import type * as React from "react";
+import { compile } from "sass-embedded";
 import { describe, expect, it, vi } from "vitest";
 import { stubPendingAnimation } from "../../../test/stub-animation";
 import { ToastProvider } from "./index";
@@ -1214,5 +1215,51 @@ describe("Toast programmatic control", () => {
 			expect(screen.getByText("잠깐", { selector: ".toast_message" })).toBeInTheDocument();
 			vi.useRealTimers();
 		});
+	});
+});
+
+// ── 안전 영역 ──
+
+/**
+ * 토스트 가장자리 거리는 기기 안전 영역을 본다 (#1297) - BottomNav 가 없으면 `--bt-bottom-inset` 이 0 이라
+ * 홈 인디케이터 위에, 가로 모드에서는 노치 밑에 토스트가 겹쳤다. Chromium 은 `env(safe-area-inset-*)` 를
+ * 흉내 낼 수 없어 컴파일된 선언으로 본다. 안전 영역이 0 일 때 자리가 그대로인지는 브라우저 테스트가 본다.
+ */
+
+const toastDeclarations = (file: string, container: string) => {
+	const { css } = compile(file, { loadPaths: [process.cwd()] });
+	const found: Record<string, string[]> = {};
+	for (const [, selector = "", body = ""] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+		// 배치 속성이 붙은 꼴(`.toast_container[data-placement=…]`)도 컨테이너 규칙이다
+		const own = new RegExp(`${container.replace(".", "\\.")}(\\[[^\\]]*\\])*$`);
+		if (!own.test(selector.trim())) continue;
+		for (const [, prop = "", value = ""] of body.matchAll(/([\w-]+):\s*([^;]+);/g)) {
+			found[prop] = [...(found[prop] ?? []), value];
+		}
+	}
+	return found;
+};
+
+describe.each([
+	["src/ui/feedback/toast/style.scss", ".toast_container"],
+	["src/vanilla/bigtablet.scss", ".bt-toast-container"],
+])("%s", (file, container) => {
+	const d = toastDeclarations(file, container);
+
+	it.each([
+		["bottom", "safe-area-inset-bottom"],
+		["top", "safe-area-inset-top"],
+		["left", "safe-area-inset-left"],
+		["right", "safe-area-inset-right"],
+		["max-height", "safe-area-inset-bottom"],
+	])("%s 는 %s 를 본다", (prop, inset) => {
+		expect(d[prop]?.length).toBeGreaterThan(0);
+		for (const value of d[prop] ?? []) if (value !== "auto") expect(value).toContain(inset);
+	});
+
+	it("BottomNav 높이(안전 영역 포함)와 안전 영역을 더하지 않고 큰 쪽을 쓴다", () => {
+		expect(d.bottom?.[0]).toContain(
+			"max(var(--bt-bottom-inset, 0px), env(safe-area-inset-bottom, 0px))",
+		);
 	});
 });
