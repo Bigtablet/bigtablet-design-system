@@ -36,6 +36,32 @@
   @include skeleton($width, $height, $skeleton_radius_md);
 }
 
+// 글자 한 줄 자리를 차지하는 텍스트 막대 (#1266).
+// 막대(12px)만 두면 실제 글자 줄(18~32px)보다 낮아, 내용이 도착하는 순간 그 차이만큼 아래가 밀린다.
+// 그래서 요소 자체를 글자 한 줄로 만든다 - 줄 높이는 부모의 타이포가 정한다(상속된 line-height).
+// - `::before` 폭 0 글자: 높이가 줄 높이와 같아지고, 기준선도 실제 글자와 같다. DescriptionList 처럼 옆 칸이
+//   기준선으로 맞추는 자리에서 글자 없는 막대는 기준선이 막대 아래로 잡혀 라벨이 떴다가 내려앉았다.
+// - `::after`: 그 줄 가운데에 막대를 그린다.
+// 글자를 요소 **안**에 두므로 부모가 flex(`space-between`)여도 칸이 하나 더 생기지 않는다.
+@mixin skeleton_line($width: 100%, $radius: $skeleton_radius_md) {
+  position: relative;
+  display: block;
+  width: $width;
+
+  &::before {
+    content: "\200B";
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    @include skeleton(auto, $skeleton_height_md, $radius);
+  }
+}
+
 @keyframes skeleton_loading {
   0% {
     background-position: 100% 0;

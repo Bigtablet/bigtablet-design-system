@@ -2136,10 +2136,10 @@
 	"SkeletonProps": [
 		{
 			"name": "variant",
-			"type": "\"title\" | \"rect\" | \"text\" | \"avatar\"",
+			"type": "\"title\" | \"line\" | \"rect\" | \"text\" | \"avatar\"",
 			"required": false,
 			"default": "\"text\"",
-			"doc": "스켈레톤 모양"
+			"doc": "스켈레톤 모양. `line` 은 글자 한 줄 자리를 차지한다: 실제 글자와 같은 타이포 상자 안에 두면 높이 · 기준선이 실제 줄과 같아 내용이 도착해도 화면이 밀리지 않는다. `text` 는 12px 막대뿐이라 줄보다 낮다."
 		},
 		{
 			"name": "width",

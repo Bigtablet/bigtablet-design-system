@@ -4,11 +4,15 @@ import type * as React from "react";
 import { cn, type SafeHTMLProps } from "../../../utils";
 import "./style.scss";
 
-export type SkeletonVariant = "text" | "title" | "avatar" | "rect";
+export type SkeletonVariant = "text" | "line" | "title" | "avatar" | "rect";
 
 export interface SkeletonProps
 	extends Omit<SafeHTMLProps<React.HTMLAttributes<HTMLDivElement>>, "children"> {
-	/** 스켈레톤 모양 (기본값: "text") */
+	/**
+	 * 스켈레톤 모양 (기본값: "text").
+	 * `line` 은 글자 한 줄 자리를 차지한다 - 실제 글자와 같은 타이포 상자 안에 두면 높이 · 기준선이 실제 줄과 같아
+	 * 내용이 도착해도 화면이 밀리지 않는다. `text` 는 12px 막대뿐이라 줄보다 낮다.
+	 */
 	variant?: SkeletonVariant;
 	/** CSS width 값 (예: "100%", 200, "16rem"). variant=avatar는 width=height로 사용 */
 	width?: number | string;
