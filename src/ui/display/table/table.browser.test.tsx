@@ -1,6 +1,6 @@
 /// <reference types="@vitest/browser-playwright" />
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import "../../../vanilla/scss/_table.scss";
 import { Button } from "../../general/button";
@@ -290,6 +290,14 @@ describe("Table cell with a control in the text line (Chromium)", () => {
 		{ id: 3, name: "마지막 행", action: false },
 	];
 	let buttonHeight = 0;
+	// 뷰포트를 바꾼 채 두면 이 describe 뒤에 붙는 테스트가 바뀐 폭에서 돈다 - 시작 크기로 되돌린다
+	let initial = { width: 0, height: 0 };
+	beforeAll(() => {
+		initial = { width: window.innerWidth, height: window.innerHeight };
+	});
+	afterAll(async () => {
+		await page.viewport(initial.width, initial.height);
+	});
 	const rowHeights = (className?: string) => {
 		const view = render(
 			<Table
