@@ -544,6 +544,21 @@ Pretendard 기본 글자꼴에서 `l` · `I` · `1` 이 거의 같은 모양이�
 
 > ⚠️ `legible_identifiers` · `tabular_nums` 는 **둘 다 `font-variant-numeric` 를 건드립니다.** 같은 선택자에 함께 쓰면 뒤에 온 것만 적용됩니다. `legible_identifiers` 에는 `slashed-zero` 가 이미 들어 있으니(그래서 `slashed_zero` 믹스인은 5.0.0 에서 지웠습니다) 따로 더하지 않습니다. 자릿수 정렬까지 필요하면 `font-variant-numeric: tabular-nums slashed-zero` 를 직접 쓰고 `font-feature-settings` 만 따로 주세요.
 
+#### 글자 줄 안의 컨트롤 — `control_in_line`
+
+표 셀처럼 글자 한 줄이 높이를 정하는 자리에 그 줄보다 큰 컨트롤을 두면, 그 행만 커집니다(작은 `Button` 32px · 셀 줄 20px → 행 44 → 57px). 버튼 없는 행 · 스켈레톤과 높이가 어긋나므로, 차이만큼 위아래 여백을 당겨 배치 높이는 줄이 정하게 합니다. 누름 영역은 그대로입니다.
+
+```scss
+// ✅ 컨트롤이 `responsive_height` 에 넘기는 값과 같은 토큰 - compact(< 600) 에서 한 단계 커지는 것까지 따라간다
+.dispose_button { @include token.control_in_line(token.$control_height_sm); }          // -6px, compact -10px
+.row_action     { @include token.control_in_line(token.$tap_target_dense, token.$line_height_24); }
+
+// ❌ 손으로 계산 - 컨트롤 · 줄 높이가 바뀌어도 따라오지 않고, compact 에서 커진 버튼은 다시 행을 키운다
+.dispose_button { margin-block: -6px; }
+```
+
+당긴 만큼 컨트롤이 부모의 세로 패딩 안으로 들어가므로, 차이의 절반이 그 패딩 이하일 때만 씁니다. `Table` 셀 패딩은 sm 8 · md 12 · lg 16px 이라 작은 버튼은 어느 크기에도 들어갑니다.
+
 #### 스켈레톤
 
 `Skeleton` 의 높이도 토큰입니다 — `token.$skeleton_height_xs`(4px) · `_sm`(8) · `_md`(12) · `_lg`(16) · `_xl`(20). 반경은 `$skeleton_radius_sm/md/lg`.
