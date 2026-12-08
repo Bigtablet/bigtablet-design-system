@@ -9,7 +9,7 @@ description: "@bigtablet/design-system 릴리즈 - 버전 등급 판단, develop
 이 스킬은 순서와 명령만 담는다. 둘이 다르면 AGENTS.md 가 맞다.
 
 **흐름**: develop 에 `deploy: X.Y.Z` 커밋 하나 → develop→main PR 하나(`merge: release`) → CI 통과 →
-merge commit 머지 → main 에 태그 → `release.yml` 이 npm publish + GitHub Release.
+notiiv 사전 적용 통과 → merge commit 머지 → main 에 태그 → `release.yml` 이 npm publish + GitHub Release.
 `release/X.Y.Z` 브랜치 · `deploy/` PR 은 만들지 않는다.
 
 ## 0. 시작 전
@@ -81,7 +81,41 @@ prop 제거를 minor 로 내는 경우 사내 저장소 사용처 grep 결과를
   로컬 develop 을 맞춘다 - fetch 없이는 `origin/develop` 이 예전 그대로다
 - 리뷰에서 고칠 게 나오면 develop 에 커밋하면 PR 에 따라온다
 
-## 4. 머지 - CI 통과 뒤
+## 4. notiiv 사전 적용 - 머지 전
+
+배포할 그 빌드를 notiiv 에 먼저 설치해 lint · 테스트 · 빌드를 돌린다. **DS 결함이 나오면 머지하지 않는다** -
+develop 에서 고치면 릴리즈 PR 에 따라오고, 고친 뒤 이 단계를 다시 돈다.
+
+DS 테스트는 DS 안에서만 검사해서, 앱이 가져다 쓸 때만 드러나는 결함을 원리상 못 잡는다. 5.7.0 은 배포한 뒤
+notiiv 에 적용하다가 `token` 을 쓰는 모든 스타일시트에 keyframes 가 찍히는 것을 찾았고(#1304), 패치 배포가
+하나 더 필요해졌다. 머지 전이면 develop 커밋 하나로 끝난다.
+
+```bash
+# DS - 3번 PR 의 head(develop)와 같은지 먼저 맞춘다
+git fetch -q && git checkout develop && git merge -q --ff-only origin/develop
+P="$(mktemp -d)" && pnpm build && pnpm pack --pack-destination "$P"   # $P/bigtablet-design-system-X.Y.Z.tgz
+
+# notiiv - 작업 중인 체크아웃을 건드리지 않게 임시 워크트리에서
+cd ../bigtablet-notiiv-monorepo-web && git fetch -q
+W="$(mktemp -d)/notiiv" && git worktree add -q --detach "$W" origin/develop && cd "$W"
+sed -i '' "s|\"@bigtablet/design-system\": \"[^\"]*\"|\"@bigtablet/design-system\": \"file:$P/bigtablet-design-system-X.Y.Z.tgz\"|g" pnpm-workspace.yaml
+grep -n '"@bigtablet/design-system": ' pnpm-workspace.yaml   # catalog 두 줄 모두 file: 인지
+pnpm install --no-frozen-lockfile
+pnpm -s lint:all && pnpm test && pnpm build
+
+# 정리 - 워크트리의 변경은 버린다(커밋 · 푸시하지 않는다)
+cd - && git worktree remove --force "$W"
+```
+
+- 2026-12-08 5.7.0 으로 한 번 돌렸을 때 lint 9초 · 테스트 7초 · 빌드 42초. turbo 캐시는 DS 를 쓰는 패키지
+  (앱 4개 · `ui` · `layouts`)만 무효화해서 다시 돌고, 나머지는 캐시로 끝난다 - 정상이다
+- tsc 는 앱 `build`(next build)가 함께 돈다. DS 가 이름을 바꾸거나 지운 것은 여기서 걸린다
+- CHANGELOG 에 `(렌더 변경)` 줄이 있으면 그 컴포넌트를 쓰는 notiiv 화면을 더미 dev 서버로 한 번 본다 -
+  테스트는 색 · 크기가 바뀐 것을 실패로 보지 않는다
+- 실패하면 원인이 DS 결함인지, 의도한 변경에 notiiv 가 맞춰야 하는 것인지 가른다. 후자(이름 변경 · 제거로 앱
+  코드를 고칠 곳)는 머지를 막지 않는다 - 고칠 곳을 notiiv 적용 작업에 옮겨 적어 둔다
+
+## 5. 머지 - CI · 사전 적용 통과 뒤
 
 approve 는 기다리지 않는다. 사용자가 릴리즈를 지시했으면 CI 가 모두 통과한 뒤 Claude 가 머지한다 (2026-11-26 사용자 결정).
 릴리즈 자체는 사용자가 지시했을 때만 시작한다.
@@ -97,7 +131,7 @@ gh pr merge <N> --merge --match-head-commit "$(gh pr view <N> --json headRefOid 
   git fetch -q && git log --oneline --no-merges origin/develop..origin/main
   ```
 
-## 5. 태그
+## 6. 태그
 
 main 을 체크아웃하지 않고 `origin/main` 머지 커밋에 바로 단다.
 
@@ -109,7 +143,7 @@ git tag -a vX.Y.Z -m "vX.Y.Z" origin/main
 git push origin vX.Y.Z
 ```
 
-## 6. 배포 확인 · 보고
+## 7. 배포 확인 · 보고
 
 ```bash
 gh run list --workflow release.yml --limit 1      # 끝날 때까지 - completed success
