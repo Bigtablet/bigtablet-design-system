@@ -1,7 +1,8 @@
 /// <reference types="@vitest/browser-playwright" />
 import { render } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { cdp } from "vitest/browser";
 import "../../../vanilla/scss/_skeleton.scss";
 import { Skeleton } from "./index";
 import "./style.scss";
@@ -77,5 +78,28 @@ describe("Skeleton line (Chromium)", () => {
 		expect(rect(line).height).toBe(23);
 		expect(getComputedStyle(line, "::after").height).toBe("12px");
 		expect(getComputedStyle(line).backgroundImage).toBe("none");
+	});
+
+	describe("prefers-reduced-motion: reduce", () => {
+		const emulate = (value: string) =>
+			cdp().send("Emulation.setEmulatedMedia", {
+				features: [{ name: "prefers-reduced-motion", value }],
+			});
+		afterEach(() => emulate(""));
+
+		// 막대는 믹스인이 그리는 ::after 다 - 믹스인 안에서 멈춰야 앱 SCSS 가 직접 쓴 자리도 멈춘다
+		it.each([
+			["React", <Skeleton key="r" variant="line" data-testid="line" />],
+			["Vanilla", <div key="v" className="bt-skeleton bt-skeleton--line" data-testid="line" />],
+		])("%s line stops the shimmer of its bar", async (_, node) => {
+			await emulate("reduce");
+			const { getByTestId } = render(<div style={TYPO}>{node}</div>);
+			expect(getComputedStyle(getByTestId("line"), "::after").animationName).toBe("none");
+		});
+
+		it("keeps the shimmer otherwise", () => {
+			const { getByTestId } = render(<Skeleton variant="line" data-testid="line" />);
+			expect(getComputedStyle(getByTestId("line"), "::after").animationName).not.toBe("none");
+		});
 	});
 });

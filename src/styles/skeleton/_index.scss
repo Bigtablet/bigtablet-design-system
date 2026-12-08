@@ -59,6 +59,11 @@
     top: 50%;
     transform: translateY(-50%);
     @include skeleton(auto, $skeleton_height_md, $radius);
+
+    // 믹스인을 직접 쓰는 앱 SCSS 에는 React · Vanilla 의 컴포넌트별 중지 규칙이 닿지 않는다 - 여기서 멈춘다 (WCAG 2.3.3)
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 }
 

@@ -56,6 +56,5 @@
 
 // ── Reduced motion (WCAG 2.3.3) ──────────────────────────────────────────
 @media (prefers-reduced-motion: reduce) {
-  .skeleton,
-  .skeleton_variant_line::after { animation: none; }
+  .skeleton { animation: none; }
 }
