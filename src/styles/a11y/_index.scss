@@ -34,6 +34,29 @@
   }
 }
 
+// ── Touch target ──────────────────────────────────────────────────────────
+// 터치 기기(주 포인터가 손가락)에서만 누름 영역을 $tap_min_size(44) 이상으로 넓힌다 (#1301). 보이는 크기와
+// 배치는 그대로다 - 절대배치 `::after` 라 흐름에 영향이 없다. 이웃과 붙어 있으면 넓힌 영역이 겹치는데, 겹친
+// 부분은 뒤쪽 요소가 받는다(작은 대상을 놓치는 것보다 낫다). `any-pointer` 가 아니라 `pointer` - 터치 화면
+// 노트북을 마우스로 쓸 때 겹친 영역이 옆 버튼을 누르게 하지 않는다.
+//
+// 이미 `::after` 를 쓰는 요소, `overflow: hidden` 조상 안의 요소에는 쓸 수 없다(넓힌 영역이 잘린다).
+@mixin touch_target($size: $tap_min_size) {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, #{$size});
+      height: max(100%, #{$size});
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
 // ── Visually hidden ───────────────────────────────────────────────────────
 // 시각적으로 숨기되 보조기기에는 남긴다. 라이브 리전, 아이콘 버튼의 텍스트 라벨,
 // 스크린리더 전용 표 헤더 등. `display: none` · `visibility: hidden` 은 접근성 트리에서도

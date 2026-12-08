@@ -19,6 +19,7 @@
     box-sizing: border-box;
     line-height: normal; // <a> 는 body line-height 를 물려받아 버튼보다 높아진다
     text-decoration: none;
+    @include token.touch_target; // 36px 칸 - 터치 기기에서만 누름 영역 44 (React 와 같음, #1301)
 
     &:focus-visible {
       outline: 2px solid transparent; // 고대비 모드용 - Button 주석 참고
