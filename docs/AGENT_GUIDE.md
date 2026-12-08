@@ -612,7 +612,7 @@ When asked to generate UI:
 
 **Need a sidebar nav?** → `<Sidebar>` with `<SidebarSection>` + `<SidebarItem>`. Include `headerCollapsed` for collapse animation.
 
-**Need a data table?** → `<Table>`. Pass `onRowClick` for interactive rows (keyboard support included).
+**Need a data table?** → `<Table>`. Pass `onRowClick` for interactive rows (keyboard support included). Can't use `<Table>` (virtual scroll, card grid)? Give your own header cells `@include token.table_header_text;` (`sm` / `md` / `lg`) so they match `Table`: caption color, one step smaller than the rows.
 
 **Building a form?** → Stack vertical with gap=16. Group buttons in a horizontal Stack with `justify="end"` at the bottom.
 

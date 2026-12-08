@@ -57,9 +57,8 @@
   th {
     padding: token.$spacing_12 token.$spacing_16;
     text-align: start;
-    color: token.$color_text_caption;
     white-space: nowrap;
-    @include token.label_small_medium;
+    @include token.table_header_text;
   }
 
   tbody tr {
@@ -105,7 +104,7 @@
     }
 
     th {
-      @include token.label_small_medium;
+      @include token.table_header_text(sm);
     }
   }
 
@@ -116,7 +115,7 @@
     }
 
     th {
-      @include token.label_medium_medium;
+      @include token.table_header_text(lg);
     }
 
     td {

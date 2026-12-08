@@ -380,3 +380,29 @@ describe("Table bordered (Chromium, #1277)", () => {
 		expect(wrapperStyle(container)).toEqual({ width: "0px", radius: "0px" });
 	});
 });
+
+// 머리줄 글자는 token.table_header_text 가 정본이다 - 보조색 · 각 크기의 행 글자보다 작게 (#1275, #1283)
+describe("Table header text (Chromium, #1283)", () => {
+	const caption = () => {
+		const probe = document.createElement("span");
+		probe.style.color = "var(--bt-color-text-caption)";
+		document.body.append(probe);
+		const color = getComputedStyle(probe).color;
+		probe.remove();
+		return color;
+	};
+
+	it.each([
+		["sm", "12px"],
+		["md", "12px"],
+		["lg", "13px"],
+	] as const)("%s header is caption color at %s", (size, fontSize) => {
+		const { container } = render(
+			<Table columns={columns} data={rows} keyExtractor={(r) => r.id} size={size} />,
+		);
+		const th = getComputedStyle(container.querySelector(".table_th") as HTMLElement);
+		expect(th.color).toBe(caption());
+		expect(th.fontSize).toBe(fontSize);
+		expect(th.fontWeight).toBe("500");
+	});
+});
