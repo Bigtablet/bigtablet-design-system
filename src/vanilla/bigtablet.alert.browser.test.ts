@@ -54,6 +54,10 @@ describe("Vanilla Alert long message (Chromium, #1295)", () => {
 		expect(message.scrollHeight).toBeGreaterThan(message.clientHeight);
 		expect(message.tabIndex).toBe(0);
 		expect(document.activeElement?.tagName).toBe("BUTTON");
+
+		// 창이 커져 넘치지 않게 되면 Tab 정지를 거둔다 (ResizeObserver 로 다시 잰다)
+		await page.viewport(800, 3000);
+		await expect.poll(() => message.hasAttribute("tabindex")).toBe(false);
 		long.close();
 		await expect.poll(() => long.overlay.isConnected).toBe(false);
 	});
