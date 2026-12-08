@@ -88,6 +88,21 @@ export function Alert(options = {}) {
 	document.body.appendChild(overlay);
 	lockScroll();
 
+	// 메시지가 넘쳐 스크롤될 때만 Tab 으로 닿게 한다 (React Alert 와 같음). 초기 포커스는 아래에서 버튼으로 보낸다.
+	// 창 높이를 줄이거나 회전하면 넘침이 바뀌므로 크기가 바뀔 때마다 다시 잰다
+	const scrollingMessage = overlay.querySelector(".bt-alert__message");
+	const syncMessageFocus = () => {
+		if (scrollingMessage.scrollHeight > scrollingMessage.clientHeight + 1)
+			scrollingMessage.tabIndex = 0;
+		else scrollingMessage.removeAttribute("tabindex");
+	};
+	const sizeObserver =
+		scrollingMessage && typeof ResizeObserver !== "undefined"
+			? new ResizeObserver(syncMessageFocus)
+			: null;
+	if (scrollingMessage) syncMessageFocus();
+	sizeObserver?.observe(scrollingMessage);
+
 	let isOpen = true;
 	// Escape 는 공유 스택에 - Modal 위에 떠 있으면 이 Alert 만 닫힌다.
 	const popEscape = pushEscape(dismiss);
@@ -99,6 +114,7 @@ export function Alert(options = {}) {
 		isOpen = false;
 		// 리스너를 닫힘 경로 공통에서 해제 - 버튼/오버레이로 닫을 때 남아 누수되지 않게.
 		popEscape();
+		sizeObserver?.disconnect();
 		document.removeEventListener("keydown", onKeyDown);
 		// 포커스가 아직 이 Alert 안(또는 body)일 때만 되돌린다 - onConfirm 에서 다음 Alert 를 띄웠으면
 		// 포커스는 이미 그쪽에 있고, 여기서 되돌리면 새 대화상자 뒤 트리거로 빼앗는다.
