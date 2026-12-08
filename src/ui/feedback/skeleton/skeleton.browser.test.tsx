@@ -37,6 +37,31 @@ describe("Skeleton line (Chromium)", () => {
 		expect(getComputedStyle(line).backgroundImage).toBe("none");
 	});
 
+	// #1271 - Pretendard 는 `unicode-range` 로 나뉜 부분 글꼴이라 U+200B 가 어느 조각에도 없어 시스템 글꼴로
+	// 넘어갔고, `line-height: normal` 이면 그 글꼴 메트릭만큼 줄이 커졌다(14 → 15px). 같은 모양을 만든다 - 본문
+	// 글꼴은 U+0-FF 만 덮고 줄 높이를 작게 해서, 범위 밖 글자가 시스템 글꼴로 그려지면 줄이 커지게 한다.
+	// 테스트 기기마다 깔린 글꼴이 달라 후보를 여럿 둔다(macOS · Linux CI).
+	it("keeps the text line height where line-height is normal and the font lacks its glyph", async () => {
+		const face = new FontFace(
+			"SkeletonProbe",
+			'local("Arial"), local("Helvetica"), local("DejaVu Sans"), local("Liberation Sans")',
+			{ unicodeRange: "U+0-FF", ascentOverride: "70%", descentOverride: "10%" },
+		);
+		await face.load();
+		document.fonts.add(face);
+		try {
+			const { getByTestId } = render(
+				<div style={{ fontFamily: "SkeletonProbe", fontSize: 16, lineHeight: "normal" }}>
+					<div data-testid="text">A</div>
+					<Skeleton variant="line" data-testid="line" />
+				</div>,
+			);
+			expect(rect(getByTestId("line")).height).toBe(rect(getByTestId("text")).height);
+		} finally {
+			document.fonts.delete(face);
+		}
+	});
+
 	it("keeps a baseline-aligned label where the real value puts it", () => {
 		const row = (value: ReactNode) => (
 			<div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>

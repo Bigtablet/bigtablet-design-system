@@ -41,6 +41,8 @@
 // 그래서 요소 자체를 글자 한 줄로 만든다 - 줄 높이는 부모의 타이포가 정한다(상속된 line-height).
 // - `::before` 폭 0 글자: 높이가 줄 높이와 같아지고, 기준선도 실제 글자와 같다. DescriptionList 처럼 옆 칸이
 //   기준선으로 맞추는 자리에서 글자 없는 막대는 기준선이 막대 아래로 잡혀 라벨이 떴다가 내려앉았다.
+//   글자는 NBSP 를 폭 0 으로 줄여 쓴다 - U+200B 는 Pretendard 에 없어 대체 글꼴로 그려지고, `line-height: normal`
+//   자리에서 그 글꼴 메트릭만큼 줄이 1px 커졌다 (#1271). NBSP 는 본문 글꼴에 거의 늘 있다.
 // - `::after`: 그 줄 가운데에 막대를 그린다.
 // 글자를 요소 **안**에 두므로 부모가 flex(`space-between`)여도 칸이 하나 더 생기지 않는다.
 @mixin skeleton_line($width: 100%, $radius: $skeleton_radius_md) {
@@ -49,7 +51,9 @@
   width: $width;
 
   &::before {
-    content: "\200B";
+    content: "\00a0";
+    display: inline-block;
+    width: 0;
   }
 
   &::after {
