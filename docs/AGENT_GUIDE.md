@@ -370,6 +370,7 @@ For a loading ring or icon you draw yourself, use `token.spin` instead of writin
 ```scss
 .my_spinner {
   @include token.spin; // default token.$duration_loading_spinner
+  // @include token.spin(0.8s); - a time value only (s/ms): it is doubled in Sass, so var() fails to compile
 }
 ```
 
