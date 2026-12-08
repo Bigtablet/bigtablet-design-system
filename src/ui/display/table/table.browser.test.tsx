@@ -346,3 +346,37 @@ describe("Table cell with a control in the text line (Chromium)", () => {
 		expect(withButton).toBeGreaterThan(without);
 	});
 });
+
+describe("Table bordered (Chromium, #1277)", () => {
+	const wrapperStyle = (container: HTMLElement) => {
+		const s = getComputedStyle(container.firstElementChild as HTMLElement);
+		return { width: s.borderTopWidth, radius: s.borderTopLeftRadius };
+	};
+
+	it("draws the wrapper border and radius by default and drops both with bordered={false}", () => {
+		const { container, rerender } = render(
+			<Table columns={columns} data={rows} keyExtractor={(r) => r.id} />,
+		);
+		const on = wrapperStyle(container);
+		expect(on.width).not.toBe("0px");
+		expect(on.radius).not.toBe("0px");
+
+		rerender(<Table columns={columns} data={rows} keyExtractor={(r) => r.id} bordered={false} />);
+		expect(wrapperStyle(container)).toEqual({ width: "0px", radius: "0px" });
+	});
+
+	it("drops the Vanilla wrapper border with .bt-table-wrap--borderless", () => {
+		const { container } = render(
+			<div className="bt-table-wrap bt-table-wrap--borderless">
+				<table className="bt-table">
+					<tbody>
+						<tr>
+							<td>a</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>,
+		);
+		expect(wrapperStyle(container)).toEqual({ width: "0px", radius: "0px" });
+	});
+});

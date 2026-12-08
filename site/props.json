@@ -1839,6 +1839,13 @@
 			"doc": "thead sticky 고정"
 		},
 		{
+			"name": "bordered",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"doc": "래퍼 테두리 · 둥근 모서리. 카드처럼 이미 테두리가 있는 면 안에 넣을 때 false: 켜 두면 두 겹이 된다"
+		},
+		{
 			"name": "layout",
 			"type": "\"auto\" | \"fixed\"",
 			"required": false,
