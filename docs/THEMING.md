@@ -548,6 +548,8 @@ Pretendard 기본 글자꼴에서 `l` · `I` · `1` 이 거의 같은 모양이�
 
 `Skeleton` 의 높이도 토큰입니다 — `token.$skeleton_height_xs`(4px) · `_sm`(8) · `_md`(12) · `_lg`(16) · `_xl`(20). 반경은 `$skeleton_radius_sm/md/lg`.
 
+글자 한 줄을 기다리는 자리는 막대 높이가 아니라 **줄 높이**를 차지해야 도착할 때 아래가 밀리지 않습니다. 감싸개에 `min-height: 1lh` 를 손으로 주지 말고 `@include token.skeleton_line` 을 씁니다(React `variant="line"`, Vanilla `.bt-skeleton--line` 과 같은 믹스인) - 줄 높이 · 기준선은 부모의 타이포를 따릅니다.
+
 > 스케일이 20px 에서 끝나므로 그보다 큰 블록(카드·썸네일 자리)은 스켈레톤 높이 토큰이 아니라 해당 요소의 실제 크기를 쓰세요.
 
 ---
