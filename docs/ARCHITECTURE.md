@@ -237,7 +237,7 @@ export const baseColors = {
 // semantic - 컴포넌트가 참조하는 계층 (용도별로 중첩). 생성 파일이라 base 를 참조하지 않고 값이 풀려 들어간다
 export const colors = {
     brand:  { primary: "#121212", onPrimary: "#FFFFFF", /* ... */ },
-    text:   { heading: "#121212", body: "#666666", /* ... */ },
+    text:   { heading: "#121212", body: "#444444", /* ... */ },
     bg:     { solid: "#FFFFFF", solidDim: "#F4F4F4", /* ... */ },
     // ...
 } as const;

@@ -103,7 +103,7 @@ The React entry's `style.css` emits only `--bt-color-*`, `--bt-elevation-*`, `--
 | `--bt-color-bg-solid` | #FFFFFF | #0A0A0A | Page/card background |
 | `--bt-color-bg-solid-dim` | #F4F4F4 | #141414 | Elevated surface (panels, dimmed sections) |
 | `--bt-color-text-heading` | #121212 | white 95% | Primary headings, body emphasis |
-| `--bt-color-text-body` | #666666 | #B3B3B3 | Body text, descriptions |
+| `--bt-color-text-body` | #444444 | #B3B3B3 | Body text, descriptions |
 | `--bt-color-text-caption` | #6F6F6F | #808080 | Captions, helper text, placeholders |
 | `--bt-color-border-default` | #E5E5E5 | #333333 | Card borders, dividers |
 | `--bt-color-border-hover` | #B3B3B3 | #777777 | Hover state borders |
