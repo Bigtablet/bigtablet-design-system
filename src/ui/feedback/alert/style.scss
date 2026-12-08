@@ -7,9 +7,7 @@
     top: 0; right: 0; bottom: 0; left: 0;
     // 잠금 동안 거터를 풀어 ICB 가 스크롤바 폭만큼 넓어진다(#635). 그만큼 오른쪽에 padding 을
     // 줘 패널 중심이 잠금 전후로 같은 자리에 남게 한다(#574). 잠금 밖에서는 `0px` 이라 무해하다.
-    // 바깥 여백 - 좁은 화면에서 패널이 화면 끝에 붙지 않고, 긴 패널도 위아래에 숨 쉴 자리가 남는다
-    padding: token.$spacing_16;
-    padding-right: calc(#{token.$spacing_16} + var(--bt-scrollbar-width, 0px));
+    padding-right: var(--bt-scrollbar-width, 0px);
     background: token.$color_bg_overlay;
     display: flex;
     align-items: center;
@@ -22,13 +20,14 @@
   &_modal {
     background: token.$color_bg_solid;
     border-radius: token.$radius_lg;
-    // 320px 보다 좁은 화면에서는 오버레이 안쪽 폭까지만
-    min-width: min(320px, 100%);
+    // 바깥 여백 - 좁은 화면에서 화면 끝에 붙지 않고, 320px 보다 좁으면 그 안쪽 폭까지만 (#1295)
+    margin: token.$spacing_16;
+    min-width: min(320px, calc(100% - 2 * #{token.$spacing_16}));
     max-width: 480px;
-    // 오버레이 안쪽보다 길면 제목 · 버튼은 남기고 메시지만 스크롤한다 - 배경 스크롤이 잠겨 있어 잘린 부분에 닿을 길이 없었다
+    // 화면보다 길면 제목 · 버튼은 남기고 메시지만 스크롤한다 - 배경 스크롤이 잠겨 있어 잘린 부분에 닿을 길이 없었다
     display: flex;
     flex-direction: column;
-    max-height: 100%;
+    max-height: calc(100% - 2 * #{token.$spacing_16});
     box-shadow: token.$elevation_level4;
     will-change: transform, opacity;
     @include token.presence(scale(0.96) translateY(-4px));
