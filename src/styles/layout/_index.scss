@@ -1,4 +1,5 @@
 @use "../a11y" as a11y;
+@use "../breakpoints" as breakpoint;
 @use "../colors" as colors;
 @use "../radius" as radius;
 @use "../spacing" as spacing;
@@ -82,5 +83,30 @@
     text-decoration: none;
     outline: 2px solid transparent; // 고대비 모드용
     box-shadow: a11y.$focus_ring;
+  }
+}
+
+// ── Control in a text line ──
+
+// 글자 줄 안에 그 줄보다 큰 컨트롤(버튼 · 아이콘 버튼)을 둘 때 (#1267). 표 셀 안 작은 버튼(32px)은 글자 줄(20px)보다
+// 커서 그 행만 44 → 57px 로 커졌다 - 버튼 없는 행 · 스켈레톤과 높이가 어긋난다. 차이만큼 위아래를 당겨 배치 높이는
+// 글자 줄이 정하게 한다. 누름 영역(컨트롤 크기)은 그대로다.
+//
+// 당긴 만큼 컨트롤이 부모 세로 패딩 안으로 들어간다 - 차이의 절반이 그 패딩 이하일 때만 쓴다. 넘으면 이웃 행에 겹친다.
+// Table md(12px · 20px 줄) · lg(16 · 24) 는 32px 컨트롤이 compact 에서 40px 로 커져도 들어간다. sm(8 · 18) 은 데스크톱 7px 은
+// 들어가지만 compact 에서 11px 이 필요해 3px 넘친다(행 높이는 그대로, 이웃 행 쪽으로 겹침).
+// `$control_height` 는 컨트롤이 `responsive_height` 에 넘기는 값과 같게 준다 - compact 에서 한 단계 커지는 것까지 따라간다.
+@mixin control_in_line(
+  $control_height,
+  $line_height: typography.$line_height_20,
+  $mobile: null
+) {
+  margin-block: calc(($line_height - $control_height) / 2);
+
+  $bumped: a11y.responsive_bumped_height($control_height, $mobile);
+  @if $bumped != $control_height {
+    @include breakpoint.compact {
+      margin-block: calc(($line_height - $bumped) / 2);
+    }
   }
 }
