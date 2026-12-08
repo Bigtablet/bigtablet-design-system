@@ -4,6 +4,9 @@
 
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
+## [5.6.1](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.6.1) - 2026-12-08
+- (렌더 변경) `Skeleton variant="line"` 과 `skeleton_line` 믹스인이 `line-height: normal` 자리에서도 실제 글자와 같은 높이를 갖습니다 - 줄 높이를 정하는 폭 0 글자가 Pretendard 에 없어 시스템 글꼴로 그려지면서 줄이 1px 커지던 것을 고쳤습니다. 줄 높이를 토큰으로 고정한 자리는 그대로입니다
+
 ## [5.6.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.6.0) - 2026-12-08
 - `Skeleton` 에 `variant="line"` 을 추가했습니다 - 글자 한 줄과 같은 높이와 기준선을 가져서, 로딩이 끝나 글자로 바뀌어도 줄 높이와 정렬이 흔들리지 않습니다. 막대는 줄 가운데에 12px 로 그려지고, 높이는 감싼 요소의 `line-height` 를 따릅니다. Vanilla 는 `.skeleton--line` 을 씁니다. SCSS 에서는 `skeleton_line` 믹스인으로 같은 모양을 만들 수 있고, 모션 줄이기 설정을 켜면 반짝임이 멈춥니다
 - SCSS 에 `control_in_line` 믹스인을 추가했습니다 - 표 셀처럼 글자 한 줄 높이로 정해진 행 안에 버튼을 넣어도 행이 커지지 않도록, 넘치는 높이만큼 위아래 여백을 음수로 맞춥니다. compact 폭에서 버튼이 커지는 것도 반영합니다. 작은 표 셀(sm)에서는 compact 폭일 때 3px 넘칩니다
