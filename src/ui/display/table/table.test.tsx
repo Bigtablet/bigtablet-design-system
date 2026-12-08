@@ -106,6 +106,15 @@ describe("Table", () => {
 		expect(container.firstChild).toHaveClass("table_sticky_header");
 	});
 
+	it("keeps the wrapper border by default and drops it with bordered={false}", () => {
+		const { container, rerender } = render(
+			<Table columns={columns} data={rows} keyExtractor={(r) => r.id} />,
+		);
+		expect(container.firstChild).not.toHaveClass("table_borderless");
+		rerender(<Table columns={columns} data={rows} keyExtractor={(r) => r.id} bordered={false} />);
+		expect(container.firstChild).toHaveClass("table_borderless");
+	});
+
 	it("applies aria-label on table", () => {
 		render(
 			<Table columns={columns} data={rows} keyExtractor={(r) => r.id} aria-label="결과 목록" />,
