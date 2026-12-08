@@ -42,12 +42,16 @@ describe("Skeleton line (Chromium)", () => {
 	// 글꼴은 U+0-FF 만 덮고 줄 높이를 작게 해서, 범위 밖 글자가 시스템 글꼴로 그려지면 줄이 커지게 한다.
 	// 테스트 기기마다 깔린 글꼴이 달라 후보를 여럿 둔다(macOS · Linux CI).
 	it("keeps the text line height where line-height is normal and the font lacks its glyph", async () => {
+		const sources = ["Arial", "Helvetica", "DejaVu Sans", "Liberation Sans", "Noto Sans"];
 		const face = new FontFace(
 			"SkeletonProbe",
-			'local("Arial"), local("Helvetica"), local("DejaVu Sans"), local("Liberation Sans")',
+			sources.map((name) => `local("${name}")`).join(", "),
 			{ unicodeRange: "U+0-FF", ascentOverride: "70%", descentOverride: "10%" },
 		);
-		await face.load();
+		// 후보가 하나도 없으면 높이 비교가 아니라 로드에서 멈춘다 - 원인을 헷갈리지 않게 그 사실을 말한다
+		await face.load().catch(() => {
+			throw new Error(`이 기기에 측정용 로컬 글꼴이 없다 (${sources.join(", ")}) - 후보를 더한다`);
+		});
 		document.fonts.add(face);
 		try {
 			const { getByTestId } = render(
