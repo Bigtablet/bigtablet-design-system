@@ -90,21 +90,29 @@ DS 테스트는 DS 안에서만 검사해서, 앱이 가져다 쓸 때만 드러
 notiiv 에 적용하다가 `token` 을 쓰는 모든 스타일시트에 keyframes 가 찍히는 것을 찾았고(#1304), 패치 배포가
 하나 더 필요해졌다. 머지 전이면 develop 커밋 하나로 끝난다.
 
+DS 저장소 루트에서 **한 번의 셸로 이어서** 실행한다 - `P` · `W` 는 셸 변수라 명령을 나눠 돌리면 정리 때 비어 있다.
+
 ```bash
 # DS - 3번 PR 의 head(develop)와 같은지 먼저 맞춘다
+DS="$PWD"
 git fetch -q && git checkout develop && git merge -q --ff-only origin/develop
 P="$(mktemp -d)" && pnpm build && pnpm pack --pack-destination "$P"   # $P/bigtablet-design-system-X.Y.Z.tgz
 
-# notiiv - 작업 중인 체크아웃을 건드리지 않게 임시 워크트리에서
+# notiiv - 작업 중인 체크아웃을 건드리지 않게 임시 워크트리에서. 검사는 서브셸에 묶어 실패해도 정리까지 간다
 cd ../bigtablet-notiiv-monorepo-web && git fetch -q
-W="$(mktemp -d)/notiiv" && git worktree add -q --detach "$W" origin/develop && cd "$W"
-sed -i '' "s|\"@bigtablet/design-system\": \"[^\"]*\"|\"@bigtablet/design-system\": \"file:$P/bigtablet-design-system-X.Y.Z.tgz\"|g" pnpm-workspace.yaml
-grep -n '"@bigtablet/design-system": ' pnpm-workspace.yaml   # catalog 두 줄 모두 file: 인지
-pnpm install --no-frozen-lockfile
-pnpm -s lint:all && pnpm test && pnpm build
+W="$(mktemp -d)/notiiv" && git worktree add -q --detach "$W" origin/develop
+(
+  cd "$W" &&
+  # `-i.bak` 은 GNU · BSD sed 둘 다 받는다(`-i ''` 는 macOS 전용 - Linux 에서는 치환 없이 지나간다)
+  sed -i.bak "s|\"@bigtablet/design-system\": \"[^\"]*\"|\"@bigtablet/design-system\": \"file:$P/bigtablet-design-system-X.Y.Z.tgz\"|g" pnpm-workspace.yaml &&
+  # catalog 두 줄이 모두 바뀌지 않았으면 멈춘다 - 그대로 두면 레지스트리의 예전 DS 로 통과하는 거짓 양성이 된다
+  [ "$(grep -c '"@bigtablet/design-system": "file:' pnpm-workspace.yaml)" -eq 2 ] &&
+  pnpm install --no-frozen-lockfile &&
+  pnpm -s lint:all && pnpm test && pnpm build
+); echo "사전 적용 exit=$?"
 
-# 정리 - 워크트리의 변경은 버린다(커밋 · 푸시하지 않는다)
-cd - && git worktree remove --force "$W"
+# 정리 - 성공 · 실패와 무관하게. 워크트리의 변경은 버린다(커밋 · 푸시하지 않는다). 다음 단계는 DS 저장소에서
+git worktree remove --force "$W"; rm -rf "$P"; cd "$DS"
 ```
 
 - 2026-12-08 5.7.0 으로 한 번 돌렸을 때 lint 9초 · 테스트 7초 · 빌드 42초. turbo 캐시는 DS 를 쓰는 패키지
