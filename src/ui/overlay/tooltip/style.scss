@@ -23,6 +23,7 @@
   // 위치 컨테이너에 두면 그 `overflow` 가 이 요소의 `box-shadow` 를 항상 잘라낸다(#621 리뷰).
   box-sizing: border-box;
   overflow-y: auto;
+  overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
   @include token.scrollable;
   background: token.$color_accent_strong;
   color: token.$color_accent_on_surface;

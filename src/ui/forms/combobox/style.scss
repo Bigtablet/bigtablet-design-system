@@ -139,6 +139,7 @@
     // flex 자식이 내용 높이로 버티지 않도록 - Dropdown 과 같은 이유(#621).
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
     @include token.scrollable;
     margin: 0;
     padding: 0;

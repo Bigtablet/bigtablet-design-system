@@ -132,6 +132,7 @@ $close_clearance: calc(#{$close_inset} + #{token.$tap_target_dense});
     flex: 1 1 auto;
     min-height: 0; // flex item 이 넘칠 때 내부 스크롤 허용
     overflow-y: auto;
+    overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
     @include token.scrollable;
     padding: token.$spacing_24;
     color: token.$color_text_body;

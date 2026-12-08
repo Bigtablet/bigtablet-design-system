@@ -296,6 +296,7 @@
     // 버텨 패널의 인라인 max-height 를 넘는다(#621).
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
     @include token.scrollable;
     overflow-x: hidden;
     padding: token.$spacing_4 0;

@@ -32,6 +32,7 @@
   // 위치 컨테이너가 아니라 이 요소에 두는 이유: 자기 `overflow` 는 자기 `box-shadow` 를
   // 자르지 않지만, 부모의 `overflow` 는 자식의 그림자를 항상 자른다(#621 리뷰).
   overflow-y: auto;
+  overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
   @include token.scrollable;
   color: token.$color_text_body;
   @include token.body_small;
