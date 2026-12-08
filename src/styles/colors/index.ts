@@ -12,6 +12,7 @@ export const baseColors = {
 	neutral500: "#888888",
 	neutral600: "#777777",
 	neutral700: "#666666",
+	neutral750: "#444444",
 	neutral800: "#333333",
 	neutral900: "#121212",
 	/** dark panel/card bg (Vercel-style) */
@@ -90,7 +91,7 @@ export const colors = {
 	text: {
 		/** Text */
 		heading: "#121212",
-		body: "#666666",
+		body: "#444444",
 		caption: "#6F6F6F",
 		brand: "#121212",
 		inverse: "#FFFFFF",

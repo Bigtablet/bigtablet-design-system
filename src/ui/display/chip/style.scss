@@ -30,8 +30,10 @@
         pointer-events: none;
     }
 
-    &:hover::before {
-        background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover::before {
+          background: token.$color_state_hover_on_light;
+      }
     }
 
     &:active::before {
@@ -51,8 +53,10 @@
             color: token.$color_accent_on_surface;
         }
 
-        &:hover::before {
-            background: token.$color_state_hover_on_dark;
+        @include token.hoverable {
+          &:hover::before {
+              background: token.$color_state_hover_on_dark;
+          }
         }
 
         &:active::before {
@@ -60,13 +64,20 @@
         }
     }
 
-    &.chip_icon_hovered:hover::before,
     &.chip_icon_hovered:active::before {
         background: transparent;
     }
 
-    .chip_icon:hover {
-        background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &.chip_icon_hovered:hover::before {
+          background: transparent;
+      }
+    }
+
+    @include token.hoverable {
+      .chip_icon:hover {
+          background: token.$color_state_hover_on_light;
+      }
     }
 
     .chip_icon:active {
@@ -75,6 +86,9 @@
 
     &_content {
         flex: 1;
+        // 칩 높이 전체가 누름 영역 - sm 은 세로 padding 이 0 이라 버튼이 아이콘 높이(16px)로 줄어 칩 위아래를
+        // 눌러도 반응하지 않았다 (#1301). 칩이 overflow: hidden 이라 칩 밖으로는 넓히지 않는다
+        align-self: stretch;
         display: inline-flex;
         align-items: center;
         gap: token.$spacing_4;
@@ -114,6 +128,7 @@
     }
 
     &_trailing {
+        align-self: stretch; // 본체와 같은 이유 (#1301)
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -178,8 +193,14 @@
         cursor: default;
         border: none;
 
-        &::before, &:hover::before, &:active::before {
+        &::before, &:active::before {
             display: none;
+        }
+
+        @include token.hoverable {
+          &:hover::before {
+              display: none;
+          }
         }
 
         .chip_content {

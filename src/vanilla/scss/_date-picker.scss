@@ -34,6 +34,7 @@
     padding: 0 calc(#{token.$spacing_16} + #{token.$spacing_12}) 0 token.$spacing_16;
     font-family: var(--bt-font-family);
     @include token.body_small;
+    @include token.input_no_zoom;
     color: var(--bt-color-text-primary);
     background-color: var(--bt-color-background);
     border: 1px solid var(--bt-color-border-input);
@@ -52,9 +53,11 @@
     background-size: 5px 5px;
     background-repeat: no-repeat;
 
-    &:hover:not(:disabled) {
-      border-color: var(--bt-color-accent);
-      background-color: var(--bt-color-background-secondary);
+    @include token.hoverable {
+      &:hover:not(:disabled) {
+        border-color: var(--bt-color-accent);
+        background-color: var(--bt-color-background-secondary);
+      }
     }
 
     // TextField · Dropdown 과 같이 테두리색으로만 (#936). select 는 마우스로 눌러도 :focus-visible 이라
@@ -121,8 +124,10 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
     cursor: pointer;
     transition: border-color var(--bt-transition-base);
 
-    &:hover:not(:disabled):not([aria-expanded="true"]) {
-      border-color: token.$color_border_input_hover;
+    @include token.hoverable {
+      &:hover:not(:disabled):not([aria-expanded="true"]) {
+        border-color: token.$color_border_input_hover;
+      }
     }
 
     &:focus-visible {
@@ -210,8 +215,10 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       mask: $_x_icon center / contain no-repeat;
     }
 
-    &:hover {
-      background-color: token.$color_bg_additive;
+    @include token.hoverable {
+      &:hover {
+        background-color: token.$color_bg_additive;
+      }
     }
 
     &:focus-visible {
@@ -291,8 +298,10 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
     color: token.$color_text_heading;
     cursor: pointer;
 
-    &:hover:not([aria-disabled="true"]) {
-      background: token.$color_bg_additive;
+    @include token.hoverable {
+      &:hover:not([aria-disabled="true"]) {
+        background: token.$color_bg_additive;
+      }
     }
 
     &:focus-visible {
@@ -332,8 +341,10 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
     color: token.$color_text_heading;
     cursor: pointer;
 
-    &:hover:not([aria-disabled="true"]) {
-      background: token.$color_bg_additive;
+    @include token.hoverable {
+      &:hover:not([aria-disabled="true"]) {
+        background: token.$color_bg_additive;
+      }
     }
 
     &:focus-visible {
@@ -346,8 +357,10 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       color: token.$color_accent_on_surface;
       font-weight: token.$font_weight_medium;
 
-      &:hover:not([aria-disabled="true"]) {
-        background: token.$color_accent_strong;
+      @include token.hoverable {
+        &:hover:not([aria-disabled="true"]) {
+          background: token.$color_accent_strong;
+        }
       }
     }
 
@@ -395,8 +408,10 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       mask-image: $_chevron_right;
     }
 
-    &:hover:not(:disabled) {
-      background: token.$color_bg_additive;
+    @include token.hoverable {
+      &:hover:not(:disabled) {
+        background: token.$color_bg_additive;
+      }
     }
 
     &:disabled {
@@ -447,8 +462,10 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
     @include token.tabular_nums;
     color: token.$color_text_heading;
 
-    &:hover:not([aria-disabled="true"]) {
-      background: token.$color_bg_additive;
+    @include token.hoverable {
+      &:hover:not([aria-disabled="true"]) {
+        background: token.$color_bg_additive;
+      }
     }
 
     // 오늘은 테두리만 - 고른 날(채움) · 포커스 링과 겹쳐도 구분된다
@@ -467,8 +484,10 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       color: token.$color_accent_on_surface;
       font-weight: token.$font_weight_medium;
 
-      &:hover:not([aria-disabled="true"]) {
-        background: token.$color_accent_strong;
+      @include token.hoverable {
+        &:hover:not([aria-disabled="true"]) {
+          background: token.$color_accent_strong;
+        }
       }
     }
 
@@ -497,12 +516,15 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
       background-image: none; // 기본 select 의 삼각형 대신 감싼 칸의 chevron
       font-size: inherit;
       @include token.body_small;
+      @include token.input_no_zoom;
       @include token.tabular_nums;
       color: token.$color_text_heading;
 
-      &:hover:not(:disabled) {
-        border-color: token.$color_border_input_hover;
-        background-color: token.$color_bg_solid;
+      @include token.hoverable {
+        &:hover:not(:disabled) {
+          border-color: token.$color_border_input_hover;
+          background-color: token.$color_bg_solid;
+        }
       }
 
       &:focus-visible {
@@ -566,9 +588,11 @@ $_calendar_icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
     color: token.$color_text_body;
     cursor: pointer;
 
-    &:hover {
-      background: token.$color_bg_additive;
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_bg_additive;
+        color: token.$color_text_heading;
+      }
     }
 
     &:focus-visible {

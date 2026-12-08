@@ -14,6 +14,7 @@
     padding: token.$spacing_6 token.$spacing_10;
     min-width: 36px;
     cursor: pointer;
+    @include token.touch_target; // 36×30 - 손가락으로는 작다 (#1301)
 
     @include token.label_small;
     color: token.$color_text_heading;
@@ -21,8 +22,10 @@
     transition: background token.$transition_base,
     border-color token.$transition_base;
 
-    &:hover:not(:disabled) {
-      background: token.$color_bg_solid_dim;
+    @include token.hoverable {
+      &:hover:not(:disabled) {
+        background: token.$color_bg_solid_dim;
+      }
     }
 
     &:disabled {
@@ -52,6 +55,7 @@
     height: 36px;
     border-radius: token.$radius_md;
     cursor: pointer;
+    @include token.touch_target;
 
     @include token.label_small;
     color: token.$color_text_body;
@@ -59,9 +63,11 @@
     transition: background token.$transition_base,
     color token.$transition_base;
 
-    &:hover {
-      background: token.$color_bg_solid_dim;
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_bg_solid_dim;
+        color: token.$color_text_heading;
+      }
     }
 
     &:focus-visible {
@@ -74,9 +80,11 @@
     color: token.$color_accent_on_surface;
     font-weight: token.$font_weight_medium;
 
-    &:hover {
-      background: token.$color_accent_strong;
-      color: token.$color_accent_on_surface;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_accent_strong;
+        color: token.$color_accent_on_surface;
+      }
     }
   }
 
@@ -96,12 +104,15 @@
     @include token.label_small;
     color: token.$color_text_heading;
     font-weight: token.$font_weight_medium;
+    @include token.input_no_zoom;
 
     transition: border-color token.$transition_fast,
     box-shadow token.$transition_fast;
 
-    &:hover {
-      border-color: token.$color_border_hover;
+    @include token.hoverable {
+      &:hover {
+        border-color: token.$color_border_hover;
+      }
     }
 
     &:focus-visible {

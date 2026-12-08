@@ -69,8 +69,10 @@
 
       // 열린 동안에는 hover 가 열림 테두리를 덮지 않게 (React `:hover:not(.is_open)` 과 같음)
       // native disabled 도 뺀다 - 이 선택자가 비활성 테두리보다 특이도가 높아 덮는다
-      &:hover:not(:disabled):not(.is-disabled):not(.is-open) {
-        border-color: var(--bt-color-border-input-hover);
+      @include token.hoverable {
+        &:hover:not(:disabled):not(.is-disabled):not(.is-open) {
+          border-color: var(--bt-color-border-input-hover);
+        }
       }
 
       // React Dropdown 과 같이 열림은 테두리색으로만 - 3px 회색 링은 옮기지 않는다 (#936)
@@ -156,6 +158,7 @@
     box-shadow: var(--bt-elevation-2);
     max-height: token.$overlay_list_max_height;
     overflow-y: auto;
+    overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
     overflow-x: hidden;
     /* React 번들의 `@mixin scrollable` 과 같은 값 - 두 번들의 스크롤바가 갈리지 않게. */
     scrollbar-width: thin;
@@ -212,6 +215,7 @@
     font-family: var(--bt-font-family);
     font-size: var(--bt-font-size-sm);
     line-height: var(--bt-line-height-normal);
+    @include token.input_no_zoom;
 
     &::placeholder {
       color: var(--bt-color-text-tertiary);
@@ -230,6 +234,7 @@
     min-height: 0;
     max-height: token.$overlay_list_max_height;
     overflow-y: auto;
+    overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
     overflow-x: hidden;
     /* React 번들의 `@mixin scrollable` 과 같은 값 - 두 번들의 스크롤바가 갈리지 않게. */
     scrollbar-width: thin;
@@ -274,9 +279,14 @@
       display: none;
     }
 
-    &:hover,
     &.is-active {
       background: var(--bt-color-background-secondary);
+    }
+
+    @include token.hoverable {
+      &:hover {
+        background: var(--bt-color-background-secondary);
+      }
     }
 
     &.is-selected {

@@ -35,6 +35,12 @@
     // dense → compact 승급 규칙을 mixin 이 갖고 있다. 여기서 직접 조합하면 토큰 매핑이
     // 바뀔 때 Toggle 만 따로 남는다. (min-height 를 내보내지만 빈 pseudo-element 라 결과 동일)
     @include token.responsive_height(token.$tap_target_dense);
+
+    // 터치 기기는 폭에 상관없이 44 (#1301, `token.touch_target` 과 같은 값) - 믹스인은 ::after 를 새로 만들어 여기 못 쓴다
+    @media (pointer: coarse) {
+      width: max(100%, #{token.$tap_min_size});
+      min-height: token.$tap_min_size;
+    }
   }
 
   // ── Thumb ──────────────────────────────────────────────────────────────
@@ -83,8 +89,10 @@
 
   // ── States: Hover ──────────────────────────────────────────────────────
 
-  &:not(:disabled):hover {
-    opacity: 0.88;
+  @include token.hoverable {
+    &:not(:disabled):hover {
+      opacity: 0.88;
+    }
   }
 
   // ── States: Focus ──────────────────────────────────────────────────────

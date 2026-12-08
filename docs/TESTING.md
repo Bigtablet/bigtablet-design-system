@@ -421,15 +421,15 @@ it("calls callback with correct arguments", () => {
 
 ### 현재 커버리지 현황
 
-`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 100 test files / 2099 passed · 1 skipped.
+`pnpm test:coverage` (v8, **`unit` 프로젝트**) 기준 - 103 test files / 2315 passed · 1 skipped.
 
 > 아래 표와 CI 리포트는 모두 `unit` 프로젝트 기준입니다.
 
 | 전체 | Stmts | Branch | Funcs | Lines |
 |------|-------|--------|-------|-------|
-| **All files** | **91.97%** | **90.05%** | **93.16%** | **93.94%** |
+| **All files** | **91.84%** | **89.82%** | **93.18%** | **93.8%** |
 
-아래는 **100% 미만**인 것만 나열한 것입니다 (38개는 전 지표 100% 라 빠져 있습니다).
+아래는 **100% 미만**인 것만 나열한 것입니다 (37개는 전 지표 100% 라 빠져 있습니다).
 
 | 파일 | Stmts | Branch | Funcs | Lines |
 |------|-------|--------|-------|-------|
@@ -448,8 +448,8 @@ it("calls callback with correct arguments", () => {
 | ui/display/list-item | 100% | 93.55% | 100% | 100% |
 | ui/display/media-card | 93.75% | 88.24% | 100% | 100% |
 | ui/display/prose | 75.68% | 53.33% | 100% | 78.79% |
-| ui/display/table | 98.32% | 96.86% | 96.97% | 99.01% |
-| ui/feedback/alert | 99.06% | 93.75% | 100% | 100% |
+| ui/display/table | 98.32% | 96.91% | 96.97% | 99.01% |
+| ui/feedback/alert | 99.16% | 90.91% | 100% | 100% |
 | ui/feedback/linear-progress | 100% | 75% | 100% | 100% |
 | ui/feedback/toast | 97.89% | 92.31% | 100% | 100% |
 | ui/feedback/top-loading | 100% | 95% | 100% | 100% |
@@ -477,7 +477,8 @@ it("calls callback with correct arguments", () => {
 | ui/navigation/pagination | 92.97% | 86.02% | 92.31% | 93.52% |
 | ui/navigation/sidebar | 86.84% | 91.18% | 80% | 89.19% |
 | ui/navigation/stepper | 86.67% | 86.84% | 87.5% | 96.15% |
-| ui/navigation/tabs | 96.83% | 89.23% | 100% | 99.07% |
+| ui/navigation/tabs | 91.37% | 79.22% | 100% | 93.28% |
+| ui/overlay/drawer | 100% | 98.59% | 100% | 100% |
 | ui/overlay/modal | 76.92% | 82.83% | 73.91% | 80.95% |
 | ui/overlay/popover | 97.73% | 97.3% | 100% | 100% |
 | ui/overlay/tooltip | 100% | 91.43% | 100% | 100% |

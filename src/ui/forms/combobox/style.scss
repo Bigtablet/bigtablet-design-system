@@ -34,8 +34,10 @@
       border-color token.$transition_base,
       background-color token.$transition_base;
 
-    &:hover {
-      border-color: token.$color_border_input_hover;
+    @include token.hoverable {
+      &:hover {
+        border-color: token.$color_border_input_hover;
+      }
     }
 
     // 포커스 표현은 컨테이너 테두리로 - TextField·Dropdown 과 같은 언어.
@@ -54,6 +56,7 @@
     outline: none;
     color: token.$color_text_heading;
     @include token.body_small; // Dropdown 값 글자와 같다 - lg 는 아래 Size 에서
+    @include token.input_no_zoom;
 
     &::placeholder {
       color: token.$color_text_caption;
@@ -136,6 +139,7 @@
     // flex 자식이 내용 높이로 버티지 않도록 - Dropdown 과 같은 이유(#621).
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
     @include token.scrollable;
     margin: 0;
     padding: 0;
@@ -145,8 +149,10 @@
   &_option {
     @include option_row;
 
-    &:hover {
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     // 키보드 활성 - 마우스 hover 와 구분되는 상태색 (Dropdown 과 동일)
@@ -199,8 +205,12 @@
 // 포커스 중에도 빨강을 유지한다(TextField 와 같다). 비활성 칸은 비활성 테두리가 이긴다.
 .combobox:not(.combobox_disabled) .combobox_control:has(.combobox_input[aria-invalid="true"]) {
   &,
-  &:hover,
   &:focus-within {
     border-color: token.$color_status_error;
+  }
+  @include token.hoverable {
+    &:hover {
+      border-color: token.$color_status_error;
+    }
   }
 }

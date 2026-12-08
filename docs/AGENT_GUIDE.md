@@ -103,7 +103,7 @@ The React entry's `style.css` emits only `--bt-color-*`, `--bt-elevation-*`, `--
 | `--bt-color-bg-solid` | #FFFFFF | #0A0A0A | Page/card background |
 | `--bt-color-bg-solid-dim` | #F4F4F4 | #141414 | Elevated surface (panels, dimmed sections) |
 | `--bt-color-text-heading` | #121212 | white 95% | Primary headings, body emphasis |
-| `--bt-color-text-body` | #666666 | #B3B3B3 | Body text, descriptions |
+| `--bt-color-text-body` | #444444 | #B3B3B3 | Body text, descriptions |
 | `--bt-color-text-caption` | #6F6F6F | #808080 | Captions, helper text, placeholders |
 | `--bt-color-border-default` | #E5E5E5 | #333333 | Card borders, dividers |
 | `--bt-color-border-hover` | #B3B3B3 | #777777 | Hover state borders |
@@ -365,6 +365,15 @@ For your own overlay, use the SCSS mixin. It uses the same curve as the componen
 // Enter + exit: keep it mounted with data-state="closed" until el.getAnimations() settle, then unmount.
 ```
 
+For a loading ring or icon you draw yourself, use `token.spin` instead of writing `@keyframes`. It is the same rotation as the Button spinner. Under reduced motion it slows down to half speed instead of stopping, because a ring that stops just looks like a circle:
+
+```scss
+.my_spinner {
+  @include token.spin; // default token.$duration_loading_spinner
+  // @include token.spin(0.8s); - a time value only (s/ms): it is doubled in Sass, so var() fails to compile
+}
+```
+
 Hover lift (what `useSpringHover` used to do) is plain CSS: `transform` on `:hover` / `:focus-visible` with `token.$duration_presence token.$easing_presence`. See [MIGRATION.md](https://github.com/Bigtablet/bigtablet-design-system/blob/main/docs/MIGRATION.md).
 
 **Reduced motion:** every component respects `prefers-reduced-motion: reduce`. `token.presence` turns its transition off there.
@@ -569,6 +578,7 @@ When asked to generate UI:
 7. **For interactive content**, ensure: `aria-label`/`aria-labelledby`, keyboard support (Enter/Space for buttons, Arrow keys for menus), and `:focus-visible` styling.
 8. **For images**, set `alt` (empty `""` if purely decorative).
 9. **Korean / English text**: both supported. Use `@include token.wrap_keep_all;` (`word-break: keep-all` + `overflow-wrap: anywhere`) if you set custom long-text styles in Korean contexts.
+10. **For your own `<input>` / `<textarea>` / `<select>`**, add `@include token.input_no_zoom;` to the rule that sets its font size (and to any size variant that sets it again). iOS Safari zooms the page when a field under 16px gets focus; the mixin raises it to 16px on compact widths only. DS fields already do this.
 
 ---
 
@@ -603,7 +613,7 @@ When asked to generate UI:
 
 **Need a sidebar nav?** → `<Sidebar>` with `<SidebarSection>` + `<SidebarItem>`. Include `headerCollapsed` for collapse animation.
 
-**Need a data table?** → `<Table>`. Pass `onRowClick` for interactive rows (keyboard support included).
+**Need a data table?** → `<Table>`. Pass `onRowClick` for interactive rows (keyboard support included). Can't use `<Table>` (virtual scroll, card grid)? Give your own header cells `@include token.table_header_text;` (`sm` / `md` / `lg`) so they match `Table`: caption color, one step smaller than the rows.
 
 **Building a form?** → Stack vertical with gap=16. Group buttons in a horizontal Stack with `justify="end"` at the bottom.
 

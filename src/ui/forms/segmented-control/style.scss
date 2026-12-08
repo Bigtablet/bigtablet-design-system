@@ -49,9 +49,11 @@
       box-shadow token.$transition_base,
       color token.$transition_fast;
 
-    &:hover:not(.segmented_control_item_disabled, .segmented_control_item_selected) {
-      color: token.$color_text_heading;
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover:not(.segmented_control_item_disabled, .segmented_control_item_selected) {
+        color: token.$color_text_heading;
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     // input 은 숨겨져 있으므로 칸에 포커스 링을 그린다. `:focus-within` 은 마우스 클릭에도 켜진다.

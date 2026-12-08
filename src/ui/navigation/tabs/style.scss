@@ -16,6 +16,21 @@
     border-bottom: token.$border_width_standard solid token.$color_border_default;
   }
 
+  // 탭이 줄보다 넓을 때만 (index.tsx 가 판정) - 줄이면 페이지가 옆으로 밀린다 (#1289, NavBar #1014 와 같은 처리).
+  // overflow-x: auto 는 세로도 자른다 - 위아래 · 양옆에 포커스 링(4px) 자리를 두고, 위는 margin 으로 되돌려
+  // 탭 위치를 그대로 둔다. 아래는 밑줄이 그만큼 내려간다(넘칠 때만이라 감수).
+  &_list_scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: token.$spacing_4;
+    margin-top: calc(-1 * token.$spacing_4);
+    // Safari 18.2 미만(구형 iOS 인앱 웹뷰 포함)은 scrollbar-width 를 모른다
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   // ── Sliding indicator ─────────────────────────────────────────────────
   // active tab 위치/너비로 transform - 좌우 부드럽게 이동
 
@@ -33,6 +48,11 @@
     // line - 하단 underline (얇은 검정 라인)
     &_line {
       bottom: -1px;
+
+      // 스크롤 칸은 padding 박스 밖을 자른다 - 테두리에 1px 걸친 밑줄이 반쪽이 되지 않게 테두리 위로
+      .tabs_list_scroll > & {
+        bottom: 0;
+      }
       height: 2px;
       background: token.$color_accent_default;
       border-radius: 1px;
@@ -56,8 +76,10 @@
       background token.$transition_base,
       border-color token.$transition_base;
 
-    &:hover {
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover {
+        color: token.$color_text_heading;
+      }
     }
 
     &:focus-visible {

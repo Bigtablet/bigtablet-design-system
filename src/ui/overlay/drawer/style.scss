@@ -33,12 +33,15 @@ $close_clearance: calc(#{$close_inset} + #{token.$tap_target_dense});
   // ── Panel ──────────────────────────────────────────────────────────────
   &_panel {
     position: relative; // close button 의 absolute 기준
+    box-sizing: border-box; // 아래 safe area 여백을 `size` 안에 넣는다
     display: flex;
     flex-direction: column;
     background: token.$color_bg_solid;
     box-shadow: token.$elevation_level3;
     max-width: 100%;
     max-height: 100%;
+    // iOS 홈 인디케이터 자리 - 배경은 끝까지 깔고 본문 · footer 만 위로 (BottomNav · Sidebar 와 같은 처리)
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     overflow: hidden; // body 영역만 스크롤
     will-change: transform;
     // 패널은 페이드 없이 placement 축으로만 미끄러진다 - 오버레이(딤)가 페이드를 맡는다.
@@ -68,6 +71,10 @@ $close_clearance: calc(#{$close_inset} + #{token.$tap_target_dense});
 
   &_placement_bottom &_panel {
     width: 100%;
+    // 시트가 화면을 다 덮으면 바깥을 눌러 닫을 자리가 없다 - 위쪽에 딤을 남긴다
+    max-height: calc(100% - #{token.$spacing_48});
+    // 내용 높이라 본문이 비면(비동기 로딩 · `padded={false}`) 패널이 0 이 되어 절대 배치된 X 가 가려진다
+    min-height: calc(#{$close_clearance} + env(safe-area-inset-bottom, 0px));
     border-top-left-radius: token.$radius_lg;
     border-top-right-radius: token.$radius_lg;
   }
@@ -91,9 +98,11 @@ $close_clearance: calc(#{$close_inset} + #{token.$tap_target_dense});
       background token.$transition_fast,
       color token.$transition_fast;
 
-    &:hover {
-      background: token.$color_state_hover_on_light;
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_state_hover_on_light;
+        color: token.$color_text_heading;
+      }
     }
 
     &:focus-visible {
@@ -123,10 +132,16 @@ $close_clearance: calc(#{$close_inset} + #{token.$tap_target_dense});
     flex: 1 1 auto;
     min-height: 0; // flex item 이 넘칠 때 내부 스크롤 허용
     overflow-y: auto;
+    overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
     @include token.scrollable;
     padding: token.$spacing_24;
     color: token.$color_text_body;
     @include token.body_medium;
+
+    // `padded={false}` - 머리 줄 · 메뉴를 가장자리까지 직접 그리는 드로어
+    &_flush {
+      padding: 0;
+    }
 
     // tabIndex=0 으로 포커스를 받으므로 표시가 있어야 한다 (WCAG 2.4.7).
     &:focus-visible {

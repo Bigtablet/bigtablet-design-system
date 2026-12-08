@@ -87,6 +87,11 @@ export type TableProps<T extends object> = {
 	/** thead sticky 고정 (기본값: false) */
 	stickyHeader?: boolean;
 	/**
+	 * 래퍼 테두리 · 둥근 모서리 (기본값: true). 카드처럼 이미 테두리가 있는 면 안에 넣을 때 false -
+	 * 켜 두면 두 겹이 된다
+	 */
+	bordered?: boolean;
+	/**
 	 * 열 너비 계산 방식 (기본값: "auto").
 	 * - `auto`: 브라우저가 내용 길이로 잰다 - 쪽마다 내용이 달라 쪽을 넘기면 열 위치가 바뀐다
 	 * - `fixed`: 열의 `width` 를 그대로 쓴다. 너비를 주지 않은 열이 남는 폭을 나눠 가지며 줄바꿈한다.
@@ -163,6 +168,7 @@ export const Table = <T extends object>({
 	size = "md",
 	hoverable = true,
 	stickyHeader = false,
+	bordered = true,
 	layout = "auto",
 	minWidth,
 	cards = false,
@@ -201,6 +207,7 @@ export const Table = <T extends object>({
 		"table_wrapper",
 		`table_size_${size}`,
 		stickyHeader && "table_sticky_header",
+		!bordered && "table_borderless",
 		cards && "table_cards",
 		className,
 	);

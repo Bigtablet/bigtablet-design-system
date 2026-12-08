@@ -46,6 +46,14 @@
     }
   }
 
+  /* 터치 기기는 폭에 상관없이 44 (React 와 같음, #1301) */
+  @media (pointer: coarse) {
+    &::after {
+      width: max(100%, #{token.$tap_min_size});
+      height: token.$tap_min_size;
+    }
+  }
+
   /* 손잡이는 중심 기준 - 꺼짐 중심은 왼쪽 끝에서 트랙 높이/2, 켜짐 중심은 오른쪽 끝에서 트랙 높이/2.
      위·아래·옆 여백이 같아진다. React Switch 와 같은 계산 (src/ui/forms/switch/style.scss) */
   &__thumb {

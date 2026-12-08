@@ -346,3 +346,63 @@ describe("Table cell with a control in the text line (Chromium)", () => {
 		expect(withButton).toBeGreaterThan(without);
 	});
 });
+
+describe("Table bordered (Chromium, #1277)", () => {
+	const wrapperStyle = (container: HTMLElement) => {
+		const s = getComputedStyle(container.firstElementChild as HTMLElement);
+		return { width: s.borderTopWidth, radius: s.borderTopLeftRadius };
+	};
+
+	it("draws the wrapper border and radius by default and drops both with bordered={false}", () => {
+		const { container, rerender } = render(
+			<Table columns={columns} data={rows} keyExtractor={(r) => r.id} />,
+		);
+		const on = wrapperStyle(container);
+		expect(on.width).not.toBe("0px");
+		expect(on.radius).not.toBe("0px");
+
+		rerender(<Table columns={columns} data={rows} keyExtractor={(r) => r.id} bordered={false} />);
+		expect(wrapperStyle(container)).toEqual({ width: "0px", radius: "0px" });
+	});
+
+	it("drops the Vanilla wrapper border with .bt-table-wrap--borderless", () => {
+		const { container } = render(
+			<div className="bt-table-wrap bt-table-wrap--borderless">
+				<table className="bt-table">
+					<tbody>
+						<tr>
+							<td>a</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>,
+		);
+		expect(wrapperStyle(container)).toEqual({ width: "0px", radius: "0px" });
+	});
+});
+
+// 머리줄 글자는 token.table_header_text 가 정본이다 - 보조색 · 각 크기의 행 글자보다 작게 (#1275, #1283)
+describe("Table header text (Chromium, #1283)", () => {
+	const caption = () => {
+		const probe = document.createElement("span");
+		probe.style.color = "var(--bt-color-text-caption)";
+		document.body.append(probe);
+		const color = getComputedStyle(probe).color;
+		probe.remove();
+		return color;
+	};
+
+	it.each([
+		["sm", "12px"],
+		["md", "12px"],
+		["lg", "13px"],
+	] as const)("%s header is caption color at %s", (size, fontSize) => {
+		const { container } = render(
+			<Table columns={columns} data={rows} keyExtractor={(r) => r.id} size={size} />,
+		);
+		const th = getComputedStyle(container.querySelector(".table_th") as HTMLElement);
+		expect(th.color).toBe(caption());
+		expect(th.fontSize).toBe(fontSize);
+		expect(th.fontWeight).toBe("500");
+	});
+});

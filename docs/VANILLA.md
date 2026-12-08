@@ -925,7 +925,7 @@ Alert는 JavaScript로만 사용합니다.
 
 | 클래스 | 설명 |
 |---|---|
-| `.bt-table-wrap` | 가로 스크롤 상자 (테두리 · 둥근 모서리). `--sticky-header` 면 머리가 붙는다 - 감싼 요소에 확정된 높이가 있어야 한다 (React `stickyHeader` 와 같음) |
+| `.bt-table-wrap` | 가로 스크롤 상자 (테두리 · 둥근 모서리). `--sticky-header` 면 머리가 붙는다 - 감싼 요소에 확정된 높이가 있어야 한다 (React `stickyHeader` 와 같음). `--borderless` 면 테두리 · 모서리를 뺀다 - 카드 안에 넣을 때 (React `bordered={false}`) |
 | `.bt-table` | 머리 · 칸 여백, 구분선, 14px, 행 hover. `--sm` · `--lg` 는 React `size` |
 | `--fixed` | 열 너비 고정 (React `layout="fixed"`). 너비는 `<colgroup>` 으로 준다 - 쪽을 넘기거나 칸 글자가 바뀌어도 열 위치가 같다. 최소 폭은 `--bt-table-min-width` |
 | `td.bt-table__truncate` | 한 줄 칸 - 넘치면 말줄임. 전체 값은 `title` 로 단다 (React `truncate`) |

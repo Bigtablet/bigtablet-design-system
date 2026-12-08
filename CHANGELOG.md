@@ -4,6 +4,25 @@
 
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
+## [5.7.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.7.0) - 2026-12-08
+- `Table` 에 `bordered` 를 추가했습니다(기본 `true`) - `false` 면 바깥 테두리와 모서리를 빼서, 이미 테두리가 있는 카드 안에 넣어도 선이 겹치지 않습니다. Vanilla 는 `.bt-table-wrap--borderless`
+- `Drawer` 에 `padded` 를 추가했습니다(기본 `true`) - `false` 면 본문 여백을 빼서 목록 · 지도처럼 가장자리까지 채우는 내용을 넣을 수 있습니다
+- SCSS 에 `token.spin` 믹스인을 추가했습니다 - 무한 회전 애니메이션이고, 모션 줄이기 설정에서는 멈추지 않고 2배로 느려집니다. 앱에서 따로 만든 회전 keyframes 를 대신합니다
+- SCSS 에 `token.table_header_text` 믹스인을 추가했습니다 - 직접 만든 표의 머리줄을 `Table` 과 같은 색 · 글자로 맞춥니다(`$size: lg` 는 13px)
+- SCSS 에 `token.input_no_zoom` 믹스인을 추가했습니다 - 앱이 직접 만든 입력칸에 쓰면 모바일 폭에서만 글자를 16px 로 키워, iOS Safari 가 포커스 때 화면을 확대하지 않습니다
+- SCSS 에 `token.touch_target` 믹스인을 추가했습니다 - 터치 기기에서만 보이지 않는 누름 영역을 44×44 이상으로 넓힙니다. 보이는 크기와 배치는 그대로입니다
+- (렌더 변경) 라이트 테마 본문 글자(`text-body`)가 #666 에서 #444 로 진해졌습니다 - 보조 글자(caption)와 구분되지 않던 것을 고쳤습니다. 기본 토큰 `neutral-750` 을 추가했고, 다크 테마는 그대로입니다
+- (렌더 변경) `Table` 머리줄이 본문보다 작고 옅어졌습니다 - 보조색 · 12px(lg 는 13px). 정렬 가능한 머리줄은 마우스를 올려도 AA 대비를 지킵니다. React · Vanilla
+- (렌더 변경) 아래쪽 `Drawer` 가 내용 높이만큼만 열립니다(기본 `size` 가 `"auto"`) - 화면 위 48px 은 늘 남아 바깥을 눌러 닫을 수 있고, 넘치면 본문만 스크롤됩니다. 패널 아래에 iPhone 홈 인디케이터 여백이 들어갑니다. 왼쪽 · 오른쪽 Drawer 는 360px 그대로입니다
+- (렌더 변경) 모바일 폭에서 입력칸 글자가 16px 입니다 - iOS Safari 가 포커스 때 화면을 확대하던 것을 막습니다. 대상: TextField · Textarea · Combobox · TagInput · OtpInput · Dropdown 검색 · Pagination 이동 입력, Vanilla TextField · Dropdown 검색 · Pagination 이동 입력 · DatePicker 선택칸. 데스크톱 크기는 그대로입니다
+- (렌더 변경) `Tabs` 가 줄보다 넓으면 페이지를 넓히지 않고 탭 줄 안에서 가로로 스크롤됩니다. 선택된 탭이 칸 밖에 있으면 보이도록 줄을 밀어 줍니다
+- (렌더 변경) 터치 기기에서는 hover 모양이 나오지 않습니다 - 탭한 뒤 카드가 떠오른 채로, 버튼이 눌린 색으로 남던 것과 `Toast` 를 한 번 탭하면 자동 닫힘 타이머가 멈추던 것을 고쳤습니다. 마우스가 있는 기기는 그대로입니다. React · Vanilla
+- (렌더 변경) 모바일에서 `AppShell` 최소 높이와 `Hero` `height="full"` 이 주소창을 뺀 화면 높이에 맞습니다 - 짧은 페이지도 스크롤되고 히어로 아래가 주소창 밑으로 잘리던 것을 고쳤습니다. React · Vanilla
+- (렌더 변경) `Alert` 가 화면 가장자리에서 16px 떨어지고, 메시지가 길면 제목 · 버튼은 남긴 채 메시지만 스크롤됩니다 - 좁은 화면에서 화면 끝에 붙거나 넘치던 것, 긴 메시지가 화면 밖으로 잘리던 것을 고쳤습니다. 넘치는 메시지는 Tab 으로 닿아 키보드로 스크롤할 수 있습니다. React · Vanilla
+- (렌더 변경) `Toast` 가 기기 안전 영역(홈 인디케이터 · 노치)을 피합니다 - `viewport-fit=cover` 앱에서 BottomNav 가 없을 때 홈 인디케이터 위에 겹치던 것을 고쳤습니다. BottomNav 가 있으면 지금과 같습니다. React · Vanilla
+- `Popover` · `Menu` · `Tooltip` · `Dropdown` · `Combobox` 목록과 `Modal` · `Drawer` 본문, `Sidebar` 메뉴가 끝까지 스크롤해도 뒤 페이지를 스크롤하지 않습니다. React · Vanilla
+- 터치 기기에서 `Pagination` 버튼과 `Switch` 의 누름 영역이 44×44 이상입니다(보이는 크기는 그대로). `Chip` 은 칩 높이 전체가 눌립니다 - 작은 칩은 가운데 16px 만 반응했습니다
+
 ## [5.6.1](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.6.1) - 2026-12-08
 - (렌더 변경) `Skeleton variant="line"` 과 `skeleton_line` 믹스인이 `line-height: normal` 자리에서도 실제 글자와 같은 높이를 갖습니다 - 줄 높이를 정하는 폭 0 글자가 Pretendard 에 없어 시스템 글꼴로 그려지면서 줄이 1px 커지던 것을 고쳤습니다. 줄 높이를 토큰으로 고정한 자리는 그대로입니다
 

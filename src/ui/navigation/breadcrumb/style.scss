@@ -28,8 +28,10 @@
     text-decoration: none;
     transition: color token.$transition_fast;
 
-    &:hover {
-      color: token.$color_accent_default;
+    @include token.hoverable {
+      &:hover {
+        color: token.$color_accent_default;
+      }
     }
 
     &:focus-visible {

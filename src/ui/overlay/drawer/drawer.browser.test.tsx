@@ -73,3 +73,83 @@ describe("Drawer layout (Chromium)", () => {
 		expect(Math.abs(panel.height - 240)).toBeLessThan(1);
 	});
 });
+
+describe("Drawer padded (Chromium, #1279)", () => {
+	it("pads the body by default and drops the padding with padded={false}", async () => {
+		const { rerender } = render(
+			<Drawer open onClose={() => {}} title="메뉴">
+				본문
+			</Drawer>,
+		);
+		const body = () => document.querySelector(".drawer_body") as HTMLElement;
+		await waitFor(() => expect(body()).toBeTruthy());
+		expect(getComputedStyle(body()).paddingTop).not.toBe("0px");
+
+		rerender(
+			<Drawer open onClose={() => {}} title="메뉴" padded={false}>
+				본문
+			</Drawer>,
+		);
+		const s = getComputedStyle(body());
+		expect([s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft]).toEqual([
+			"0px",
+			"0px",
+			"0px",
+			"0px",
+		]);
+	});
+});
+
+// 바텀 시트는 내용만큼 열리고, 길면 위쪽에 딤을 48px 남긴 높이에서 멈춰 본문만 스크롤된다
+describe("Drawer bottom sheet height (Chromium, #1285)", () => {
+	beforeEach(async () => {
+		await page.viewport(375, 700);
+	});
+
+	it("opens only as tall as its content", async () => {
+		render(
+			<Drawer open placement="bottom" title="목차">
+				<p>한 줄</p>
+			</Drawer>,
+		);
+		await waitFor(() => expect(Math.round(panelRect().bottom)).toBe(700));
+		expect(panelRect().height).toBeLessThan(360);
+	});
+
+	it("stops 48px below the top and scrolls the body when content is long", async () => {
+		render(
+			<Drawer open placement="bottom" title="목차">
+				<div style={{ height: 2000 }} />
+			</Drawer>,
+		);
+		await waitFor(() => expect(Math.round(panelRect().top)).toBe(48));
+		const body = document.querySelector(".drawer_body") as HTMLElement;
+		expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+	});
+
+	it("still honors an explicit size and keeps 360px wide side drawers", () => {
+		const { rerender } = render(
+			<Drawer open placement="bottom" size={300} title="목차">
+				<p>한 줄</p>
+			</Drawer>,
+		);
+		expect(Math.round(panelRect().height)).toBe(300);
+		rerender(
+			<Drawer open placement="right" title="설정">
+				<p>한 줄</p>
+			</Drawer>,
+		);
+		expect(Math.round(panelRect().width)).toBe(360);
+	});
+});
+
+describe("Drawer bottom sheet with an empty body (Chromium, #1285)", () => {
+	it("keeps room for the close button when nothing has loaded yet", async () => {
+		render(<Drawer open placement="bottom" padded={false} aria-label="목차" onClose={() => {}} />);
+		const close = await screen.findByRole("button", { name: "닫기" });
+		await waitFor(() => expect(Math.round(panelRect().bottom)).toBe(window.innerHeight));
+		const btn = close.getBoundingClientRect();
+		expect(btn.top).toBeGreaterThanOrEqual(panelRect().top);
+		expect(btn.bottom).toBeLessThanOrEqual(panelRect().bottom);
+	});
+});

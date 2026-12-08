@@ -19,6 +19,7 @@
     box-sizing: border-box;
     line-height: normal; // <a> 는 body line-height 를 물려받아 버튼보다 높아진다
     text-decoration: none;
+    @include token.touch_target; // 36px 칸 - 터치 기기에서만 누름 영역 44 (React 와 같음, #1301)
 
     &:focus-visible {
       outline: 2px solid transparent; // 고대비 모드용 - Button 주석 참고
@@ -39,8 +40,10 @@
     transition: background var(--bt-transition-base),
                 border-color var(--bt-transition-base);
 
-    &:hover:not(:disabled) {
-      background: var(--bt-color-background-secondary);
+    @include token.hoverable {
+      &:hover:not(:disabled) {
+        background: var(--bt-color-background-secondary);
+      }
     }
 
     &:disabled {
@@ -68,9 +71,11 @@
     transition: background var(--bt-transition-base),
                 color var(--bt-transition-base);
 
-    &:hover {
-      background: var(--bt-color-background-secondary);
-      color: var(--bt-color-text-primary);
+    @include token.hoverable {
+      &:hover {
+        background: var(--bt-color-background-secondary);
+        color: var(--bt-color-text-primary);
+      }
     }
 
     // React `.pagination_active` 와 같은 채운 배경 - 포커스(링)와 모양이 갈려야 키보드로 다닐 때
@@ -80,9 +85,11 @@
       color: var(--bt-color-accent-on-surface);
       font-weight: var(--bt-font-weight-semibold);
 
-      &:hover {
-        background: var(--bt-color-accent-strong);
-        color: var(--bt-color-accent-on-surface);
+      @include token.hoverable {
+        &:hover {
+          background: var(--bt-color-accent-strong);
+          color: var(--bt-color-accent-on-surface);
+        }
       }
     }
   }
@@ -99,14 +106,17 @@
     font-family: var(--bt-font-family);
     font-size: var(--bt-font-size-sm);
     font-weight: var(--bt-font-weight-medium);
+    @include token.input_no_zoom;
     color: var(--bt-color-text-primary);
     text-align: center;
     cursor: text;
     transition: border-color var(--bt-transition-fast),
                 box-shadow var(--bt-transition-fast);
 
-    &:hover {
-      border-color: var(--bt-color-border-light);
+    @include token.hoverable {
+      &:hover {
+        border-color: var(--bt-color-border-light);
+      }
     }
 
     &:focus-visible {

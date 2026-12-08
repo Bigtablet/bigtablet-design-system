@@ -16,3 +16,18 @@ describe("Chip size (Chromium)", () => {
 		expect((container.firstChild as HTMLElement).getBoundingClientRect().height).toBe(height);
 	});
 });
+
+describe("Chip hit area (Chromium, #1301)", () => {
+	// sm 은 세로 padding 이 0 이라 버튼이 아이콘 높이(16px)로 줄어 칩 위아래를 눌러도 반응하지 않았다
+	it.each(["sm", "md", "lg"] as const)(
+		"makes the main and remove buttons as tall as the %s chip",
+		(size) => {
+			const { container } = render(
+				<Chip label="디자인" size={size} onClick={() => {}} onRemove={() => {}} />,
+			);
+			const chip = container.querySelector(".chip") as HTMLElement;
+			for (const button of chip.querySelectorAll("button"))
+				expect(button.getBoundingClientRect().height, button.className).toBe(chip.clientHeight);
+		},
+	);
+});
