@@ -2605,6 +2605,8 @@ const [isOpen, setIsOpen] = useState(false);
 </Drawer>
 ```
 
+> 하단 시트(`placement="bottom"`)는 기본으로 내용만큼 열리고, 위쪽에 딤을 48px 남긴 높이까지만 커진 뒤 본문이 스크롤됩니다. 아이폰 홈 인디케이터 자리는 패널이 비워 둡니다(`viewport-fit=cover` 일 때). 끌어서 닫기는 없습니다.
+
 > 방향별 슬라이드 진입/퇴출은 CSS transition(`@starting-style` · `data-state`)으로 처리하며 `prefers-reduced-motion: reduce` 시 즉시 표시됩니다. `placement="top"` 과 배경 상호작용(non-modal) 변형은 현재 범위 밖.
 
 **계약은 Modal 과 같습니다** — 아래 네 가지는 [Modal](#modal) 절의 설명과 동일하게 적용됩니다.
