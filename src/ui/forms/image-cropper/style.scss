@@ -113,8 +113,10 @@
 		cursor: pointer;
 		transition: background token.$transition_fast, border-color token.$transition_fast;
 
-		&:hover:not(:disabled) {
-			background: token.$color_state_hover_on_light;
+		@include token.hoverable {
+			&:hover:not(:disabled) {
+				background: token.$color_state_hover_on_light;
+			}
 		}
 
 		&:focus-visible {

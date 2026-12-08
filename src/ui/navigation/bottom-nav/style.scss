@@ -65,9 +65,11 @@ html:has(.bottom_nav) {
       color token.$duration_fast token.$easing_enter,
       background token.$duration_fast token.$easing_enter;
 
-    &:hover:not(.bottom_nav_item_active) {
-      background: token.$color_state_hover_on_light;
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover:not(.bottom_nav_item_active) {
+        background: token.$color_state_hover_on_light;
+        color: token.$color_text_heading;
+      }
     }
 
     &:active:not(.bottom_nav_item_active) {

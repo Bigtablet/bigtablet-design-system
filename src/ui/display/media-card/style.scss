@@ -36,9 +36,11 @@
   &_clickable {
     cursor: pointer;
 
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: token.$elevation_level3;
+    @include token.hoverable {
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: token.$elevation_level3;
+      }
     }
   }
 

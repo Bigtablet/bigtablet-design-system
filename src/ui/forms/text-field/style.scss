@@ -40,8 +40,10 @@
       border-color token.$transition_base,
       background-color token.$transition_base;
 
-    &:hover {
-      border-color: token.$color_border_input_hover;
+    @include token.hoverable {
+      &:hover {
+        border-color: token.$color_border_input_hover;
+      }
     }
   }
 
@@ -174,9 +176,11 @@
     transition: color token.$transition_base, background token.$transition_base;
     padding: 0;
 
-    &:hover {
-      color: token.$color_text_heading;
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover {
+        color: token.$color_text_heading;
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     &:focus-visible {
@@ -213,8 +217,10 @@
     border-color: transparent;
     background-color: token.$color_bg_solid_dim;
 
-    &:hover {
-      border-color: token.$color_border_input_hover;
+    @include token.hoverable {
+      &:hover {
+        border-color: token.$color_border_input_hover;
+      }
     }
   }
 
@@ -230,9 +236,14 @@
       border-color: token.$color_status_error;
     }
 
-    .text_field_container:hover,
     .text_field_container:focus-within {
       border-color: token.$color_status_error;
+    }
+
+    @include token.hoverable {
+      .text_field_container:hover {
+        border-color: token.$color_status_error;
+      }
     }
 
     .text_field_label {
@@ -254,9 +265,14 @@
       border-color: token.$color_status_success;
     }
 
-    .text_field_container:hover,
     .text_field_container:focus-within {
       border-color: token.$color_status_success;
+    }
+
+    @include token.hoverable {
+      .text_field_container:hover {
+        border-color: token.$color_status_success;
+      }
     }
 
     .text_field_label {
@@ -279,8 +295,10 @@
       border-color: token.$color_bg_disabled;
       background-color: token.$color_bg_solid_dim;
 
-      &:hover {
-        border-color: token.$color_bg_disabled;
+      @include token.hoverable {
+        &:hover {
+          border-color: token.$color_bg_disabled;
+        }
       }
     }
 

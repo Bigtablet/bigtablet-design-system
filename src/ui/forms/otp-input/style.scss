@@ -49,8 +49,10 @@
 
   // ── Hover ──────────────────────────────────────────────────────────────
 
-  &:hover:not(:disabled):not(:focus) {
-    border-color: token.$color_border_input_hover;
+  @include token.hoverable {
+    &:hover:not(:disabled):not(:focus) {
+      border-color: token.$color_border_input_hover;
+    }
   }
 
   // ── Focus ──────────────────────────────────────────────────────────────

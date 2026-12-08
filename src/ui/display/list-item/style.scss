@@ -56,8 +56,10 @@
       pointer-events: none;
     }
 
-    &:hover .list_item_state_layer::before {
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover .list_item_state_layer::before {
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     &:focus-visible .list_item_state_layer::before {

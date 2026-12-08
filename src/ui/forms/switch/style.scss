@@ -83,8 +83,10 @@
 
   // ── States: Hover ──────────────────────────────────────────────────────
 
-  &:not(:disabled):hover {
-    opacity: 0.88;
+  @include token.hoverable {
+    &:not(:disabled):hover {
+      opacity: 0.88;
+    }
   }
 
   // ── States: Focus ──────────────────────────────────────────────────────

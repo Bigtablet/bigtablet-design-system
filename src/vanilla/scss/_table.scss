@@ -70,15 +70,19 @@
     }
 
     // React `hoverable` 기본값(true)과 같다
-    &:hover {
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     &.is-selected {
       background: token.$color_accent_subtle;
 
-      &:hover {
-        background: token.$color_accent_muted;
+      @include token.hoverable {
+        &:hover {
+          background: token.$color_accent_muted;
+        }
       }
     }
   }

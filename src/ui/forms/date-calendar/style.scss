@@ -30,8 +30,10 @@
     color: token.$color_text_body;
     cursor: pointer;
 
-    &:hover:not(:disabled) {
-      background: token.$color_bg_additive;
+    @include token.hoverable {
+      &:hover:not(:disabled) {
+        background: token.$color_bg_additive;
+      }
     }
 
     &:focus-visible {
@@ -78,8 +80,10 @@
     color: token.$color_text_heading;
     cursor: pointer;
 
-    &:hover:not([aria-disabled="true"]) {
-      background: token.$color_bg_additive;
+    @include token.hoverable {
+      &:hover:not([aria-disabled="true"]) {
+        background: token.$color_bg_additive;
+      }
     }
 
     &:focus-visible {
@@ -104,8 +108,10 @@
       color: token.$color_accent_on_surface;
       font-weight: token.$font_weight_medium;
 
-      &:hover:not([aria-disabled="true"]) {
-        background: token.$color_accent_strong;
+      @include token.hoverable {
+        &:hover:not([aria-disabled="true"]) {
+          background: token.$color_accent_strong;
+        }
       }
     }
 

@@ -192,9 +192,11 @@
     color token.$transition_fast,
     background-color token.$transition_fast;
 
-  &:hover {
-    color: token.$color_text_heading;
-    background-color: token.$color_bg_solid_dim;
+  @include token.hoverable {
+    &:hover {
+      color: token.$color_text_heading;
+      background-color: token.$color_bg_solid_dim;
+    }
   }
 
   &:focus-visible {
@@ -230,9 +232,11 @@
     color token.$transition_fast,
     background-color token.$transition_fast;
 
-  &:hover {
-    color: token.$color_accent_strong;
-    background-color: token.$color_bg_solid_dim;
+  @include token.hoverable {
+    &:hover {
+      color: token.$color_accent_strong;
+      background-color: token.$color_bg_solid_dim;
+    }
   }
 
   &:focus-visible {
@@ -267,18 +271,26 @@
 // `:focus-within` 이면 그 토스트의 타이머가 그대로 멈춰 영영 닫히지 않는다 - 실측으로 마우스
 // 클릭 뒤 이웃 토스트가 `paused` 로 남아 5초 뒤에도 화면에 있었다. 프로그램 포커스는
 // `:focus-visible` 이 아니므로 키보드 사용자만 정지가 걸린다.
-.toast_item:hover .toast_progress,
 .toast_item:has(:focus-visible) .toast_progress {
   animation-play-state: paused;
+}
+@include token.hoverable {
+  .toast_item:hover .toast_progress {
+    animation-play-state: paused;
+  }
 }
 
 // `:has()` 를 모르는 브라우저는 위 규칙 **전체**를 버린다 - 그러면 hover 정지까지 사라져
 // WCAG 2.2.1 보호가 통째로 없어진다. 그쪽에서는 예전 규칙을 그대로 쓴다. 이웃 토스트가 고정되는
 // 문제는 남지만, 보호가 아예 없는 것보다는 낫다.
 @supports not selector(:has(*)) {
-  .toast_item:hover .toast_progress,
   .toast_item:focus-within .toast_progress {
     animation-play-state: paused;
+  }
+  @include token.hoverable {
+    .toast_item:hover .toast_progress {
+      animation-play-state: paused;
+    }
   }
 }
 

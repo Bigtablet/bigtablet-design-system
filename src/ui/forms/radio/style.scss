@@ -86,8 +86,10 @@
 
   // ── States: Hover ──────────────────────────────────────────────────────
 
-  &:hover .radio_state_layer {
-    background: token.$color_state_hover_on_light;
+  @include token.hoverable {
+    &:hover .radio_state_layer {
+      background: token.$color_state_hover_on_light;
+    }
   }
 
   // ── States: Focus ──────────────────────────────────────────────────────

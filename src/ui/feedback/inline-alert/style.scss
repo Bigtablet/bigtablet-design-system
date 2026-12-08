@@ -81,8 +81,10 @@
     cursor: pointer;
     transition: background token.$transition_fast;
 
-    &:hover {
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     &:focus-visible {

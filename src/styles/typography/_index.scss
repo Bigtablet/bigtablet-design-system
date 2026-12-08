@@ -75,7 +75,9 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 
-  &:hover { text-decoration-thickness: 2px; }
+  @include breakpoint.hoverable {
+    &:hover { text-decoration-thickness: 2px; }
+  }
 
   &:focus-visible {
     outline: none;

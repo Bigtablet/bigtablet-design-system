@@ -30,8 +30,10 @@
         pointer-events: none;
     }
 
-    &:hover::before {
-        background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover::before {
+          background: token.$color_state_hover_on_light;
+      }
     }
 
     &:active::before {
@@ -51,8 +53,10 @@
             color: token.$color_accent_on_surface;
         }
 
-        &:hover::before {
-            background: token.$color_state_hover_on_dark;
+        @include token.hoverable {
+          &:hover::before {
+              background: token.$color_state_hover_on_dark;
+          }
         }
 
         &:active::before {
@@ -60,13 +64,20 @@
         }
     }
 
-    &.chip_icon_hovered:hover::before,
     &.chip_icon_hovered:active::before {
         background: transparent;
     }
 
-    .chip_icon:hover {
-        background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &.chip_icon_hovered:hover::before {
+          background: transparent;
+      }
+    }
+
+    @include token.hoverable {
+      .chip_icon:hover {
+          background: token.$color_state_hover_on_light;
+      }
     }
 
     .chip_icon:active {
@@ -178,8 +189,14 @@
         cursor: default;
         border: none;
 
-        &::before, &:hover::before, &:active::before {
+        &::before, &:active::before {
             display: none;
+        }
+
+        @include token.hoverable {
+          &:hover::before {
+              display: none;
+          }
         }
 
         .chip_content {

@@ -21,8 +21,10 @@
     transition: background token.$transition_base,
     border-color token.$transition_base;
 
-    &:hover:not(:disabled) {
-      background: token.$color_bg_solid_dim;
+    @include token.hoverable {
+      &:hover:not(:disabled) {
+        background: token.$color_bg_solid_dim;
+      }
     }
 
     &:disabled {
@@ -59,9 +61,11 @@
     transition: background token.$transition_base,
     color token.$transition_base;
 
-    &:hover {
-      background: token.$color_bg_solid_dim;
-      color: token.$color_text_heading;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_bg_solid_dim;
+        color: token.$color_text_heading;
+      }
     }
 
     &:focus-visible {
@@ -74,9 +78,11 @@
     color: token.$color_accent_on_surface;
     font-weight: token.$font_weight_medium;
 
-    &:hover {
-      background: token.$color_accent_strong;
-      color: token.$color_accent_on_surface;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_accent_strong;
+        color: token.$color_accent_on_surface;
+      }
     }
   }
 
@@ -101,8 +107,10 @@
     transition: border-color token.$transition_fast,
     box-shadow token.$transition_fast;
 
-    &:hover {
-      border-color: token.$color_border_hover;
+    @include token.hoverable {
+      &:hover {
+        border-color: token.$color_border_hover;
+      }
     }
 
     &:focus-visible {

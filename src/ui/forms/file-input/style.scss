@@ -8,8 +8,10 @@
   align-items: flex-start;
   cursor: pointer;
 
-  &:hover .file_input_label {
-    border-color: token.$color_border_hover;
+  @include token.hoverable {
+    &:hover .file_input_label {
+      border-color: token.$color_border_hover;
+    }
   }
 
   &_control {
@@ -79,8 +81,10 @@
     cursor: pointer;
     transition: background token.$transition_fast;
 
-    &:hover {
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover {
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     &:focus-visible {
@@ -123,8 +127,10 @@
       cursor: not-allowed;
     }
 
-    &:hover .file_input_label {
-      border-color: token.$color_border_default;
+    @include token.hoverable {
+      &:hover .file_input_label {
+        border-color: token.$color_border_default;
+      }
     }
   }
 
@@ -151,8 +157,10 @@
       // width/height 는 inline style 로 컨트롤 (previewSize)
     }
 
-    &:hover .file_input_label {
-      background: token.$color_state_hover_on_light;
+    @include token.hoverable {
+      &:hover .file_input_label {
+        background: token.$color_state_hover_on_light;
+      }
     }
 
     // Filled - 이미지 있을 때: solid border (이미지 꽉 채움)
@@ -209,9 +217,11 @@
         background token.$transition_fast,
         transform token.$transition_fast;
 
-      &:hover {
-        background: token.$color_state_hover_on_light;
-        transform: scale(1.05);
+      @include token.hoverable {
+        &:hover {
+          background: token.$color_state_hover_on_light;
+          transform: scale(1.05);
+        }
       }
 
       &:focus-visible {

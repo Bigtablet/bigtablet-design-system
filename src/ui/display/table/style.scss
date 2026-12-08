@@ -80,9 +80,11 @@
   transition: background token.$transition_fast;
 
   // hover 배경(#F4F4F4 위 5% 검정 ≈ #E8E8E8)에서 머리줄 보조색은 4.10:1 로 AA 미달이라 본문색(7.95:1)으로 올린다 (#1275)
-  &:hover:not(:disabled) {
-    background: token.$color_state_hover_on_light;
-    color: token.$color_text_body;
+  @include token.hoverable {
+    &:hover:not(:disabled) {
+      background: token.$color_state_hover_on_light;
+      color: token.$color_text_body;
+    }
   }
 
   // 헤더 셀을 꽉 채우고 table_wrapper(가로 스크롤) 안에 있어 바깥 링은 가장자리가 잘린다 - 안쪽에 그린다.
@@ -125,8 +127,10 @@
     }
   }
 
-  .table_row_hoverable:hover {
-    background: token.$color_state_hover_on_light;
+  @include token.hoverable {
+    .table_row_hoverable:hover {
+      background: token.$color_state_hover_on_light;
+    }
   }
 
   .table_row_clickable {
@@ -185,8 +189,10 @@
     background: token.$color_accent_subtle;
   }
 
-  .table_row_selected.table_row_hoverable:hover {
-    background: token.$color_accent_muted;
+  @include token.hoverable {
+    .table_row_selected.table_row_hoverable:hover {
+      background: token.$color_accent_muted;
+    }
   }
 }
 
