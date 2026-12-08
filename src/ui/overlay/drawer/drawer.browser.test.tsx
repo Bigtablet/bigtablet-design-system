@@ -142,3 +142,14 @@ describe("Drawer bottom sheet height (Chromium, #1285)", () => {
 		expect(Math.round(panelRect().width)).toBe(360);
 	});
 });
+
+describe("Drawer bottom sheet with an empty body (Chromium, #1285)", () => {
+	it("keeps room for the close button when nothing has loaded yet", async () => {
+		render(<Drawer open placement="bottom" padded={false} aria-label="목차" onClose={() => {}} />);
+		const close = await screen.findByRole("button", { name: "닫기" });
+		await waitFor(() => expect(Math.round(panelRect().bottom)).toBe(window.innerHeight));
+		const btn = close.getBoundingClientRect();
+		expect(btn.top).toBeGreaterThanOrEqual(panelRect().top);
+		expect(btn.bottom).toBeLessThanOrEqual(panelRect().bottom);
+	});
+});
