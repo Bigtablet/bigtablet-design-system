@@ -93,7 +93,8 @@
 // 글자 줄이 정하게 한다. 누름 영역(컨트롤 크기)은 그대로다.
 //
 // 당긴 만큼 컨트롤이 부모 세로 패딩 안으로 들어간다 - 차이의 절반이 그 패딩 이하일 때만 쓴다. 넘으면 이웃 행에 겹친다.
-// Table 셀은 sm 8 · md 12 · lg 16px 이라 32px 컨트롤(md · 20px 줄 → 6px)은 어느 크기에도 들어간다.
+// Table md(12px · 20px 줄) · lg(16 · 24) 는 32px 컨트롤이 compact 에서 40px 로 커져도 들어간다. sm(8 · 18) 은 데스크톱 7px 은
+// 들어가지만 compact 에서 11px 이 필요해 3px 넘친다(행 높이는 그대로, 이웃 행 쪽으로 겹침).
 // `$control_height` 는 컨트롤이 `responsive_height` 에 넘기는 값과 같게 준다 - compact 에서 한 단계 커지는 것까지 따라간다.
 @mixin control_in_line(
   $control_height,
