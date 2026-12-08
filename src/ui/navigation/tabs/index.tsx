@@ -188,7 +188,7 @@ export const TabList = ({
 				setIndicator({ left: active.offsetLeft, width: active.offsetWidth });
 				// 선택된 탭이 칸 밖이면 보이게 민다 - scrollIntoView 는 페이지까지 세로로 움직인다.
 				// 스크롤 클래스가 실제로 붙은 뒤에만 (붙기 전엔 overflow 가 visible 이라 scrollLeft 가 무시된다).
-				// ponytail: LTR 만 계산한다 - RTL 에서는 scrollLeft 가 음수라 다시 계산해야 한다
+				// ponytail: 모션 없이 즉시 옮기고 LTR 만 계산한다 - RTL 에서는 scrollLeft 가 음수라 다시 계산해야 한다
 				if (list.classList.contains("tabs_list_scroll") && revealedRef.current !== active) {
 					revealedRef.current = active;
 					// 칸 안쪽 여백(포커스 링 자리)까지 보이게
