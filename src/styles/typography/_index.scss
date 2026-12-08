@@ -88,3 +88,16 @@
   font-feature-settings: "cv05" 1, "cv08" 1;
   font-variant-numeric: slashed-zero;
 }
+
+// 표 머리줄 글자. 머리줄은 이름표라 행 내용보다 작고 흐리게 - 진하고 크면 머리줄이 먼저 읽혀
+// 위계가 반대가 된다 (#1275). `Table` · Vanilla `.bt-table` 도 이 믹스인을 쓴다 - `Table` 로 못 그리는
+// 표(가상 스크롤 · 카드형)를 직접 만들 때 같은 값을 손으로 옮겨 적지 않게.
+// $size: sm | md 는 label_small_medium(12px), lg 는 label_medium_medium(13px) - 각 크기의 행 글자보다 작다
+@mixin table_header_text($size: md) {
+  color: colors.$color_text_caption;
+  @if $size == lg {
+    @include label_medium_medium;
+  } @else {
+    @include label_small_medium;
+  }
+}
