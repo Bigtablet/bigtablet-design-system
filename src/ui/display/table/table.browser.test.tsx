@@ -1,8 +1,11 @@
 /// <reference types="@vitest/browser-playwright" />
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import "../../../vanilla/scss/_table.scss";
+import { Button } from "../../general/button";
+import "../../general/button/style.scss";
+import "./table-cell-control.fixture.scss";
 import { Table, type TableColumn } from "./index";
 import "./style.scss";
 
@@ -273,5 +276,73 @@ describe("Table scroll box focus (Chromium)", () => {
 		expect(box).toHaveFocus();
 		expect(getComputedStyle(box).boxShadow).toMatch(RING);
 		expect(getComputedStyle(box).outlineColor).toBe("rgba(0, 0, 0, 0)");
+	});
+});
+
+// `token.control_in_line` (#1267) - 셀 안 작은 버튼이 행을 키우지 않아야 한다. 버튼 높이 · 셀 패딩 · 줄 높이가
+// 실제 값으로 맞물려야 하는 일이라 컴파일 결과만 봐서는 모른다.
+describe("Table cell with a control in the text line (Chromium)", () => {
+	type ActionRow = { id: number; name: string; action: boolean };
+	// 마지막 행은 아래 테두리가 없어 원래 0.5px 낮다 - 비교는 마지막이 아닌 두 행끼리 한다
+	const actionRows: ActionRow[] = [
+		{ id: 1, name: "버튼 있는 행", action: true },
+		{ id: 2, name: "버튼 없는 행", action: false },
+		{ id: 3, name: "마지막 행", action: false },
+	];
+	let buttonHeight = 0;
+	// 뷰포트를 바꾼 채 두면 이 describe 뒤에 붙는 테스트가 바뀐 폭에서 돈다 - 시작 크기로 되돌린다
+	let initial = { width: 0, height: 0 };
+	beforeAll(() => {
+		initial = { width: window.innerWidth, height: window.innerHeight };
+	});
+	afterAll(async () => {
+		await page.viewport(initial.width, initial.height);
+	});
+	const rowHeights = (className?: string) => {
+		const view = render(
+			<Table
+				columns={[
+					{ key: "name", header: "이름" },
+					{
+						key: "action",
+						header: "작업",
+						render: (row: ActionRow) =>
+							row.action ? (
+								<Button size="sm" variant="outline" className={className}>
+									폐기
+								</Button>
+							) : null,
+					},
+				]}
+				data={actionRows}
+				keyExtractor={(r) => r.id}
+			/>,
+		);
+		buttonHeight = (view.container.querySelector("button") as HTMLElement).getBoundingClientRect()
+			.height;
+		const heights = actionRows.map(
+			(r) => (screen.getByText(r.name).closest("tr") as HTMLElement).getBoundingClientRect().height,
+		);
+		view.unmount();
+		return heights;
+	};
+
+	// 데스크톱은 32px 버튼, compact(< 600)는 한 단계 커진 40px - 두 폭 다 당기는 양이 버튼을 따라가야 한다
+	it.each([
+		[1280, 32],
+		[375, 40],
+	])(
+		"keeps the row with a small button as tall as the rows without one at %ipx",
+		async (width, button) => {
+			await page.viewport(width, 800);
+			const [withButton, without] = rowHeights("fixture_cell_control");
+			expect(withButton).toBe(without);
+			expect(buttonHeight).toBe(button);
+		},
+	);
+
+	it("is what stops the button growing the row (control check)", () => {
+		const [withButton = 0, without = 0] = rowHeights();
+		expect(withButton).toBeGreaterThan(without);
 	});
 });

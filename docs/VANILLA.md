@@ -1056,12 +1056,14 @@ Alert는 JavaScript로만 사용합니다.
 <div aria-busy="true">
   <div class="bt-skeleton bt-skeleton--title" style="width: 40%" aria-hidden="true"></div>
   <div class="bt-skeleton bt-skeleton--text" aria-hidden="true"></div>
+  <p class="value"><span class="bt-skeleton bt-skeleton--line" style="width: 160px" aria-hidden="true"></span></p>
   <div class="bt-skeleton bt-skeleton--avatar" aria-hidden="true"></div>
   <div class="bt-skeleton bt-skeleton--rect bt-skeleton--radius-lg" aria-hidden="true"></div>
 </div>
 ```
 
-- 모양: `--text`(기본) · `--title` · `--avatar` · `--rect`. 크기는 `style` 의 `width` · `height` 로 덮어씁니다
+- 모양: `--text`(기본) · `--line` · `--title` · `--avatar` · `--rect`. 크기는 `style` 의 `width` · `height` 로 덮어씁니다
+- `--line` 은 둘러싼 글자의 줄 높이 · 기준선을 그대로 가진 한 줄 자리입니다. 값이 들어올 글자 상자 안에 두면 도착해도 아래가 밀리지 않습니다 - `--text` 는 12px 막대뿐입니다
 - 모서리: `--radius-sm/md/lg/full`
 - 블록마다 `aria-hidden="true"` 를 달고, 기다리는 영역에 `aria-busy="true"` 를 답니다 - React 는 `aria-hidden` 을 자동으로 답니다
 

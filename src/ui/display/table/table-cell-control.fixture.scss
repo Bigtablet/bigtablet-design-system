@@ -1,0 +1,6 @@
+// table.browser.test.tsx 전용 - `control_in_line` 믹스인을 실제 Table 셀 안 Button 에 걸어 행 높이를 잰다
+@use "src/styles/token" as token;
+
+.fixture_cell_control {
+  @include token.control_in_line(token.$control_height_sm);
+}

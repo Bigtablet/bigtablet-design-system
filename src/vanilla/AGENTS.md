@@ -99,7 +99,7 @@ jsdom 은 레이아웃을 하지 않으니 스크롤바 폭 같은 값은 직접
 | Card | `.bt-card` | `--bordered`, `--shadow-none/sm/md/lg`(기본 sm), `--p-none/sm/md/lg`(기본 md), `--accent/glass/outline`, `--interactive` | |
 | Card Title / Body | `.bt-card__title`(h2~h6), `.bt-card__body` | | |
 | Card Footer | `.bt-card__footer` | `--start/between/end`(기본 end) | |
-| Skeleton | `.bt-skeleton` - CSS 만. 블록마다 `aria-hidden="true"` | `--text(기본)/title/avatar/rect`, `--radius-sm/md/lg/full` | |
+| Skeleton | `.bt-skeleton` - CSS 만. 블록마다 `aria-hidden="true"` | `--text(기본)/line/title/avatar/rect`, `--radius-sm/md/lg/full` | |
 | Spinner | `.bt-spinner` | 없음 - 크기는 `--bt-spinner-size` (기본 24px) | |
 | Pagination | `.bt-pagination` | | |
 | DatePicker | `.bt-date-picker` (연·월·일 select, CSS 만) | `--full-width`, `--sm/md/lg`(칸 높이 - Dropdown · TextField 와 같은 단계, JS `size` · `data-size`), `--calendar`(JS `DatePicker()` · `data-bt-date-picker` 가 칸 · 달력 팝오버 · 시각 칸을 그린다, `data-range` 면 범위형 - `DateRangePicker()`) | `[aria-expanded]` |

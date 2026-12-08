@@ -21,6 +21,13 @@
   animation: bt-skeleton-loading token.$skeleton_animation_duration token.$skeleton_animation_timing infinite;
 
   &--text { height: token.$skeleton_height_md; }
+  // 글자 한 줄 자리 - React `variant="line"` 과 같다. 막대는 ::after 가 그린다
+  &--line {
+    height: auto;
+    background: none;
+    animation: none;
+    @include token.skeleton_line(100%, inherit);
+  }
   &--title { height: token.$skeleton_height_xl; }
 
   &--avatar {

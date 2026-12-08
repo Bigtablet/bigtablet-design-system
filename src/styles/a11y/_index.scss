@@ -12,16 +12,20 @@
 //   @include token.responsive_height(token.$tap_target_compact, token.$tap_target_spacious);
 //     → 명시
 
+// compact 에서 쓸 높이 - `responsive_height` 와 `control_in_line`(layout) 이 같은 규칙을 써야
+// 좁은 화면에서 커진 컨트롤과 당기는 여백이 어긋나지 않는다.
+@function responsive_bumped_height($desktop, $mobile: null) {
+  @if $mobile != null { @return $mobile; }
+  @if $desktop == $tap_target_dense       { @return $tap_target_compact; }
+  @if $desktop == $tap_target_compact     { @return $tap_target_comfortable; }
+  @if $desktop == $tap_target_comfortable { @return $tap_target_spacious; }
+  @return $desktop;
+}
+
 @mixin responsive_height($desktop, $mobile: null) {
   min-height: $desktop;
 
-  $bumped: $mobile;
-  @if $bumped == null {
-    @if      $desktop == $tap_target_dense       { $bumped: $tap_target_compact; }
-    @else if $desktop == $tap_target_compact     { $bumped: $tap_target_comfortable; }
-    @else if $desktop == $tap_target_comfortable { $bumped: $tap_target_spacious; }
-    @else                                        { $bumped: $desktop; }
-  }
+  $bumped: responsive_bumped_height($desktop, $mobile);
 
   @if $bumped != $desktop {
     @include breakpoint.compact {
