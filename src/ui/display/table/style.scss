@@ -36,12 +36,14 @@
   border-bottom: token.$border_width_standard solid token.$color_border_default;
 }
 
+// 머리줄은 이름표라 행 내용보다 작고 흐리게 - 진하고 크면 머리줄이 먼저 읽혀 위계가 반대가 된다 (#1275).
+// 좁은 폭 카드 모드의 칸 이름(`data-label`)과 같은 보조색 · 12px 이다.
 .table_th {
   padding: token.$spacing_12 token.$spacing_16;
   text-align: start;
-  color: token.$color_text_heading;
+  color: token.$color_text_caption;
   white-space: nowrap;
-  @include token.label_large_medium;
+  @include token.label_small_medium;
 }
 
 // ── Checkbox column (selection) ─────────────────────────────────────────────
@@ -72,8 +74,10 @@
   cursor: pointer;
   transition: background token.$transition_fast;
 
+  // hover 배경(#F4F4F4 위 5% 검정 ≈ #E8E8E8)에서 머리줄 보조색은 4.10:1 로 AA 미달이라 본문색(7.95:1)으로 올린다 (#1275)
   &:hover:not(:disabled) {
     background: token.$color_state_hover_on_light;
+    color: token.$color_text_body;
   }
 
   // 헤더 셀을 꽉 채우고 table_wrapper(가로 스크롤) 안에 있어 바깥 링은 가장자리가 잘린다 - 안쪽에 그린다.
@@ -227,7 +231,7 @@
     padding: token.$spacing_8 token.$spacing_12;
     @include token.label_medium;
   }
-  .table_th { @include token.label_medium_medium; }
+  .table_th { @include token.label_small_medium; }
   .table_th_sortable { padding: 0; }
   .table_sort_button { padding: token.$spacing_8 token.$spacing_12; }
 }
@@ -236,7 +240,7 @@
   .table_th, .table_td {
     padding: token.$spacing_16 token.$spacing_20;
   }
-  .table_th { @include token.body_large_medium; }
+  .table_th { @include token.label_medium_medium; }
   .table_td { @include token.body_medium; }
   .table_th_sortable { padding: 0; }
   .table_sort_button { padding: token.$spacing_16 token.$spacing_20; }
