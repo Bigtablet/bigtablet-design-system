@@ -15,7 +15,11 @@
   &_height_sm   { min-height: 320px; }
   &_height_md   { min-height: 480px; }
   &_height_lg   { min-height: 640px; }
-  &_height_full { min-height: 100vh; }
+  &_height_full {
+    min-height: 100vh;
+    // 주소창이 보이는 높이 기준 - dvh 는 스크롤 중 주소창을 따라 높이가 출렁여 아래 내용이 밀린다
+    min-height: 100svh;
+  }
 
   @include token.compact {
     &_height_sm   { min-height: 240px; }

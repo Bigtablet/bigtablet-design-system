@@ -9,6 +9,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-height: 100vh;
+  min-height: 100dvh; // 주소창이 보이는 동안 100vh 는 화면보다 길다 (React 와 같음)
   background: token.$color_bg_solid_dim;
 
   // 첫 열은 사이드바가 자기 너비를 갖는다. 콘텐츠 열의 minmax(0, …) 가 넘치는 자식이 열을 늘리지 못하게 묶는다
