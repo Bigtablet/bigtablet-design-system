@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import * as React from "react";
 import { describe, expect, it } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { Pagination as VanillaPagination } from "../../../vanilla/bigtablet.js";
 import "../../../vanilla/scss/_custom-properties.scss";
 import "../../../vanilla/scss/_pagination.scss";
@@ -200,5 +200,53 @@ describe("Pagination edge focus (Chromium)", () => {
 		screen.getByRole("button", { name: "밖에서 이동" }).click();
 		await expect.poll(() => next.disabled).toBe(true);
 		expect(document.activeElement?.getAttribute("aria-current")).not.toBe("page");
+	});
+});
+
+/** 터치 기기(pointer: coarse)로 바꿔 둔 동안 fn 을 돈다 - DevTools 기기 모드와 같은 에뮬레이션 */
+const asTouchDevice = async (fn: () => void) => {
+	await cdp().send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+	try {
+		expect(matchMedia("(pointer: coarse)").matches).toBe(true);
+		fn();
+	} finally {
+		await cdp().send("Emulation.setTouchEmulationEnabled", { enabled: false });
+	}
+};
+
+/** 버튼 위쪽 3px 바깥을 눌렀을 때 그 버튼이 받는지 */
+const hitJustAbove = (el: Element) => {
+	const r = el.getBoundingClientRect();
+	return document.elementFromPoint(r.left + r.width / 2, r.top - 3)?.closest("button, a") === el;
+};
+
+describe("Pagination touch target (Chromium, #1301)", () => {
+	it("widens the hit area of 36px items to 44px only on touch devices", async () => {
+		render(<Pagination page={1} totalPages={20} onPageChange={() => {}} />);
+		const next = screen.getByRole("button", { name: /다음/ });
+		expect(hitJustAbove(next)).toBe(false);
+		await asTouchDevice(() => {
+			expect(Number.parseFloat(getComputedStyle(next, "::after").height)).toBeGreaterThanOrEqual(
+				44,
+			);
+			expect(hitJustAbove(next)).toBe(true);
+		});
+	});
+
+	it("does the same in the Vanilla bundle", async () => {
+		const el = document.createElement("nav");
+		el.className = "bt-pagination";
+		document.body.appendChild(el);
+		VanillaPagination(el, { page: 1, totalPages: 20 });
+		const items = [
+			...el.querySelectorAll<HTMLElement>(".bt-pagination__item, .bt-pagination__page"),
+		];
+		await asTouchDevice(() => {
+			for (const item of items)
+				expect(Number.parseFloat(getComputedStyle(item, "::after").height)).toBeGreaterThanOrEqual(
+					44,
+				);
+		});
+		el.remove();
 	});
 });

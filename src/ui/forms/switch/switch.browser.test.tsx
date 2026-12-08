@@ -107,3 +107,35 @@ describe("Switch lg size (Chromium)", () => {
 		expect(Math.round(thumb.bottom)).toBe(Math.round(track.bottom - (thumb.top - track.top)));
 	});
 });
+
+describe("Switch touch target (Chromium, #1301)", () => {
+	it.each(["sm", "md"] as const)(
+		"makes the %s hit area at least 44x44 on touch devices (React · Vanilla)",
+		async (size) => {
+			render(
+				<>
+					<Switch size={size} aria-label="알림" />
+					<button
+						type="button"
+						className={`bt-switch bt-switch--${size}`}
+						role="switch"
+						aria-checked="false"
+						aria-label="바닐라"
+					>
+						<span className="bt-switch__thumb" />
+					</button>
+				</>,
+			);
+			await cdp().send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+			try {
+				for (const el of screen.getAllByRole("switch")) {
+					const after = getComputedStyle(el, "::after");
+					expect(Number.parseFloat(after.height), el.className).toBeGreaterThanOrEqual(44);
+					expect(Number.parseFloat(after.width), el.className).toBeGreaterThanOrEqual(44);
+				}
+			} finally {
+				await cdp().send("Emulation.setTouchEmulationEnabled", { enabled: false });
+			}
+		},
+	);
+});
