@@ -51,6 +51,7 @@ $_chevron_right: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
     padding: token.$spacing_12 token.$spacing_8;
     overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
     @include token.scrollable;
   }
 

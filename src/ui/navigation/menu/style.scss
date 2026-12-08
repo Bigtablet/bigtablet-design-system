@@ -24,6 +24,7 @@
   // 컴포넌트가 인라인 `max-height`(배치 방향에 남은 공간)를 줄 때 넘치는 항목을 스크롤로
   // 볼 수 있어야 한다 - 없으면 잘린 항목에 닿을 방법이 없다(#621).
   overflow-y: auto;
+  overscroll-behavior: contain; // 끝에 닿아도 뒤 페이지로 스크롤이 넘어가지 않게 (#1299)
   @include token.scrollable;
   will-change: transform, opacity;
 
