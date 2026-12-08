@@ -4853,6 +4853,13 @@
 			"doc": "우상단 X 닫기 아이콘 표시 여부"
 		},
 		{
+			"name": "padded",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"doc": "본문 여백. 머리 줄 · 메뉴를 가장자리까지 직접 그리는 드로어에서 false: 여백은 안에 넣은 요소가 각자 갖는다"
+		},
+		{
 			"name": "closeLabel",
 			"type": "string",
 			"required": false,
