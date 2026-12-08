@@ -96,3 +96,29 @@ describe("Button in a crowded flex row (Chromium)", () => {
 		expect(label.getBoundingClientRect().height).toBeLessThanOrEqual(lineHeight + 1);
 	});
 });
+
+// 스피너는 token.spin 을 쓴다 - 앱이 같은 믹스인으로 그린 회전과 속도 · 모션 줄이기 판단이 같아야 한다
+describe("Button spinner uses token.spin (Chromium, #1281)", () => {
+	afterEach(() => cdp().send("Emulation.setEmulatedMedia", { features: [] }));
+
+	const spinner = () => {
+		const { container } = render(<Button isLoading>저장</Button>);
+		return getComputedStyle(container.querySelector(".button_spinner") as HTMLElement);
+	};
+
+	it("spins forever at the loading-spinner duration", () => {
+		const style = spinner();
+		expect(style.animationName).toBe("bt_spin");
+		expect(style.animationDuration).toBe("1.2s");
+		expect(style.animationIterationCount).toBe("infinite");
+	});
+
+	it("slows down instead of stopping under reduced motion", async () => {
+		await cdp().send("Emulation.setEmulatedMedia", {
+			features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+		});
+		const style = spinner();
+		expect(style.animationName).toBe("bt_spin");
+		expect(style.animationDuration).toBe("2.4s");
+	});
+});

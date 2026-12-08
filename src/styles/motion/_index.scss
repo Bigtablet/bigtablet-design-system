@@ -31,3 +31,17 @@
     transition: none;
   }
 }
+
+// 로딩 회전 (스피너 고리 · 아이콘). 무한 반복은 로딩 표시에만 쓴다.
+// 고리 하나는 멈추면 그냥 원이라 진행 중인지 알 수 없다 - reduced motion 에서도 멈추지 않고 늦춘다
+@mixin spin($duration: $duration_loading_spinner) {
+  animation: bt_spin $duration $easing_linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: $duration * 2;
+  }
+}
+
+@keyframes bt_spin {
+  to { transform: rotate(360deg); }
+}

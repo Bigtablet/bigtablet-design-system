@@ -365,6 +365,14 @@ For your own overlay, use the SCSS mixin. It uses the same curve as the componen
 // Enter + exit: keep it mounted with data-state="closed" until el.getAnimations() settle, then unmount.
 ```
 
+For a loading ring or icon you draw yourself, use `token.spin` instead of writing `@keyframes`. It is the same rotation as the Button spinner. Under reduced motion it slows down to half speed instead of stopping, because a ring that stops just looks like a circle:
+
+```scss
+.my_spinner {
+  @include token.spin; // default token.$duration_loading_spinner
+}
+```
+
 Hover lift (what `useSpringHover` used to do) is plain CSS: `transform` on `:hover` / `:focus-visible` with `token.$duration_presence token.$easing_presence`. See [MIGRATION.md](https://github.com/Bigtablet/bigtablet-design-system/blob/main/docs/MIGRATION.md).
 
 **Reduced motion:** every component respects `prefers-reduced-motion: reduce`. `token.presence` turns its transition off there.
