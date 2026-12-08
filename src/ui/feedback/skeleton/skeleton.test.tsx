@@ -19,6 +19,15 @@ describe("Skeleton", () => {
 		expect(container.firstChild).toHaveClass("skeleton_variant_avatar");
 	});
 
+	it("line variant keeps the shared skeleton class so radius overrides reach its bar", () => {
+		const { container } = render(<Skeleton variant="line" radius="full" />);
+		expect(container.firstChild).toHaveClass(
+			"skeleton",
+			"skeleton_variant_line",
+			"skeleton_radius_full",
+		);
+	});
+
 	it("applies radius class when specified", () => {
 		const { container } = render(<Skeleton radius="full" />);
 		expect(container.firstChild).toHaveClass("skeleton_radius_full");

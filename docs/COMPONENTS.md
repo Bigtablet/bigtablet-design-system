@@ -1851,6 +1851,10 @@ import { Skeleton } from '@bigtablet/design-system';
 <Skeleton />
 <Skeleton width="60%" />
 
+// 글자 한 줄 자리 - 둘러싼 글자의 줄 높이 · 기준선을 그대로 가진다. 값이 와도 아래가 밀리지 않는다
+// (text 는 12px 막대뿐이라 줄보다 낮다). DescriptionList 값 · 표 셀처럼 글자가 들어올 자리에 쓴다
+<Skeleton variant="line" width={160} />
+
 // 제목
 <Skeleton variant="title" width={240} />
 

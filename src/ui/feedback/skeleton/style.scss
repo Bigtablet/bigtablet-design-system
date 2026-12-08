@@ -15,6 +15,15 @@
     height: token.$skeleton_height_md;
   }
 
+  // 글자 한 줄 상자 + 가운데 막대 - 막대는 `::after` 가 그리므로 요소 자신의 막대(배경 · 높이)는 걷는다.
+  // radius 덮어쓰기(`skeleton_radius_*` · 인라인)는 요소에 붙으니 막대가 물려받는다.
+  &_variant_line {
+    height: auto;
+    background: none;
+    animation: none;
+    @include token.skeleton_line(100%, inherit);
+  }
+
   &_variant_title {
     width: 100%;
     height: token.$skeleton_height_xl;
