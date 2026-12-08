@@ -9,6 +9,7 @@
   display: grid;
   grid-template-columns: 1fr;
   min-height: 100vh;
+  min-height: 100dvh; // 모바일 주소창이 보이는 동안 100vh 는 화면보다 길어 짧은 페이지도 스크롤된다
   background: token.$color_bg_solid_dim;
 
   &_with_sidebar {
