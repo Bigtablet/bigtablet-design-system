@@ -114,9 +114,12 @@ W="$(mktemp -d)/notiiv" && git worktree add -q --detach "$W" origin/develop &&
   # catalog 두 줄이 모두 바뀌지 않았으면 멈춘다 - 그대로 두면 레지스트리의 예전 DS 로 통과하는 거짓 양성이 된다
   [ "$(grep -c '"@bigtablet/design-system": "file:' pnpm-workspace.yaml)" -eq 2 ] &&
   pnpm install --no-frozen-lockfile &&
-  pnpm -s lint:all && pnpm test && pnpm build
+  # 셋은 따로 돌린다 - `&&` 로 묶으면 lint 실패(의도한 변경일 수 있다) 뒤의 테스트 · 빌드 결함을 못 본다
+  { pnpm -s lint:all; l=$?; pnpm test; t=$?; pnpm build; b=$?
+    echo "lint=$l test=$t build=$b"; [ $l -eq 0 ] && [ $t -eq 0 ] && [ $b -eq 0 ]; }
 )
 rc=$?
+echo "검사 워크트리: $W"
 
 # 정리 - 성공 · 실패와 무관하게. 워크트리의 변경은 버린다(커밋 · 푸시하지 않는다). 다음 단계는 DS 저장소에서
 [ -n "$W" ] && git -C "$DS/../bigtablet-notiiv-monorepo-web" worktree remove --force "$W"
@@ -130,7 +133,9 @@ cd "$DS"; echo "사전 적용 exit=$rc"; [ "$rc" -eq 0 ]
   (앱 4개 · `ui` · `layouts`)만 무효화해서 다시 돌고, 나머지는 캐시로 끝난다 - 정상이다
 - tsc 는 앱 `build`(next build)가 함께 돈다. DS 가 이름을 바꾸거나 지운 것은 여기서 걸린다
 - CHANGELOG 에 `(렌더 변경)` 줄이 있으면 그 컴포넌트를 쓰는 notiiv 화면을 더미 dev 서버로 한 번 본다 -
-  테스트는 색 · 크기가 바뀐 것을 실패로 보지 않는다
+  테스트는 색 · 크기가 바뀐 것을 실패로 보지 않는다. 정리가 워크트리를 지우므로 **정리 세 줄을 빼고** 블록을 돌린 뒤,
+  찍힌 `검사 워크트리` 에서 dev 서버로 보고, 같은 셸에서 정리 세 줄을 실행한다
+- 실패하면 `lint= test= build=` 줄로 어느 검사인지 보고 각각 가른다
 - 실패하면 원인이 DS 결함인지, 의도한 변경에 notiiv 가 맞춰야 하는 것인지 가른다. 후자(이름 변경 · 제거로 앱
   코드를 고칠 곳)는 머지를 막지 않는다 - 고칠 곳을 notiiv 적용 작업에 옮겨 적어 둔다
 
@@ -140,6 +145,9 @@ approve 는 기다리지 않는다. 사용자가 릴리즈를 지시했으면 CI
 릴리즈 자체는 사용자가 지시했을 때만 시작한다.
 
 ```bash
+# 검사 뒤 main 에 hotfix 가 들어왔으면 검사하지 않은 내용이 머지 결과에 섞인다 - 비어 있지 않으면 머지하지 않고
+# `merge: main` 동기화 PR 로 develop 에 넣은 뒤 4번부터 다시
+git fetch -q && [ -z "$(git log --oneline --no-merges origin/develop..origin/main)" ] &&
 gh pr merge <N> --merge --match-head-commit <4번의 $CHECKED>   # head 가 그 뒤에 바뀌었으면 GitHub 가 거부한다 - 4번부터 다시
 ```
 
