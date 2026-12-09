@@ -34,14 +34,25 @@
 
 // 로딩 회전 (스피너 고리 · 아이콘). 무한 반복은 로딩 표시에만 쓴다.
 // 고리 하나는 멈추면 그냥 원이라 진행 중인지 알 수 없다 - reduced motion 에서도 멈추지 않고 늦춘다
+// keyframes 는 처음 쓰일 때 한 번만 내보낸다 - 모듈 맨 위에 두면 `token` 을 `@use` 만 한 앱 스타일시트마다
+// 한 벌씩 찍힌다(#1304). 스타일시트마다 컴파일이 따로라 플래그도 파일마다 새로 시작한다. `@at-root (without: all)` -
+// 처음 쓰인 곳이 `@media` 안이어도 keyframes 는 조건 없이 루트에 둬야 다른 곳의 회전이 멈추지 않는다
+$_spin_emitted: false;
+
 @mixin spin($duration: $duration_loading_spinner) {
   animation: bt_spin $duration $easing_linear infinite;
 
   @media (prefers-reduced-motion: reduce) {
     animation-duration: $duration * 2;
   }
-}
 
-@keyframes bt_spin {
-  to { transform: rotate(360deg); }
+  @if not $_spin_emitted {
+    $_spin_emitted: true !global;
+
+    @at-root (without: all) {
+      @keyframes bt_spin {
+        to { transform: rotate(360deg); }
+      }
+    }
+  }
 }

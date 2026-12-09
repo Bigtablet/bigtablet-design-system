@@ -354,7 +354,7 @@ label/domain
 2. **릴리즈 PR** - head `develop` → base `main`, 제목 `merge: release` (head 가 `develop` 이라 "PR 제목 = 브랜치명" 의 예외 - Merge Convention 의 `main 배포` 규칙을 따른다).
    - 이번 릴리즈에 담긴 이슈 번호를 `## 작업 개요` 에 나열한다 (기록용). 이슈는 이미 각 PR 이 develop 에 머지될 때 닫혀 있다 - 아래 "이슈 닫기" 참고. 배포 후 Dependabot 알림처럼 main 반영이 필요한 것만 실제로 닫혔는지 확인한다.
    - 리뷰에서 고칠 게 나오면 develop 에 커밋하면 릴리즈 PR 에 자동으로 따라온다.
-3. CI 가 모두 통과하면 **merge commit 으로 머지** - approve 는 기다리지 않는다, 사용자가 릴리즈를 지시한 경우 에이전트가 머지한다 (squash·rebase 금지 - main 에 develop 에 없는 커밋이 생겨 다시 어긋난다).
+3. CI 가 모두 통과하고 **notiiv 사전 적용**(배포할 빌드를 `pnpm pack` 으로 notiiv 에 설치해 lint · 테스트 · 빌드, 명령은 스킬 4번)에서 DS 결함이 나오지 않으면 **merge commit 으로 머지** - approve 는 기다리지 않는다, 사용자가 릴리즈를 지시한 경우 에이전트가 머지한다 (squash·rebase 금지 - main 에 develop 에 없는 커밋이 생겨 다시 어긋난다).
    squash 는 저장소 설정에서 꺼 두었다(2026-10-01). **rebase merging 은 설정상 아직 켜져 있으니** 머지 버튼 드롭다운이 "Create a merge commit" 인지 확인한다 - rebase 로 머지하면 develop 커밋이 새 SHA 로 main 에 복제돼 `git log origin/develop..origin/main` 에 내용 있는 커밋으로 잡힌다.
 4. main 에서 `git tag -a vX.Y.Z -m "vX.Y.Z"` → `git push origin vX.Y.Z`.
 5. `release.yml`(GitHub Actions)이 `npm publish --provenance` + GitHub Release 자동 생성.

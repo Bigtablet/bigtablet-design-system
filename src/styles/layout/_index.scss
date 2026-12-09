@@ -8,7 +8,7 @@
 @forward "tokens";
 @use "tokens" as *;
 
-/* Flex Utilities */
+// Flex Utilities
 @mixin flex_center { display: flex; align-items: center; justify-content: center; }
 @mixin flex_left { display: flex; align-items: center; justify-content: flex-start; }
 @mixin flex_right { display: flex; align-items: center; justify-content: flex-end; }
@@ -18,7 +18,7 @@
 @mixin flex_column_center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 @mixin flex_column_start { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
 
-/* Scroll */
+// Scroll
 
 // 스크롤 컨테이너의 스크롤바를 DS 색으로 얇게. **네이티브 스크롤을 그대로 쓴다.**
 //
@@ -35,7 +35,7 @@
   scrollbar-color: colors.$color_border_hover transparent;
 }
 
-/* Glass Effect Mixins */
+// Glass Effect Mixins
 @mixin glass_dark {
   // 흰 글자를 얹는 표면이다. 0.4 는 흰 배경 위에서 #999 가 되어 흰 글자 대비가 2.8:1 이었다 -
   // 0.55 면 가장 밝은 배경(흰색) 위에서도 #737373, 4.7:1 로 AA 를 넘는다 (#1053)
@@ -53,9 +53,9 @@
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
-/* Overlay list scroll cap - dropdown/menu/select 등 오버레이 옵션 리스트의 최대 높이 */
+// Overlay list scroll cap - dropdown/menu/select 등 오버레이 옵션 리스트의 최대 높이
 
-/* Skip link */
+// Skip link
 
 // "본문으로 건너뛰기" 링크 (#940). 평소엔 숨기고 키보드 포커스 때 화면 왼쪽 위에 띄운다.
 // 숨김도 드러남도 문서 흐름 밖(absolute → fixed)이라 grid·flex 레이아웃의 첫 자식이어도 칸을 차지하지 않는다 -

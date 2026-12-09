@@ -4,6 +4,9 @@
 
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
+## [5.7.1](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.7.1) - 2026-12-09
+- SCSS `token` 을 `@use` 만 한 스타일시트에 `@keyframes bt_spin` · `@keyframes skeleton_loading` 과 섹션 주석이 한 벌씩 찍히던 것을 고쳤습니다 - 이제 `token` 을 가져오기만 하면 CSS 가 나오지 않고, keyframes 는 `token.spin` · `token.skeleton` 을 쓰는 스타일시트에만 한 번 들어갑니다. 화면은 그대로입니다
+
 ## [5.7.0](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.7.0) - 2026-12-08
 - `Table` 에 `bordered` 를 추가했습니다(기본 `true`) - `false` 면 바깥 테두리와 모서리를 빼서, 이미 테두리가 있는 카드 안에 넣어도 선이 겹치지 않습니다. Vanilla 는 `.bt-table-wrap--borderless`
 - `Drawer` 에 `padded` 를 추가했습니다(기본 `true`) - `false` 면 본문 여백을 빼서 목록 · 지도처럼 가장자리까지 채우는 내용을 넣을 수 있습니다
