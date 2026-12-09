@@ -1,6 +1,8 @@
 @forward "tokens";
 @use "tokens" as *;
 
+$_skeleton_emitted: false;
+
 @mixin skeleton(
   $width: 100%,
   $height: $skeleton_height_md,
@@ -15,6 +17,22 @@
   $skeleton_animation_duration
   $skeleton_animation_timing
   infinite;
+
+  // keyframes 는 처음 쓰일 때 한 번만 루트에 - 이유는 motion `spin` 과 같다(#1304)
+  @if not $_skeleton_emitted {
+    $_skeleton_emitted: true !global;
+
+    @at-root (without: all) {
+      @keyframes skeleton_loading {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: 0 0;
+        }
+      }
+    }
+  }
 }
 
 @mixin skeleton_text {
@@ -71,11 +89,4 @@
   }
 }
 
-@keyframes skeleton_loading {
-  0% {
-    background-position: 100% 0;
-  }
-  100% {
-    background-position: 0 0;
-  }
-}
+
