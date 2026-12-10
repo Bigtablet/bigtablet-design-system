@@ -323,7 +323,7 @@ prop 이름이 바뀐 곳은 타입 에러로 다 드러납니다. 다만 **클�
 |------|------|------|
 | Dropdown | `onChange` | `onValueChange` |
 | Dropdown | `fullWidth` · `textAlign` | 없음 (원래 no-op). 인라인 폭은 부모를 `inline-block` + `width` 로 감쌉니다 |
-| DatePicker | `onChange` | `onValueChange` (이제 필수) |
+| DatePicker | `onChange` | `onValueChange` (당시 필수, 5.4.0 부터 선택) |
 | DatePicker | `width` | `fullWidth` 또는 CSS |
 | Pagination | `onChange` | `onPageChange` (이제 필수) |
 | Accordion · OtpInput | `onChange` | `onValueChange` |
@@ -679,6 +679,8 @@ label="권한", "관리자" 선택   → "권한 관리자"
 
 ### 기본값이 바뀐 prop
 
+> 이 절의 prop 이름은 3.13.0 당시의 것입니다. 지금 이름: `Spinner` · `TopLoading` 의 `ariaLabel` → `aria-label` (5.3.0), `ToastProvider` 의 `closeAriaLabel` → `closeLabel` · `Dropdown` 의 `emptyText` → `emptyMessage` (5.0.0).
+
 `Dropdown` 은 형제 prop 이 이미 한글이었습니다 (`searchPlaceholder = "검색…"`, `emptyText = "결과 없음"`) — `placeholder` 만 영문이라 한 컴포넌트 안에서 갈려 있었습니다.
 
 | 컴포넌트 | prop | 이전 | 이후 |
@@ -978,7 +980,7 @@ Button 이 `as`/`href` 로 anchor 렌더링을 지원하면서 `ButtonProps` 가
 | Toggle | `onChange` | `onCheckedChange` | v3.3.0 | 시그니처 동일: `(checked: boolean) => void` |
 | TextField | `onChangeAction` | `onValueChange` | v3.3.0 | 시그니처 동일: `(value: string) => void`. v4.1.0 에서 `onChangeAction` 제거 - 서버 액션도 `onValueChange` 로 넘깁니다 |
 | Textarea | `onChangeAction` | `onValueChange` | v3.3.0 | 시그니처 동일: `(value: string) => void`. v4.1.0 에서 `onChangeAction` 제거 |
-| DatePicker | `onChange` | `onValueChange` | v3.3.0 | 시그니처 동일: `(value: string) => void`. v4.1.0 에서 `onChange` 제거 - 지금은 `onValueChange` 가 필수 |
+| DatePicker | `onChange` | `onValueChange` | v3.3.0 | 시그니처 동일: `(value: string) => void`. v4.1.0 에서 `onChange` 제거. `onValueChange` 는 5.4.0 부터 선택 prop |
 | Accordion | `onChange` | `onValueChange` | v3.3.0 | 시그니처 동일: `(openKeys: string[]) => void` |
 | NavBar | `locale.onChange` | `locale.onValueChange` | v3.3.0 | `NavBarProps.locale`(`NavBarLocaleConfig`) 내부 필드입니다. 시그니처 동일: `(next: string) => void` |
 | Pagination | `onChange` | `onPageChange` | v3.3.0 | 시그니처 동일: `(page: number) => void`. v4.1.0 에서 `onChange` 제거 - 지금은 `onPageChange` 가 필수 |

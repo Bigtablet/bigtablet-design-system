@@ -25,6 +25,7 @@ React 없이 순수 HTML/CSS/JS 환경에서 사용하는 가이드입니다.
   - [CopyButton](#copybutton)
   - [Card](#card)
   - [Spinner](#spinner)
+  - [Skeleton](#skeleton)
   - [Pagination](#pagination)
   - [DatePicker](#datepicker)
   - [FileInput](#fileinput)
@@ -43,13 +44,13 @@ React 없이 순수 HTML/CSS/JS 환경에서 사용하는 가이드입니다.
 
 ```html
 <!-- CSS - 메이저를 고정한다. 버전 없는 URL 은 새 메이저가 나오면 화면이 바로 바뀐다 -->
-<link rel="stylesheet" href="https://unpkg.com/@bigtablet/design-system@4/dist/vanilla/bigtablet.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@bigtablet/design-system@5/dist/vanilla/bigtablet.min.css">
 
 <!-- JS (선택사항 - 인터랙티브 컴포넌트용) -->
-<script src="https://unpkg.com/@bigtablet/design-system@4/dist/vanilla/bigtablet.min.js"></script>
+<script src="https://unpkg.com/@bigtablet/design-system@5/dist/vanilla/bigtablet.min.js"></script>
 ```
 
-`@4` 는 4.x 의 최신을 받는다 - 메이저(깨지는 변경)는 막고 수정은 받는다. 화면을 완전히 고정하려면 `@4.9.1` 처럼 정확한 버전을 쓴다 ([릴리즈 목록](https://github.com/Bigtablet/bigtablet-design-system/releases)).
+`@5` 는 5.x 의 최신을 받는다 - 메이저(깨지는 변경)는 막고 수정은 받는다. 화면을 완전히 고정하려면 `@5.7.1` 처럼 정확한 버전을 쓴다 ([릴리즈 목록](https://github.com/Bigtablet/bigtablet-design-system/releases)).
 
 ### NPM
 
@@ -76,8 +77,8 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
 
 > 컴포넌트를 한 화면에 모아 둔 예제는 저장소의 [`src/vanilla/examples/index.html`](../src/vanilla/examples/index.html) 이다 (npm 패키지에는 없다). 저장소에서 `pnpm build` 후 `dist/vanilla/examples/index.html` 을 브라우저로 열면 된다.
 
-> 배포 패키지에 들어가는 Vanilla 산출물은 **압축본 2개뿐**입니다 - `bigtablet.min.css`(약 93KB, gzip 약 12KB),
-> `bigtablet.min.js`(약 60KB, gzip 약 20KB). 비압축본(`bigtablet.css` / `bigtablet.js`)은 `package.json` 의
+> 배포 패키지에 들어가는 Vanilla 산출물은 **압축본 2개뿐**입니다 - `bigtablet.min.css`(약 104KB, gzip 약 14KB),
+> `bigtablet.min.js`(약 68KB, gzip 약 23KB). 비압축본(`bigtablet.css` / `bigtablet.js`)은 `package.json` 의
 > `files` 에서 제외돼 npm·CDN 어느 쪽에도 없습니다. 소스를 읽어야 하면 저장소의
 > `src/vanilla/js/` · `src/vanilla/scss/`(컴포넌트별 파일)를 보세요.
 
@@ -97,7 +98,7 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 
   <!-- Bigtablet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/@bigtablet/design-system@4/dist/vanilla/bigtablet.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/@bigtablet/design-system@5/dist/vanilla/bigtablet.min.css">
 </head>
 <body>
   <div style="padding: 2rem;">
@@ -116,7 +117,7 @@ cp node_modules/@bigtablet/design-system/dist/vanilla/bigtablet.min.js  src/main
   </div>
 
   <!-- Bigtablet JS (인터랙티브 컴포넌트용) -->
-  <script src="https://unpkg.com/@bigtablet/design-system@4/dist/vanilla/bigtablet.min.js"></script>
+  <script src="https://unpkg.com/@bigtablet/design-system@5/dist/vanilla/bigtablet.min.js"></script>
 </body>
 </html>
 ```
@@ -1501,9 +1502,9 @@ React `Sentences` · Toast · Alert `message` 와 같은 규칙으로 두 문장
   --bt-color-primary-hover: #333333;
   --bt-color-primary-container: rgba(0, 0, 0, 0.05);  /* .bt-button--tonal 채움색 */
   --bt-color-background: #ffffff;
-  --bt-color-background-secondary: #fafafa;
+  --bt-color-background-secondary: #f4f4f4;
   --bt-color-text-primary: #121212;
-  --bt-color-text-secondary: #666666;
+  --bt-color-text-secondary: #444444;
   --bt-color-text-tertiary: #6f6f6f;
   --bt-color-border: #e5e5e5;
   --bt-color-success: #047857;
@@ -1514,19 +1515,19 @@ React `Sentences` · Toast · Alert `message` 와 같은 규칙으로 두 문장
   --bt-color-accent-on-surface: #ffffff;  /* 강조색 위 글자·아이콘 */
 
   /* Spacing */
-  --bt-spacing-xs: 0.25rem;   /* 4px */
-  --bt-spacing-sm: 0.5rem;    /* 8px */
-  --bt-spacing-md: 0.75rem;   /* 12px */
-  --bt-spacing-lg: 1rem;      /* 16px */
-  --bt-spacing-xl: 1.25rem;   /* 20px */
-  --bt-spacing-2xl: 1.5rem;   /* 24px */
+  --bt-spacing-xs: 4px;
+  --bt-spacing-sm: 8px;
+  --bt-spacing-md: 12px;
+  --bt-spacing-lg: 16px;
+  --bt-spacing-xl: 20px;
+  --bt-spacing-2xl: 24px;
 
   /* Typography */
   --bt-font-family: "Pretendard", sans-serif;
-  --bt-font-size-sm: 0.875rem;
-  --bt-font-size-base: 0.9375rem;
-  --bt-font-size-md: 1rem;
-  --bt-font-size-lg: 1.125rem;
+  --bt-font-size-sm: 14px;
+  --bt-font-size-base: 15px;
+  --bt-font-size-md: 16px;
+  --bt-font-size-lg: 18px;
 
   /* Radius (React `radius` prop 스케일과 동일) */
   --bt-radius-none: 0px;

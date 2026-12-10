@@ -37,10 +37,10 @@ src/vanilla/
 ### Build Output
 ```
 dist/vanilla/
-├── bigtablet.css       # Full CSS (약 125KB, gzip 약 22KB)      - 배포 제외
-├── bigtablet.min.css   # Minified CSS (약 93KB, gzip 약 12KB)   - 배포됨
-├── bigtablet.js        # Full JS (약 111KB, gzip 약 28KB, esbuild IIFE) - 배포 제외
-├── bigtablet.min.js    # Minified JS (약 60KB, gzip 약 20KB)    - 배포됨
+├── bigtablet.css       # Full CSS (약 140KB, gzip 약 24KB)      - 배포 제외
+├── bigtablet.min.css   # Minified CSS (약 104KB, gzip 약 14KB)   - 배포됨
+├── bigtablet.js        # Full JS (약 128KB, gzip 약 34KB, esbuild IIFE) - 배포 제외
+├── bigtablet.min.js    # Minified JS (약 68KB, gzip 약 23KB)    - 배포됨
 └── examples/           # HTML examples         - 배포 제외
 ```
 
@@ -51,7 +51,7 @@ dist/vanilla/
 
 컴포넌트별 `bigtablet.{dropdown,modal,alert,toast,switch,pagination,copy-button,date-picker,sidebar,locale,sentences}.test.ts` 가 이 번들을 덮는다
 (`pnpm test` 에 포함). 실제 Chromium 에서 레이아웃·대비를 재는 `bigtablet.*.browser.test.ts`
-(alert · badge · copy-button · custom-properties · forced-colors · inline-alert · modal · table · toast)는
+(alert · badge · copy-button · custom-properties · date-picker · forced-colors · inline-alert · modal · table · toast)는
 `pnpm test:browser` 로 돈다. 소스를 직접 import 하므로 여기 코드를 고치면 테스트가 먼저 걸린다. 새 동작을
 추가하면 그 컴포넌트 파일에 케이스를 더한다. `data-bt-*` 자동 초기화(`init`)는 각 컴포넌트 파일이
 자기 속성을 덮고(modal(Dropdown 포함) · pagination · copy-button · date-picker · sidebar), 공통 `describe("init")` 블록은 pagination 파일에 있다. 공용 헬퍼와
@@ -425,10 +425,10 @@ All design tokens available as CSS variables:
   --bt-color-error: #b91c1c;
   --bt-color-success: #047857;
   --bt-color-info: #1d4ed8;
-  --bt-spacing-xs: 0.25rem;
-  --bt-spacing-sm: 0.5rem;
-  --bt-spacing-md: 0.75rem;
-  --bt-spacing-lg: 1rem;
+  --bt-spacing-xs: 4px;
+  --bt-spacing-sm: 8px;
+  --bt-spacing-md: 12px;
+  --bt-spacing-lg: 16px;
   --bt-radius-sm: 6px;
   --bt-radius-md: 8px;
   --bt-radius-full: 9999px;

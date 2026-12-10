@@ -24,9 +24,9 @@ bigtablet-design-system/
 │   │   ├── display/         # accordion avatar badge card chip data-view description-list divider hero icon
 │   │   │                    # list-item media-card prose stat table timeline
 │   │   ├── feedback/        # alert empty-state error-state inline-alert linear-progress skeleton spinner toast top-loading
-│   │   ├── forms/           # checkbox combobox date-calendar date-picker date-range-picker dropdown field file
-│   │   │                    # filter-bar form image-cropper otp-input radio radio-group segmented-control
-│   │   │                    # tag-input textarea textfield time-picker toggle
+│   │   ├── forms/           # checkbox combobox date-calendar date-picker date-range-picker dropdown field file-input
+│   │   │                    # filter-bar form image-cropper month-picker otp-input radio radio-group segmented-control
+│   │   │                    # switch tag-input text-field textarea time-picker
 │   │   ├── general/         # button copy-button icon-button
 │   │   ├── layout/          # app-shell container grid page-header section stack
 │   │   ├── navigation/      # bottom-nav breadcrumb menu nav-bar pagination sidebar stepper tabs
@@ -52,7 +52,7 @@ bigtablet-design-system/
 │   └── vanilla/             # Vanilla JS 패키지
 │       ├── bigtablet.scss   # 진입점 - scss/_*.scss partial 을 순서대로 @use
 │       ├── bigtablet.js     # 진입점 - js/*.js ES 모듈을 모아 export (빌드가 IIFE 하나로 묶는다)
-│       ├── js/              # 컴포넌트별 JS (dropdown · modal · alert · toast · toggle · pagination · …)
+│       ├── js/              # 컴포넌트별 JS (dropdown · modal · alert · toast · switch · pagination · …)
 │       ├── scss/            # 컴포넌트별 스타일 partial
 │       └── examples/
 │
@@ -210,8 +210,8 @@ export { spacing } from "./styles/spacing";
 CDN 또는 직접 import로 사용:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@bigtablet/design-system@4/dist/vanilla/bigtablet.min.css">
-<script src="https://unpkg.com/@bigtablet/design-system@4/dist/vanilla/bigtablet.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@bigtablet/design-system@5/dist/vanilla/bigtablet.min.css">
+<script src="https://unpkg.com/@bigtablet/design-system@5/dist/vanilla/bigtablet.min.js"></script>
 ```
 
 정적 파일로 배포하는 방법(Spring `static/` 등)은 [VANILLA.md 설치](./VANILLA.md#설치).
@@ -416,9 +416,9 @@ describe("Button", () => {
 | Setup pnpm (`pnpm/action-setup`) + Node (`actions/setup-node`, `node-version: 22.14.0`, `cache: pnpm`) | 항상 |
 | `pnpm install --frozen-lockfile` | 항상 |
 | `pnpm exec commitlint` | `develop` 대상 PR 이고 dependabot 이 아닐 때 |
-| `pnpm lint:css` · `check:defaults` · `check:deprecated` · `check:filenames` · `check:agent-guide` · `check:props` | 항상 (소스만 읽어 빌드 앞에서 빨리 실패) |
+| `pnpm lint:css` · `check:defaults` · `check:deprecated` · `check:filenames` · `check:agent-guide` · `check:props` · `check:unused` | 항상 (소스만 읽어 빌드 앞에서 빨리 실패) |
 | `pnpm build` | 항상 |
-| `pnpm size` · `check:css-vars` · `check:geometry` · `check:dark-text` | 항상 (dist 를 읽어 빌드 뒤) |
+| `pnpm size` · `check:css-vars` · `check:geometry` · `check:dark-text` · `check:package` | 항상 (dist 를 읽어 빌드 뒤) |
 
 **권한과 액션 고정**
 - 모든 워크플로 최상단은 `permissions: contents: read` 뿐입니다. 쓰기가 필요한 job 만 자기 블록에서 상향합니다 (`unit` 의 `pull-requests: write` 는 커버리지 코멘트용). job 레벨 `permissions` 는 최상단 값을 합치지 않고 대체합니다

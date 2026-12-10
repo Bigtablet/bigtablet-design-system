@@ -58,8 +58,8 @@ git add package.json CHANGELOG.md
 git commit -m "deploy: X.Y.Z" -m "Co-Authored-By: ..."
 ```
 
-push 는 커밋과 **따로** 실행한다. 훅은 명령 문자열을 보므로, 미커밋 상태의 rebase 나 같은 명령 안의 `gh api -f` 가
-있으면 막힌다.
+push 는 커밋과 **따로** 실행한다. 작업자 PC 에 Claude Code 차단 훅이 있으면 명령 문자열을 보므로, 미커밋 상태의 rebase 나 같은 명령 안의
+`gh api -f` 가 있으면 막힌다(그 훅은 이 저장소에 들어 있지 않다).
 
 ```bash
 git fetch -q && git rebase -q origin/develop
@@ -103,7 +103,8 @@ CHECKED="$(git rev-parse HEAD)" && [ "$CHECKED" = "$(gh pr view <N> --json headR
 P="$(mktemp -d)" && pnpm build && pnpm pack --pack-destination "$P" &&   # $P/bigtablet-design-system-X.Y.Z.tgz
 echo "검사할 커밋: $CHECKED" &&
 
-# notiiv - 작업 중인 체크아웃을 건드리지 않게 임시 워크트리에서. fetch 가 실패하면 예전 origin/develop 으로
+# notiiv - DS 옆 폴더(../bigtablet-notiiv-monorepo-web)에 그 저장소가 클론돼 있어야 한다. CI 에는 이 단계가 없다.
+# 작업 중인 체크아웃을 건드리지 않게 임시 워크트리에서. fetch 가 실패하면 예전 origin/develop 으로
 # 검사하게 되므로 거기서 멈춘다
 cd ../bigtablet-notiiv-monorepo-web && git fetch -q &&
 W="$(mktemp -d)/notiiv" && git worktree add -q --detach "$W" origin/develop &&

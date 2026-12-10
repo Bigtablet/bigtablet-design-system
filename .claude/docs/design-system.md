@@ -21,20 +21,20 @@ prop 표·예시를 여기 다시 옮겨 적지 않는다 - 옮겨 적은 사본
 | 모양 | `variant` | 같은 모양은 컴포넌트가 달라도 같은 값 이름 - `outline` · `text` · `filled` · `tonal` |
 | 의미 색 | `tone` | Alert · Badge · Toast · Chip · InlineAlert. 회색 기본은 `neutral` |
 | 값 변경 콜백 | `onValueChange` | 입력·선택류 전부 (Dropdown · Combobox · TextField · Textarea · DatePicker · TimePicker · Tabs · SegmentedControl · RadioGroup · Accordion · OtpInput · TagInput · NavBar `locale` 등) |
-| 켜짐 콜백 | `onCheckedChange` | Toggle |
+| 켜짐 콜백 | `onCheckedChange` | Switch |
 | 페이지 콜백 | `onPageChange` | Pagination · DataView |
 | 로딩 | `isLoading` | DataView · Table · TopLoading · FilterBar |
 
 `onChange` 는 **네이티브 요소를 그대로 감싼 것만** 받는다 - Checkbox · Radio · FileInput 의 `<input>` 이벤트다. 위 컴포넌트에 `onChange` 를 쓰면 타입 에러다.
 
-### 값 union (4.1.0 기준)
+### 값 union
 
 | 타입 | 값 |
 |------|------|
 | `ButtonVariant` · `IconButtonVariant` | `filled` · `tonal` · `outline` · `text` (Button 기본 `filled`, IconButton 기본 `text`). 빨간 강조는 variant 가 아니라 Button `danger` |
 | `TextFieldVariant` · `DropdownVariant` | `outline` · `filled` |
 | `CardVariant` | `default` · `accent` · `glass` · `outline` |
-| `TabsVariant` | `line` · `fills` |
+| `TabsVariant` | `line` (`fills` 는 5.0.0 에서 제거) |
 | `NavBarVariant` | `default` · `transparent` · `accent` |
 | `AlertTone` | `info` · `success` · `warning` · `error` |
 | `ToastTone` | `success` · `error` · `warning` · `info` · `neutral` |
@@ -46,14 +46,14 @@ prop 표·예시를 여기 다시 옮겨 적지 않는다 - 옮겨 적은 사본
 | 옛 이름 | 지금 |
 |------|------|
 | Button `variant="primary" \| "secondary" \| "ghost" \| "danger"` | `filled` · `tonal` · `outline` · `text` + `danger` |
-| `onChange` (Dropdown · DatePicker · Accordion · OtpInput · NavBar `locale` · Toggle · Pagination) | 위 표의 `on*Change` |
+| `onChange` (Dropdown · DatePicker · Accordion · OtpInput · NavBar `locale` · Switch · Pagination) | 위 표의 `on*Change` |
 | `onChangeAction` (TextField · Textarea) | `onValueChange` |
 | Alert · Badge · Toast `variant` · `*Variant` 타입 | `tone` · `*Tone` |
 | IconButton `standard` · `outlined`, Card `outlined`, Chip `default`, Toast `default` | `text` · `outline` · `outline` · `neutral` · `neutral` |
 | FilterBar `loading` | `isLoading` |
 | Dropdown `fullWidth` · `textAlign`, DatePicker `width` | 없음 (Dropdown 은 항상 부모 폭) |
 | `ButtonAsButton` · `ButtonAsAnchor` | `ButtonProps<"button">` · `ButtonProps<"a">` |
-| `Select` · `Tag` | `Dropdown` · `<Chip type="static">` |
+| `Select` · `Tag` · `Toggle` | `Dropdown` · `<Chip type="static">` · `Switch` (5.0.0) |
 | `@bigtablet/design-system/next` | 없음 - 루트 import 가 빌드 시 `"use client"` 를 갖는다 |
 
 ### Provider 패턴

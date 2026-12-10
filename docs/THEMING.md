@@ -22,6 +22,7 @@ Bigtablet Design System의 라이트/다크 테마 시스템 가이드입니다.
 - [컴포넌트 마운트 수명](#컴포넌트-마운트-수명)
 - [오버레이 스크롤 잠금과 `--bt-scrollbar-width`](#오버레이-스크롤-잠금과---bt-scrollbar-width)
 - [자동완성(autofill) 입력칸](#자동완성autofill-입력칸)
+- [status 색: 배경용과 텍스트용을 구분합니다](#status-색-배경용과-텍스트용을-구분합니다)
 - [문서 사이트](#문서-사이트)
 
 ---
@@ -278,7 +279,7 @@ import "@bigtablet/design-system/style.css"; // --bt-* 값을 정의합니다
 | `--bt-bottom-nav-total-height` | 〃 | 위 둘의 합 | 〃 |
 | `--bt-bottom-nav-inset` | 〃 | `0px` | **DS 몫** — BottomNav 가 DOM 에 있을 때만 total-height. 앱은 쓰지 않습니다 |
 | `--bt-bottom-inset-app` | **앱** | `0px` | **앱 몫** — 앱이 소유한 하단 크롬(플로팅 바·고정 액션 바) 높이 |
-| `--bt-bottom-inset` | `theme.scss` (`body`) | 위 두 몫의 합 | 읽기 전용으로 쓰세요 — 쓰는 변수는 위 두 개입니다 |
+| `--bt-bottom-inset` | `theme.scss` (`body`) | `--bt-bottom-nav-inset` + `--bt-sidebar-inset` + `--bt-bottom-inset-app` 의 합 | 읽기 전용으로 쓰세요 — 앱이 쓰는 변수는 `--bt-bottom-inset-app` 입니다 |
 | `--bt-z-*` | `theme.scss` | 고정 (아래 표) | 쌓임 순서. `content`·`chrome`·`app-chrome`·`notification`·`loading`·`popup` |
 | `--bt-sidebar-height` | `Sidebar` 스타일시트 | `56px` | **뷰포트 폭 <600px 에서만 정의** (아래 주의) |
 | `--bt-sidebar-safe-area` | 〃 | `env(safe-area-inset-bottom, 0px)` | 〃 |
@@ -288,7 +289,7 @@ import "@bigtablet/design-system/style.css"; // --bt-* 값을 정의합니다
 
 `--bt-bottom-nav-*` 세 변수는 BottomNav 스타일시트(`src/ui/navigation/bottom-nav/style.scss`)의 `:root` 에 선언돼 있습니다. 4.0.1 부터 CSS 가 컴포넌트별로 나뉘어, 앱 어딘가에서 `BottomNav` 를 import 했거나 `style.css` 를 로드했다면 정의됩니다. 그러면 **BottomNav 를 렌더하지 않는 화면에서도 항상 정의돼 있습니다.** 하단 고정 요소에서 그대로 더하면 BottomNav 가 없는 페이지에서도 그만큼 밀립니다.
 
-실제로 하단이 가려진 높이는 `--bt-bottom-inset` 입니다 — 기본 `0px` 이고, **BottomNav 가 DOM 에 있거나 앱이 `--bt-bottom-inset-app` 을 설정했을 때** 값이 생깁니다 (둘 다면 합).
+실제로 하단이 가려진 높이는 `--bt-bottom-inset` 입니다 — 기본 `0px` 이고, **BottomNav 가 DOM 에 있거나, Sidebar 가 600px 미만에서 하단 바로 바뀌었거나(`--bt-sidebar-inset`), 앱이 `--bt-bottom-inset-app` 을 설정했을 때** 값이 생깁니다 (여럿이면 합).
 
 ```css
 /* ✅ BottomNav 유무에 따라 알아서 맞는다 */
@@ -382,7 +383,7 @@ Vanilla 번들도 같은 `--bt-z-*` 를 쓰고, 기존 이름 `--bt-z-modal` · 
 
 세 변수는 `@media (max-width: 599px)` 안의 `:root` 에서만 정의됩니다. **Sidebar 를 렌더하지 않는 페이지도, `mode="static"`(하단 bar 로 변신하지 않음) Sidebar 도, 폭이 600px 미만이면 값이 존재합니다.** 반대로 데스크탑 폭에서는 Sidebar 가 떠 있어도 정의되지 않습니다.
 
-`--bt-bottom-inset` 같은 "실제로 가려진 높이" 대응 변수가 Sidebar 쪽에는 없으므로, 데스크탑에서 미정의인 것에 대비해 폴백을 두세요.
+Sidebar 가 하단 바로 바뀌어 가린 높이는 `--bt-sidebar-inset` 으로 `--bt-bottom-inset` 에 합산됩니다. 옆으로 가린 폭에는 대응 변수가 없으므로, 데스크탑에서 미정의인 것에 대비해 폴백을 두세요.
 
 ```css
 padding-bottom: var(--bt-sidebar-total-height, 0px);
