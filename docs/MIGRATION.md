@@ -726,8 +726,8 @@ label="권한", "관리자" 선택   → "권한 관리자"
   prevLabel={t("pagination.prev")}
   nextLabel={t("pagination.next")}
 />
-<Spinner aria-label={t("common.loading")} />
-<ToastProvider closeLabel={t("common.close")} regionLabel={t("common.notifications")}>
+<Spinner ariaLabel={t("common.loading")} />
+<ToastProvider closeAriaLabel={t("common.close")} regionLabel={t("common.notifications")}>
 ```
 
 ### 왜 기본값을 영어로 두지 않았나

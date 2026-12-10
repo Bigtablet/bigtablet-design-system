@@ -4639,7 +4639,7 @@ export function LandingPage() {
 | export | 하는 일 |
 |------|------|
 | `useReducedMotion()` | OS 의 "동작 줄이기"(`prefers-reduced-motion: reduce`)가 켜졌는지 `boolean` 으로 돌려줍니다. 설정이 바뀌면 다시 렌더하고, SSR 에서는 `false` 입니다. JS 로 움직이는 모션을 끌 때 씁니다 |
-| `useFieldControl()` · `FieldControl` | 감싸는 [`Field`](#field) 의 연결 정보(`inputId` · `labelId` · `describedBy` · `invalid` · `required` · `success?`)를 돌려줍니다. `Field` 밖에서는 `undefined` 라, 직접 만든 입력은 자기 값을 기본으로 두고 필드가 있을 때만 양보합니다 |
+| `useFieldControl()` · `FieldControl` | 감싸는 [`Field`](#field--form) 의 연결 정보(`inputId` · `labelId` · `describedBy` · `invalid` · `required` · `success?`)를 돌려줍니다. `Field` 밖에서는 `undefined` 라, 직접 만든 입력은 자기 값을 기본으로 두고 필드가 있을 때만 양보합니다 |
 | `useRadioGroupContext()` | 감싸는 [`RadioGroup`](#radiogroup) 의 `name` · `value` · `onChange` · `size` · `disabled` 를 돌려줍니다. 그룹 밖에서는 `null` 입니다. 직접 만든 라디오를 그룹에 넣을 때 씁니다 |
 | `useFocusTrap(ref, isActive, options?)` | `isActive` 동안 `ref` 요소 안에 Tab 을 가둡니다. 켜질 때 첫 포커스 가능한 요소로 옮기고(`options.initialFocus` · `preferWithin` 으로 지정), 꺼지면 켜기 전 포커스로 되돌립니다. Modal · Drawer · Popover 가 쓰는 훅입니다 |
 | `cn(...classes)` | 클래스 이름을 합칩니다(clsx 와 비슷). 문자열 · 배열 · `{ 클래스: 조건 }` 객체를 받고 falsy 값은 뺍니다 |
