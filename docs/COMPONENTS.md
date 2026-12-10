@@ -34,6 +34,7 @@ React 컴포넌트별로 언제 쓰는지, 예제, 알아 둘 것, 구현 계약
   - [SegmentedControl](#segmentedcontrol)
   - [Switch](#switch)
   - [DatePicker](#datepicker)
+  - [MonthPicker](#monthpicker)
   - [DateCalendar](#datecalendar)
   - [DateRangePicker](#daterangepicker)
   - [TimePicker](#timepicker)
@@ -260,7 +261,7 @@ import { Chip } from '@bigtablet/design-system';
 
 ### LocaleProvider
 
-DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 88개 있습니다 —
+DS 가 **스스로 렌더하는 문구**를 한곳에서 정합니다. 소비자가 넘기지 않은 문구가 93개 있습니다 —
 `Modal` 의 닫기 버튼, `Table` 의 빈 목록, `Pagination` 의 이전/다음, `TagInput` 의 라이브 영역
 안내 등. 지금까지는 인스턴스마다 prop 을 넘겨야 했고, `Modal` 을 40번 쓰는 앱이면 `closeLabel`
 을 40번 적어야 했습니다 — 하나 빠지면 그 화면만 한국어로 남습니다.
@@ -779,12 +780,6 @@ const [noAffiliation, setNoAffiliation] = useState(false);
 </Field>
 ```
 
-#### Field
-
-#### Form
-
-#### Form.Actions
-
 > 폼 라이브러리에 의존하지 않습니다. react-hook-form 등은 `errors` 맵을 만들어 넘기는 어댑터 한 겹으로 붙입니다.
 
 > **`required` 가 닿는 자리는 컨트롤이지 묶음이 아닙니다.** 화면의 `*` 는 `aria-hidden` 이라
@@ -1081,7 +1076,7 @@ const [selected, setSelected] = useState('option1');
 
 ### RadioGroup
 
-`Radio` 들을 묶는 **Context 기반 합성 래퍼**. 그룹 단위 value 제어/비제어 + `name` 자동 공유 + label/error/supportingText 묶음 + 방향키 이동(native radio).
+`Radio` 들을 묶는 **Context 기반 합성 래퍼**. 그룹 단위 value 제어/비제어 + `name` 자동 공유 + label/invalid/supportingText 묶음 + 방향키 이동(native radio).
 
 #### 언제 쓰는가
 
@@ -1102,7 +1097,7 @@ const [selected, setSelected] = useState('option1');
 
 #### 접근성
 
-- 옵션 컨테이너에 `role="radiogroup"` + `aria-labelledby`(label) / `aria-describedby`(supportingText) / `aria-invalid`(error)
+- 옵션 컨테이너에 `role="radiogroup"` + `aria-labelledby`(label) / `aria-describedby`(supportingText) / `aria-invalid`(invalid)
 - native `input[type=radio]` 라 같은 `name` 공유 시 브라우저가 방향키 이동을 기본 제공
 
 **Usage**
@@ -1727,7 +1722,7 @@ toast.dismiss(id);
 
 #### `ToastProvider` props
 
-> **다국어(ko/en) 앱은 두 값을 주입하세요.** DS 기본값은 한글입니다 — [MIGRATION.md](./MIGRATION.md#v3130-a11y-문자열-기본값-한글화) 참고.
+> **다국어(ko/en) 앱은 `closeLabel` · `regionLabel` 두 값을 주입하세요.** DS 기본값은 한글입니다 — [MIGRATION.md](./MIGRATION.md#v3130-a11y-문자열-기본값-한글화) 참고.
 
 ---
 
@@ -2033,7 +2028,7 @@ Admin/dashboard 좌측 메인 네비게이션. **표면 배경(`$color_bg_solid`
 | 마케팅/B2C 페이지의 상단 헤더 | ❌ **NavBar** |
 | 페이지 위계 표시 (홈 > 블로그 > 글) | ❌ **Breadcrumb** |
 | 페이지 내 섹션 전환 | ❌ **Tabs** |
-| 임시 사이드 패널 (열고 닫는 drawer) | ❌ **Modal** (drawer variant) |
+| 임시 사이드 패널 (열고 닫는 drawer) | ❌ [**Drawer**](#drawer) |
 
 #### Sidebar vs NavBar 비교
 
@@ -2230,7 +2225,7 @@ function App() {
 
 #### sticky 동작
 
-- `sticky={true}`: `position: sticky; top: 0` + `z-index: $z_level3`
+- `sticky={true}`: `position: sticky; top: 0`. `z-index: $z_notification` 은 `sticky` 와 무관하게 루트에 항상 걸립니다
 - 스크롤 시 항상 상단 고정. transparent variant와 함께 쓸 때는 스크롤하면서 배경 색을 바꾸는 패턴이 흔함 (외부에서 조건부 variant 전환)
 
 #### 접근성
@@ -2728,7 +2723,7 @@ document.body (createPortal)   ← wrapper 밖으로 포탈됨 (DOM 상 트리�
     └── span.tooltip           ← role="tooltip", transform 모션, max-width 240px
 ```
 
-`document.body`로 **포탈**되고 `position: fixed` + `useAnchoredPosition`이 계산한 좌표로 배치되므로, 트리거의 `overflow: hidden`/`transform` 조상에 갇히거나 잘리지 않습니다. `z-index`는 `z_level5`.
+`document.body`로 **포탈**되고 `position: fixed` + `useAnchoredPosition`이 계산한 좌표로 배치되므로, 트리거의 `overflow: hidden`/`transform` 조상에 갇히거나 잘리지 않습니다. `z-index`는 `z_popup`.
 
 **Usage**
 
@@ -2977,7 +2972,7 @@ div.popover_wrapper                ← position: relative; display: inline-flex;
     └── div.popover                ← role="dialog", transform 모션
 ```
 
-`document.body`로 **포탈**되고 `position: fixed` + `useAnchoredPosition` 좌표로 배치되므로 trigger의 `overflow: hidden`/`transform` 조상에 갇히거나 잘리지 않습니다. `z-index`는 `z_level5` 사용.
+`document.body`로 **포탈**되고 `position: fixed` + `useAnchoredPosition` 좌표로 배치되므로 trigger의 `overflow: hidden`/`transform` 조상에 갇히거나 잘리지 않습니다. `z-index`는 `z_popup` 사용.
 
 **Usage**
 
@@ -3227,7 +3222,7 @@ import { User, MoreVertical } from 'lucide-react';
 
 #### 이미지 처리
 
-- `<img onError>`로 로드 실패 감지 → React state `imgFailed=true` → initials로 렌더링
+- `<img onError>`로 로드 실패 감지 → 실패한 `src` 를 React state(`failedSrc`)에 기록 → initials로 렌더링
 - DS는 프레임워크 독립이라 `<img>` 사용. Next.js에선 직접 [`next/image`](https://nextjs.org/docs/app/api-reference/components/image)로 감싸 최적화 권장
 - `object-fit: cover` + `overflow: hidden`으로 비율과 무관하게 꽉 채움
 
@@ -3321,7 +3316,7 @@ import { Avatar } from "@bigtablet/design-system";
 | `info` | status.info | 정보성 ("Beta") |
 | `success` | status.success | 정상/활성 |
 | `warning` | status.warning | 경고 |
-| `error` | status.error | 에러/긴급 알림 (배지 카운트의 기본 컬러) |
+| `error` | status.error | 에러/긴급 알림 (기본 `tone` 은 shape 와 무관하게 `accent` 입니다) |
 
 #### 접근성
 
@@ -3605,9 +3600,8 @@ import { BalancedText } from "@bigtablet/design-system/text";
 
 #### 접근성
 
-- 루트는 `<div>` - **클릭 가능한 카드는 직접 키보드 핸들링 책임**
-  - 추천: `<a>` 또는 `<Link>`로 카드 전체를 감싸기 (가장 단순)
-  - 대안: `role="button" tabIndex={0}` + `onKeyDown` (Enter/Space)
+- 루트는 `<div>` - `onClick` 을 주면 `role="button"` + 탭 정지 + Enter/Space 가 자동으로 붙습니다 (Card · ListItem 과 같은 규칙)
+  - 이동이 목적이면 `<a>` 또는 `<Link>`로 카드 전체를 감쌉니다
 - 헤딩 위계: `headingAs="h2"|"h3"` 등을 페이지 구조에 맞게 조정. 예: Hero의 h1 아래라면 h2
 - 이미지 alt: 의미 있는 이미지면 설명, 장식이면 `alt=""` (SR이 무시)
 - `overlay` 모드에서는 텍스트가 이미지 위라 **대비 확인 필수** - 어두운 그라데이션이 자동 적용되지만 밝은 이미지 + 짧은 텍스트에서는 추가 boldness 필요할 수 있음
@@ -3885,7 +3879,7 @@ import { Inbox, Search } from "lucide-react";
 | `md` | 카드 · 패널 안 | 배지 64 / 아이콘 32 |
 | `sm` | 위젯/카드 내부 인라인 fallback | 배지 40 / 아이콘 20 + 좁은 패딩 |
 
-[EmptyState](#emptystate) 의 `size` 와 같은 값이고 간격 위계·제목 크기도 같습니다 (`lg` 만 높이 하한 · 세로 가운데가 더해집니다). 같은 화면에 둘을 섞어 쓸 때 같은 `size` 를 주면 높이와 리듬이 어긋나지 않습니다. 5.3.0 전에는 `variant="page"` · `"widget"` 이었습니다 ([MIGRATION](./MIGRATION.md#v530-emptystate-illustration--icon--errorstate-variant--size)).
+[EmptyState](#emptystate) 의 `size` 와 같은 값이고 간격 위계·제목 크기도 같습니다 (`lg` 만 높이 하한 · 세로 가운데가 더해집니다). 같은 화면에 둘을 섞어 쓸 때 같은 `size` 를 주면 높이와 리듬이 어긋나지 않습니다. 5.3.0 전에는 `variant="page"` · `"widget"` 이었습니다 ([MIGRATION](./MIGRATION.md#v530-emptystate-illustration--icon--errorstate-variant--size--arialabel--aria-label)).
 
 #### 제목 요소
 
@@ -3969,7 +3963,7 @@ const [open, setOpen] = useState<string[]>(["q1"]);
 자동 처리되는 a11y 속성:
 
 - Trigger button: `aria-expanded`, `aria-controls={panelId}`
-- Panel: `role="region"`, `aria-labelledby={headerId}`, `aria-hidden={!isOpen}`
+- Panel: `<section>`(암묵적 region), `aria-labelledby={headerId}`, `aria-hidden={!isOpen}`
 - 헤더는 `headingAs` 태그(기본 `<h3>`) 사용 (트리거 위계 보존)
 - **키보드**: <kbd>Enter</kbd> / <kbd>Space</kbd>로 토글, <kbd>Tab</kbd>으로 trigger 간 이동
 - `disabled` 아이템은 native `<button disabled>`라 포커스 받지 않음
@@ -4645,7 +4639,7 @@ export function LandingPage() {
 | export | 하는 일 |
 |------|------|
 | `useReducedMotion()` | OS 의 "동작 줄이기"(`prefers-reduced-motion: reduce`)가 켜졌는지 `boolean` 으로 돌려줍니다. 설정이 바뀌면 다시 렌더하고, SSR 에서는 `false` 입니다. JS 로 움직이는 모션을 끌 때 씁니다 |
-| `useFieldControl()` · `FieldControl` | 감싸는 [`Field`](#field) 의 연결 정보(`inputId` · `labelId` · `describedBy` · `invalid` · `required`)를 돌려줍니다. `Field` 밖에서는 `undefined` 라, 직접 만든 입력은 자기 값을 기본으로 두고 필드가 있을 때만 양보합니다 |
+| `useFieldControl()` · `FieldControl` | 감싸는 [`Field`](#field--form) 의 연결 정보(`inputId` · `labelId` · `describedBy` · `invalid` · `required` · `success?`)를 돌려줍니다. `Field` 밖에서는 `undefined` 라, 직접 만든 입력은 자기 값을 기본으로 두고 필드가 있을 때만 양보합니다 |
 | `useRadioGroupContext()` | 감싸는 [`RadioGroup`](#radiogroup) 의 `name` · `value` · `onChange` · `size` · `disabled` 를 돌려줍니다. 그룹 밖에서는 `null` 입니다. 직접 만든 라디오를 그룹에 넣을 때 씁니다 |
 | `useFocusTrap(ref, isActive, options?)` | `isActive` 동안 `ref` 요소 안에 Tab 을 가둡니다. 켜질 때 첫 포커스 가능한 요소로 옮기고(`options.initialFocus` · `preferWithin` 으로 지정), 꺼지면 켜기 전 포커스로 되돌립니다. Modal · Drawer · Popover 가 쓰는 훅입니다 |
 | `cn(...classes)` | 클래스 이름을 합칩니다(clsx 와 비슷). 문자열 · 배열 · `{ 클래스: 조건 }` 객체를 받고 falsy 값은 뺍니다 |

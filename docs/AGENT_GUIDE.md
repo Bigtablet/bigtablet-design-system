@@ -1,8 +1,8 @@
 # Bigtablet Design System - Agent Guide
 
-> Prompt-ready reference for AI coding agents building UIs with `@bigtablet/design-system@^4`. Load this file as context before generating any component code.
+> Prompt-ready reference for AI coding agents building UIs with `@bigtablet/design-system@^5`. Load this file as context before generating any component code.
 
-**Version:** 4.x - for the exact props of your installed version, see "Checking what a version gives you" below
+**Version:** 5.x - for the exact props of your installed version, see "Checking what a version gives you" below
 **React:** 19+ required
 **Bundle:** Pure React (`@bigtablet/design-system`) or Vanilla JS (`@bigtablet/design-system/vanilla`)
 
@@ -109,7 +109,7 @@ The React entry's `style.css` emits only `--bt-color-*`, `--bt-elevation-*`, `--
 | `--bt-color-border-hover` | #B3B3B3 | #777777 | Hover state borders |
 | `--bt-color-border-input` | #777777 | #777777 | Input field borders (3:1+, WCAG 1.4.11) |
 | `--bt-color-border-input-hover` | #333333 | #B3B3B3 | Input field hover borders |
-| `--bt-color-brand-primary` | #121212 | #121212 (same) | Button "filled" bg (intentional, both themes) |
+| `--bt-color-brand-primary` | #121212 | #121212 (same) | Brand surfaces that stay dark in both themes (Button filled does NOT use this - it uses `accent-default`) |
 | `--bt-color-brand-on-primary` | white | white (same) | Text on `brand-primary` |
 | `--bt-color-accent-default` | #121212 | #FFFFFF | Indicators that flip in dark (checked checkboxes, active progress) |
 | `--bt-color-accent-on-surface` | white | #121212 | Text/icon on top of `accent-default` |
@@ -121,7 +121,7 @@ The React entry's `style.css` emits only `--bt-color-*`, `--bt-elevation-*`, `--
 | `--bt-color-state-focus-on-light` | alpha black 8% | alpha white 12% | Focus overlay |
 | `--bt-color-state-pressed-on-light` | alpha black 12% | alpha white 12% | Pressed overlay |
 
-**Key distinction:** `brand-primary` stays dark in both themes (for Button filled). `accent-default` FLIPS to white in dark mode (for indicators that need contrast against page bg). Pick the right one for the context.
+**Key distinction:** `brand-primary` stays dark in both themes. `accent-default` FLIPS to white in dark mode - Button filled and indicators use it so they keep contrast against the page bg. Pick the right one for the context.
 
 ### Spacing
 
@@ -195,7 +195,7 @@ Reach for an inline style only when the value is genuinely dynamic (computed at 
 2. **Use adaptive tokens for theme-aware UI.** Most tokens auto-flip. Hardcoded hex breaks dark mode.
 
 3. **Indicator color rule:**
-   - If element must be **black in light AND dark** (e.g., filled button bg) → `brand-primary`
+   - If element must be **black in light AND dark** → `brand-primary`
    - If element should be **black in light, white in dark** (e.g., checkbox checked bg) → `accent-default`
    - Pair `accent-default` with `accent-on-surface` for the foreground (auto-inverts)
 
@@ -266,9 +266,9 @@ Organized by category. **Always** import from the package root (`@bigtablet/desi
 | `Card` | Generic container (header/body/footer composition). | `heading`, `variant` (default/accent/glass/outline - glass=frosted blur over colored bg, outline=solid surface+border), `interactive` (hover-lift for clickable cards), `footer` + `footerAlign` (start/between/end), `bordered`, `shadow` (none/sm/md/lg), `padding` (none/sm/md/lg) |
 | `MediaCard` | Image + content card. | `image` (`{ src, alt }`, required), `imagePosition`, `aspectRatio`, `heading`, `eyebrow`, `meta`, `children` (body), `clickable`, `shadow`, `bordered` |
 | `Hero` | Page-top hero section. | `title`, `subtitle`, `eyebrow`, `backgroundImage`, `overlay` (`true`/`dark`/`light`), `height` (sm/md/lg/full), `align`, `textColor` (auto/inverse/default), `primaryAction`, `secondaryAction` |
-| `Avatar` | User profile circle. | `name` (initials fallback), `src`, `size` (sm/md/lg), `shape` (circle/square) |
+| `Avatar` | User profile circle. | `name` (initials fallback), `src`, `size` (xs/sm/md/lg/xl), `shape` (circle/square) |
 | `Badge` | Number/status pill. | `shape` (dot/count/label), `tone` (accent/neutral/info/success/warning/error), `appearance` (solid/soft - soft = tint bg + dark text, both WCAG AA), `count` |
-| `Chip` | Tag/category pill. | `type` (interactive/static), `tone` (neutral/accent/info/success/warning/error - static only), `size` (sm/md/lg, default lg = 32px), `selected`, `removable`, `leadingIcon` |
+| `Chip` | Tag/category pill. | `type` (basic/input/filter/static), `tone` (neutral/accent/info/success/warning/error - static only), `size` (sm/md/lg, default lg = 32px), `selected`, `removable`, `leadingIcon` |
 | `ListItem` | Single row in a list. | `label`, `overline`, `supportingText`, `metadata` (all accept string **or ReactNode** - inline `<strong>`/`<a>`/`Badge`), `leadingElement`, `trailingElement`, `alignment` (auto: up to two text lines → middle, three or more → top; pass `top` when long supporting text wraps), `onClick`, `selected` |
 | `Table` | Data table. | `columns`, `data`, `keyExtractor`, `size` (sm/md/lg), `isLoading`, `stickyHeader`, `onRowClick`, `emptyMessage`, `layout` (auto/fixed - fixed keeps column positions across pages), `minWidth`, `cards` (stack rows as cards on compact). Column `truncate` for one-line ellipsis. Clickable rows get keyboard support automatically. |
 | `Divider` | Horizontal rule. | `weight` (standard/heavy). Horizontal only - there is no vertical variant. |
@@ -286,7 +286,7 @@ Organized by category. **Always** import from the package root (`@bigtablet/desi
 | `Spinner` | Inline loading indicator. | `size` (px), `aria-label`. Vercel-style 12-bar fade. |
 | `TopLoading` | Top-of-page progress bar. | `progress` (0-100, or undefined for indeterminate), `height`, `color`, `isLoading`, `aria-label` |
 | `LinearProgress` | Step progress with dots. | `totalSteps`, `currentStep`, `aria-label`. Renders N+1 checkpoints. |
-| `Skeleton` | Loading placeholder. | `variant` (text/title/avatar/rect), `width`, `height`, `radius` |
+| `Skeleton` | Loading placeholder. | `variant` (text/line/title/avatar/rect), `width`, `height`, `radius` |
 | `EmptyState` | "Nothing here" block. | `icon`, `title`, `description`, `action`, `size` (sm/md/lg), `headingAs`. Vertically centers when parent is flex column. |
 | `ErrorState` | Error block (boundary / load failure). | `title` (default "문제가 발생했습니다"), `description`, `icon` (default warning, `null` to hide), `action` (retry button), `size` (lg = full-area fallback (default) / md = card / sm = inline compact), `headingAs`. Uses `status-error` token, `role="alert"`. |
 
@@ -538,15 +538,15 @@ Run locally: `pnpm site` (port 6007).
 For non-React contexts (Thymeleaf, JSP, PHP, Django):
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@bigtablet/design-system@4/dist/vanilla/bigtablet.min.css">
-<script src="https://unpkg.com/@bigtablet/design-system@4/dist/vanilla/bigtablet.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@bigtablet/design-system@5/dist/vanilla/bigtablet.min.css">
+<script src="https://unpkg.com/@bigtablet/design-system@5/dist/vanilla/bigtablet.min.js"></script>
 
 <button class="bt-button bt-button--md bt-button--filled">Filled</button>
 ```
 
 Class naming: `.bt-{component}` + `--{modifier}` + `.is-{state}` (BEM-like).
 
-Components available: Button, TextField, Checkbox, Radio, Switch, Dropdown, Modal, Alert, Toast, InlineAlert (CSS only), Badge (CSS only), Table (CSS only), CopyButton, Card, Spinner, Pagination, DatePicker, FileInput.
+Components available: Button, TextField, Checkbox, Radio, Switch, Dropdown, Modal, Alert, Toast, InlineAlert (CSS only), Badge (CSS only), Table (CSS only), CopyButton, Card, Spinner, Skeleton (CSS only), Pagination, DatePicker, FileInput, AppShell, Sidebar, sentence line-breaking (`data-bt-sentences`).
 
 Class names and JS option names mirror the React API exactly - there are no deprecated aliases. See [MIGRATION.md](https://github.com/Bigtablet/bigtablet-design-system/blob/main/docs/MIGRATION.md#v380-vanilla-패키지-정리) for the v3.8.0 old → new map.
 
@@ -589,7 +589,7 @@ When asked to generate UI:
 - `Chip` import path changed (`general/chip` → `display/chip`) - root import unaffected
 - `Dropdown` always fills its parent width (the `fullWidth` prop was removed in 4.1.0)
 - `Icon` API: `<Icon name="search" />` → `<Icon icon={Search} />` (pass lucide-react component)
-- Vanilla `--bt-color-primary` is now reserved for Button `--primary` only. Use `--bt-color-accent` for indicators.
+- Vanilla: no component rule reads `--bt-color-primary` any more (`.bt-button--primary` became `.bt-button--filled` in 3.8.0 and uses `--bt-color-accent`). Use `--bt-color-accent` for filled buttons and indicators.
 
 ---
 
@@ -601,7 +601,7 @@ When asked to generate UI:
 
 **Need a dialog?** → `<Modal>` for arbitrary content. `useAlert()` for simple confirm/alert.
 
-**Need a notification?** → `useToast()`. For inline alerts within page → `<Alert>` component.
+**Need a notification?** → `useToast()`. For inline alerts within page → `<InlineAlert>`.
 
 **Need to show loading?** → `<Spinner>` inline, `<TopLoading>` for page-level, `<Skeleton>` for content placeholders, `<LinearProgress>` for step-based progress.
 

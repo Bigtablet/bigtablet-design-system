@@ -1,12 +1,12 @@
 # 기본 리뷰어 (모든 변경사항)
-* @qtaghdi
+* @8954sood
 
 # 디자인 토큰
-src/styles/ @qtaghdi
+src/styles/ @8954sood
 
 # 워크플로우
-.github/workflows/ @qtaghdi
+.github/workflows/ @8954sood
 
 # 빌드 설정
-tsup.config.ts @qtaghdi
-package.json @qtaghdi
+tsup.config.ts @8954sood
+package.json @8954sood
