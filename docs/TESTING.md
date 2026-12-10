@@ -145,7 +145,7 @@ describe("ComponentName", () => {
 
 ### Vanilla 번들 테스트
 
-Vanilla 번들은 컴포넌트별 테스트 파일이 덮습니다 - unit 은 `src/vanilla/bigtablet.{alert,copy-button,date-picker,dropdown,locale,modal,pagination,sidebar,toast,toggle}.test.ts`, 실제 Chromium 이 필요한 것은 `bigtablet.{alert,badge,copy-button,custom-properties,forced-colors,inline-alert,modal,table,toast}.browser.test.ts` 입니다.
+Vanilla 번들은 컴포넌트별 테스트 파일이 덮습니다 - unit 은 `src/vanilla/bigtablet.{alert,copy-button,date-picker,dropdown,locale,modal,pagination,sentences,sidebar,switch,toast}.test.ts`, 실제 Chromium 이 필요한 것은 `bigtablet.{alert,badge,copy-button,custom-properties,date-picker,forced-colors,inline-alert,modal,table,toast}.browser.test.ts` 입니다.
 공용 헬퍼(스크롤바 폭 · 문서 스크롤 세우기, Dropdown 마크업, 키 이벤트)와 테스트마다 DOM 을 비우는
 `resetVanillaDom()` 은 `bigtablet.test-utils.ts` 에 있습니다. 새 파일은 맨 위에서 `resetVanillaDom()` 을 부릅니다.
 React 쪽 `unit` 프로젝트에 그대로 포함되므로 `pnpm test` 로 함께 돕니다.
@@ -227,7 +227,7 @@ import { Dropdown } from "./bigtablet.js";
 컴포넌트의 기본 모양을 **기준 스크린샷과 픽셀 비교**합니다 (#879). 렌더가 바뀌는 변경을 사람 눈 말고도
 잡으려는 것입니다 - 의도한 변경이면 기준을 같이 갱신하고, 의도하지 않은 변경이면 테스트가 막습니다.
 `src/test/components.visual.test.tsx` 가 Button · IconButton · Badge · Chip · InlineAlert · EmptyState ·
-ErrorState · TextField · Checkbox/Radio/Toggle · Card · Tabs · Pagination 을 **라이트·다크** 로 찍습니다.
+ErrorState · TextField · Checkbox/Radio/Switch · Card · Tabs · Pagination 을 **라이트·다크** 로 찍습니다.
 팝업(Dropdown·Menu·Toast 등)은 포털·타이머가 얽혀 첫 범위에서 뺐습니다.
 
 - **기준 이미지는 CI 와 같은 Playwright 이미지(linux)에서 만든 것만 씁니다.** 폰트·안티앨리어싱이 OS 마다

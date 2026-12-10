@@ -22,7 +22,7 @@ CodeRabbit(`.coderabbit.yaml`) 는 그대로 병행한다 (중복 리뷰 허용)
    - secret 이름에 `API_KEY` 가 들어가지만 값은 위 **OAuth 토큰**(`sk-ant-oat...`)이다.
      워크플로는 이를 `anthropic_api_key`(x-api-key) 가 아니라 `claude_code_oauth_token`(Bearer) 으로 넘긴다.
 
-- 이 토큰은 **발급자 개인 Claude 구독 사용량**을 소모한다.
+- 이 토큰은 **발급한 Claude 계정의 사용량**을 소모한다. 회사가 관리하는 계정으로 발급한다 - 개인 계정으로 발급하면 그 계정이 없어질 때 리뷰가 조용히 건너뛰어진다(워크플로의 토큰 가드).
 - `GITHUB_TOKEN` 은 Actions 기본 제공 - 별도 등록 불필요.
 
 ## 트리거
@@ -63,7 +63,7 @@ CodeRabbit(`.coderabbit.yaml`) 는 그대로 병행한다 (중복 리뷰 허용)
 
 프롬프트가 우리 컨벤션을 직접 참조한다: 루트 `AGENTS.md`, `.claude/docs/*`.
 우선 지적 대상 - Global SCSS / className 패턴, 디자인 토큰 강제(하드코딩/raw hex 금지),
-motion 토큰 + `prefers-reduced-motion`, WCAG AA / ARIA / 키보드 / focus, additive(비파괴) 공개 API.
+motion 토큰 + `prefers-reduced-motion`, WCAG AA / ARIA / 키보드 / focus, 공개 API 이름 변경 · 제거의 등급과 MIGRATION 절(`AGENTS.md` 의 버전 등급 표 - 별칭은 남기지 않는다).
 사소한 포매팅은 Biome 가 강제하므로 지적하지 않는다.
 
 ## 보안 설계
