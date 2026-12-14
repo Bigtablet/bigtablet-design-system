@@ -23,13 +23,13 @@ export const baseColors = {
 	textCaptionLight: "#6F6F6F",
 	/** on #0A0A0A 5.0:1 / on #141414 4.66:1 (WCAG AA) */
 	textCaptionDark: "#808080",
-	/** Status - light mode default (darkened for AA on #fff text, 5+:1) 이전 값 (#EF4444 등) 은 #fff 텍스트 조합 시 AA 미달 (2.0~3.7:1) - Tailwind 700 계열로 교체. red-700, with #fff = 6.4:1 */
+	/** Status - light mode default (darkened for AA on #fff text, 5+:1) 이전 값 (#EF4444 등) 은 #fff 텍스트 조합 시 AA 미달 (2.0~3.7:1) - Tailwind 700 계열로 교체. red-700, with #fff = 6.5:1 */
 	statusError: "#B91C1C",
 	/** green-700, with #fff = 5.5:1 */
 	statusSuccess: "#047857",
-	/** amber-700, with #fff = 5.1:1 */
+	/** amber-700, with #fff = 5.0:1 */
 	statusWarning: "#B45309",
-	/** blue-700, with #fff = 6.5:1 */
+	/** blue-700, with #fff = 6.7:1 */
 	statusInfo: "#1D4ED8",
 	/** Status container - light mode (연한 tint 배경) red-100 */
 	statusErrorContainerLight: "#FEE2E2",
@@ -55,15 +55,15 @@ export const baseColors = {
 	statusWarningOnContainerDark: "#FCD34D",
 	/** blue-300 */
 	statusInfoOnContainerDark: "#93C5FD",
-	/** Status - dark mode 텍스트 / surface 위 직접 사용용 (brightened) dark canvas (neutral_950 #0A0A0A lum ~0.001) 위에서 6+:1 이상 보장. red-400, on neutral_950 ~8.2:1 */
+	/** Status - dark mode 텍스트 / surface 위 직접 사용용 (brightened) dark canvas (neutral_950 #0A0A0A lum ~0.003) 위에서 6+:1 이상 보장. red-400, on neutral_950 ~7.2:1 */
 	statusErrorDarkText: "#F87171",
-	/** green-400, on neutral_950 ~12.6:1 */
+	/** green-400, on neutral_950 ~11.4:1 */
 	statusSuccessDarkText: "#4ADE80",
-	/** amber-400, on neutral_950 ~15.7:1 */
+	/** amber-400, on neutral_950 ~11.9:1 */
 	statusWarningDarkText: "#FBBF24",
 	/** amber-600, with #fff = 3.19:1 - icons and bars only (non-text 3:1). Fails 4.5:1, never use for text */
 	statusWarningGraphic: "#D97706",
-	/** blue-400, on neutral_950 ~9.4:1 */
+	/** blue-400, on neutral_950 ~7.8:1 */
 	statusInfoDarkText: "#60A5FA",
 	/** Skeleton - light mode. 회색 페이지 바탕(bg_solid_dim #F4F4F4)과 흰 표면 양쪽에서 자리가 보이는 값 - 예전 #F3F3F3 은 회색 바탕과 같아 사라졌다 (#1045) */
 	skeletonBase: "#E5E5E5",
