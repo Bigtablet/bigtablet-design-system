@@ -1822,6 +1822,7 @@
 			"name": "size",
 			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
+			"default": "\"md\"",
 			"doc": "테이블 크기"
 		},
 		{
@@ -2437,6 +2438,7 @@
 			"name": "size",
 			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
+			"default": "\"md\"",
 			"doc": "크기"
 		},
 		{
@@ -2862,6 +2864,7 @@
 			"name": "size",
 			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
+			"default": "\"md\"",
 			"doc": "드롭다운 크기"
 		},
 		{
@@ -3018,6 +3021,7 @@
 			"name": "size",
 			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
+			"default": "\"md\"",
 			"doc": "드롭다운 크기"
 		},
 		{
@@ -3130,6 +3134,7 @@
 			"name": "size",
 			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
+			"default": "\"md\"",
 			"doc": "드롭다운 크기"
 		},
 		{
@@ -4065,6 +4070,7 @@
 			"name": "size",
 			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
+			"default": "\"md\"",
 			"doc": "크기"
 		},
 		{
@@ -4091,6 +4097,7 @@
 			"name": "size",
 			"type": "\"sm\" | \"md\" | \"lg\"",
 			"required": false,
+			"default": "\"md\"",
 			"doc": "입력 필드 크기"
 		},
 		{

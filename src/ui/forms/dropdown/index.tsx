@@ -53,7 +53,7 @@ interface DropdownCommonProps {
 	 * Dropdown 마다 이 prop 으로 필수 여부를 내려보낸다.
 	 */
 	required?: boolean;
-	/** 드롭다운 크기 */
+	/** 드롭다운 크기 (기본값: "md") */
 	size?: DropdownSize;
 	/** 루트 요소에 추가할 className */
 	className?: string;

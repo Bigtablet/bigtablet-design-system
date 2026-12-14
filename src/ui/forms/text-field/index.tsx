@@ -31,7 +31,7 @@ export interface TextFieldProps
 		SafeHTMLProps<React.InputHTMLAttributes<HTMLInputElement>>,
 		"size" | "onChange" | "value" | "defaultValue"
 	> {
-	/** 입력 필드 크기 */
+	/** 입력 필드 크기 (기본값: "md") */
 	size?: TextFieldSize;
 	/** 입력 필드 시각 변형 */
 	variant?: TextFieldVariant;
