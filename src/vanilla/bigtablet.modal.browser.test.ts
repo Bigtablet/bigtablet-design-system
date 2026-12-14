@@ -187,7 +187,8 @@ describe("Vanilla Modal steps (Chromium, #1162)", () => {
 		expect(verify.getAnimations().length).toBe(1);
 		// 중간 높이를 시간으로 재면 느린 러너에서 아직 첫 프레임이라 실패한다 - 키프레임으로 판정한다
 		const [heightAnimation] = panel.getAnimations();
-		const heights = (heightAnimation?.effect as KeyframeEffect)
+		if (!heightAnimation) throw new Error("패널 높이 애니메이션이 없다");
+		const heights = (heightAnimation.effect as KeyframeEffect)
 			.getKeyframes()
 			.map((frame) => Number.parseFloat(String(frame.height)));
 		expect(heights).toHaveLength(2);
