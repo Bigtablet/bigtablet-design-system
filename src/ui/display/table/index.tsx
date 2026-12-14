@@ -80,7 +80,7 @@ export type TableProps<T extends object> = {
 	isLoading?: boolean;
 	/** 로딩 시 스켈레톤 행 개수 (기본값: 5) */
 	skeletonRows?: number;
-	/** 테이블 크기 */
+	/** 테이블 크기 (기본값: "md") */
 	size?: TableSize;
 	/** 행 hover 강조 (기본값: true) */
 	hoverable?: boolean;

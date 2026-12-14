@@ -46,7 +46,7 @@ export interface ComboboxProps
 	emptyMessage?: string;
 	/** 검색 전 안내 문구 */
 	idleMessage?: string;
-	/** 크기 */
+	/** 크기 (기본값: "md") */
 	size?: ComboboxSize;
 	/** 비활성 여부 */
 	disabled?: boolean;

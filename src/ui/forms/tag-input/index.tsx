@@ -24,7 +24,7 @@ export interface TagInputProps
 	maxTags?: number;
 	/** 같은 값을 여러 번 넣도록 허용 (기본값: false) */
 	allowDuplicates?: boolean;
-	/** 크기 */
+	/** 크기 (기본값: "md") */
 	size?: TagInputSize;
 	/** 비활성 여부 */
 	disabled?: boolean;
