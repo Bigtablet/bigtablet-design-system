@@ -19,7 +19,7 @@
     }
   }
 
-  // ── Size: lg (전체 화면 fallback - 예전 variant="page") ───────────────
+  // ── Size: lg (전체 화면 fallback) ───────────────
 
   &_size_lg {
     justify-content: center;
@@ -35,7 +35,7 @@
     @include state_badge_size(error_state, icon, md);
   }
 
-  // ── Size: sm (위젯 안 컴팩트 - 예전 variant="widget") ──────────────────
+  // ── Size: sm (위젯 안 컴팩트) ──────────────────
 
   &_size_sm {
     @include state_spacing(sm, error_state, icon);

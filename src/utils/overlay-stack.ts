@@ -18,8 +18,8 @@ import * as React from "react";
  *    올라오며(target → bubble), 자식이 먼저 처리할 기회를 갖는다. 자식이 자체 Escape(예: IME
  *    조합 취소, native `<select>` 드롭다운 닫기)를 처리하고 `stopPropagation` 하면 이벤트는
  *    document 까지 오지 않아 이 리스너가 아예 실행되지 않는다 → 오버레이가 닫히지 않는다.
- *    capture 단계로 등록하면 자식보다 먼저 가로채 자식의 Escape 를 마비시키는 회귀(이전 리뷰
- *    critical 지적)가 재발하므로 반드시 bubble 이어야 한다.
+ *    capture 단계로 등록하면 자식보다 먼저 가로채 자식의 Escape 를 마비시키므로 반드시
+ *    bubble 이어야 한다.
  * 2. **오버레이 간 최상단만 닫힘** — 모든 오버레이가 이 단일 리스너 하나를 공유하므로, document
  *    까지 도달한 Escape 는 스택 최상단(가장 최근에 등록/열린 오버레이)의 onEscape 만 호출한다.
  *    즉 "우리 오버레이들 사이"에서는 최상단 하나만 반응하는 것이 순서와 무관하게 보장된다.

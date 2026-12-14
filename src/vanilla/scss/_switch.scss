@@ -9,7 +9,7 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  // 기본은 md - React Switch 기본값과 같다 (#1229). 예전 기본(sm)은 `--sm` 을 붙인다
+  // 기본은 md - React Switch 기본값과 같다. sm 은 `--sm` 을 붙인다
   width: 48px;
   height: 28px;
   padding: 0;
