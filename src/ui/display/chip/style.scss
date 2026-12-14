@@ -226,7 +226,7 @@
     }
 
     // status tone 은 Badge soft 와 동일한 container/on_container AA 쌍 사용
-    // (color-mix(12~14%) 틴트 위 raw status 텍스트는 4.15~4.24 로 4.5:1 미달이었음)
+    // (color-mix(12~14%) 틴트 위 raw status 텍스트는 warning · success 가 4.5:1 미달 - 흰 바탕에서 warning 4.14)
     &_tone_info {
         background: token.$color_status_info_container;
 
