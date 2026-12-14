@@ -229,7 +229,7 @@ export const TagInput = ({
 									}}
 								>
 									{/* disabled 를 Chip 에 넘기지 않는다 - Chip 의 disabled 라벨색은 대비가
-								    1.68 로 읽히지 않는다. 편집만 막고 값은 그대로 읽히게 둔다. */}
+								    1.92 로 읽히지 않는다. 편집만 막고 값은 그대로 읽히게 둔다. */}
 									<Chip
 										type="static"
 										size="sm"
