@@ -9,7 +9,7 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  // 기본은 md - React Switch 기본값과 같다 (#1229). 예전 기본(sm)은 `--sm` 을 붙인다
+  // 기본은 md - React Switch 기본값과 같다. sm 은 `--sm` 을 붙인다
   width: 48px;
   height: 28px;
   padding: 0;
@@ -26,10 +26,10 @@
     box-shadow: var(--bt-focus-ring);
   }
 
-  /* 트랙은 24~28px 이라 그대로는 터치 하한(32px)에 못 미친다. 스위치는 시각적으로 작은 것이
+  /* 트랙은 24~32px 이라 sm · md 는 그대로는 터치 하한(32px)에 못 미친다. 스위치는 시각적으로 작은 것이
      정상이므로 크기를 키우는 대신 히트 영역만 넓힌다 - 절대배치라 레이아웃에 영향이 없다.
      React `Switch` 와 동일한 처리 (src/ui/forms/switch/style.scss).
-     세로로 쌓을 때는 16px 이상 띄울 것 - 그보다 좁으면 인접 토글끼리 히트 영역이 겹친다. */
+     세로로 쌓을 때는 20px 이상 띄울 것 - 그보다 좁으면 인접 토글끼리 히트 영역이 겹친다. */
   &::after {
     content: "";
     position: absolute;

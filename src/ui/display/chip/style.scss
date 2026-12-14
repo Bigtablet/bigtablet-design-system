@@ -178,7 +178,7 @@
     }
 
     // static 은 컨트롤이 아니라 텍스트 라벨이다(`<span>`). 전체를 흐리면 WCAG 1.4.3 의
-    // "비활성 UI 컴포넌트" 예외가 적용되지 않아 라벨 대비가 1.68:1 까지 떨어진다.
+    // "비활성 UI 컴포넌트" 예외가 적용되지 않아 라벨 대비가 1.92:1 까지 떨어진다.
     // 실제로 비활성인 것 - remove 버튼 - 만 흐린다.
     &_type_static.chip_disabled {
         opacity: 1;
@@ -226,7 +226,7 @@
     }
 
     // status tone 은 Badge soft 와 동일한 container/on_container AA 쌍 사용
-    // (color-mix(12~14%) 틴트 위 raw status 텍스트는 4.15~4.24 로 4.5:1 미달이었음)
+    // (color-mix(12~14%) 틴트 위 raw status 텍스트는 warning · success 가 4.5:1 미달 - 흰 바탕에서 warning 4.14)
     &_tone_info {
         background: token.$color_status_info_container;
 

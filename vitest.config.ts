@@ -17,6 +17,9 @@ export const unitTest = {
 	environment: "jsdom",
 	globals: true,
 	setupFiles: ["./src/test/setup.ts"],
+	// Node 25 부터 켜진 Web Storage 가 전역 `localStorage` 를 먼저 차지해 jsdom 의 것을 가린다. 저장 파일
+	// (`--localstorage-file`)이 없으면 값이 비어 `localStorage.clear()` 가 TypeError 로 떨어진다. 워커에서 끈다.
+	execArgv: ["--no-experimental-webstorage"],
 };
 
 export default defineConfig({

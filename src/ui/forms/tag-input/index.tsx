@@ -24,7 +24,7 @@ export interface TagInputProps
 	maxTags?: number;
 	/** 같은 값을 여러 번 넣도록 허용 (기본값: false) */
 	allowDuplicates?: boolean;
-	/** 크기 */
+	/** 크기 (기본값: "md") */
 	size?: TagInputSize;
 	/** 비활성 여부 */
 	disabled?: boolean;
@@ -229,7 +229,7 @@ export const TagInput = ({
 									}}
 								>
 									{/* disabled 를 Chip 에 넘기지 않는다 - Chip 의 disabled 라벨색은 대비가
-								    1.68 로 읽히지 않는다. 편집만 막고 값은 그대로 읽히게 둔다. */}
+								    1.92 로 읽히지 않는다. 편집만 막고 값은 그대로 읽히게 둔다. */}
 									<Chip
 										type="static"
 										size="sm"

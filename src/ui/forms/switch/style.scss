@@ -21,8 +21,8 @@
     border-color token.$transition_base;
   cursor: pointer;
 
-  // 트랙은 24~28px 이라 그대로는 $tap_target_dense(32) 에 못 미친다. 스위치는 시각적으로 작은
-  // 것이 정상이므로(Material 트랙 32x20 / 타깃 48) 크기를 키우는 대신 히트 영역만 넓힌다.
+  // 트랙은 24~32px 이라 sm · md 는 그대로는 $tap_target_dense(32) 에 못 미친다. 스위치는 시각적으로 작은
+  // 것이 정상이므로(Material 3 트랙 52x32 / 터치 타깃 48) 크기를 키우는 대신 히트 영역만 넓힌다.
   // Checkbox 처럼 padding 으로 넓히면 레이아웃 공간을 차지하는데, Switch 는 설정 행에 인라인으로
   // 놓여 행 높이를 밀면 안 된다. 절대배치 ::after 는 흐름에 영향을 주지 않는다.
   &::after {
@@ -31,9 +31,9 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 100%; // 트랙 폭이 40/48 이라 이미 하한 이상
+    width: 100%; // 트랙 폭이 40 이상이라 이미 하한 이상
     // dense → compact 승급 규칙을 mixin 이 갖고 있다. 여기서 직접 조합하면 토큰 매핑이
-    // 바뀔 때 Toggle 만 따로 남는다. (min-height 를 내보내지만 빈 pseudo-element 라 결과 동일)
+    // 바뀔 때 Switch 만 따로 남는다. (min-height 를 내보내지만 빈 pseudo-element 라 결과 동일)
     @include token.responsive_height(token.$tap_target_dense);
 
     // 터치 기기는 폭에 상관없이 44 (#1301, `token.touch_target` 과 같은 값) - 믹스인은 ::after 를 새로 만들어 여기 못 쓴다
@@ -118,7 +118,7 @@
 
   &_size_md {
     width: token.$spacing_48;
-    height: 28px; // lg 트랙 - 스위치 전용 치수라 간격 토큰과 맞는 값이 없다
+    height: 28px; // md 트랙 - 스위치 전용 치수라 간격 토큰과 맞는 값이 없다
 
     .switch_thumb {
       left: token.$spacing_12; // 28/2 - 2

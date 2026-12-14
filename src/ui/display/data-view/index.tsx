@@ -181,7 +181,7 @@ export const DataView = <T extends object>({
 	// 사라지면 기능 자체가 없어진다. 같은 쪽에서 사라진 행만 버린다.
 	const hasPagination = !!pagination;
 	// 쪽 정보가 있으면 행 번호를 전체 순번으로 옮긴다. `pageSize` 없이는 계산할 수 없으므로
-	// 그때는 예전처럼 쪽마다 1 부터 시작한다.
+	// 그때는 쪽마다 1 부터 시작한다.
 	const rowIndexOffset =
 		pagination?.pageSize !== undefined
 			? Math.max(0, (pagination.page - 1) * pagination.pageSize)

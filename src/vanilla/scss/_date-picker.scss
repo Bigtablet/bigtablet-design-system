@@ -26,7 +26,7 @@
     gap: var(--bt-spacing-sm);
   }
 
-  // 연 · 월 · 일 select - 높이 · 모서리 · 글자는 Dropdown 칸과 같다 (#960, 예전에는 44px · 6px)
+  // 연 · 월 · 일 select - 높이 · 모서리 · 글자는 Dropdown 칸과 같다
   &__select {
     min-width: 88px;
     @include token.responsive_height(token.$tap_target_compact);
