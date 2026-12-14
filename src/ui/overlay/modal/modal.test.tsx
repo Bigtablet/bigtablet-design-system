@@ -958,6 +958,7 @@ describe("ModalSteps", () => {
 							<input aria-label="가" />
 						</ModalStep>
 					</div>
+					{/* biome-ignore lint/complexity/noUselessFragments: Fragment 로 감싼 단계도 찾는지 보는 입력이다 */}
 					<>
 						<ModalStep name="b">
 							<input aria-label="나" />
