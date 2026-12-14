@@ -185,9 +185,13 @@ describe("Vanilla Modal steps (Chromium, #1162)", () => {
 		m.showStep("verify");
 		const verify = el.querySelector('[data-bt-modal-step="verify"]') as HTMLElement;
 		expect(verify.getAnimations().length).toBe(1);
-		await new Promise((r) => setTimeout(r, 60));
-		const during = panel.getBoundingClientRect().height;
-		expect(during).toBeGreaterThan(before);
+		// 중간 높이를 시간으로 재면 느린 러너에서 아직 첫 프레임이라 실패한다 - 키프레임으로 판정한다
+		const [heightAnimation] = panel.getAnimations();
+		const heights = (heightAnimation?.effect as KeyframeEffect)
+			.getKeyframes()
+			.map((frame) => Number.parseFloat(String(frame.height)));
+		expect(heights).toHaveLength(2);
+		expect(heights[1]).toBeGreaterThan(heights[0] ?? Number.POSITIVE_INFINITY);
 
 		await expect.poll(() => panel.getAnimations().length).toBe(0);
 		expect(panel.style.height).toBe("");
