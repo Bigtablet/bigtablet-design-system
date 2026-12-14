@@ -4,6 +4,10 @@
 
 이 문서는 [GitHub Releases](https://github.com/Bigtablet/bigtablet-design-system/releases) 를 기준으로 정리됩니다. 릴리즈는 `v*` 태그 푸시로 배포됩니다.
 
+## [5.7.2](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.7.2) - 2026-12-14
+- `Table` · `TextField` · `Dropdown` · `Combobox` · `TagInput` 의 `size` 설명에 기본값(`"md"`)을 적었습니다 - 에디터 자동완성과 문서 사이트 props 표에 보입니다
+- 컴포넌트 · 토큰 소스의 주석에서 지금 값과 맞지 않던 크기 · 색 · 대비 수치를 바로잡고, 지난 버전 이야기만 하던 주석을 정리했습니다. 동작과 화면은 그대로입니다
+
 ## [5.7.1](https://github.com/Bigtablet/bigtablet-design-system/releases/tag/v5.7.1) - 2026-12-09
 - SCSS `token` 을 `@use` 만 한 스타일시트에 `@keyframes bt_spin` · `@keyframes skeleton_loading` 과 섹션 주석이 한 벌씩 찍히던 것을 고쳤습니다 - 이제 `token` 을 가져오기만 하면 CSS 가 나오지 않고, keyframes 는 `token.spin` · `token.skeleton` 을 쓰는 스타일시트에만 한 번 들어갑니다. 화면은 그대로입니다
 
