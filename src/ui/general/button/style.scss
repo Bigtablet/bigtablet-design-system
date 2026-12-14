@@ -3,7 +3,7 @@
 .button {
   position: relative;
   // <a> 로 그려도(as="a") 높이에 테두리 · 패딩이 포함되게 - button 은 UA 기본값이 border-box 라 티가 안 났고,
-  // 링크 버튼만 높이 50px 에 패딩 24px 가 더해져 74px 로 부풀었다 (Vanilla .bt-button 과 같음)
+  // 링크 버튼만 min-height 에 위아래 패딩이 더해져 부푼다(lg: 48 + 24 = 72px) (Vanilla .bt-button 과 같음)
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
