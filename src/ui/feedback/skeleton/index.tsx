@@ -38,7 +38,7 @@ export const Skeleton = ({
 	style,
 	...props
 }: SkeletonProps) => {
-	// 토큰 이름은 클래스로, 그 밖의 값은 그대로 border-radius 로 - 예전에는 "4px" 도 클래스로 붙여 아무 효과가 없었다
+	// 토큰 이름은 클래스로, 그 밖의 값("4px" 등)은 그대로 border-radius 로 - 클래스로 붙이면 맞는 규칙이 없어 아무 효과가 없다
 	const radiusToken = radius && RADIUS_TOKENS.has(radius) ? radius : undefined;
 	const skeletonClassName = cn(
 		"skeleton",

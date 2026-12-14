@@ -185,7 +185,7 @@ export const SidebarItem = <T extends React.ElementType = "button">(props: Sideb
 	// 직접 준 title 이 이긴다 - 아래 {...rest} 가 덮어쓴다
 	const title = collapsed ? label : undefined;
 
-	// `as` 가 없고 `href` 만 있으면 anchor - 예전 판별 유니온과 같은 추론이다.
+	// `as` 가 없고 `href` 만 있으면 anchor.
 	const anchorRest = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>;
 	const Tag = (as ?? (anchorRest.href != null ? "a" : "button")) as React.ElementType;
 

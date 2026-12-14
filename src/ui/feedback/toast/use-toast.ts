@@ -4,7 +4,7 @@ import { useContext } from "react";
 import { ToastContext, type ToastOptions } from ".";
 
 /**
- * 두 번째 인자는 예전처럼 ms 숫자여도 되고 옵션 객체여도 된다 - 기존 호출을 깨지 않는다.
+ * 두 번째 인자는 ms 숫자여도 되고 옵션 객체여도 된다.
  */
 const toOptions = (durationOrOptions?: number | ToastOptions): ToastOptions | undefined =>
 	typeof durationOrOptions === "number" ? { duration: durationOrOptions } : durationOrOptions;

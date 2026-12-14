@@ -26,9 +26,6 @@ interface SectionOwnProps {
 /**
  * Section props. `as` 로 렌더 요소를 바꾼다 - `"main"`·`"ul"` 같은 태그든 `Link` 같은
  * 컴포넌트든, 그 요소의 props 가 타입에 그대로 따라온다.
- *
- * 예전에는 `as?: React.ElementType` 이라 요소만 갈리고 props 는 `div` 기준으로 고정돼,
- * `as="a"` 로 바꿔도 `href` 가 타입에 없었다.
  */
 export type SectionProps<T extends React.ElementType = "section"> = PolymorphicProps<
 	T,

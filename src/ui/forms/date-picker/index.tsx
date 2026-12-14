@@ -649,8 +649,8 @@ const CalendarField = ({
 	const valueText = React.useMemo(() => {
 		if (!selected) return null;
 		const date = new Date(selected.year, selected.month - 1, selected.day);
-		// 달력 머리("2026년 11월") · 범위 안내와 같은 형식("2026년 11월 30일 (월)") - 예전에는 "2026. 11. 30. (월)" 로
-		// 자리마다 달랐다. Intl 은 한국어 요일을 괄호 없이 붙여("… 30일 월") 요일만 따로 감싼다
+		// 달력 머리("2026년 11월") · 범위 안내와 같은 형식("2026년 11월 30일 (월)").
+		// Intl 은 한국어 요일을 괄호 없이 붙여("… 30일 월") 요일만 따로 감싼다
 		if (intlLocale.startsWith("ko")) {
 			const day = new Intl.DateTimeFormat(intlLocale, {
 				year: "numeric",
